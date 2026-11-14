@@ -1,0 +1,31 @@
+{
+  "config": {
+    "remove_stop": true,
+    "stem": true,
+    "bigram": true,
+    "weights": {
+      "title": 3.0,
+      "store": 3.0,
+      "features": 0.5,
+      "description": 0.5
+    },
+    "k1": 3.6,
+    "b": 0.9,
+    "query_mode": "sat",
+    "k3": 2.0,
+    "n_reviews": 5
+  },
+  "val_metrics": {
+    "recall@1": 0.2625,
+    "recall@10": 0.5415,
+    "recall@50": 0.777,
+    "recall@100": 0.8605,
+    "recall@1000": 0.9795,
+    "mrr": 0.357457,
+    "median_rank": 8.0,
+    "mean_rank": 182.4655,
+    "seconds": 4.360256
+  },
+  "n_val_queries": 2000,
+  "note": "Selected by scripts/stage1_bm25.py --mode tune (seed 42 validation split)."
+}
