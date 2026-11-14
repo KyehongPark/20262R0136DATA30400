@@ -24,4 +24,8 @@ python scripts/stage2_dense_zeroshot.py --mode run
 # Needs outputs/bm25/train_top100.npz from Stage 1.
 python scripts/stage3_biencoder.py --run_name main --save_model
 
-# Later stages (fusion, reranking) are appended here.
+# Stage 4: hybrid candidates (BM25 + bi-encoder), score fusion and the
+# listwise feature reranker. Needs the Stage 1 config and Stage 3 embeddings.
+python scripts/stage4_hybrid.py --dense_run main
+
+# Later stages are appended here.

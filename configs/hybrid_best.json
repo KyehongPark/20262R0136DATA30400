@@ -1,0 +1,27 @@
+{
+  "fusion": {
+    "method": "zscore",
+    "bm25_weight": 0.4,
+    "param": ""
+  },
+  "reranker": {
+    "name": "mlp64",
+    "hidden": 64
+  },
+  "features": [
+    "bm25_norm",
+    "dense_norm",
+    "dense_cos",
+    "bm25_ratio",
+    "bm25_logrank",
+    "dense_logrank",
+    "rrf60",
+    "in_bm25_topk",
+    "in_dense_topk",
+    "bm25_title",
+    "bm25_store",
+    "bm25_body"
+  ],
+  "k": 100,
+  "dense_run": "main"
+}

@@ -41,6 +41,8 @@ src/evalu.py      Recall@K, rank statistics, per-instance dumps
 src/bm25.py       vectorized BM25 / BM25F on scipy sparse matrices
 src/dense.py      BERT encoder, embedding cache, centering / whitening, top-k search
 src/biencoder.py  shared-BERT bi-encoder, InfoNCE loss, save / load
+src/fuse.py       union candidates, score normalization, RRF / weighted fusion
+src/rerank.py     retrieval features and the listwise MLP reranker
 src/submit.py     submission writer and validator (dummy-baseline asserts)
 scripts/          one entry point per stage
 configs/          selected hyper-parameters (committed)
@@ -101,6 +103,22 @@ linear decay, fp16 autocast and gradient checkpointing. The best epoch is
 selected by validation Recall@10 against the full catalog (early stopping).
 Outputs are written to `outputs/biencoder/<run_name>/`.
 
+### Stage 4 - hybrid fusion and listwise reranker
+
+```bash
+python scripts/stage4_hybrid.py --smoke
+python scripts/stage4_hybrid.py --dense_run main
+```
+
+Candidates are the union of the BM25 top-100 and the bi-encoder top-100, with
+exact scores and ranks from both retrievers. Fusion (weighted RRF, weighted sums
+of normalized scores) is tuned on the validation queries. The reranker is a
+small MLP over retrieval features trained with a listwise softmax cross-entropy
+loss; because the bi-encoder has seen the training queries, the reranker is
+trained on validation queries only and evaluated with 5-fold cross-validation.
+Outputs are written to `outputs/hybrid/`; the selected settings are stored in
+`configs/hybrid_best.json`.
+
 ## Results
 
 Validation = 2,000 held-out training instances, searched against all 50,000 items.
@@ -112,7 +130,9 @@ Validation = 2,000 held-out training instances, searched against all 50,000 item
 | BM25F (tuned: stemming, bigrams, field weights) | 0.5415 | 0.57468 |
 | Dense zero-shot, BERT mean pooling, cosine | 0.0300 | 0.03061 |
 | Dense zero-shot + whitening | 0.1515 | 0.17363 |
-| Fine-tuned bi-encoder | TBD | TBD |
+| Fine-tuned bi-encoder (InfoNCE, BM25 hard negatives) | 0.5555 | 0.59381 |
+| Hybrid score fusion (BM25 + bi-encoder) | TBD | TBD |
+| Hybrid + listwise feature reranker | TBD (out-of-fold) | TBD |
 
 ## Large artifacts
 

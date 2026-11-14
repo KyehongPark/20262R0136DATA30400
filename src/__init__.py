@@ -1,1 +1,1 @@
-"""DATA304 final project: matching review sets to catalog products."""
+"""Stage entry points (also importable so that stages can share helpers)."""
