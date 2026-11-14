@@ -1,0 +1,41 @@
+{
+  "rescore": {
+    "signal": "emb",
+    "lambda": 0.05
+  },
+  "reranker": {
+    "features": "base+cat_all",
+    "name": "linear",
+    "hidden": 0
+  },
+  "features": [
+    "bm25_norm",
+    "dense_norm",
+    "dense_cos",
+    "bm25_ratio",
+    "bm25_logrank",
+    "dense_logrank",
+    "rrf60",
+    "in_bm25_topk",
+    "in_dense_topk",
+    "bm25_title",
+    "bm25_store",
+    "bm25_body",
+    "cat_tfidf_agree",
+    "cat_tfidf_logagree",
+    "cat_tfidf_l1",
+    "cat_tfidf_l2",
+    "cat_tfidf_l3",
+    "cat_tfidf_q_at_itop",
+    "cat_tfidf_i_at_qtop",
+    "cat_emb_agree",
+    "cat_emb_logagree",
+    "cat_emb_l1",
+    "cat_emb_l2",
+    "cat_emb_l3",
+    "cat_emb_q_at_itop",
+    "cat_emb_i_at_qtop"
+  ],
+  "k": 100,
+  "dense_run": "main"
+}

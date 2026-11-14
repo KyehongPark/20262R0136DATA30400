@@ -28,4 +28,8 @@ python scripts/stage3_biencoder.py --run_name main --save_model
 # listwise feature reranker. Needs the Stage 1 config and Stage 3 embeddings.
 python scripts/stage4_hybrid.py --dense_run main
 
+# Stage 5: category classifiers (reviews -> category, metadata -> category) and
+# category-agreement features for the reranker. Needs the Stage 4 candidates.
+python scripts/stage5_category.py --dense_run main
+
 # Later stages are appended here.

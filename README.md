@@ -43,6 +43,7 @@ src/dense.py      BERT encoder, embedding cache, centering / whitening, top-k se
 src/biencoder.py  shared-BERT bi-encoder, InfoNCE loss, save / load
 src/fuse.py       union candidates, score normalization, RRF / weighted fusion
 src/rerank.py     retrieval features and the listwise MLP reranker
+src/category.py   taxonomy levels, softmax category classifier, agreement features
 src/submit.py     submission writer and validator (dummy-baseline asserts)
 scripts/          one entry point per stage
 configs/          selected hyper-parameters (committed)
@@ -119,6 +120,25 @@ trained on validation queries only and evaluated with 5-fold cross-validation.
 Outputs are written to `outputs/hybrid/`; the selected settings are stored in
 `configs/hybrid_best.json`.
 
+### Stage 5 - category signal
+
+```bash
+python scripts/stage5_category.py --smoke
+python scripts/stage5_category.py --dense_run main
+```
+
+Two 500-way softmax classifiers are trained on the GPU: reviews -> category
+(on the 18,000 non-validation instances) and metadata -> category (on the
+20,000 items with a known category). Item predictions are cross-fitted: every
+labeled item is predicted by a fold model that did not see its label and every
+unlabeled item by one of the same fold models, so the known label of an item is
+never used as a feature. Classifier inputs are TF-IDF (unigrams + bigrams) and
+the bi-encoder embeddings. The agreement `sum_c P(c|reviews) * P(c|item)` at
+the leaf and at three coarser taxonomy levels is added to the listwise
+reranker and is also tested as an additive re-scoring of the fusion score.
+Outputs are written to `outputs/category/`; the selected settings are stored
+in `configs/category_best.json`. No LLM is used.
+
 ## Results
 
 Validation = 2,000 held-out training instances, searched against all 50,000 items.
@@ -131,8 +151,10 @@ Validation = 2,000 held-out training instances, searched against all 50,000 item
 | Dense zero-shot, BERT mean pooling, cosine | 0.0300 | 0.03061 |
 | Dense zero-shot + whitening | 0.1515 | 0.17363 |
 | Fine-tuned bi-encoder (InfoNCE, BM25 hard negatives) | 0.5555 | 0.59381 |
-| Hybrid score fusion (BM25 + bi-encoder) | TBD | TBD |
-| Hybrid + listwise feature reranker | TBD (out-of-fold) | TBD |
+| Hybrid score fusion (BM25 + bi-encoder, z-score sum) | 0.6775 | 0.70893 |
+| Hybrid + listwise feature reranker | 0.6810 (out-of-fold) | 0.71205 |
+| Hybrid fusion + category re-scoring | TBD | TBD |
+| Hybrid + listwise reranker with category features | TBD (out-of-fold) | TBD |
 
 ## Large artifacts
 

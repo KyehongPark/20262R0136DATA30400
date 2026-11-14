@@ -77,13 +77,21 @@ class ListwiseScorer(nn.Module):
         return self.net(x).squeeze(-1)
 
 
+def _resolve_device(device) -> torch.device:
+    """None -> CUDA when available (full-batch MLP training is slow on few CPU cores)."""
+    if device is None:
+        return torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    return torch.device(device)
+
+
 def fit_reranker(x: np.ndarray, valid: np.ndarray, target: np.ndarray, hidden: int = 32,
                  epochs: int = 300, lr: float = 0.01, weight_decay: float = 1e-4,
-                 dropout: float = 0.1, seed: int = 42) -> dict:
+                 dropout: float = 0.1, seed: int = 42, device=None) -> dict:
     """Full-batch training on the queries whose gold item is among the candidates.
 
     x: (n, C, F), valid: (n, C) bool, target: (n,) gold column or -1.
     """
+    device = _resolve_device(device)
     has_gold = target >= 0
     x_fit, valid_fit, target_fit = x[has_gold], valid[has_gold], target[has_gold]
     assert valid_fit[np.arange(len(target_fit)), target_fit].all(), "gold slot must be valid"
@@ -91,12 +99,12 @@ def fit_reranker(x: np.ndarray, valid: np.ndarray, target: np.ndarray, hidden: i
     mu = flat.mean(axis=0)
     sd = flat.std(axis=0) + 1e-6
 
-    xn = torch.from_numpy(((x_fit - mu) / sd).astype(np.float32))  # (n_fit, C, F)
-    valid_t = torch.from_numpy(valid_fit)
-    target_t = torch.from_numpy(target_fit.astype(np.int64))
+    xn = torch.from_numpy(((x_fit - mu) / sd).astype(np.float32)).to(device)  # (n_fit, C, F)
+    valid_t = torch.from_numpy(np.ascontiguousarray(valid_fit)).to(device)  # (n_fit, C)
+    target_t = torch.from_numpy(target_fit.astype(np.int64)).to(device)  # (n_fit,)
 
-    torch.manual_seed(seed)
-    model = ListwiseScorer(x.shape[-1], hidden=hidden, dropout=dropout)
+    torch.manual_seed(seed)  # seeds the CPU and all CUDA generators
+    model = ListwiseScorer(x.shape[-1], hidden=hidden, dropout=dropout).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
     model.train()
     loss = None
@@ -107,17 +115,20 @@ def fit_reranker(x: np.ndarray, valid: np.ndarray, target: np.ndarray, hidden: i
         loss.backward()
         optimizer.step()
     model.eval()
-    return {"model": model, "mu": mu, "sd": sd, "final_loss": float(loss.detach())}
+    return {"model": model, "mu": mu, "sd": sd, "device": device,
+            "final_loss": float(loss.detach())}
 
 
 @torch.inference_mode()
 def predict_reranker(fitted: dict, x: np.ndarray, chunk: int = 4096) -> np.ndarray:
     """Scores (n, C) for every candidate (invalid slots are masked by the caller)."""
+    device = fitted.get("device", torch.device("cpu"))
     out = np.empty(x.shape[:2], dtype=np.float32)
     for start in range(0, x.shape[0], chunk):
         end = min(start + chunk, x.shape[0])
-        xn = torch.from_numpy(((x[start:end] - fitted["mu"]) / fitted["sd"]).astype(np.float32))
-        out[start:end] = fitted["model"](xn).numpy()
+        xn = torch.from_numpy(
+            ((x[start:end] - fitted["mu"]) / fitted["sd"]).astype(np.float32)).to(device)
+        out[start:end] = fitted["model"](xn).float().cpu().numpy()
     return out
 
 
