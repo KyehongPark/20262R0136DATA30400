@@ -39,6 +39,7 @@ src/text.py       cleaning, tokenization, stop words, stemming, bigrams
 src/data.py       loaders, field flattening, validation split
 src/evalu.py      Recall@K, rank statistics, per-instance dumps
 src/bm25.py       vectorized BM25 / BM25F on scipy sparse matrices
+src/dense.py      BERT encoder, embedding cache, centering / whitening, top-k search
 src/submit.py     submission writer and validator (dummy-baseline asserts)
 scripts/          one entry point per stage
 configs/          selected hyper-parameters (committed)
@@ -72,12 +73,28 @@ python scripts/stage1_bm25.py --mode run      # metrics, candidates, submission
 - `outputs/bm25/train_top100.npz`, `outputs/bm25/test_top100.npz` - cached candidates
 - `outputs/submissions/bm25/<STUDENT_ID>_final.csv` - validated submission file
 
+### Stage 2 - zero-shot dense retrieval (bert-base-uncased)
+
+```bash
+python scripts/stage2_dense_zeroshot.py --mode tune   # writes configs/dense_zs_best.json
+python scripts/stage2_dense_zeroshot.py --mode run    # metrics, candidates, submissions
+```
+
+No training. Compares item text (full / title only), query construction
+(average of per-review embeddings / concatenated reviews), pooling (mean / CLS)
+and label-free post-processing (none / centering / whitening). Embeddings are
+encoded with fp16 autocast and cached under `outputs/dense_zs/embeddings/`.
+
 ## Results
+
+Validation = 2,000 held-out training instances, searched against all 50,000 items.
 
 | Method | Val Recall@10 | Kaggle Recall@10 |
 |---|---|---|
 | Random | ~0.0002 | - |
-| BM25 | TBD | TBD |
+| BM25 (default: k1=1.2, b=0.75, equal field weights) | 0.4045 | - |
+| BM25F (tuned: stemming, bigrams, field weights) | 0.5415 | 0.57468 |
+| Dense zero-shot (bert-base-uncased) | TBD | TBD |
 
 ## Large artifacts
 

@@ -15,4 +15,9 @@ python scripts/stage0_setup.py
 # (the config was produced by: python scripts/stage1_bm25.py --mode tune)
 python scripts/stage1_bm25.py --mode run
 
-# Later stages (dense retrieval, fine-tuning, fusion, reranking) are appended here.
+# Stage 2: zero-shot dense retrieval (bert-base-uncased) with the config
+# stored in configs/dense_zs_best.json
+# (produced by: python scripts/stage2_dense_zeroshot.py --mode tune)
+python scripts/stage2_dense_zeroshot.py --mode run
+
+# Later stages (fine-tuning, fusion, reranking) are appended here.

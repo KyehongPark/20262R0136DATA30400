@@ -114,3 +114,37 @@ def make_split(
     val_idx = np.sort(perm[:val_size])
     train_idx = np.sort(perm[val_size:])
     return train_idx, val_idx
+
+
+def item_text(item: dict, fields: Sequence[str] = ITEM_FIELDS, sep: str = " | ") -> str:
+    """Single text of a catalog item for dense encoders (empty fields skipped).
+
+    The title comes first so that truncation removes the description first.
+    """
+    parts = [as_text(item.get(name)) for name in fields]
+    return sep.join(p for p in parts if p)
+
+
+def allocate_budget(lengths: Sequence[int], total: int) -> List[int]:
+    """Water-filling split of a word budget over several texts.
+
+    Short texts are kept whole and the remaining budget is shared equally by
+    the longer ones, so no single long review can crowd out the others.
+    """
+    n = len(lengths)
+    alloc = [0] * n
+    remaining = int(total)
+    order = sorted(range(n), key=lambda i: lengths[i])
+    for rank, i in enumerate(order):
+        share = remaining // (n - rank)
+        alloc[i] = min(int(lengths[i]), share)
+        remaining -= alloc[i]
+    return alloc
+
+
+def concat_reviews(texts: Sequence[str], total_words: int = 380, sep: str = " | ") -> str:
+    """Concatenate the reviews of one instance under a shared word budget."""
+    words = [t.split() for t in texts]
+    alloc = allocate_budget([len(w) for w in words], total_words)
+    parts = [" ".join(w[:a]) for w, a in zip(words, alloc) if a > 0]
+    return sep.join(parts)

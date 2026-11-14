@@ -68,13 +68,15 @@ DEFAULT_CFG = {
     "n_reviews": config.N_REVIEWS,
 }
 
+# The first search selected values on the edge of the original grid
+# (k1=3.6, b=0.9, store=3, features=0.5), so the ranges were extended.
 GRID = {
-    "title": [2.0, 3.0, 5.0],
-    "store": [0.0, 2.0, 3.0],
-    "features": [0.5, 2.0],
-    "description": [0.0, 0.5, 2.0],
-    "k1": [0.5, 0.9, 1.2, 1.6, 2.4, 3.6],
-    "b": [0.3, 0.5, 0.75, 0.9],
+    "title": [2.0, 3.0, 5.0, 8.0],
+    "store": [0.0, 2.0, 3.0, 5.0, 8.0],
+    "features": [0.25, 0.5, 2.0],
+    "description": [0.0, 0.25, 0.5, 2.0],
+    "k1": [1.2, 2.4, 3.6, 5.0, 7.0, 10.0],
+    "b": [0.5, 0.75, 0.9, 1.0],
 }
 
 SMOKE_GRID = {

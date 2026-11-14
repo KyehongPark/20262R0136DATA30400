@@ -1,0 +1,22 @@
+{
+  "config": {
+    "item": "full",
+    "query": "concat",
+    "pooling": "mean",
+    "post": "whiten",
+    "dim": null
+  },
+  "model": "bert-base-uncased",
+  "val_metrics": {
+    "recall@1": 0.051,
+    "recall@10": 0.1515,
+    "recall@50": 0.2815,
+    "recall@100": 0.349,
+    "recall@1000": 0.57,
+    "mrr": 0.084945,
+    "median_rank": 495.5,
+    "mean_rank": 4973.9515
+  },
+  "n_val_queries": 2000,
+  "note": "Selected by scripts/stage2_dense_zeroshot.py --mode tune."
+}
