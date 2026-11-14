@@ -20,4 +20,8 @@ python scripts/stage1_bm25.py --mode run
 # (produced by: python scripts/stage2_dense_zeroshot.py --mode tune)
 python scripts/stage2_dense_zeroshot.py --mode run
 
-# Later stages (fine-tuning, fusion, reranking) are appended here.
+# Stage 3: fine-tune the bi-encoder (InfoNCE, in-batch + BM25 hard negatives).
+# Needs outputs/bm25/train_top100.npz from Stage 1.
+python scripts/stage3_biencoder.py --run_name main --save_model
+
+# Later stages (fusion, reranking) are appended here.

@@ -54,6 +54,41 @@ def format_metrics(metrics: Dict[str, float]) -> str:
     return "  ".join(parts)
 
 
+def per_instance_records(instances: Sequence[dict], gold, indices, scores, gold_rank,
+                         item_ids: Sequence[str], titles: Sequence[str],
+                         top_k: int = 10) -> list:
+    """Per-query top-k dump (for the case study).
+
+    instances : labeled instances aligned with the rows of indices / scores.
+    gold      : (n,) catalog rows of the gold items.
+    indices, scores : (n, K) ranked catalog rows and their scores.
+    gold_rank : (n,) 0-based rank of the gold item over the full catalog.
+    """
+    records = []
+    for pos, inst in enumerate(instances):
+        g = int(gold[pos])
+        top = indices[pos, :top_k]
+        top_scores = scores[pos, :top_k]
+        records.append({
+            "query_id": inst["query_id"],
+            "gold_item_id": item_ids[g],
+            "gold_title": titles[g],
+            "category_path": inst.get("category_path"),
+            "gold_rank": int(gold_rank[pos]) + 1,
+            "hit@10": bool((top == g).any()),
+            "top10": [
+                {
+                    "rank": rank + 1,
+                    "item_id": item_ids[int(d)],
+                    "title": titles[int(d)],
+                    "score": round(float(s), 4),
+                }
+                for rank, (d, s) in enumerate(zip(top, top_scores))
+            ],
+        })
+    return records
+
+
 def write_jsonl(path, records: Iterable[dict]) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
