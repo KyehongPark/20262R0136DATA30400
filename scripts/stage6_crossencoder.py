@@ -26,6 +26,10 @@ Usage (from the repository root):
     python scripts/stage6_crossencoder.py --mode all
     python scripts/stage6_crossencoder.py --mode predict   # reuse the saved model
     python scripts/stage6_crossencoder.py --mode fuse      # reuse the saved scores
+
+Deeper reranking without retraining (only the new candidates are scored):
+    python scripts/stage6_crossencoder.py --mode predict --rerank_n 50
+    python scripts/stage6_crossencoder.py --mode fuse --rerank_n 50 --out_suffix _n50
 """
 from __future__ import annotations
 
@@ -141,6 +145,9 @@ def parse_args():
     p.add_argument("--cv_repeats", type=int, default=3)
     p.add_argument("--rr_epochs", type=int, default=300, help="feature-reranker epochs")
     p.add_argument("--force", action="store_true", help="recompute cached cross-encoder scores")
+    p.add_argument("--out_suffix", default="",
+                   help="suffix for the fuse outputs and submissions (e.g. _n50), so that "
+                        "results of an earlier setting are not overwritten")
     p.add_argument("--smoke", action="store_true", help="6 real-size training steps, tiny eval")
     return p.parse_args()
 
@@ -388,6 +395,25 @@ def run_train(args, ctx, device, run_dir: Path):
     return model, tokenizer, item_tok
 
 
+def load_ce_scores(path: Path, rows: np.ndarray):
+    """Cached cross-encoder scores for the leading columns of ``rows``.
+
+    Candidates are sorted by the fusion score, so the top-30 list is a prefix of
+    the top-50 list. Returns scores (n, w) for rows[:, :w], where w is the number
+    of leading columns shared with the cache, or None when nothing can be reused.
+    """
+    if not path.exists():
+        return None
+    data = np.load(path)
+    cached_rows, cached_scores = data["rows"], data["scores"]
+    if cached_rows.shape[0] != rows.shape[0]:
+        return None
+    width = min(cached_rows.shape[1], rows.shape[1])
+    if width == 0 or not np.array_equal(cached_rows[:, :width], rows[:, :width]):
+        return None
+    return np.ascontiguousarray(cached_scores[:, :width])
+
+
 # --------------------------------------------------------------------------- #
 # Mode: predict
 # --------------------------------------------------------------------------- #
@@ -408,18 +434,23 @@ def run_predict(args, ctx, device, run_dir: Path, loaded=None) -> None:
     )
     for name, instances, rows, gold in splits:
         path = run_dir / "ce_{}.npz".format(name)
-        if path.exists() and not args.force:
-            cached = np.load(path)
-            if cached["rows"].shape == rows.shape and np.array_equal(cached["rows"], rows):
-                log("[{}] cross-encoder scores already cached -> {}".format(name, path))
-                continue
+        cached_scores = None if args.force else load_ce_scores(path, rows)
+        done = 0 if cached_scores is None else cached_scores.shape[1]
+        if done >= rows.shape[1]:
+            log("[{}] cross-encoder scores already cached -> {}".format(name, path))
+            continue
         if model is None:
             model, tokenizer = load_cross_encoder(run_dir / "model", device)
             item_tok = encode_side(tokenizer, ctx.item_texts, i_max_len)
         q_tok = encode_side(tokenizer, query_texts(instances, q_max_len), q_max_len)
-        log("[{}] scoring {:,} queries x {} candidates".format(name, len(instances), rows.shape[1]))
-        scores = score_candidates(model, tokenizer, q_tok, item_tok, rows, device,
-                                  batch_size=args.eval_batch, fp16=use_amp, desc=name)
+        # Only the columns that were not scored before are sent to the model.
+        todo = np.ascontiguousarray(rows[:, done:])
+        log("[{}] scoring {:,} queries x {} candidates (columns {}..{}, {} reused)".format(
+            name, len(instances), todo.shape[1], done + 1, rows.shape[1], done))
+        new_scores = score_candidates(model, tokenizer, q_tok, item_tok, todo, device,
+                                      batch_size=args.eval_batch, fp16=use_amp, desc=name)
+        assert new_scores.shape == todo.shape, (new_scores.shape, todo.shape)
+        scores = new_scores if done == 0 else np.concatenate([cached_scores, new_scores], axis=1)
         assert scores.shape == rows.shape, (scores.shape, rows.shape)
         np.savez_compressed(path, rows=rows, scores=scores)
         if gold is not None:
@@ -489,11 +520,12 @@ def run_fuse(args, ctx, device, run_dir: Path) -> None:
         path = run_dir / "ce_{}.npz".format(name)
         if not path.exists():
             raise FileNotFoundError("{} not found. Run --mode predict first.".format(path))
-        data = np.load(path)
-        if data["rows"].shape != rows.shape or not np.array_equal(data["rows"], rows):
-            raise RuntimeError("{} does not match the current candidates; rerun "
-                               "--mode predict --force.".format(path))
-        grid, scored = to_grid(raw["cand"], raw["valid"], rows, data["scores"])
+        ce_scores = load_ce_scores(path, rows)
+        if ce_scores is None or ce_scores.shape[1] < rows.shape[1]:
+            raise RuntimeError("{} does not cover the top-{} candidates; run "
+                               "--mode predict --rerank_n {} first.".format(
+                                   path, rows.shape[1], rows.shape[1]))
+        grid, scored = to_grid(raw["cand"], raw["valid"], rows, ce_scores)
         packs[name] = ce_feature_pack(grid, scored, base)
     raw_val, raw_test, val_gold = ctx.raw_val, ctx.raw_test, ctx.val_gold
     target = gold_columns(raw_val["cand"], raw_val["valid"], val_gold)
@@ -562,24 +594,33 @@ def run_fuse(args, ctx, device, run_dir: Path) -> None:
     # ---- 3. outputs ------------------------------------------------------- #
     test_query_ids = [inst["query_id"] for inst in ctx.test]
     summary = {"rerank_n": args.rerank_n, "n_val": len(ctx.val), "submissions": {}}
-    outputs = {"ce_fusion": (interp_val, interp_test), "ce_rerank": (best_oof, rerank_test)}
+    suffix = args.out_suffix
+    outputs = {
+        # cross-encoder order inside the scored top-N (alpha = 0): the plain
+        # "BERT fine-tuned with a listwise ranking loss" result
+        "ce_only": (interpolate(packs["val"], ctx.base_val, 0.0),
+                    interpolate(packs["test"], ctx.base_test, 0.0)),
+        "ce_fusion": (interp_val, interp_test),
+        "ce_rerank": (best_oof, rerank_test),
+    }
     for name, (val_scores, test_scores) in outputs.items():
         _, val_rows, val_sorted, val_rank = evaluate_scores(val_scores, raw_val, val_gold,
                                                            n_items, topk)
         records = per_instance_records(ctx.val, val_gold, val_rows, val_sorted, val_rank,
                                        ctx.item_ids, ctx.titles, top_k=config.TOP_K)
-        write_jsonl(run_dir / "val_top10_{}.jsonl".format(name), records)
+        write_jsonl(run_dir / "val_top10_{}{}.jsonl".format(name, suffix), records)
         test_rows, test_sorted, _ = rank_candidates(test_scores, raw_test["valid"],
                                                     raw_test["cand"], topk=topk)
         np.savez_compressed(
-            run_dir / "ranked_{}.npz".format(name),
+            run_dir / "ranked_{}{}.npz".format(name, suffix),
             val_indices=val_rows, val_scores=val_sorted, val_gold=val_gold, val_gold_rank=val_rank,
             test_indices=test_rows, test_scores=test_sorted,
             test_query_ids=np.asarray(test_query_ids),
         )
         if not args.smoke:
             ranked = [[ctx.item_ids[int(d)] for d in row[:config.TOP_K]] for row in test_rows]
-            sub_path = ctx.base_out / "submissions" / "{}_{}".format(args.hybrid_tag, name) \
+            sub_path = ctx.base_out / "submissions" \
+                / "{}_{}{}".format(args.hybrid_tag, name, suffix) \
                 / "{}_final.csv".format(config.STUDENT_ID)
             write_submission(sub_path, test_query_ids, ranked)
             n_rows = validate_submission(sub_path, ctx.item_ids, test_query_ids)
@@ -597,11 +638,12 @@ def run_fuse(args, ctx, device, run_dir: Path) -> None:
         "best_reranker_metrics": best_rr_metrics,
         "features": names,
     })
-    with (run_dir / "metrics.json").open("w", encoding="utf-8") as f:
+    with (run_dir / "metrics{}.json".format(suffix)).open("w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
     if not args.smoke:
         config.CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-        with (config.CONFIG_DIR / "crossencoder_best.json").open("w", encoding="utf-8") as f:
+        config_path = config.CONFIG_DIR / "crossencoder_best{}.json".format(suffix)
+        with config_path.open("w", encoding="utf-8") as f:
             json.dump({"alpha": best_alpha, "reranker": best_rr, "rerank_n": args.rerank_n,
                        "features": names, "run_name": args.run_name}, f, indent=2)
 
