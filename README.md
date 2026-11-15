@@ -44,6 +44,7 @@ src/biencoder.py  shared-BERT bi-encoder, InfoNCE loss, save / load
 src/fuse.py       union candidates, score normalization, RRF / weighted fusion
 src/rerank.py     retrieval features and the listwise MLP reranker
 src/category.py   taxonomy levels, softmax category classifier, agreement features
+src/crossencoder.py  BERT cross-encoder: pair encoding, listwise loss, scoring
 src/submit.py     submission writer and validator (dummy-baseline asserts)
 scripts/          one entry point per stage
 configs/          selected hyper-parameters (committed)
@@ -139,6 +140,26 @@ reranker and is also tested as an additive re-scoring of the fusion score.
 Outputs are written to `outputs/category/`; the selected settings are stored
 in `configs/category_best.json`. No LLM is used.
 
+### Stage 6 - cross-encoder reranker (fine-tuning with learning-to-rank)
+
+```bash
+python scripts/stage6_crossencoder.py --smoke
+python scripts/stage6_crossencoder.py --mode all       # train -> predict -> fuse
+python scripts/stage6_crossencoder.py --mode predict   # reuse the saved model
+python scripts/stage6_crossencoder.py --mode fuse      # reuse the saved scores
+```
+
+`bert-base-uncased` is fine-tuned as a cross-encoder on
+`[CLS] reviews [SEP] metadata [SEP]` pairs. Each of the 18,000 non-validation
+training queries forms a list with its gold item and seven hard negatives
+sampled from the BM25 top-30 and the bi-encoder top-30; the loss is a listwise
+softmax cross-entropy (fp16, gradient accumulation). The model scores the fused
+top-30 candidates of every validation and test query. Its score is combined
+with the Stage 4 fusion score by interpolation and, alternatively, added as
+features to the listwise reranker; both are tuned on validation queries only.
+Outputs are written to `outputs/crossencoder/<run_name>/`; the selected
+settings are stored in `configs/crossencoder_best.json`.
+
 ## Results
 
 Validation = 2,000 held-out training instances, searched against all 50,000 items.
@@ -153,8 +174,10 @@ Validation = 2,000 held-out training instances, searched against all 50,000 item
 | Fine-tuned bi-encoder (InfoNCE, BM25 hard negatives) | 0.5555 | 0.59381 |
 | Hybrid score fusion (BM25 + bi-encoder, z-score sum) | 0.6775 | 0.70893 |
 | Hybrid + listwise feature reranker | 0.6810 (out-of-fold) | 0.71205 |
-| Hybrid fusion + category re-scoring | TBD | TBD |
-| Hybrid + listwise reranker with category features | TBD (out-of-fold) | TBD |
+| Hybrid fusion + category re-scoring | 0.6825 | 0.70933 |
+| Hybrid + listwise reranker with category features | 0.6838 (out-of-fold) | 0.71094 |
+| Hybrid fusion + cross-encoder (top-30 reranking) | TBD | TBD |
+| Hybrid + listwise reranker with cross-encoder features | TBD (out-of-fold) | TBD |
 
 ## Large artifacts
 

@@ -32,4 +32,8 @@ python scripts/stage4_hybrid.py --dense_run main
 # category-agreement features for the reranker. Needs the Stage 4 candidates.
 python scripts/stage5_category.py --dense_run main
 
+# Stage 6: BERT cross-encoder trained with a listwise loss, scores the fused
+# top-30 candidates, then combined with the Stage 4 signals.
+python scripts/stage6_crossencoder.py --mode all
+
 # Later stages are appended here.

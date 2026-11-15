@@ -1,0 +1,659 @@
+#!/usr/bin/env python
+"""Stage 6 - BERT cross-encoder reranker (learning-to-rank over candidates).
+
+train   : fine-tune bert-base-uncased as a cross-encoder on the 18,000
+          non-validation training queries. Each query forms one list with its
+          gold item and hard negatives sampled from the BM25 top-N and the
+          bi-encoder top-N; the loss is a listwise softmax cross-entropy.
+          Gradient accumulation keeps the memory low (the listwise loss is
+          per query, so accumulation is exact).
+predict : score the top --rerank_n fused candidates (Stage 4 fusion) of every
+          validation and test query.
+fuse    : combine the cross-encoder score with the Stage 4 signals:
+          (1) interpolation of normalized fusion and cross-encoder scores,
+          (2) the listwise feature reranker with cross-encoder features,
+          both tuned / cross-validated on validation queries only.
+
+The cross-encoder never sees validation queries during training, so its
+validation scores are distributed like its test scores.
+
+Requires: outputs/hybrid/raw_{val,test}.npz (Stage 4),
+          outputs/bm25/train_top100.npz (Stage 1),
+          outputs/biencoder/<dense_run>/train_top100.npz (Stage 3).
+
+Usage (from the repository root):
+    python scripts/stage6_crossencoder.py --smoke
+    python scripts/stage6_crossencoder.py --mode all
+    python scripts/stage6_crossencoder.py --mode predict   # reuse the saved model
+    python scripts/stage6_crossencoder.py --mode fuse      # reuse the saved scores
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import sys
+import time
+from pathlib import Path
+from types import SimpleNamespace
+from typing import Dict
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+import numpy as np  # noqa: E402
+import torch  # noqa: E402
+
+from scripts.stage3_biencoder import WORDS_PER_TOKEN, build_query_text  # noqa: E402
+from scripts.stage4_hybrid import (  # noqa: E402
+    better,
+    evaluate_scores,
+    fusion_inputs,
+    fusion_scores,
+    load_raw,
+)
+from scripts.stage5_category import load_fusion_config  # noqa: E402
+from src import config  # noqa: E402
+from src.biencoder import amp_context  # noqa: E402
+from src.crossencoder import (  # noqa: E402
+    build_pair_batch,
+    encode_side,
+    listwise_loss,
+    load_cross_encoder,
+    pair_logits,
+    score_candidates,
+)
+from src.data import (  # noqa: E402
+    as_text,
+    build_item_index,
+    gold_indices,
+    item_text,
+    load_catalog,
+    load_test,
+    load_train,
+    make_split,
+    review_texts,
+)
+from src.dense import get_device  # noqa: E402
+from src.evalu import format_metrics, per_instance_records, write_jsonl  # noqa: E402
+from src.fuse import rank_candidates, zscore_norm  # noqa: E402
+from src.rerank import (  # noqa: E402
+    FEATURE_GROUPS,
+    build_features,
+    cross_val_predict,
+    fit_reranker,
+    gold_columns,
+    predict_reranker,
+    stack_features,
+)
+from src.submit import validate_submission, write_submission  # noqa: E402
+
+META_FILE = "crossencoder_meta.json"
+CE_FEATURES = ["ce_z", "ce_prob", "ce_logrank", "ce_scored"]
+RERANKER_CONFIGS = [("linear", 0), ("mlp16", 16)]
+ALPHAS = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+
+
+def log(message: str) -> None:
+    print(message, flush=True)
+
+
+def parse_args():
+    p = argparse.ArgumentParser(description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--mode", default="all", choices=["all", "train", "predict", "fuse"])
+    p.add_argument("--run_name", default="main")
+    p.add_argument("--model_name", default="bert-base-uncased")
+    p.add_argument("--dense_run", default="main", help="run name under outputs/biencoder/")
+    p.add_argument("--hybrid_tag", default="hybrid", help="Stage 4 output folder to read")
+    p.add_argument("--k", type=int, default=100, help="must match the Stage 4 run")
+    p.add_argument("--data_dir", default=None, help="defaults to ./data or $DATA_DIR")
+    p.add_argument("--out_dir", default=None, help="defaults to ./outputs or $OUTPUT_DIR")
+    p.add_argument("--seed", type=int, default=config.SEED)
+    # text
+    p.add_argument("--q_max_len", type=int, default=224, help="review tokens per pair")
+    p.add_argument("--i_max_len", type=int, default=160, help="metadata tokens per pair")
+    p.add_argument("--min_reviews", type=int, default=3)
+    p.add_argument("--no_augment", action="store_true")
+    # training
+    p.add_argument("--group_size", type=int, default=8, help="1 positive + (group_size-1) negatives")
+    p.add_argument("--neg_depth", type=int, default=30,
+                   help="negatives are sampled from BM25 top-N and bi-encoder top-N")
+    p.add_argument("--micro_batch", type=int, default=4, help="queries per forward pass")
+    p.add_argument("--accum", type=int, default=4, help="gradient accumulation steps")
+    p.add_argument("--epochs", type=int, default=2)
+    p.add_argument("--lr", type=float, default=2e-5)
+    p.add_argument("--weight_decay", type=float, default=0.01)
+    p.add_argument("--warmup_ratio", type=float, default=0.1)
+    p.add_argument("--dropout", type=float, default=0.1)
+    p.add_argument("--max_grad_norm", type=float, default=1.0)
+    p.add_argument("--no_fp16", action="store_true")
+    p.add_argument("--grad_checkpointing", action="store_true",
+                   help="lower memory, slower; normally not needed with small micro-batches")
+    p.add_argument("--monitor_queries", type=int, default=500,
+                   help="validation queries scored after each epoch (monitoring only)")
+    p.add_argument("--log_every", type=int, default=50)
+    # inference / fusion
+    p.add_argument("--rerank_n", type=int, default=30, help="fused candidates scored per query")
+    p.add_argument("--eval_batch", type=int, default=256, help="pairs per inference batch")
+    p.add_argument("--folds", type=int, default=5)
+    p.add_argument("--cv_repeats", type=int, default=3)
+    p.add_argument("--rr_epochs", type=int, default=300, help="feature-reranker epochs")
+    p.add_argument("--force", action="store_true", help="recompute cached cross-encoder scores")
+    p.add_argument("--smoke", action="store_true", help="6 real-size training steps, tiny eval")
+    return p.parse_args()
+
+
+# --------------------------------------------------------------------------- #
+# Shared context
+# --------------------------------------------------------------------------- #
+def load_context(args, base_out: Path) -> SimpleNamespace:
+    data_dir = Path(args.data_dir) if args.data_dir else config.DATA_DIR
+    catalog = load_catalog(data_dir)
+    train = load_train(data_dir)
+    test = load_test(data_dir)
+    item_ids, id2idx = build_item_index(catalog)
+    gold_all = gold_indices(train, id2idx)
+    fit_pos, val_pos = make_split(len(train))
+
+    hybrid_dir = base_out / args.hybrid_tag
+    raw_val = load_raw(hybrid_dir / "raw_val.npz", config.VAL_SIZE, args.k, args.dense_run)
+    raw_test = load_raw(hybrid_dir / "raw_test.npz", config.N_TEST, args.k, args.dense_run)
+    if raw_val is None or raw_test is None:
+        raise FileNotFoundError(
+            "Stage 4 candidates not found under {}. Run scripts/stage4_hybrid.py "
+            "--dense_run {} first.".format(hybrid_dir, args.dense_run))
+
+    if args.smoke:
+        fit_pos = fit_pos[:args.micro_batch * args.accum * 6]
+        val_pos, test = val_pos[:100], test[:100]
+        raw_val = {name: value[:100] for name, value in raw_val.items()}
+        raw_test = {name: value[:100] for name, value in raw_test.items()}
+        args.epochs, args.rerank_n, args.monitor_queries = 1, min(args.rerank_n, 10), 50
+        args.folds, args.cv_repeats, args.rr_epochs = 2, 1, 30
+
+    fusion_cfg = load_fusion_config(config.CONFIG_DIR / "hybrid_best.json")
+    base_val = fusion_scores(fusion_cfg["method"], fusion_cfg["bm25_weight"],
+                             fusion_cfg["param"], fusion_inputs(raw_val), raw_val)
+    base_test = fusion_scores(fusion_cfg["method"], fusion_cfg["bm25_weight"],
+                              fusion_cfg["param"], fusion_inputs(raw_test), raw_test)
+    # the candidates the cross-encoder scores: fused top-N of every query
+    top_val, _, _ = rank_candidates(base_val, raw_val["valid"], raw_val["cand"],
+                                    topk=args.rerank_n)
+    top_test, _, _ = rank_candidates(base_test, raw_test["valid"], raw_test["cand"],
+                                     topk=args.rerank_n)
+    val = [train[i] for i in val_pos]
+    assert top_val.shape == (len(val), args.rerank_n), top_val.shape
+    assert top_test.shape == (len(test), args.rerank_n), top_test.shape
+
+    return SimpleNamespace(
+        base_out=base_out, catalog=catalog, train=train, test=test, val=val,
+        item_ids=item_ids, n_items=len(item_ids),
+        titles=[as_text(item.get("title")) for item in catalog],
+        item_texts=[item_text(item) for item in catalog],
+        gold_all=gold_all, fit_pos=fit_pos, val_pos=val_pos, val_gold=gold_all[val_pos],
+        raw_val=raw_val, raw_test=raw_test, base_val=base_val, base_test=base_test,
+        top_val=top_val, top_test=top_test, fusion_cfg=fusion_cfg,
+    )
+
+
+def query_texts(instances, q_max_len: int):
+    """Deterministic (no augmentation) query text of each instance."""
+    budget = int(q_max_len * WORDS_PER_TOKEN)
+    return [build_query_text(review_texts(inst), budget) for inst in instances]
+
+
+def ce_only_metrics(scores: np.ndarray, rows: np.ndarray, gold: np.ndarray) -> Dict[str, float]:
+    """Recall inside the scored top-N when candidates are ordered by the cross-encoder."""
+    order = np.argsort(-scores, axis=1, kind="stable")
+    ranked = np.take_along_axis(rows, order, axis=1)
+    hit = ranked == np.asarray(gold)[:, None]
+    return {
+        "ce_r@1": float(hit[:, :1].any(axis=1).mean()),
+        "ce_r@10": float(hit[:, :10].any(axis=1).mean()),
+        "fusion_r@10": float((rows[:, :10] == np.asarray(gold)[:, None]).any(axis=1).mean()),
+        "ceiling": float(hit.any(axis=1).mean()),
+    }
+
+
+def save_model(model, tokenizer, run_dir: Path, meta: dict) -> None:
+    model_dir = run_dir / "model"
+    model_dir.mkdir(parents=True, exist_ok=True)
+    model.save_pretrained(str(model_dir))
+    tokenizer.save_pretrained(str(model_dir))
+    with (model_dir / META_FILE).open("w", encoding="utf-8") as f:
+        json.dump(meta, f, indent=2)
+
+
+# --------------------------------------------------------------------------- #
+# Mode: train
+# --------------------------------------------------------------------------- #
+def run_train(args, ctx, device, run_dir: Path):
+    t_start = time.time()
+    use_amp = (not args.no_fp16) and device.type == "cuda"
+    for stale in ("ce_val.npz", "ce_test.npz"):  # scores of a previous model
+        if (run_dir / stale).exists():
+            (run_dir / stale).unlink()
+
+    model, tokenizer = load_cross_encoder(args.model_name, device, dropout=args.dropout)
+    if args.grad_checkpointing:
+        model.gradient_checkpointing_enable()
+    t0 = time.time()
+    item_tok = encode_side(tokenizer, ctx.item_texts, args.i_max_len)  # 50,000 token lists
+    log("Tokenized {:,} items ({:.1f}s)".format(len(item_tok), time.time() - t0))
+
+    bm25_top = np.load(ctx.base_out / "bm25" / "train_top100.npz")["indices"]
+    dense_top = np.load(ctx.base_out / "biencoder" / args.dense_run / "train_top100.npz")["indices"]
+    assert bm25_top.shape[0] == dense_top.shape[0] == len(ctx.train), "candidate caches misaligned"
+    assert args.neg_depth <= min(bm25_top.shape[1], dense_top.shape[1])
+    pool = np.concatenate([bm25_top[:, :args.neg_depth], dense_top[:, :args.neg_depth]],
+                          axis=1).astype(np.int64)  # (20000, 2 * neg_depth)
+    train_reviews = [review_texts(inst) for inst in ctx.train]
+    budget = int(args.q_max_len * WORDS_PER_TOKEN)
+
+    queries_per_step = args.micro_batch * args.accum
+    steps_per_epoch = len(ctx.fit_pos) // queries_per_step
+    if steps_per_epoch == 0:
+        raise ValueError("Not enough training queries for one optimizer step.")
+    total_steps = steps_per_epoch * args.epochs
+    warmup_steps = int(round(total_steps * args.warmup_ratio))
+    pairs_per_forward = args.micro_batch * args.group_size
+    log("Cross-encoder training: queries={:,}  group_size={}  micro_batch={} x accum={}  "
+        "steps/epoch={}  epochs={}  max_len={}+{}+3  lr={}".format(
+            len(ctx.fit_pos), args.group_size, args.micro_batch, args.accum, steps_per_epoch,
+            args.epochs, args.q_max_len, args.i_max_len, args.lr))
+
+    no_decay = ("bias", "LayerNorm.weight", "LayerNorm.bias")
+    decay_params, plain_params = [], []
+    for name, param in model.named_parameters():
+        if not param.requires_grad:
+            continue
+        (plain_params if any(nd in name for nd in no_decay) else decay_params).append(param)
+    optimizer = torch.optim.AdamW(
+        [{"params": decay_params, "weight_decay": args.weight_decay},
+         {"params": plain_params, "weight_decay": 0.0}], lr=args.lr)
+
+    def lr_lambda(step: int) -> float:
+        if step < warmup_steps:
+            return float(step + 1) / float(max(1, warmup_steps))
+        return max(0.0, float(total_steps - step) / float(max(1, total_steps - warmup_steps)))
+
+    scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
+    scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
+
+    n_monitor = min(args.monitor_queries, len(ctx.val))
+    monitor_tok = encode_side(tokenizer, query_texts(ctx.val[:n_monitor], args.q_max_len),
+                              args.q_max_len)
+    meta = {"base_model": args.model_name, "q_max_len": args.q_max_len,
+            "i_max_len": args.i_max_len, "group_size": args.group_size}
+    history = []
+    global_step = 0
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats()
+
+    try:
+        for epoch in range(1, args.epochs + 1):
+            model.train()
+            t_epoch = time.time()
+            order = np.random.RandomState(args.seed + epoch).permutation(ctx.fit_pos)
+            neg_rng = np.random.RandomState(args.seed * 1000 + epoch)
+            aug_rng = None if args.no_augment else random.Random(args.seed * 100 + epoch)
+            run_loss, run_acc, run_n = 0.0, 0.0, 0
+
+            for step in range(steps_per_epoch):
+                optimizer.zero_grad(set_to_none=True)
+                for a in range(args.accum):
+                    begin = (step * args.accum + a) * args.micro_batch
+                    positions = order[begin:begin + args.micro_batch]
+                    q_tok = encode_side(
+                        tokenizer,
+                        [build_query_text(train_reviews[int(p)], budget, aug_rng, args.min_reviews)
+                         for p in positions],
+                        args.q_max_len)
+                    pair_q, pair_i = [], []
+                    for j, p in enumerate(positions):
+                        gold = int(ctx.gold_all[p])
+                        cands = np.unique(pool[p])
+                        cands = cands[cands != gold]
+                        negs = neg_rng.choice(cands, size=args.group_size - 1, replace=False)
+                        for row in [gold] + [int(x) for x in negs]:  # positive first
+                            pair_q.append(q_tok[j])
+                            pair_i.append(item_tok[row])
+                    batch = build_pair_batch(pair_q, pair_i, tokenizer, device)
+                    try:
+                        with amp_context(use_amp):
+                            logits = pair_logits(model, *batch)  # (micro_batch * group_size,)
+                        if global_step == 0 and a == 0:
+                            assert logits.shape == (pairs_per_forward,), logits.shape
+                            assert batch[0].shape[1] <= args.q_max_len + args.i_max_len + 3
+                        loss, acc = listwise_loss(logits, args.group_size)
+                        if not torch.isfinite(loss):
+                            raise FloatingPointError("Non-finite loss at step {}".format(global_step))
+                        scaler.scale(loss / args.accum).backward()
+                    except torch.cuda.OutOfMemoryError:
+                        log("CUDA out of memory. Use a smaller --micro_batch with a larger "
+                            "--accum (e.g. --micro_batch 2 --accum 8), or --grad_checkpointing.")
+                        raise
+                    run_loss += float(loss.detach())
+                    run_acc += acc
+                    run_n += 1
+                scaler.unscale_(optimizer)
+                torch.nn.utils.clip_grad_norm_(model.parameters(), args.max_grad_norm)
+                scaler.step(optimizer)
+                scaler.update()
+                scheduler.step()
+                global_step += 1
+
+                if (step + 1) % args.log_every == 0 or step + 1 == steps_per_epoch:
+                    sec_per_step = (time.time() - t_epoch) / (step + 1)
+                    peak = torch.cuda.max_memory_allocated() / 1024 ** 3 \
+                        if device.type == "cuda" else 0.0
+                    log("  ep {} step {:>4}/{}  loss={:.4f}  acc={:.3f}  lr={:.2e}  {:.2f}s/step  "
+                        "peak_mem={:.1f}GB  (epoch ETA {:.1f} min)".format(
+                            epoch, step + 1, steps_per_epoch, run_loss / run_n, run_acc / run_n,
+                            scheduler.get_last_lr()[0], sec_per_step, peak,
+                            sec_per_step * steps_per_epoch / 60.0))
+
+            train_minutes = (time.time() - t_epoch) / 60.0
+            meta["epoch"] = epoch
+            save_model(model, tokenizer, run_dir, meta)
+            scores = score_candidates(model, tokenizer, monitor_tok, item_tok,
+                                      ctx.top_val[:n_monitor], device,
+                                      batch_size=args.eval_batch, fp16=use_amp)
+            monitor = ce_only_metrics(scores, ctx.top_val[:n_monitor], ctx.val_gold[:n_monitor])
+            record = {"epoch": epoch, "train_loss": run_loss / max(run_n, 1),
+                      "train_acc": run_acc / max(run_n, 1),
+                      "train_minutes": round(train_minutes, 2)}
+            record.update(monitor)
+            history.append(record)
+            log("EPOCH {}: loss={:.4f} acc={:.3f} ({:.1f} min)  monitor on {} val queries, "
+                "top-{}: CE-only R@1={:.4f} R@10={:.4f} | fusion R@10={:.4f} | ceiling={:.4f}".format(
+                    epoch, record["train_loss"], record["train_acc"], train_minutes, n_monitor,
+                    args.rerank_n, monitor["ce_r@1"], monitor["ce_r@10"],
+                    monitor["fusion_r@10"], monitor["ceiling"]))
+    except KeyboardInterrupt:
+        meta["interrupted_at_step"] = global_step
+        save_model(model, tokenizer, run_dir, meta)
+        log("Interrupted: partially trained model saved to {}. Run --mode predict to use it.".format(
+            run_dir / "model"))
+        raise
+
+    with (run_dir / "train_log.jsonl").open("w", encoding="utf-8") as f:
+        for record in history:
+            f.write(json.dumps(record) + "\n")
+    log("Training done in {:.1f} min. Model -> {}".format(
+        (time.time() - t_start) / 60.0, run_dir / "model"))
+    model.eval()
+    return model, tokenizer, item_tok
+
+
+# --------------------------------------------------------------------------- #
+# Mode: predict
+# --------------------------------------------------------------------------- #
+def run_predict(args, ctx, device, run_dir: Path, loaded=None) -> None:
+    t_start = time.time()
+    use_amp = (not args.no_fp16) and device.type == "cuda"
+    meta_path = run_dir / "model" / META_FILE
+    if not meta_path.exists():
+        raise FileNotFoundError("{} not found. Run --mode train first.".format(meta_path))
+    with meta_path.open("r", encoding="utf-8") as f:
+        meta = json.load(f)
+    q_max_len, i_max_len = int(meta["q_max_len"]), int(meta["i_max_len"])
+
+    model, tokenizer, item_tok = loaded if loaded is not None else (None, None, None)
+    splits = (
+        ("val", ctx.val, ctx.top_val, ctx.val_gold),
+        ("test", ctx.test, ctx.top_test, None),
+    )
+    for name, instances, rows, gold in splits:
+        path = run_dir / "ce_{}.npz".format(name)
+        if path.exists() and not args.force:
+            cached = np.load(path)
+            if cached["rows"].shape == rows.shape and np.array_equal(cached["rows"], rows):
+                log("[{}] cross-encoder scores already cached -> {}".format(name, path))
+                continue
+        if model is None:
+            model, tokenizer = load_cross_encoder(run_dir / "model", device)
+            item_tok = encode_side(tokenizer, ctx.item_texts, i_max_len)
+        q_tok = encode_side(tokenizer, query_texts(instances, q_max_len), q_max_len)
+        log("[{}] scoring {:,} queries x {} candidates".format(name, len(instances), rows.shape[1]))
+        scores = score_candidates(model, tokenizer, q_tok, item_tok, rows, device,
+                                  batch_size=args.eval_batch, fp16=use_amp, desc=name)
+        assert scores.shape == rows.shape, (scores.shape, rows.shape)
+        np.savez_compressed(path, rows=rows, scores=scores)
+        if gold is not None:
+            m = ce_only_metrics(scores, rows, gold)
+            log("[{}] top-{}: CE-only R@1={:.4f} R@10={:.4f} | fusion R@10={:.4f} | ceiling={:.4f}".format(
+                name, rows.shape[1], m["ce_r@1"], m["ce_r@10"], m["fusion_r@10"], m["ceiling"]))
+    log("Prediction done in {:.1f} min.".format((time.time() - t_start) / 60.0))
+
+
+# --------------------------------------------------------------------------- #
+# Mode: fuse
+# --------------------------------------------------------------------------- #
+def to_grid(cand: np.ndarray, valid: np.ndarray, rows: np.ndarray, scores: np.ndarray,
+            chunk: int = 2048):
+    """Place cross-encoder scores on the (n, C) candidate grid of Stage 4.
+
+    Returns (grid (n, C) float32 with 0 for unscored slots, scored (n, C) bool).
+    """
+    n, width = cand.shape
+    grid = np.zeros((n, width), dtype=np.float32)
+    scored = np.zeros((n, width), dtype=bool)
+    for start in range(0, n, chunk):
+        end = min(start + chunk, n)
+        match = (cand[start:end, :, None] == rows[start:end, None, :]) \
+            & valid[start:end, :, None]  # (c, C, N)
+        has = match.any(axis=2)  # (c, C)
+        column = match.argmax(axis=2)  # (c, C)
+        picked = np.take_along_axis(scores[start:end], column, axis=1)  # (c, C)
+        grid[start:end] = np.where(has, picked, 0.0)
+        scored[start:end] = has
+    assert (scored.sum(axis=1) == rows.shape[1]).all(), "scored candidates not found on the grid"
+    return grid, scored
+
+
+def ce_feature_pack(grid: np.ndarray, scored: np.ndarray, base: np.ndarray) -> Dict[str, np.ndarray]:
+    """Cross-encoder features on the candidate grid (unscored slots get neutral values)."""
+    n, width = grid.shape
+    n_scored = int(scored[0].sum())
+    ce_z = np.where(scored, zscore_norm(grid, scored), 0.0).astype(np.float32)
+    fused_z = np.where(scored, zscore_norm(base, scored), 0.0).astype(np.float32)
+    masked = np.where(scored, grid, -np.inf)
+    expo = np.where(scored, np.exp(masked - masked.max(axis=1, keepdims=True)), 0.0)
+    ce_prob = (expo / expo.sum(axis=1, keepdims=True)).astype(np.float32)
+    order = np.argsort(-masked, axis=1, kind="stable")
+    rank = np.empty_like(order)
+    np.put_along_axis(rank, order, np.broadcast_to(np.arange(width), (n, width)), axis=1)
+    ce_logrank = np.where(scored, np.log1p(rank), np.log1p(n_scored)).astype(np.float32)
+    return {"ce_z": ce_z, "ce_prob": ce_prob, "ce_logrank": ce_logrank,
+            "ce_scored": scored.astype(np.float32), "fused_z": fused_z, "scored": scored}
+
+
+def interpolate(pack: Dict[str, np.ndarray], base: np.ndarray, alpha: float) -> np.ndarray:
+    """Scored candidates: alpha * fusion + (1 - alpha) * cross-encoder (both z-scored
+    inside the scored set) and always above the unscored ones, which keep the
+    fusion order."""
+    mixed = 1000.0 + alpha * pack["fused_z"] + (1.0 - alpha) * pack["ce_z"]
+    return np.where(pack["scored"], mixed, base).astype(np.float32)
+
+
+def run_fuse(args, ctx, device, run_dir: Path) -> None:
+    t_start = time.time()
+    n_items = ctx.n_items
+    topk = min(100, args.k)
+    packs = {}
+    for name, raw, rows, base in (("val", ctx.raw_val, ctx.top_val, ctx.base_val),
+                                  ("test", ctx.raw_test, ctx.top_test, ctx.base_test)):
+        path = run_dir / "ce_{}.npz".format(name)
+        if not path.exists():
+            raise FileNotFoundError("{} not found. Run --mode predict first.".format(path))
+        data = np.load(path)
+        if data["rows"].shape != rows.shape or not np.array_equal(data["rows"], rows):
+            raise RuntimeError("{} does not match the current candidates; rerun "
+                               "--mode predict --force.".format(path))
+        grid, scored = to_grid(raw["cand"], raw["valid"], rows, data["scores"])
+        packs[name] = ce_feature_pack(grid, scored, base)
+    raw_val, raw_test, val_gold = ctx.raw_val, ctx.raw_test, ctx.val_gold
+    target = gold_columns(raw_val["cand"], raw_val["valid"], val_gold)
+
+    # ---- 1. interpolation of fusion and cross-encoder scores -------------- #
+    base_metrics, _, _, _ = evaluate_scores(ctx.base_val, raw_val, val_gold, n_items, topk)
+    log("")
+    log("Top-{} reranking: alpha * fusion + (1 - alpha) * cross-encoder".format(args.rerank_n))
+    log("  {:<26} {}".format("fusion (Stage 4)", format_metrics(base_metrics)))
+    interp_results = {}
+    best_alpha, best_interp = None, None
+    for alpha in ALPHAS:
+        metrics, _, _, _ = evaluate_scores(interpolate(packs["val"], ctx.base_val, alpha),
+                                           raw_val, val_gold, n_items, topk)
+        label = "alpha={:.1f}".format(alpha)
+        if alpha == 0.0:
+            label += " (CE only)"
+        interp_results[label] = metrics
+        log("  {:<26} {}".format(label, format_metrics(metrics)))
+        if better(metrics, best_interp):
+            best_alpha, best_interp = alpha, metrics
+    log("  -> best alpha: {:.1f}  {}".format(best_alpha, format_metrics(best_interp)))
+    interp_val = interpolate(packs["val"], ctx.base_val, best_alpha)
+    interp_test = interpolate(packs["test"], ctx.base_test, best_alpha)
+
+    # ---- 2. listwise feature reranker with cross-encoder features --------- #
+    feats_val = build_features(raw_val, args.k)
+    feats_test = build_features(raw_test, args.k)
+    for name in CE_FEATURES:
+        feats_val[name] = packs["val"][name]
+        feats_test[name] = packs["test"][name]
+    names = (FEATURE_GROUPS["scores"] + FEATURE_GROUPS["ranks"] + FEATURE_GROUPS["fields"]
+             + CE_FEATURES)
+    x_val = stack_features(feats_val, names)  # (n_val, C, F)
+    x_test = stack_features(feats_test, names)  # (n_test, C, F)
+    assert x_val.shape == (len(ctx.val), 2 * args.k, len(names)), x_val.shape
+    assert np.isfinite(x_val).all() and np.isfinite(x_test).all(), "non-finite features"
+
+    log("")
+    log("Listwise reranker with cross-encoder features ({}-fold CV x {} repeats, out-of-fold):".format(
+        args.folds, args.cv_repeats))
+    reranker_results = {}
+    best_rr, best_rr_metrics, best_oof = None, None, None
+    for cfg_name, hidden in RERANKER_CONFIGS:
+        collected, first_oof = [], None
+        for r in range(args.cv_repeats):
+            oof = cross_val_predict(x_val, raw_val["valid"], target, n_folds=args.folds,
+                                    seed=args.seed + 1000 * r, hidden=hidden,
+                                    epochs=args.rr_epochs, device=device)
+            metrics, _, _, _ = evaluate_scores(oof, raw_val, val_gold, n_items, topk)
+            collected.append(metrics)
+            if first_oof is None:
+                first_oof = oof
+        mean = {key: float(np.mean([m[key] for m in collected])) for key in collected[0]}
+        reranker_results[cfg_name] = mean
+        log("  {:<26} {}".format("base+ce / " + cfg_name, format_metrics(mean)))
+        if better(mean, best_rr_metrics):
+            best_rr, best_rr_metrics, best_oof = {"name": cfg_name, "hidden": hidden}, mean, first_oof
+
+    rerank_test = np.zeros(x_test.shape[:2], dtype=np.float32)
+    for r in range(args.cv_repeats):
+        fitted = fit_reranker(x_val, raw_val["valid"], target, hidden=best_rr["hidden"],
+                              epochs=args.rr_epochs, seed=args.seed + 1000 * r, device=device)
+        rerank_test += predict_reranker(fitted, x_test) / float(args.cv_repeats)
+
+    # ---- 3. outputs ------------------------------------------------------- #
+    test_query_ids = [inst["query_id"] for inst in ctx.test]
+    summary = {"rerank_n": args.rerank_n, "n_val": len(ctx.val), "submissions": {}}
+    outputs = {"ce_fusion": (interp_val, interp_test), "ce_rerank": (best_oof, rerank_test)}
+    for name, (val_scores, test_scores) in outputs.items():
+        _, val_rows, val_sorted, val_rank = evaluate_scores(val_scores, raw_val, val_gold,
+                                                           n_items, topk)
+        records = per_instance_records(ctx.val, val_gold, val_rows, val_sorted, val_rank,
+                                       ctx.item_ids, ctx.titles, top_k=config.TOP_K)
+        write_jsonl(run_dir / "val_top10_{}.jsonl".format(name), records)
+        test_rows, test_sorted, _ = rank_candidates(test_scores, raw_test["valid"],
+                                                    raw_test["cand"], topk=topk)
+        np.savez_compressed(
+            run_dir / "ranked_{}.npz".format(name),
+            val_indices=val_rows, val_scores=val_sorted, val_gold=val_gold, val_gold_rank=val_rank,
+            test_indices=test_rows, test_scores=test_sorted,
+            test_query_ids=np.asarray(test_query_ids),
+        )
+        if not args.smoke:
+            ranked = [[ctx.item_ids[int(d)] for d in row[:config.TOP_K]] for row in test_rows]
+            sub_path = ctx.base_out / "submissions" / "{}_{}".format(args.hybrid_tag, name) \
+                / "{}_final.csv".format(config.STUDENT_ID)
+            write_submission(sub_path, test_query_ids, ranked)
+            n_rows = validate_submission(sub_path, ctx.item_ids, test_query_ids)
+            log("Submission [{}] validated ({:,} rows) -> {}".format(name, n_rows, sub_path))
+            summary["submissions"][name] = str(sub_path)
+
+    summary.update({
+        "fusion": ctx.fusion_cfg,
+        "fusion_metrics": base_metrics,
+        "interpolation": interp_results,
+        "best_alpha": best_alpha,
+        "best_interpolation_metrics": best_interp,
+        "reranker_cv": reranker_results,
+        "best_reranker": best_rr,
+        "best_reranker_metrics": best_rr_metrics,
+        "features": names,
+    })
+    with (run_dir / "metrics.json").open("w", encoding="utf-8") as f:
+        json.dump(summary, f, indent=2)
+    if not args.smoke:
+        config.CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+        with (config.CONFIG_DIR / "crossencoder_best.json").open("w", encoding="utf-8") as f:
+            json.dump({"alpha": best_alpha, "reranker": best_rr, "rerank_n": args.rerank_n,
+                       "features": names, "run_name": args.run_name}, f, indent=2)
+
+    log("")
+    log("=" * 78)
+    log("Stage 6 summary (validation, {:,} queries, fuse step {:.1f} min)".format(
+        len(ctx.val), (time.time() - t_start) / 60.0))
+    log("=" * 78)
+    log("Fusion (Stage 4)             : {}".format(format_metrics(base_metrics)))
+    log("Fusion + cross-encoder       : {}  (alpha={:.1f}, top-{})".format(
+        format_metrics(best_interp), best_alpha, args.rerank_n))
+    log("Reranker + cross-encoder     : {}  ({}, out-of-fold)".format(
+        format_metrics(best_rr_metrics), best_rr["name"]))
+    log("Outputs -> {}".format(run_dir))
+
+
+def main() -> None:
+    args = parse_args()
+    config.set_seed(args.seed)
+    torch.backends.cudnn.benchmark = False
+    device = get_device()
+    if device.type == "cuda":
+        props = torch.cuda.get_device_properties(0)
+        log("Device: {} ({:.1f} GB)".format(props.name, props.total_memory / 1024 ** 3))
+    else:
+        log("WARNING: CUDA is not available; the cross-encoder is not practical on CPU.")
+    if args.q_max_len + args.i_max_len + 3 > 512:
+        raise ValueError("q_max_len + i_max_len + 3 must not exceed 512.")
+    if args.group_size < 2:
+        raise ValueError("group_size must be at least 2.")
+
+    base_out = Path(args.out_dir) if args.out_dir else config.OUTPUT_DIR
+    run_dir = base_out / "crossencoder" / (args.run_name + "_smoke" if args.smoke else args.run_name)
+    run_dir.mkdir(parents=True, exist_ok=True)
+    ctx = load_context(args, base_out)
+    with (run_dir / "args.json").open("w", encoding="utf-8") as f:
+        json.dump(vars(args), f, indent=2)
+    log("Stage 6: mode={}  fit={:,}  val={:,}  test={:,}  rerank_n={}".format(
+        args.mode, len(ctx.fit_pos), len(ctx.val), len(ctx.test), args.rerank_n))
+
+    loaded = None
+    if args.mode in ("all", "train"):
+        loaded = run_train(args, ctx, device, run_dir)
+    if args.mode in ("all", "predict"):
+        run_predict(args, ctx, device, run_dir, loaded)
+    if loaded is not None:
+        del loaded
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
+    if args.mode in ("all", "fuse"):
+        run_fuse(args, ctx, device, run_dir)
+
+
+if __name__ == "__main__":
+    main()
