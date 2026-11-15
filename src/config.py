@@ -19,7 +19,8 @@ OUTPUT_DIR = Path(os.environ.get("OUTPUT_DIR", str(REPO_ROOT / "outputs")))
 CONFIG_DIR = REPO_ROOT / "configs"
 
 # Used only for the submission file name: <STUDENT_ID>_final.csv
-STUDENT_ID = os.environ.get("STUDENT_ID", "studentID")
+# (the default makes the pipeline run without any manual setting)
+STUDENT_ID = os.environ.get("STUDENT_ID", "2022320112")
 
 N_CATALOG = 50_000
 N_TRAIN = 20_000

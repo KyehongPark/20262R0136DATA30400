@@ -461,6 +461,10 @@ def main() -> None:
     # 4. Outputs
     # ------------------------------------------------------------------ #
     oof = best["base+ce+mem"]["oof"]
+    # Out-of-fold score grid of the simulation: lets a later test-time step
+    # (scripts/stage9_final.py --postprocess ...) be checked on labeled queries.
+    np.savez_compressed(out_dir / "scores_val_mem.npz", cand=raw_val["cand"],
+                        valid=raw_val["valid"], scores=oof, gold=val_gold, seen=seen)
     _, val_rows, val_sorted, val_rank = evaluate_scores(oof, raw_val, val_gold, n_items, topk)
     records = per_instance_records(val, val_gold, val_rows, val_sorted, val_rank, item_ids, titles,
                                    top_k=config.TOP_K)
