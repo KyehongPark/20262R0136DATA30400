@@ -36,4 +36,15 @@ python scripts/stage5_category.py --dense_run main
 # top-30 candidates, then combined with the Stage 4 signals.
 python scripts/stage6_crossencoder.py --mode all
 
+# Deeper reranking (top-50) with the same model; only the new candidates are scored.
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 50
+python scripts/stage6_crossencoder.py --mode fuse --rerank_n 50 --out_suffix _n50
+
+# Stage 7 is analysis only and not needed for the submission:
+#   python scripts/stage7_diagnose.py
+
+# Stage 8: training reviews as a k-NN memory; memory features for the reranker.
+# Needs the Stage 4 candidates and the top-50 cross-encoder scores.
+python scripts/stage8_memory.py
+
 # Later stages are appended here.

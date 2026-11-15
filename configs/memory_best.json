@@ -1,0 +1,38 @@
+{
+  "memory_bm25": {
+    "k1": 2.4,
+    "b": 0.9
+  },
+  "reranker": {
+    "name": "mlp16",
+    "hidden": 16
+  },
+  "draws": 4,
+  "query_reviews": 3,
+  "memory_reviews": 2,
+  "rerank_n": 50,
+  "features": [
+    "bm25_norm",
+    "dense_norm",
+    "dense_cos",
+    "bm25_ratio",
+    "bm25_logrank",
+    "dense_logrank",
+    "rrf60",
+    "in_bm25_topk",
+    "in_dense_topk",
+    "bm25_title",
+    "bm25_store",
+    "bm25_body",
+    "ce_z",
+    "ce_prob",
+    "ce_logrank",
+    "ce_scored",
+    "mem_in",
+    "mem_z",
+    "mem_logrank",
+    "mem_top_margin",
+    "mem_other_top",
+    "mem_other_margin"
+  ]
+}

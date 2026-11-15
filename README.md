@@ -45,6 +45,7 @@ src/fuse.py       union candidates, score normalization, RRF / weighted fusion
 src/rerank.py     retrieval features and the listwise MLP reranker
 src/category.py   taxonomy levels, softmax category classifier, agreement features
 src/crossencoder.py  BERT cross-encoder: pair encoding, listwise loss, scoring
+src/memory.py     BM25 over stored training review sets, memory match features
 src/submit.py     submission writer and validator (dummy-baseline asserts)
 scripts/          one entry point per stage
 configs/          selected hyper-parameters (committed)
@@ -179,6 +180,29 @@ training gold items; one test query per item) and simulates on labeled queries
 what they could be worth. It changes no prediction and writes no submission;
 the report goes to `outputs/diagnostics/report.json`.
 
+### Stage 8 - training reviews as a k-NN memory
+
+```bash
+python scripts/stage8_memory.py --smoke
+python scripts/stage8_memory.py
+```
+
+The five training reviews of an item are a second description of that item,
+written in the same language as a query. A BM25 index over the stored review
+sets scores "query reviews vs stored reviews of a candidate", and the resulting
+features (match score, rank, margin of the best stored match) are added to the
+listwise reranker. Only labeled training data is used and no item is removed
+from the candidates.
+
+No validation item has training reviews, so the effect is validated with a
+simulation on the 2,000 validation instances: a random half stores 2 of its own
+reviews and is queried with the other 3, the other half stores nothing, and the
+18,000 remaining training instances store 2 random reviews each (features are
+averaged over several random draws). For the test set the memory holds all
+20,000 training instances; two feature variants are written, `matched` (same 3
+vs 2 review regime, averaged draws) and `full` (5 vs 5 reviews). Outputs are
+written to `outputs/memory/`; settings are stored in `configs/memory_best.json`.
+
 ## Results
 
 Validation = 2,000 held-out training instances, searched against all 50,000 items.
@@ -196,7 +220,12 @@ Validation = 2,000 held-out training instances, searched against all 50,000 item
 | Hybrid fusion + category re-scoring | 0.6825 | 0.70933 |
 | Hybrid + listwise reranker with category features | 0.6838 (out-of-fold) | 0.71094 |
 | Hybrid fusion + cross-encoder (top-30 reranking) | 0.7100 | 0.72968 |
-| Hybrid + listwise reranker with cross-encoder features | 0.7048 (out-of-fold) | 0.73824 |
+| Hybrid + listwise reranker with cross-encoder features (top-30) | 0.7048 (out-of-fold) | 0.73824 |
+| Cross-encoder order only (top-50 reranking) | 0.6605 | 0.67751 |
+| Hybrid fusion + cross-encoder (top-50 reranking) | 0.7125 | 0.73542 |
+| Hybrid + listwise reranker with cross-encoder features (top-50) | 0.7062 (out-of-fold) | 0.73914 |
+| + training-review memory features, matched regime | TBD (simulation) | TBD |
+| + training-review memory features, full reviews | TBD (simulation) | TBD |
 
 ## Large artifacts
 
