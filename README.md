@@ -160,6 +160,25 @@ features to the listwise reranker; both are tuned on validation queries only.
 Outputs are written to `outputs/crossencoder/<run_name>/`; the selected
 settings are stored in `configs/crossencoder_best.json`.
 
+Deeper reranking reuses the saved model and scores only the new candidates:
+
+```bash
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 50
+python scripts/stage6_crossencoder.py --mode fuse --rerank_n 50 --out_suffix _n50
+```
+
+### Stage 7 - diagnostics (analysis only, not part of the pipeline)
+
+```bash
+python scripts/stage7_diagnose.py
+```
+
+Measures, from the provided files and the cached predictions, whether two
+assumptions about the test set are plausible (test gold items disjoint from the
+training gold items; one test query per item) and simulates on labeled queries
+what they could be worth. It changes no prediction and writes no submission;
+the report goes to `outputs/diagnostics/report.json`.
+
 ## Results
 
 Validation = 2,000 held-out training instances, searched against all 50,000 items.
@@ -176,8 +195,8 @@ Validation = 2,000 held-out training instances, searched against all 50,000 item
 | Hybrid + listwise feature reranker | 0.6810 (out-of-fold) | 0.71205 |
 | Hybrid fusion + category re-scoring | 0.6825 | 0.70933 |
 | Hybrid + listwise reranker with category features | 0.6838 (out-of-fold) | 0.71094 |
-| Hybrid fusion + cross-encoder (top-30 reranking) | TBD | TBD |
-| Hybrid + listwise reranker with cross-encoder features | TBD (out-of-fold) | TBD |
+| Hybrid fusion + cross-encoder (top-30 reranking) | 0.7100 | 0.72968 |
+| Hybrid + listwise reranker with cross-encoder features | 0.7048 (out-of-fold) | 0.73824 |
 
 ## Large artifacts
 
