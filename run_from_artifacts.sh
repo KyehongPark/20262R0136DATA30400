@@ -23,4 +23,4 @@ for f in "$OUTPUT_DIR/hybrid/raw_val.npz" "$OUTPUT_DIR/hybrid/raw_test.npz" \
 done
 
 python scripts/stage8_memory.py
-python scripts/stage9_final.py --variant mem_full --postprocess none
+python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax

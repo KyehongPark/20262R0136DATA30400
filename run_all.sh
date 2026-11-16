@@ -55,5 +55,6 @@ fi
 # Stage 8: training reviews as a k-NN memory; memory features for the reranker.
 python scripts/stage8_memory.py
 
-# Stage 9: final submission file (no test-time post-processing).
-python scripts/stage9_final.py --variant mem_full --postprocess none
+# Stage 9: final submission file with the one-to-one correction (inverted softmax,
+# parameters in configs/postprocess_best.json from scripts/tune_postprocess.py).
+python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax
