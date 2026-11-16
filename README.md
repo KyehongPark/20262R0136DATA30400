@@ -7,10 +7,12 @@ and return the 10 most likely `item_id`s. Metric: Recall@10.
 
 1. **BM25F** over the product metadata (title, store, features, description)
    with stemming, bigrams and tuned field weights.
-2. **Bi-encoder**: `bert-base-uncased` fine-tuned with a symmetric InfoNCE loss
+2. **Two bi-encoders**, `bert-base-uncased` and `facebook/contriever-msmarco`,
+   each fine-tuned on the training pairs with a symmetric InfoNCE loss
    (in-batch negatives plus BM25 hard negatives).
-3. **Candidates**: union of the BM25 top-100 and the bi-encoder top-100, fused
-   by a weighted sum of z-scored scores.
+3. **Candidates**: union of the BM25 top-100 and the top-100 of both
+   bi-encoders (up to 300 items), fused by a weighted sum of z-scored scores
+   (weights 0.3 BM25, 0.1 BERT bi-encoder, 0.6 contriever bi-encoder).
 4. **Cross-encoder**: `bert-base-uncased` fine-tuned with a listwise softmax
    cross-entropy over one positive and seven hard negatives; it scores the
    fused top-50 candidates.
@@ -25,13 +27,18 @@ and return the 10 most likely `item_id`s. Metric: Recall@10.
    (`scripts/stage9_final.py --postprocess inverted_softmax`). The corrected
    scores give the final top-10.
 
-Kaggle public leaderboard Recall@10 of the final submission: **0.78406**.
+Kaggle public leaderboard Recall@10 of the final submission: **0.79454**.
 
 ## Rules followed
 
 - Only the provided files are used (`catalog.json`, `train_gold.json`,
   `test_queries.json`, `category_taxonomy.txt`). No external data.
-- The only pretrained model is `bert-base-uncased` (loaded with `transformers`).
+- Pretrained models: `bert-base-uncased` and `facebook/contriever-msmarco`
+  (both loaded with `transformers`). The instructor named the second one as an
+  allowed checkpoint. Its model card describes it as the fine-tuned version of
+  `facebook/contriever` following Izacard et al., "Towards Unsupervised Dense
+  Information Retrieval with Contrastive Learning" (arXiv:2112.09118); in that
+  paper the supervised fine-tuning data is MS MARCO.
 - No LLM API is called by any code in this repository.
 - Seeds are fixed to 42 (`random`, `numpy`, `torch`, `torch.cuda`), see `src/config.py`.
 - No absolute paths: everything is resolved from the repository root,
@@ -57,9 +64,10 @@ bash run_all.sh
 
 This runs every step from the raw data files and writes
 `outputs/final/<STUDENT_ID>_final.csv` (validated with the checks of
-`dummy_baseline.ipynb`). It takes roughly 3 to 3.5 hours on the GPU above:
-bi-encoder training about 1 hour, cross-encoder training about 50 minutes,
-cross-encoder scoring of the top-50 candidates about 55 minutes.
+`dummy_baseline.ipynb`). It takes roughly 4 to 4.5 hours on the GPU above:
+about 1 hour of training for each of the two bi-encoders, cross-encoder
+training about 50 minutes, cross-encoder scoring of the top-50 candidates about
+55 minutes.
 
 ```bash
 RUN_ABLATIONS=1 bash run_all.sh    # additionally runs the baselines / ablations of the table below
@@ -104,7 +112,12 @@ reranker on the validation queries.
 | Hybrid + listwise reranker with cross-encoder features (top-50) | 0.7062 (out-of-fold) | 0.73914 |
 | + training-review memory features, matched regime | 0.7087 (simulation, out-of-fold) | 0.75405 |
 | + training-review memory features, full reviews | 0.7087 (simulation, out-of-fold) | 0.76503 |
-| **+ one-to-one correction, inverted softmax (final)** | 0.6925, from 0.6850 without it (see Stage 9) | **0.78406** |
+| + one-to-one correction, inverted softmax | 0.6925, from 0.6850 without it (see Stage 9) | 0.78406 |
+| Fine-tuned contriever bi-encoder (same loss as the BERT bi-encoder) | 0.6485 | - |
+| Three-retriever fusion (BM25 + both bi-encoders, z-score sum) | 0.7095 | - |
+| Three-retriever fusion + listwise feature reranker | 0.7070 (out-of-fold) | - |
+| Three retrievers + cross-encoder and memory features | 0.7190 (simulation, out-of-fold) | - |
+| **Three retrievers + one-to-one correction (final)** | - | **0.79454** |
 
 The validation items have no training reviews, so the memory features are
 validated with a simulation that is deliberately weaker than the test setting
@@ -150,6 +163,8 @@ and label-free post-processing of the embeddings (none / centering / whitening).
 ```bash
 python scripts/stage3_biencoder.py --run_name smoke --smoke   # 4 real-size steps
 python scripts/stage3_biencoder.py --run_name main --save_model
+python scripts/stage3_biencoder.py --run_name contriever --save_model \
+    --model_name facebook/contriever-msmarco --no_side_token_type
 ```
 
 A single BERT encodes both the review set and the product metadata (mean
@@ -159,10 +174,16 @@ negatives, review-subset / review-order augmentation, AdamW with warmup and
 linear decay, fp16 autocast and gradient checkpointing. The best epoch is
 selected by validation Recall@10 against the full catalog (early stopping).
 
+The second run fine-tunes `facebook/contriever-msmarco` with the same loss and
+settings. Contriever was trained with one segment for both sides, so the
+segment marking is switched off for it. It reaches a validation Recall@10 of
+0.6485 (best epoch 4) against 0.5555 for the BERT bi-encoder.
+
 ### Stage 4 - hybrid fusion and listwise reranker
 
 ```bash
 python scripts/stage4_hybrid.py --dense_run main
+python scripts/stage4_hybrid.py --dense_run main --dense_run2 contriever --tag hybrid3
 ```
 
 Candidates are the union of the BM25 top-100 and the bi-encoder top-100, with
@@ -172,6 +193,14 @@ small MLP over retrieval features trained with a listwise softmax cross-entropy
 loss; because the bi-encoder has seen the training queries, the reranker is
 trained on validation queries only and evaluated with 5-fold cross-validation.
 The selected settings are stored in `configs/hybrid_best.json`.
+
+The second command adds the contriever bi-encoder as a third retriever (final
+system, `configs/hybrid3_best.json`). The union then holds up to 300 items and
+the three fusion weights are searched on a grid with step 0.1. Candidate recall
+on validation rises from 0.9545 to 0.9720 and the fused Recall@10 from 0.6790
+(best weights without the contriever scores, same candidates) to 0.7095. Giving
+the BERT bi-encoder no weight at all costs little (0.7055), so most of the gain
+comes from the stronger second bi-encoder.
 
 ### Stage 5 - category signal (ablation)
 
@@ -191,7 +220,9 @@ on the leaderboard and is not part of the final system.
 ```bash
 python scripts/stage6_crossencoder.py --smoke
 python scripts/stage6_crossencoder.py --mode train
-python scripts/stage6_crossencoder.py --mode predict --rerank_n 50
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name r1 \
+    --model_run main --hybrid_tag hybrid3 --dense_run2 contriever      # final system
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 50   # two-retriever ablations
 python scripts/stage6_crossencoder.py --mode fuse --rerank_n 50 --out_suffix _n50   # ablation rows
 ```
 
@@ -203,6 +234,11 @@ softmax cross-entropy (fp16, gradient accumulation). The model scores the fused
 top-50 candidates of every validation and test query. `--mode fuse` combines
 the score with the Stage 4 signals (interpolation, or features of the listwise
 reranker) and writes the ablation submissions.
+
+The cross-encoder was trained before the contriever bi-encoder was added (its
+negatives come from BM25 and the BERT bi-encoder). For the final system the
+same model scores the top-50 candidates of the three-retriever fusion
+(`--model_run main`); the scores are stored under `outputs/crossencoder/r1`.
 
 ### Stage 7 - diagnostics (analysis only)
 
@@ -219,7 +255,9 @@ changes no prediction and writes no submission.
 
 ```bash
 python scripts/stage8_memory.py --smoke
-python scripts/stage8_memory.py
+python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
+    --ce_run r1 --tag memory3        # final system
+python scripts/stage8_memory.py      # two-retriever system (ablation rows)
 ```
 
 A training gold item can also be the correct answer of a test query (confirmed
@@ -237,13 +275,25 @@ reviews and is queried with the other 3, the other half stores nothing, and the
 averaged over several random draws). For the test set the memory holds all
 20,000 training instances; two feature variants are written, `matched` (same 3
 vs 2 review regime, averaged draws) and `full` (5 vs 5 reviews, used for the
-final submission). Settings are stored in `configs/memory_best.json`.
+final submission). Settings are stored in `configs/memory3_best.json`
+(`configs/memory_best.json` for the two-retriever system).
+
+Note on the simulation numbers. The first of the three cross-validation repeats
+uses the same random permutation as the choice of the "seen" half, so two of
+its folds contain only seen queries and two only unseen ones. With memory
+features that repeat is clearly lower (two-retriever system: 0.6850, against
+0.7190 and 0.7220 for the other two repeats), while without memory features
+the three repeats agree within 0.2 points. The reported averages therefore
+understate the memory features. The split is left as it is, because the
+reranker type is selected on these averages and the test predictions were
+produced with that selection.
 
 ### Stage 9 - final submission
 
 ```bash
-python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax
-python scripts/tune_postprocess.py     # analysis behind the choice, not part of run_all.sh
+python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
+    --memory_tag memory3 --hybrid_tag hybrid3
+python scripts/tune_postprocess.py     # analysis behind the choice (two-retriever system)
 ```
 
 Reads the Stage 8 score grid, applies the selected post-processing plug-in
@@ -254,9 +304,11 @@ The post-processing step uses one assumption: a catalog item is the answer of
 at most one test query. In `train_gold.json` every item appears exactly once,
 and the label-free check of Stage 7 shows the same pattern for the test set.
 Under this assumption, an item that is ranked first by k queries makes at least
-k - 1 of them wrong at rank 1. Without correction 46.0% of the test queries
-share their top-1 item with another query, which puts that lower bound at 28.1%
-of the test queries.
+k - 1 of them wrong at rank 1. The step was introduced and analysed on the
+two-retriever system (`outputs/memory`), and the numbers in this section refer
+to that system. Without correction 46.0% of its test queries share their top-1
+item with another query, which puts that lower bound at 28.1% of the test
+queries.
 
 The reranker logits of a query are turned into probabilities `p(q, i)` over its
 candidates, and every candidate is re-scored with
@@ -271,13 +323,17 @@ Effect: the lower bound of forced top-1 errors on the test set drops from 28.1%
 to 16.0%, and the Kaggle Recall@10 rises from 0.76503 to 0.78406. On the 2,000
 validation queries alone (their gold items are all different, but 2,000 queries
 collide far less often than 19,858) Recall@10 goes from 0.6850 to 0.6925; these
-two numbers are measured on the out-of-fold scores of the first
+two numbers were measured on the out-of-fold scores of the first
 cross-validation repeat of Stage 8, which is why 0.6850 differs from the 0.7087
-average in the table. `scripts/tune_postprocess.py` prints these measurements,
+average in the table (Stage 8 now stores the scores averaged over the repeats,
+0.7130 without correction). `scripts/tune_postprocess.py` prints these measurements,
 a second method (capped Sinkhorn) and a pooled validation + test measurement.
 The pooled one is biased against the correction: a validation gold item is a
 training item and can also be the answer of a test query, so the validation
 query gets a legitimate rival that the real test set does not contain.
+
+The final system applies the same step with the same parameters to the scores
+of the three-retriever system.
 
 ## Large artifacts
 
@@ -287,13 +343,15 @@ git. Download link: **TODO - add the link here**
 The archive contains (paths relative to the repository root):
 
 ```
-outputs/biencoder/main/model/           fine-tuned bi-encoder
-outputs/biencoder/main/embeddings/      item / query embeddings (float16)
-outputs/crossencoder/main/model/        fine-tuned cross-encoder
-outputs/hybrid/raw_val.npz              candidates and retrieval features (validation)
-outputs/hybrid/raw_test.npz             candidates and retrieval features (test)
-outputs/crossencoder/main/ce_val.npz    cross-encoder scores of the top-50 (validation)
-outputs/crossencoder/main/ce_test.npz   cross-encoder scores of the top-50 (test)
+outputs/biencoder/main/model/              fine-tuned BERT bi-encoder
+outputs/biencoder/main/embeddings/         its item / query embeddings (float16)
+outputs/biencoder/contriever/model/        fine-tuned contriever bi-encoder
+outputs/biencoder/contriever/embeddings/   its item / query embeddings (float16)
+outputs/crossencoder/main/model/           fine-tuned cross-encoder
+outputs/hybrid3/raw_val.npz                candidates and retrieval features (validation)
+outputs/hybrid3/raw_test.npz               candidates and retrieval features (test)
+outputs/crossencoder/r1/ce_val.npz         cross-encoder scores of the top-50 (validation)
+outputs/crossencoder/r1/ce_test.npz        cross-encoder scores of the top-50 (test)
 ```
 
 Unpack it in the repository root and run `bash run_from_artifacts.sh`.
@@ -310,7 +368,7 @@ src/evalu.py            Recall@K, rank statistics, per-instance dumps
 src/bm25.py             vectorized BM25 / BM25F on scipy sparse matrices
 src/dense.py            BERT encoder, embedding cache, centering / whitening, top-k search
 src/biencoder.py        shared-BERT bi-encoder, InfoNCE loss, save / load
-src/fuse.py             union candidates, score normalization, RRF / weighted fusion
+src/fuse.py             union candidates of two or three retrievers, score fusion
 src/rerank.py           retrieval features and the listwise MLP reranker
 src/category.py         taxonomy levels, softmax category classifier, agreement features
 src/crossencoder.py     BERT cross-encoder: pair encoding, listwise loss, scoring
