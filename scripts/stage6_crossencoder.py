@@ -30,6 +30,11 @@ Usage (from the repository root):
 Deeper reranking without retraining (only the new candidates are scored):
     python scripts/stage6_crossencoder.py --mode predict --rerank_n 50
     python scripts/stage6_crossencoder.py --mode fuse --rerank_n 50 --out_suffix _n50
+
+Scoring another candidate set with an already trained model (the scores go to
+outputs/crossencoder/<run_name>/, the model is read from <model_run>):
+    python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 \
+        --run_name r1 --model_run main --hybrid_tag hybrid3 --dense_run2 contriever
 """
 from __future__ import annotations
 
@@ -53,8 +58,8 @@ from scripts.stage3_biencoder import WORDS_PER_TOKEN, build_query_text  # noqa: 
 from scripts.stage4_hybrid import (  # noqa: E402
     better,
     evaluate_scores,
-    fusion_inputs,
-    fusion_scores,
+    fused_scores,
+    fusion_config_path,
     load_raw,
 )
 from scripts.stage5_category import load_fusion_config  # noqa: E402
@@ -83,12 +88,12 @@ from src.dense import get_device  # noqa: E402
 from src.evalu import format_metrics, per_instance_records, write_jsonl  # noqa: E402
 from src.fuse import rank_candidates, zscore_norm  # noqa: E402
 from src.rerank import (  # noqa: E402
-    FEATURE_GROUPS,
     build_features,
     cross_val_predict,
     fit_reranker,
     gold_columns,
     predict_reranker,
+    retrieval_feature_names,
     stack_features,
 )
 from src.submit import validate_submission, write_submission  # noqa: E402
@@ -108,8 +113,13 @@ def parse_args():
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--mode", default="all", choices=["all", "train", "predict", "fuse"])
     p.add_argument("--run_name", default="main")
+    p.add_argument("--model_run", default="",
+                   help="--mode predict only: read the trained model from this run instead "
+                        "of --run_name")
     p.add_argument("--model_name", default="bert-base-uncased")
     p.add_argument("--dense_run", default="main", help="run name under outputs/biencoder/")
+    p.add_argument("--dense_run2", default="",
+                   help="second bi-encoder run of the Stage 4 candidates (if any)")
     p.add_argument("--hybrid_tag", default="hybrid", help="Stage 4 output folder to read")
     p.add_argument("--k", type=int, default=100, help="must match the Stage 4 run")
     p.add_argument("--data_dir", default=None, help="defaults to ./data or $DATA_DIR")
@@ -165,12 +175,15 @@ def load_context(args, base_out: Path) -> SimpleNamespace:
     fit_pos, val_pos = make_split(len(train))
 
     hybrid_dir = base_out / args.hybrid_tag
-    raw_val = load_raw(hybrid_dir / "raw_val.npz", config.VAL_SIZE, args.k, args.dense_run)
-    raw_test = load_raw(hybrid_dir / "raw_test.npz", config.N_TEST, args.k, args.dense_run)
+    raw_val = load_raw(hybrid_dir / "raw_val.npz", config.VAL_SIZE, args.k, args.dense_run,
+                       args.dense_run2)
+    raw_test = load_raw(hybrid_dir / "raw_test.npz", config.N_TEST, args.k, args.dense_run,
+                        args.dense_run2)
     if raw_val is None or raw_test is None:
         raise FileNotFoundError(
-            "Stage 4 candidates not found under {}. Run scripts/stage4_hybrid.py "
-            "--dense_run {} first.".format(hybrid_dir, args.dense_run))
+            "Stage 4 candidates for dense_run={!r}, dense_run2={!r} not found under {}. Run "
+            "scripts/stage4_hybrid.py with the same --dense_run / --dense_run2 / --tag "
+            "first.".format(args.dense_run, args.dense_run2, hybrid_dir))
 
     if args.smoke:
         fit_pos = fit_pos[:args.micro_batch * args.accum * 6]
@@ -180,11 +193,9 @@ def load_context(args, base_out: Path) -> SimpleNamespace:
         args.epochs, args.rerank_n, args.monitor_queries = 1, min(args.rerank_n, 10), 50
         args.folds, args.cv_repeats, args.rr_epochs = 2, 1, 30
 
-    fusion_cfg = load_fusion_config(config.CONFIG_DIR / "hybrid_best.json")
-    base_val = fusion_scores(fusion_cfg["method"], fusion_cfg["bm25_weight"],
-                             fusion_cfg["param"], fusion_inputs(raw_val), raw_val)
-    base_test = fusion_scores(fusion_cfg["method"], fusion_cfg["bm25_weight"],
-                              fusion_cfg["param"], fusion_inputs(raw_test), raw_test)
+    fusion_cfg = load_fusion_config(fusion_config_path(args.hybrid_tag))
+    base_val = fused_scores(fusion_cfg, raw_val)
+    base_test = fused_scores(fusion_cfg, raw_test)
     # the candidates the cross-encoder scores: fused top-N of every query
     top_val, _, _ = rank_candidates(base_val, raw_val["valid"], raw_val["cand"],
                                     topk=args.rerank_n)
@@ -250,12 +261,14 @@ def run_train(args, ctx, device, run_dir: Path):
     item_tok = encode_side(tokenizer, ctx.item_texts, args.i_max_len)  # 50,000 token lists
     log("Tokenized {:,} items ({:.1f}s)".format(len(item_tok), time.time() - t0))
 
-    bm25_top = np.load(ctx.base_out / "bm25" / "train_top100.npz")["indices"]
-    dense_top = np.load(ctx.base_out / "biencoder" / args.dense_run / "train_top100.npz")["indices"]
-    assert bm25_top.shape[0] == dense_top.shape[0] == len(ctx.train), "candidate caches misaligned"
-    assert args.neg_depth <= min(bm25_top.shape[1], dense_top.shape[1])
-    pool = np.concatenate([bm25_top[:, :args.neg_depth], dense_top[:, :args.neg_depth]],
-                          axis=1).astype(np.int64)  # (20000, 2 * neg_depth)
+    tops = [np.load(ctx.base_out / "bm25" / "train_top100.npz")["indices"]]
+    for run in (args.dense_run, args.dense_run2):
+        if run:
+            tops.append(np.load(ctx.base_out / "biencoder" / run / "train_top100.npz")["indices"])
+    assert all(top.shape[0] == len(ctx.train) for top in tops), "candidate caches misaligned"
+    assert args.neg_depth <= min(top.shape[1] for top in tops)
+    pool = np.concatenate([top[:, :args.neg_depth] for top in tops],
+                          axis=1).astype(np.int64)  # (20000, n_retrievers * neg_depth)
     train_reviews = [review_texts(inst) for inst in ctx.train]
     budget = int(args.q_max_len * WORDS_PER_TOKEN)
 
@@ -420,7 +433,10 @@ def load_ce_scores(path: Path, rows: np.ndarray):
 def run_predict(args, ctx, device, run_dir: Path, loaded=None) -> None:
     t_start = time.time()
     use_amp = (not args.no_fp16) and device.type == "cuda"
-    meta_path = run_dir / "model" / META_FILE
+    model_dir = run_dir / "model"
+    if args.model_run:  # a model trained in another run scores this candidate set
+        model_dir = run_dir.parent / args.model_run / "model"
+    meta_path = model_dir / META_FILE
     if not meta_path.exists():
         raise FileNotFoundError("{} not found. Run --mode train first.".format(meta_path))
     with meta_path.open("r", encoding="utf-8") as f:
@@ -440,7 +456,7 @@ def run_predict(args, ctx, device, run_dir: Path, loaded=None) -> None:
             log("[{}] cross-encoder scores already cached -> {}".format(name, path))
             continue
         if model is None:
-            model, tokenizer = load_cross_encoder(run_dir / "model", device)
+            model, tokenizer = load_cross_encoder(model_dir, device)
             item_tok = encode_side(tokenizer, ctx.item_texts, i_max_len)
         q_tok = encode_side(tokenizer, query_texts(instances, q_max_len), q_max_len)
         # Only the columns that were not scored before are sent to the model.
@@ -557,11 +573,10 @@ def run_fuse(args, ctx, device, run_dir: Path) -> None:
     for name in CE_FEATURES:
         feats_val[name] = packs["val"][name]
         feats_test[name] = packs["test"][name]
-    names = (FEATURE_GROUPS["scores"] + FEATURE_GROUPS["ranks"] + FEATURE_GROUPS["fields"]
-             + CE_FEATURES)
+    names = retrieval_feature_names(raw_val) + CE_FEATURES
     x_val = stack_features(feats_val, names)  # (n_val, C, F)
     x_test = stack_features(feats_test, names)  # (n_test, C, F)
-    assert x_val.shape == (len(ctx.val), 2 * args.k, len(names)), x_val.shape
+    assert x_val.shape == (len(ctx.val), raw_val["cand"].shape[1], len(names)), x_val.shape
     assert np.isfinite(x_val).all() and np.isfinite(x_test).all(), "non-finite features"
 
     log("")
@@ -642,7 +657,9 @@ def run_fuse(args, ctx, device, run_dir: Path) -> None:
         json.dump(summary, f, indent=2)
     if not args.smoke:
         config.CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-        config_path = config.CONFIG_DIR / "crossencoder_best{}.json".format(suffix)
+        # runs other than the default one keep their own file
+        run_part = "" if args.run_name == "main" else "_" + args.run_name
+        config_path = config.CONFIG_DIR / "crossencoder{}_best{}.json".format(run_part, suffix)
         with config_path.open("w", encoding="utf-8") as f:
             json.dump({"alpha": best_alpha, "reranker": best_rr, "rerank_n": args.rerank_n,
                        "features": names, "run_name": args.run_name}, f, indent=2)
@@ -674,6 +691,8 @@ def main() -> None:
         raise ValueError("q_max_len + i_max_len + 3 must not exceed 512.")
     if args.group_size < 2:
         raise ValueError("group_size must be at least 2.")
+    if args.model_run and args.mode != "predict":
+        raise ValueError("--model_run only makes sense with --mode predict.")
 
     base_out = Path(args.out_dir) if args.out_dir else config.OUTPUT_DIR
     run_dir = base_out / "crossencoder" / (args.run_name + "_smoke" if args.smoke else args.run_name)

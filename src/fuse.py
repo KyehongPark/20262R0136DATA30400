@@ -6,6 +6,10 @@ including candidates that only one retriever returned.
 
 All per-query arrays have a fixed width C = 2k. Slots k..2k-1 that repeat an
 item already present in the BM25 half are flagged invalid.
+
+A second dense retriever can be added. Its top-k fills the slots 2k..3k-1
+(C = 3k), an item already listed by BM25 or the first dense retriever is
+flagged invalid there, and its scores and ranks are stored under "dense2*".
 """
 from __future__ import annotations
 
@@ -29,21 +33,30 @@ def _ranks_of(scores: torch.Tensor, cand_scores: torch.Tensor) -> torch.Tensor:
 @torch.inference_mode()
 def collect_candidates(q_sparse: sp.csr_matrix, wt: sp.csr_matrix, q_dense: np.ndarray,
                        item_emb: np.ndarray, k: int, device: torch.device,
-                       chunk: int = 256) -> Dict[str, np.ndarray]:
+                       chunk: int = 256, q_dense2: Optional[np.ndarray] = None,
+                       item_emb2: Optional[np.ndarray] = None) -> Dict[str, np.ndarray]:
     """Union candidates with exact BM25 / dense scores and ranks.
 
-    q_sparse : (n, V) BM25 query-term weights.
-    wt       : (V, N) weighted term-document matrix (BM25Index.Wt).
-    q_dense  : (n, H) normalized query embeddings.
-    item_emb : (N, H) normalized item embeddings.
-    Returns arrays of shape (n, 2k) (per candidate) or (n,) (per query).
+    q_sparse  : (n, V) BM25 query-term weights.
+    wt        : (V, N) weighted term-document matrix (BM25Index.Wt).
+    q_dense   : (n, H) normalized query embeddings.
+    item_emb  : (N, H) normalized item embeddings.
+    q_dense2, item_emb2 : the same for an optional second dense retriever.
+    Returns arrays of shape (n, C) (per candidate) or (n,) (per query), with
+    C = 2k, or 3k when the second dense retriever is given.
     """
     n = q_sparse.shape[0]
     n_items = item_emb.shape[0]
+    second = q_dense2 is not None
     assert q_dense.shape[0] == n, (q_dense.shape, n)
     assert wt.shape == (q_sparse.shape[1], n_items), (wt.shape, q_sparse.shape, n_items)
-    width = 2 * k
+    width = (3 if second else 2) * k
     items_t = torch.from_numpy(np.ascontiguousarray(item_emb, dtype=np.float32)).to(device)
+    if second:
+        assert item_emb2 is not None, "item_emb2 is required with q_dense2"
+        assert q_dense2.shape[0] == n and item_emb2.shape[0] == n_items, \
+            (q_dense2.shape, item_emb2.shape)
+        items2_t = torch.from_numpy(np.ascontiguousarray(item_emb2, dtype=np.float32)).to(device)
     out = {
         "cand": np.empty((n, width), dtype=np.int32),
         "valid": np.empty((n, width), dtype=bool),
@@ -56,6 +69,13 @@ def collect_candidates(q_sparse: sp.csr_matrix, wt: sp.csr_matrix, q_dense: np.n
         "dense_top1": np.empty(n, dtype=np.float32),
         "dense_topk": np.empty(n, dtype=np.float32),
     }
+    if second:
+        out.update({
+            "dense2": np.empty((n, width), dtype=np.float32),
+            "dense2_rank": np.empty((n, width), dtype=np.int32),
+            "dense2_top1": np.empty(n, dtype=np.float32),
+            "dense2_topk": np.empty(n, dtype=np.float32),
+        })
     for start in range(0, n, chunk):
         end = min(start + chunk, n)
         sb = torch.from_numpy((q_sparse[start:end] @ wt).toarray()).to(device)  # (c, N)
@@ -68,6 +88,15 @@ def collect_candidates(q_sparse: sp.csr_matrix, wt: sp.csr_matrix, q_dense: np.n
         # dense candidates that the BM25 half already contains -> invalid slots
         dup = (top_d.indices.unsqueeze(2) == top_b.indices.unsqueeze(1)).any(dim=2)  # (c, k)
         valid = torch.cat([torch.ones_like(dup), ~dup], dim=1)  # (c, 2k)
+        if second:
+            qd2 = torch.from_numpy(
+                np.ascontiguousarray(q_dense2[start:end], dtype=np.float32)).to(device)
+            sd2 = qd2 @ items2_t.T  # (c, N)
+            top_d2 = torch.topk(sd2, k, dim=1)
+            # third block: items that neither earlier block lists
+            dup2 = (top_d2.indices.unsqueeze(2) == cand.unsqueeze(1)).any(dim=2)  # (c, k)
+            cand = torch.cat([cand, top_d2.indices], dim=1)  # (c, 3k)
+            valid = torch.cat([valid, ~dup2], dim=1)  # (c, 3k)
         cand_b = sb.gather(1, cand)
         cand_d = sd.gather(1, cand)
         out["cand"][start:end] = cand.cpu().numpy()
@@ -80,6 +109,12 @@ def collect_candidates(q_sparse: sp.csr_matrix, wt: sp.csr_matrix, q_dense: np.n
         out["bm25_topk"][start:end] = top_b.values[:, -1].cpu().numpy()
         out["dense_top1"][start:end] = top_d.values[:, 0].cpu().numpy()
         out["dense_topk"][start:end] = top_d.values[:, -1].cpu().numpy()
+        if second:
+            cand_d2 = sd2.gather(1, cand)
+            out["dense2"][start:end] = cand_d2.cpu().numpy()
+            out["dense2_rank"][start:end] = _ranks_of(sd2, cand_d2).cpu().numpy()
+            out["dense2_top1"][start:end] = top_d2.values[:, 0].cpu().numpy()
+            out["dense2_topk"][start:end] = top_d2.values[:, -1].cpu().numpy()
     return out
 
 
@@ -119,6 +154,14 @@ def rrf_scores(rank_a: np.ndarray, rank_b: np.ndarray, k: float = 60.0,
                weight_a: float = 0.5) -> np.ndarray:
     """Weighted reciprocal rank fusion from 0-based ranks."""
     return (weight_a / (k + 1.0 + rank_a) + (1.0 - weight_a) / (k + 1.0 + rank_b)).astype(np.float32)
+
+
+def rrf_scores3(rank_a: np.ndarray, rank_b: np.ndarray, rank_c: np.ndarray, k: float,
+                weight_a: float, weight_c: float) -> np.ndarray:
+    """Three-way weighted RRF; rank_b gets the weight 1 - weight_a - weight_c."""
+    weight_b = max(0.0, 1.0 - weight_a - weight_c)
+    return (weight_a / (k + 1.0 + rank_a) + weight_b / (k + 1.0 + rank_b)
+            + weight_c / (k + 1.0 + rank_c)).astype(np.float32)
 
 
 def rank_candidates(scores: np.ndarray, valid: np.ndarray, cand: np.ndarray,

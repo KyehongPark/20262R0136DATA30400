@@ -2,21 +2,24 @@
 """Stage 9 - final submission file.
 
 Reads the score grid of the selected system (written by Stage 8), applies the
-optional post-processing step and writes
+post-processing step and writes
 
     outputs/final/<STUDENT_ID>_final.csv
 
 with the checks of dummy_baseline.ipynb.
 
-Post-processing is a named plug-in (src/postprocess.py). Only "none" exists, so
-the final ranking is exactly the Stage 8 ranking. A future test-time step that
-re-scores the queries jointly is registered there and selected with
---postprocess; nothing else in the pipeline has to change. When the validation
-score grid of Stage 8 is available, the same step is also applied to it so its
-effect can be read on labeled queries.
+Post-processing is a named plug-in (src/postprocess.py). "none" keeps the
+Stage 8 ranking. "inverted_softmax" (the final setting) and "capped_sinkhorn"
+re-score the test queries jointly under the assumption that an item is the
+answer of at most one query; their parameters are read from
+configs/postprocess_best.json. The same step is also applied to the validation
+score grid of Stage 8, so its effect can be read on labeled queries (the 2,000
+validation queries alone collide much less often than the 19,858 test queries).
 
 Usage (from the repository root):
-    python scripts/stage9_final.py
+    python scripts/stage9_final.py --postprocess inverted_softmax
+    python scripts/stage9_final.py --postprocess inverted_softmax \
+        --memory_tag memory3 --hybrid_tag hybrid3 --out_name final_r1   # another system
 """
 from __future__ import annotations
 
@@ -63,6 +66,9 @@ def main() -> None:
                         help="test-time post-processing plug-in (src/postprocess.py)")
     parser.add_argument("--memory_tag", default="memory", help="Stage 8 output folder")
     parser.add_argument("--hybrid_tag", default="hybrid", help="prefix of the Stage 8 submissions")
+    parser.add_argument("--out_name", default="final",
+                        help="output folder under outputs/ (keeps the final file untouched "
+                             "while another system is tried)")
     parser.add_argument("--data_dir", default=None, help="defaults to ./data or $DATA_DIR")
     parser.add_argument("--out_dir", default=None, help="defaults to ./outputs or $OUTPUT_DIR")
     args = parser.parse_args()
@@ -93,7 +99,7 @@ def main() -> None:
     final_scores = apply_postprocess(args.postprocess, cand, valid, scores, n_items)
     rows, _, _ = rank_candidates(final_scores, valid, cand, topk=config.TOP_K)
     ranked = [[item_ids[int(d)] for d in row] for row in rows]
-    out_path = base_out / "final" / "{}_final.csv".format(config.STUDENT_ID)
+    out_path = base_out / args.out_name / "{}_final.csv".format(config.STUDENT_ID)
     write_submission(out_path, test_query_ids, ranked)
     n_rows = validate_submission(out_path, item_ids, test_query_ids)
     digest = hashlib.sha256(out_path.read_bytes()).hexdigest()
@@ -133,7 +139,7 @@ def main() -> None:
         log("Rows identical to the Stage 8 submission {}: {:,} / {:,}".format(
             stage8_csv, max(same - 1, 0), len(a) - 1))
 
-    with (base_out / "final" / "final_info.json").open("w", encoding="utf-8") as f:
+    with (base_out / args.out_name / "final_info.json").open("w", encoding="utf-8") as f:
         json.dump(info, f, indent=2)
 
 

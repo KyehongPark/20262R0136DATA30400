@@ -18,12 +18,14 @@ and return the 10 most likely `item_id`s. Metric: Recall@10.
    training reviews of each candidate item (nearest-neighbour use of the
    labeled training set).
 6. **Listwise feature reranker**: a small MLP over the features of steps 1-5,
-   trained with a listwise softmax cross-entropy, produces the final top-10.
+   trained with a listwise softmax cross-entropy, scores every candidate.
+7. **One-to-one correction** (test-time post-processing): the reranker scores
+   of all test queries are corrected jointly with an inverted softmax, so that
+   an item claimed by many queries costs something for each of them
+   (`scripts/stage9_final.py --postprocess inverted_softmax`). The corrected
+   scores give the final top-10.
 
-No test-time post-processing across queries is applied
-(`scripts/stage9_final.py --postprocess none`).
-
-Kaggle public leaderboard Recall@10 of the final submission: **0.76503**.
+Kaggle public leaderboard Recall@10 of the final submission: **0.78406**.
 
 ## Rules followed
 
@@ -101,7 +103,8 @@ reranker on the validation queries.
 | Hybrid fusion + cross-encoder (top-50 reranking) | 0.7125 | 0.73542 |
 | Hybrid + listwise reranker with cross-encoder features (top-50) | 0.7062 (out-of-fold) | 0.73914 |
 | + training-review memory features, matched regime | 0.7087 (simulation, out-of-fold) | 0.75405 |
-| **+ training-review memory features, full reviews (final)** | 0.7087 (simulation, out-of-fold) | **0.76503** |
+| + training-review memory features, full reviews | 0.7087 (simulation, out-of-fold) | 0.76503 |
+| **+ one-to-one correction, inverted softmax (final)** | 0.6925, from 0.6850 without it (see Stage 9) | **0.78406** |
 
 The validation items have no training reviews, so the memory features are
 validated with a simulation that is deliberately weaker than the test setting
@@ -239,12 +242,42 @@ final submission). Settings are stored in `configs/memory_best.json`.
 ### Stage 9 - final submission
 
 ```bash
-python scripts/stage9_final.py --variant mem_full --postprocess none
+python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax
+python scripts/tune_postprocess.py     # analysis behind the choice, not part of run_all.sh
 ```
 
 Reads the Stage 8 score grid, applies the selected post-processing plug-in
-(`src/postprocess.py`; only `none` is registered) and writes
-`outputs/final/<STUDENT_ID>_final.csv` with the dummy-baseline checks.
+(`src/postprocess.py`) and writes `outputs/final/<STUDENT_ID>_final.csv` with
+the dummy-baseline checks.
+
+The post-processing step uses one assumption: a catalog item is the answer of
+at most one test query. In `train_gold.json` every item appears exactly once,
+and the label-free check of Stage 7 shows the same pattern for the test set.
+Under this assumption, an item that is ranked first by k queries makes at least
+k - 1 of them wrong at rank 1. Without correction 46.0% of the test queries
+share their top-1 item with another query, which puts that lower bound at 28.1%
+of the test queries.
+
+The reranker logits of a query are turned into probabilities `p(q, i)` over its
+candidates, and every candidate is re-scored with
+`log p(q, i) + log P(q | i)`, where `P(q | i) = p(q, i) / sum_q' p(q', i)` is
+the share of query q in the total probability the test queries give to item i
+(inverted softmax). An item wanted by one query keeps its score; an item wanted
+by many is pushed down for the queries with a weak claim. Nothing is removed
+from the candidates, and no label is used. Temperature and strength are both 1
+(`configs/postprocess_best.json`); they were not tuned on the leaderboard.
+
+Effect: the lower bound of forced top-1 errors on the test set drops from 28.1%
+to 16.0%, and the Kaggle Recall@10 rises from 0.76503 to 0.78406. On the 2,000
+validation queries alone (their gold items are all different, but 2,000 queries
+collide far less often than 19,858) Recall@10 goes from 0.6850 to 0.6925; these
+two numbers are measured on the out-of-fold scores of the first
+cross-validation repeat of Stage 8, which is why 0.6850 differs from the 0.7087
+average in the table. `scripts/tune_postprocess.py` prints these measurements,
+a second method (capped Sinkhorn) and a pooled validation + test measurement.
+The pooled one is biased against the correction: a validation gold item is a
+training item and can also be the answer of a test query, so the validation
+query gets a legitimate rival that the real test set does not contain.
 
 ## Large artifacts
 
@@ -282,9 +315,10 @@ src/rerank.py           retrieval features and the listwise MLP reranker
 src/category.py         taxonomy levels, softmax category classifier, agreement features
 src/crossencoder.py     BERT cross-encoder: pair encoding, listwise loss, scoring
 src/memory.py           BM25 over stored training review sets, memory match features
-src/postprocess.py      plug-in point for test-time post-processing (only "none")
+src/postprocess.py      test-time post-processing: inverted softmax, capped Sinkhorn
 src/submit.py           submission writer and validator (dummy-baseline asserts)
-scripts/                one entry point per stage, plus compare_submissions.py
+scripts/                one entry point per stage, plus tune_postprocess.py and
+                        compare_submissions.py
 configs/                selected hyper-parameters (committed)
 outputs/                generated files (not committed)
 ```

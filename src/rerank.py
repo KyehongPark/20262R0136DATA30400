@@ -19,7 +19,17 @@ FEATURE_GROUPS = {
     "scores": ["bm25_norm", "dense_norm", "dense_cos", "bm25_ratio"],
     "ranks": ["bm25_logrank", "dense_logrank", "rrf60", "in_bm25_topk", "in_dense_topk"],
     "fields": ["bm25_title", "bm25_store", "bm25_body"],
+    # only when Stage 4 was run with a second dense retriever (--dense_run2)
+    "dense2": ["dense2_norm", "dense2_cos", "dense2_logrank", "dense2_rr60", "in_dense2_topk"],
 }
+
+
+def retrieval_feature_names(raw: Dict[str, np.ndarray]) -> List[str]:
+    """Retrieval features available for a candidate set, in a fixed order."""
+    names = FEATURE_GROUPS["scores"] + FEATURE_GROUPS["ranks"] + FEATURE_GROUPS["fields"]
+    if "dense2" in raw:
+        names = names + FEATURE_GROUPS["dense2"]
+    return list(names)
 
 
 def _ratio(scores: np.ndarray, row_max: np.ndarray) -> np.ndarray:
@@ -45,6 +55,14 @@ def build_features(raw: Dict[str, np.ndarray], k: int) -> Dict[str, np.ndarray]:
     for name in FEATURE_GROUPS["fields"]:
         if name in raw:
             feats[name] = _ratio(raw[name], raw[name + "_max"])
+    if "dense2" in raw:
+        rd2 = raw["dense2_rank"].astype(np.float32)
+        feats["dense2_norm"] = np.clip(
+            minmax_norm(raw["dense2"], raw["dense2_top1"], raw["dense2_topk"]), -2.0, None)
+        feats["dense2_cos"] = raw["dense2"].astype(np.float32)
+        feats["dense2_logrank"] = np.log1p(rd2)
+        feats["dense2_rr60"] = (60.0 / (61.0 + rd2)).astype(np.float32)
+        feats["in_dense2_topk"] = (rd2 < k).astype(np.float32)
     return feats
 
 

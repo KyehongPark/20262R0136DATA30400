@@ -33,9 +33,13 @@ Requires: outputs/hybrid/raw_{val,test}.npz (Stage 4) and
           outputs/crossencoder/<ce_run>/ce_{val,test}.npz with --rerank_n columns
           (python scripts/stage6_crossencoder.py --mode predict --rerank_n 50).
 
+The settings go to configs/<tag>_best.json (configs/memory_best.json by default).
+
 Usage (from the repository root):
     python scripts/stage8_memory.py --smoke
     python scripts/stage8_memory.py
+    python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
+        --ce_run r1 --tag memory3
 """
 from __future__ import annotations
 
@@ -56,8 +60,8 @@ from scripts.stage1_bm25 import analyzer_key, load_best_config  # noqa: E402
 from scripts.stage4_hybrid import (  # noqa: E402
     better,
     evaluate_scores,
-    fusion_inputs,
-    fusion_scores,
+    fused_scores,
+    fusion_config_path,
     load_raw,
 )
 from scripts.stage5_category import load_fusion_config  # noqa: E402
@@ -83,12 +87,12 @@ from src.evalu import format_metrics, per_instance_records, write_jsonl  # noqa:
 from src.fuse import rank_candidates  # noqa: E402
 from src.memory import MEM_FEATURES, build_memory, memory_features, memory_query  # noqa: E402
 from src.rerank import (  # noqa: E402
-    FEATURE_GROUPS,
     build_features,
     cross_val_predict,
     fit_reranker,
     gold_columns,
     predict_reranker,
+    retrieval_feature_names,
     stack_features,
 )
 from src.submit import validate_submission, write_submission  # noqa: E402
@@ -109,6 +113,8 @@ def parse_args():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--dense_run", default="main", help="run name under outputs/biencoder/")
+    p.add_argument("--dense_run2", default="",
+                   help="second bi-encoder run of the Stage 4 candidates (if any)")
     p.add_argument("--ce_run", default="main", help="run name under outputs/crossencoder/")
     p.add_argument("--hybrid_tag", default="hybrid", help="Stage 4 output folder to read")
     p.add_argument("--tag", default="memory", help="output folder of this stage")
@@ -294,16 +300,19 @@ def main() -> None:
     is_train_item = np.zeros(n_items, dtype=bool)
     is_train_item[gold_all] = True
 
-    raw_val = load_raw(hybrid_dir / "raw_val.npz", config.VAL_SIZE, args.k, args.dense_run)
-    raw_test = load_raw(hybrid_dir / "raw_test.npz", config.N_TEST, args.k, args.dense_run)
+    raw_val = load_raw(hybrid_dir / "raw_val.npz", config.VAL_SIZE, args.k, args.dense_run,
+                       args.dense_run2)
+    raw_test = load_raw(hybrid_dir / "raw_test.npz", config.N_TEST, args.k, args.dense_run,
+                        args.dense_run2)
     if raw_val is None or raw_test is None:
-        raise FileNotFoundError("Stage 4 candidates not found under {}.".format(hybrid_dir))
-    fusion_cfg = load_fusion_config(config.CONFIG_DIR / "hybrid_best.json")
+        raise FileNotFoundError(
+            "Stage 4 candidates for dense_run={!r}, dense_run2={!r} not found under {}.".format(
+                args.dense_run, args.dense_run2, hybrid_dir))
+    fusion_cfg = load_fusion_config(fusion_config_path(args.hybrid_tag))
     feats_val, feats_test = None, None
     packs = {}
     for name, raw in (("val", raw_val), ("test", raw_test)):
-        base = fusion_scores(fusion_cfg["method"], fusion_cfg["bm25_weight"],
-                             fusion_cfg["param"], fusion_inputs(raw), raw)
+        base = fused_scores(fusion_cfg, raw)
         top, _, _ = rank_candidates(base, raw["valid"], raw["cand"], topk=args.rerank_n)
         ce_scores = load_ce_scores(ce_dir / "ce_{}.npz".format(name), top)
         if ce_scores is None or ce_scores.shape[1] < args.rerank_n:
@@ -359,8 +368,7 @@ def main() -> None:
     # ------------------------------------------------------------------ #
     # 2. Listwise reranker with / without the memory features
     # ------------------------------------------------------------------ #
-    base_names = (FEATURE_GROUPS["scores"] + FEATURE_GROUPS["ranks"] + FEATURE_GROUPS["fields"]
-                  + CE_FEATURES)
+    base_names = retrieval_feature_names(raw_val) + CE_FEATURES
     feature_sets = {"base+ce": base_names, "base+ce+mem": base_names + MEM_FEATURES}
     log("")
     log("Listwise reranker ({}-fold CV x {} repeats, out-of-fold R@10 by query type):".format(
@@ -369,7 +377,7 @@ def main() -> None:
     best = {}
     for set_name, names in feature_sets.items():
         x = stack_features(feats_val, names)  # (n_val, C, F)
-        assert x.shape == (n_val, 2 * args.k, len(names)), x.shape
+        assert x.shape == (n_val, raw_val["cand"].shape[1], len(names)), x.shape
         assert np.isfinite(x).all(), "non-finite reranker features"
         for cfg_name, hidden in RERANKER_CONFIGS:
             oofs = [cross_val_predict(x, raw_val["valid"], target, n_folds=args.folds,
@@ -377,15 +385,24 @@ def main() -> None:
                                       epochs=args.rr_epochs, device=device)
                     for r in range(args.cv_repeats)]
             metrics = grouped_metrics(oofs, raw_val, val_gold, groups, n_items, topk)
+            # The test scores are an average over the same number of fits
+            # (ensemble_scores), so the out-of-fold scores are averaged too.
+            oof_mean = np.mean(oofs, axis=0).astype(np.float32)
+            repeat_r10 = [evaluate_scores(oof, raw_val, val_gold, n_items, topk)[0]["recall@10"]
+                          for oof in oofs]
+            mean_r10 = evaluate_scores(oof_mean, raw_val, val_gold, n_items, topk)[0]["recall@10"]
             label = "{} / {}".format(set_name, cfg_name)
-            cv_results[label] = metrics
+            cv_results[label] = dict(metrics, **{"recall@10_per_repeat": repeat_r10,
+                                                 "recall@10_averaged_scores": mean_r10})
             log("  {:<22} all: {}".format(label, format_metrics(metrics["all"])))
             log("  {:<22} seen R@1={:.4f} R@10={:.4f} | unseen R@1={:.4f} R@10={:.4f}".format(
                 "", metrics["seen"]["recall@1"], metrics["seen"]["recall@10"],
                 metrics["unseen"]["recall@1"], metrics["unseen"]["recall@10"]))
+            log("  {:<22} R@10 per repeat: {} | averaged scores: {:.4f}".format(
+                "", " ".join("{:.4f}".format(v) for v in repeat_r10), mean_r10))
             if set_name not in best or better(metrics["all"], best[set_name]["metrics"]["all"]):
                 best[set_name] = {"name": cfg_name, "hidden": hidden, "metrics": metrics,
-                                  "oof": oofs[0]}
+                                  "oof": oof_mean}
     gain = best["base+ce+mem"]["metrics"]["all"]["recall@10"] \
         - best["base+ce"]["metrics"]["all"]["recall@10"]
     log("  -> memory features in the simulation: R@10 {:+.4f} (all queries)".format(gain))
@@ -461,8 +478,9 @@ def main() -> None:
     # 4. Outputs
     # ------------------------------------------------------------------ #
     oof = best["base+ce+mem"]["oof"]
-    # Out-of-fold score grid of the simulation: lets a later test-time step
-    # (scripts/stage9_final.py --postprocess ...) be checked on labeled queries.
+    # Out-of-fold score grid of the simulation (scores averaged over the CV
+    # repeats): lets a later test-time step (scripts/stage9_final.py
+    # --postprocess ...) be checked on labeled queries.
     np.savez_compressed(out_dir / "scores_val_mem.npz", cand=raw_val["cand"],
                         valid=raw_val["valid"], scores=oof, gold=val_gold, seen=seen)
     _, val_rows, val_sorted, val_rank = evaluate_scores(oof, raw_val, val_gold, n_items, topk)
@@ -505,7 +523,8 @@ def main() -> None:
         json.dump(summary, f, indent=2)
     if not args.smoke:
         config.CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-        with (config.CONFIG_DIR / "memory_best.json").open("w", encoding="utf-8") as f:
+        with (config.CONFIG_DIR / "{}_best.json".format(args.tag)).open(
+                "w", encoding="utf-8") as f:
             json.dump({"memory_bm25": {"k1": params[0], "b": params[1]},
                        "reranker": summary["best"]["base+ce+mem"], "draws": args.draws,
                        "query_reviews": Q_REVIEWS, "memory_reviews": M_REVIEWS,

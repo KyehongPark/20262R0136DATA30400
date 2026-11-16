@@ -23,11 +23,14 @@ the pool result comes from those test claims. Parameters are therefore selected
 on 'alone' by default (--select_on).
 
 Outputs:
-  configs/postprocess_best.json              selected parameters per method
   outputs/postprocess/tune_report.json       every number printed below
-  outputs/submissions/hybrid_<variant>_<method>/<STUDENT_ID>_final.csv
+  outputs/submissions/<hybrid_tag>_<variant>_<method>/<STUDENT_ID>_final.csv
       test submission of each method; the correction is run on the test
       queries alone, exactly as scripts/stage9_final.py --postprocess does
+  configs/postprocess_best.json              selected parameters per method,
+      written only with --write_config. The committed file holds the setting of
+      the final submission (inverted softmax, T = 1, strength = 1); a plain
+      re-run of this script on another score grid does not change it.
 
 Usage (from the repository root):
     python scripts/tune_postprocess.py
@@ -187,6 +190,9 @@ def main() -> None:
     parser.add_argument("--select_on", default="alone", choices=["alone", "pool"],
                         help="validation measurement used to pick the parameters")
     parser.add_argument("--memory_tag", default="memory", help="Stage 8 output folder")
+    parser.add_argument("--hybrid_tag", default="hybrid", help="prefix of the submission folders")
+    parser.add_argument("--write_config", action="store_true",
+                        help="store the selected parameters in configs/postprocess_best.json")
     parser.add_argument("--val_npz", default=None,
                         help="validation grid (default: outputs/<memory_tag>/scores_val_mem.npz)")
     parser.add_argument("--test_npz", default=None,
@@ -359,7 +365,8 @@ def main() -> None:
                 report_test[method]["mean_items_kept_in_top10"]))
         if not args.no_submission:
             ranked = [[item_ids[int(d)] for d in row] for row in rows]
-            out_path = base_out / "submissions" / "hybrid_{}_{}".format(args.variant, method) \
+            out_path = base_out / "submissions" \
+                / "{}_{}_{}".format(args.hybrid_tag, args.variant, method) \
                 / "{}_final.csv".format(config.STUDENT_ID)
             out_path.parent.mkdir(parents=True, exist_ok=True)
             write_submission(out_path, test_query_ids, ranked)
@@ -368,16 +375,17 @@ def main() -> None:
             log("      submission validated ({:,} rows) -> {}".format(n_rows, out_path))
 
     # ----------------------------------------------------------------------- #
-    PARAMS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    selected = {
-        "variant": args.variant,
-        "selected_on": "validation Recall@10, correction run on: {}".format(key),
-        "validation_recall@10_no_correction": float(base_r10.mean()),
-    }
-    for method in GRID:
-        selected[method] = dict(best[method]["params"])
-        selected[method + "_validation_recall@10"] = best[method][key + "_r10"]
-    PARAMS_PATH.write_text(json.dumps(selected, indent=2) + "\n", encoding="utf-8")
+    if args.write_config:
+        PARAMS_PATH.parent.mkdir(parents=True, exist_ok=True)
+        selected = {
+            "variant": args.variant,
+            "selected_on": "validation Recall@10, correction run on: {}".format(key),
+            "validation_recall@10_no_correction": float(base_r10.mean()),
+        }
+        for method in GRID:
+            selected[method] = dict(best[method]["params"])
+            selected[method + "_validation_recall@10"] = best[method][key + "_r10"]
+        PARAMS_PATH.write_text(json.dumps(selected, indent=2) + "\n", encoding="utf-8")
 
     report_dir = base_out / "postprocess"
     report_dir.mkdir(parents=True, exist_ok=True)
@@ -391,7 +399,10 @@ def main() -> None:
     (report_dir / "tune_report.json").write_text(json.dumps(report, indent=2) + "\n",
                                                  encoding="utf-8")
     log("")
-    log("Selected parameters -> {}".format(PARAMS_PATH))
+    if args.write_config:
+        log("Selected parameters -> {}".format(PARAMS_PATH))
+    else:
+        log("configs/postprocess_best.json left as it is (use --write_config to replace it).")
     log("Full report         -> {}".format(report_dir / "tune_report.json"))
     log("Done in {:.1f} s.".format(time.time() - t_start))
 

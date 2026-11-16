@@ -29,8 +29,9 @@ queries whose answer is item i, and P(q | i) = p(q, i) / demand(i) is the share
 of that demand coming from query q (the inverted softmax). An item wanted by a
 single query has P(q | i) = 1 and keeps its score.
 
-Parameters are read from configs/postprocess_best.json, which is written by
-scripts/tune_postprocess.py. Without that file the defaults below are used.
+Parameters are read from configs/postprocess_best.json (written by
+scripts/tune_postprocess.py --write_config). Without that file the defaults
+below are used.
 """
 from __future__ import annotations
 
