@@ -14,8 +14,8 @@ and return the 10 most likely `item_id`s. Metric: Recall@10.
    bi-encoders (up to 300 items), fused by a weighted sum of z-scored scores
    (weights 0.3 BM25, 0.1 BERT bi-encoder, 0.6 contriever bi-encoder).
 4. **Cross-encoder**: `bert-base-uncased` fine-tuned with a listwise softmax
-   cross-entropy over one positive and seven hard negatives; it scores the
-   fused top-50 candidates.
+   cross-entropy over one positive and 15 hard negatives drawn from the three
+   retrievers; it scores the fused top-50 candidates.
 5. **Training-review memory**: BM25 between the query reviews and the stored
    training reviews of each candidate item (nearest-neighbour use of the
    labeled training set).
@@ -27,7 +27,7 @@ and return the 10 most likely `item_id`s. Metric: Recall@10.
    (`scripts/stage9_final.py --postprocess inverted_softmax`). The corrected
    scores give the final top-10.
 
-Kaggle public leaderboard Recall@10 of the final submission: **0.79454**.
+Kaggle public leaderboard Recall@10 of the final submission: **0.79726**.
 
 ## Rules followed
 
@@ -66,8 +66,8 @@ This runs every step from the raw data files and writes
 `outputs/final/<STUDENT_ID>_final.csv` (validated with the checks of
 `dummy_baseline.ipynb`). It takes roughly 4 to 4.5 hours on the GPU above:
 about 1 hour of training for each of the two bi-encoders, cross-encoder
-training about 50 minutes, cross-encoder scoring of the top-50 candidates about
-55 minutes.
+training about 95 minutes, cross-encoder scoring of the top-50 candidates about
+70 to 80 minutes (not timed separately).
 
 ```bash
 RUN_ABLATIONS=1 bash run_all.sh    # additionally runs the baselines / ablations of the table below
@@ -117,7 +117,9 @@ reranker on the validation queries.
 | Three-retriever fusion (BM25 + both bi-encoders, z-score sum) | 0.7095 | - |
 | Three-retriever fusion + listwise feature reranker | 0.7070 (out-of-fold) | - |
 | Three retrievers + cross-encoder and memory features | 0.7190 (simulation, out-of-fold) | - |
-| **Three retrievers + one-to-one correction (final)** | - | **0.79454** |
+| Three retrievers + one-to-one correction (first cross-encoder) | - | 0.79454 |
+| Cross-encoder retrained (15 negatives, 320 review tokens) + memory features | 0.7257 (simulation, out-of-fold) | - |
+| **Retrained cross-encoder + one-to-one correction (final)** | - | **0.79726** |
 
 The validation items have no training reviews, so the memory features are
 validated with a simulation that is deliberately weaker than the test setting
@@ -219,10 +221,16 @@ on the leaderboard and is not part of the final system.
 
 ```bash
 python scripts/stage6_crossencoder.py --smoke
+# final system
+python scripts/stage6_crossencoder.py --mode train --run_name k1 --hybrid_tag hybrid3 \
+    --dense_run2 contriever --group_size 16 --q_max_len 320 --micro_batch 2 --accum 8
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k1 \
+    --hybrid_tag hybrid3 --dense_run2 contriever
+# first cross-encoder (ablation rows)
 python scripts/stage6_crossencoder.py --mode train
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 50
 python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name r1 \
-    --model_run main --hybrid_tag hybrid3 --dense_run2 contriever      # final system
-python scripts/stage6_crossencoder.py --mode predict --rerank_n 50   # two-retriever ablations
+    --model_run main --hybrid_tag hybrid3 --dense_run2 contriever
 python scripts/stage6_crossencoder.py --mode fuse --rerank_n 50 --out_suffix _n50   # ablation rows
 ```
 
@@ -235,10 +243,16 @@ top-50 candidates of every validation and test query. `--mode fuse` combines
 the score with the Stage 4 signals (interpolation, or features of the listwise
 reranker) and writes the ablation submissions.
 
-The cross-encoder was trained before the contriever bi-encoder was added (its
-negatives come from BM25 and the BERT bi-encoder). For the final system the
-same model scores the top-50 candidates of the three-retriever fusion
-(`--model_run main`); the scores are stored under `outputs/crossencoder/r1`.
+The description above is the first cross-encoder (`outputs/crossencoder/main`),
+trained before the contriever bi-encoder was added. Scoring the three-retriever
+candidates with it (`--run_name r1 --model_run main`) is kept as an ablation.
+
+The final system retrains the cross-encoder on the three-retriever candidates
+(`outputs/crossencoder/k1`): 15 hard negatives per query instead of 7, sampled
+from the top-30 of BM25 and of both bi-encoders, and 320 review tokens instead
+of 224 (483 tokens per pair with the metadata). Everything else is unchanged
+(2 epochs, lr 2e-5, fp16; 2 queries per forward pass with 8 accumulation
+steps, peak GPU memory 7.9 GB in the smoke run, 47 minutes per epoch).
 
 ### Stage 7 - diagnostics (analysis only)
 
@@ -256,7 +270,7 @@ changes no prediction and writes no submission.
 ```bash
 python scripts/stage8_memory.py --smoke
 python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
-    --ce_run r1 --tag memory3        # final system
+    --ce_run k1 --tag memory_k1      # final system
 python scripts/stage8_memory.py      # two-retriever system (ablation rows)
 ```
 
@@ -275,7 +289,7 @@ reviews and is queried with the other 3, the other half stores nothing, and the
 averaged over several random draws). For the test set the memory holds all
 20,000 training instances; two feature variants are written, `matched` (same 3
 vs 2 review regime, averaged draws) and `full` (5 vs 5 reviews, used for the
-final submission). Settings are stored in `configs/memory3_best.json`
+final submission). Settings are stored in `configs/memory_k1_best.json`
 (`configs/memory_best.json` for the two-retriever system).
 
 Note on the simulation numbers. The first of the three cross-validation repeats
@@ -292,7 +306,7 @@ produced with that selection.
 
 ```bash
 python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
-    --memory_tag memory3 --hybrid_tag hybrid3
+    --memory_tag memory_k1 --hybrid_tag hybrid3
 python scripts/tune_postprocess.py     # analysis behind the choice (two-retriever system)
 ```
 
@@ -347,11 +361,11 @@ outputs/biencoder/main/model/              fine-tuned BERT bi-encoder
 outputs/biencoder/main/embeddings/         its item / query embeddings (float16)
 outputs/biencoder/contriever/model/        fine-tuned contriever bi-encoder
 outputs/biencoder/contriever/embeddings/   its item / query embeddings (float16)
-outputs/crossencoder/main/model/           fine-tuned cross-encoder
+outputs/crossencoder/k1/model/             fine-tuned cross-encoder
 outputs/hybrid3/raw_val.npz                candidates and retrieval features (validation)
 outputs/hybrid3/raw_test.npz               candidates and retrieval features (test)
-outputs/crossencoder/r1/ce_val.npz         cross-encoder scores of the top-50 (validation)
-outputs/crossencoder/r1/ce_test.npz        cross-encoder scores of the top-50 (test)
+outputs/crossencoder/k1/ce_val.npz         cross-encoder scores of the top-50 (validation)
+outputs/crossencoder/k1/ce_test.npz        cross-encoder scores of the top-50 (test)
 ```
 
 Unpack it in the repository root and run `bash run_from_artifacts.sh`.

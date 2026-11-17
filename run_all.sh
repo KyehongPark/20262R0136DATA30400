@@ -33,9 +33,8 @@ python scripts/stage3_biencoder.py --run_name contriever --save_model \
     --model_name facebook/contriever-msmarco --no_side_token_type
 
 # Stage 4: hybrid candidates, score fusion and the listwise feature reranker.
-# The first run (BM25 + BERT bi-encoder) is the setting the cross-encoder was
-# trained in and an ablation row; the final system uses the second run, which
-# adds the contriever bi-encoder as a third retriever.
+# The first run (BM25 + BERT bi-encoder) is an ablation row; the final system
+# uses the second run, which adds the contriever bi-encoder as a third retriever.
 # Writes configs/hybrid_best.json and configs/hybrid3_best.json.
 python scripts/stage4_hybrid.py --dense_run main
 python scripts/stage4_hybrid.py --dense_run main --dense_run2 contriever --tag hybrid3
@@ -45,30 +44,37 @@ if [ "$RUN_ABLATIONS" = "1" ]; then
     python scripts/stage5_category.py --dense_run main
 fi
 
-# Stage 6: BERT cross-encoder trained with a listwise loss. The model
-# (outputs/crossencoder/main) then scores the top-50 candidates of the
-# three-retriever fusion; the scores go to outputs/crossencoder/r1.
-python scripts/stage6_crossencoder.py --mode train
-python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name r1 \
-    --model_run main --hybrid_tag hybrid3 --dense_run2 contriever
+# Stage 6: BERT cross-encoder trained with a listwise loss on the candidates
+# of the three-retriever system (1 positive + 15 hard negatives per query,
+# 320 review tokens); it scores the top-50 candidates of the fusion.
+python scripts/stage6_crossencoder.py --mode train --run_name k1 --hybrid_tag hybrid3 \
+    --dense_run2 contriever --group_size 16 --q_max_len 320 --micro_batch 2 --accum 8
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k1 \
+    --hybrid_tag hybrid3 --dense_run2 contriever
 
 # Ablations and analysis only (none of these changes the final submission):
-# cross-encoder results and memory features of the two-retriever system, the
-# test-set diagnostics and the analysis of the post-processing step.
+# the first cross-encoder (7 negatives, two retrievers) and its results, the
+# same model on the three-retriever candidates, memory features of those two
+# systems, the test-set diagnostics and the analysis of the post-processing step.
 if [ "$RUN_ABLATIONS" = "1" ]; then
+    python scripts/stage6_crossencoder.py --mode train
     python scripts/stage6_crossencoder.py --mode predict --rerank_n 50
     python scripts/stage6_crossencoder.py --mode fuse --rerank_n 50 --out_suffix _n50
     python scripts/stage7_diagnose.py \
         --system_npz "$OUTPUT_DIR/crossencoder/main/ranked_ce_rerank_n50.npz"
     python scripts/stage8_memory.py
     python scripts/tune_postprocess.py
+    python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name r1 \
+        --model_run main --hybrid_tag hybrid3 --dense_run2 contriever
+    python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
+        --ce_run r1 --tag memory3
 fi
 
 # Stage 8: training reviews as a k-NN memory; memory features for the reranker.
 python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
-    --ce_run r1 --tag memory3
+    --ce_run k1 --tag memory_k1
 
 # Stage 9: final submission file with the one-to-one correction (inverted softmax,
 # parameters in configs/postprocess_best.json).
 python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
-    --memory_tag memory3 --hybrid_tag hybrid3
+    --memory_tag memory_k1 --hybrid_tag hybrid3
