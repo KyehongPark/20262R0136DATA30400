@@ -352,7 +352,7 @@ of the three-retriever system.
 ## Large artifacts
 
 Model checkpoints and intermediate files of the submitted run are not stored in
-git. Download link: **TODO - add the link here**
+git. Download link: https://drive.google.com/drive/folders/1kbqQwfuSxREKzwx4RXNOqTdU2Fkk0uU4?usp=drive_link
 
 The archive contains (paths relative to the repository root):
 
