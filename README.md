@@ -15,19 +15,26 @@ and return the 10 most likely `item_id`s. Metric: Recall@10.
    (weights 0.3 BM25, 0.1 BERT bi-encoder, 0.6 contriever bi-encoder).
 4. **Cross-encoder**: `bert-base-uncased` fine-tuned with a listwise softmax
    cross-entropy over one positive and 15 hard negatives drawn from the three
-   retrievers; it scores the fused top-50 candidates.
+   retrievers; it scores the fused top-50 candidates. It reads each query in
+   two views (the first words of every review, and the last words in reverse
+   review order) and the two scores are averaged, so it sees about 75% of the
+   review text instead of 55%.
 5. **Training-review memory**: BM25 between the query reviews and the stored
    training reviews of each candidate item (nearest-neighbour use of the
    labeled training set).
-6. **Listwise feature reranker**: a small MLP over the features of steps 1-5,
+6. **Synthetic memory** for the 30,000 products without training reviews:
+   short shopper-style sentences and search phrases written by GPT-4o mini
+   from the product metadata only (never from reviews), matched against the
+   query reviews with a second BM25 index.
+7. **Listwise feature reranker**: a small MLP over the features of steps 1-6,
    trained with a listwise softmax cross-entropy, scores every candidate.
-7. **One-to-one correction** (test-time post-processing): the reranker scores
+8. **One-to-one correction** (test-time post-processing): the reranker scores
    of all test queries are corrected jointly with an inverted softmax, so that
    an item claimed by many queries costs something for each of them
    (`scripts/stage9_final.py --postprocess inverted_softmax`). The corrected
    scores give the final top-10.
 
-Kaggle public leaderboard Recall@10 of the final submission: **0.79726**.
+Kaggle public leaderboard Recall@10 of the final submission: **0.80561**.
 
 ## Rules followed
 
@@ -39,7 +46,20 @@ Kaggle public leaderboard Recall@10 of the final submission: **0.79726**.
   `facebook/contriever` following Izacard et al., "Towards Unsupervised Dense
   Information Retrieval with Contrastive Learning" (arXiv:2112.09118); in that
   paper the supervised fine-tuning data is MS MARCO.
-- No LLM API is called by any code in this repository.
+- LLM API (course limit: at most 1,000 calls, GPT-4o mini only, no review
+  text, all prompts and outputs submitted). The synthetic memory used
+  **801 calls** of `gpt-4o-mini`, made once with
+  `scripts/stage10_generate_syn.py`. A prompt contains fixed instructions and
+  the title, store, features and description of the products of the batch from
+  `catalog.json`; the generation script never opens `train_gold.json` or
+  `test_queries.json`. Every call was counted in `llm_logs/ledger.jsonl` before
+  it was sent, and its prompt and output are stored as separate files in
+  `llm_logs/syn_memory_v1/calls/` (`<call>_prompt.json`, `<call>_output.json`).
+  `scripts/stage10_audit_llm.py` re-checks the logs offline: call count, model,
+  and that each of the 801 prompts is rebuilt character for character from the
+  catalog metadata (result: PASS, `llm_logs/audit_report.json`). Reproducing
+  the results reads these logs and makes **no** API call. The API key was kept
+  in a git-ignored `.env` file and is not part of the repository.
 - Seeds are fixed to 42 (`random`, `numpy`, `torch`, `torch.cuda`), see `src/config.py`.
 - No absolute paths: everything is resolved from the repository root,
   `DATA_DIR` and `OUTPUT_DIR`.
@@ -50,6 +70,9 @@ Kaggle public leaderboard Recall@10 of the final submission: **0.79726**.
 pip install -r requirements.txt
 mkdir -p data    # copy the four provided data files into ./data
 ```
+
+`openai` and `python-dotenv` (in `requirements.txt`) are only needed by
+`scripts/stage10_generate_syn.py`, which is not part of the reproduction.
 
 Tested with Python 3.10 on one NVIDIA L4 (24 GB). Optional environment
 variables: `DATA_DIR` (default `./data`), `OUTPUT_DIR` (default `./outputs`),
@@ -64,10 +87,11 @@ bash run_all.sh
 
 This runs every step from the raw data files and writes
 `outputs/final/<STUDENT_ID>_final.csv` (validated with the checks of
-`dummy_baseline.ipynb`). It takes roughly 4 to 4.5 hours on the GPU above:
+`dummy_baseline.ipynb`). It takes roughly 5 to 6 hours on the GPU above:
 about 1 hour of training for each of the two bi-encoders, cross-encoder
-training about 95 minutes, cross-encoder scoring of the top-50 candidates about
-70 to 80 minutes (not timed separately).
+training about 95 minutes, and two cross-encoder scorings of the top-50
+candidates (one per review view) of about 70 to 80 minutes each (not timed
+separately).
 
 ```bash
 RUN_ABLATIONS=1 bash run_all.sh    # additionally runs the baselines / ablations of the table below
@@ -119,11 +143,18 @@ reranker on the validation queries.
 | Three retrievers + cross-encoder and memory features | 0.7190 (simulation, out-of-fold) | - |
 | Three retrievers + one-to-one correction (first cross-encoder) | - | 0.79454 |
 | Cross-encoder retrained (15 negatives, 320 review tokens) + memory features | 0.7257 (simulation, out-of-fold) | - |
-| **Retrained cross-encoder + one-to-one correction (final)** | - | **0.79726** |
+| Retrained cross-encoder + one-to-one correction | - | 0.79726 |
+| + synthetic memory (GPT-4o mini, metadata only) | 0.7248 (simulation, out-of-fold) | - |
+| + synthetic memory + one-to-one correction | - | 0.80279 |
+| + second review view for the cross-encoder (two views averaged) | 0.7358 (simulation, out-of-fold) | - |
+| **+ second review view + one-to-one correction (final)** | - | **0.80561** |
 
 The validation items have no training reviews, so the memory features are
 validated with a simulation that is deliberately weaker than the test setting
 (3 query reviews against 2 stored reviews instead of 5 against 5); see Stage 8.
+In that simulation the synthetic memory is neutral (0.7257 -> 0.7248, paired
+standard error 0.0035), while the leaderboard gain is +0.55 points; see
+Stage 10.
 
 ## Stages
 
@@ -226,6 +257,21 @@ python scripts/stage6_crossencoder.py --mode train --run_name k1 --hybrid_tag hy
     --dense_run2 contriever --group_size 16 --q_max_len 320 --micro_batch 2 --accum 8
 python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k1 \
     --hybrid_tag hybrid3 --dense_run2 contriever
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k1_tail \
+    --model_run k1 --review_view tail --hybrid_tag hybrid3 --dense_run2 contriever
+python scripts/ce_average_runs.py --runs k1,k1_tail --out_run k1_tta
+# analysis of the two views
+python scripts/ce_input_stats.py                                  # how much text is read
+python scripts/ce_view_eval.py --base_runs k1 --new_runs k1_tail  # validation check
+# second cross-encoder (checked on validation, not used; see below)
+python scripts/stage6_crossencoder.py --mode train --run_name k3 --hybrid_tag hybrid3 \
+    --dense_run2 contriever --group_size 16 --q_max_len 320 --micro_batch 2 --accum 8 \
+    --seed 43 --tail_prob 0.5
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k3 --splits val \
+    --hybrid_tag hybrid3 --dense_run2 contriever
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k3_tail \
+    --model_run k3 --review_view tail --splits val --hybrid_tag hybrid3 --dense_run2 contriever
+python scripts/ce_view_eval.py --base_runs k1,k1_tail --new_runs k3,k3_tail --how scaled
 # first cross-encoder (ablation rows)
 python scripts/stage6_crossencoder.py --mode train
 python scripts/stage6_crossencoder.py --mode predict --rerank_n 50
@@ -254,6 +300,37 @@ of 224 (483 tokens per pair with the metadata). Everything else is unchanged
 (2 epochs, lr 2e-5, fp16; 2 queries per forward pass with 8 accumulation
 steps, peak GPU memory 7.9 GB in the smoke run, 47 minutes per epoch).
 
+**Two review views (test-time ensemble).** The query text keeps, of every
+review, its first words within a shared budget of 236 words (320 tokens x
+0.74; short reviews whole, the rest shared by the long ones). For 64.7% of the
+validation queries the reviews are longer than that, and only 55.1% of all
+review words are read (`scripts/ce_input_stats.py`). The same model therefore
+scores every pair a second time with the reviews in reverse order and the
+*last* words of each review (`--review_view tail`, run `k1_tail`). This adds
+19.8% of the review words (74.9% read together), and the two logits are
+averaged (`scripts/ce_average_runs.py`, run `k1_tta`). The model was trained on
+random review subsets in random order, so only the choice of words inside a
+long review is new to it.
+
+On the 2,000 validation queries (`scripts/ce_view_eval.py`): the cross-encoder
+order alone inside the top-50 goes from Recall@10 0.6805 (first words) and
+0.6615 (last words) to 0.7060 for the average (90 queries gained, 39 lost);
+the two views share their top-1 for only 56.9% of the queries. In the listwise
+reranker with retrieval and cross-encoder features (no memory feature) the
+best Recall@10 goes from 0.7232 to 0.7292 (34 gained, 19 lost). The test
+queries were scored only because this passed a rule fixed in advance (at least
++0.005 and more queries gained than lost).
+
+A second, independently trained cross-encoder did not help on top of the two
+views and is not used: seed 43 instead of 42 and, in training, the last words
+of the reviews for half of the queries (`--tail_prob 0.5`). Alone it is as good
+as the first one (top-50 order Recall@10 0.6830 / 0.6665 for the two views,
+against 0.6805 / 0.6615), but averaging all four runs leaves the cross-encoder
+order at 0.7045 (0.7055 for the two views of the first model) and the
+reranker at 0.7312 against 0.7292 (+0.0020; 25 gained, 20 lost), below the
+rule, so its test queries were not scored. A second view of the same input
+text added new evidence; a second model reading the same text did not.
+
 ### Stage 7 - diagnostics (analysis only)
 
 ```bash
@@ -270,7 +347,11 @@ changes no prediction and writes no submission.
 ```bash
 python scripts/stage8_memory.py --smoke
 python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
-    --ce_run k1 --tag memory_k1      # final system
+    --ce_run k1_tta --tag memory_s1k2 --syn_task syn_memory_v1   # final system
+python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
+    --ce_run k1 --tag memory_s1 --syn_task syn_memory_v1   # one review view (ablation)
+python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
+    --ce_run k1 --tag memory_k1      # without the synthetic memory (ablation)
 python scripts/stage8_memory.py      # two-retriever system (ablation rows)
 ```
 
@@ -289,8 +370,18 @@ reviews and is queried with the other 3, the other half stores nothing, and the
 averaged over several random draws). For the test set the memory holds all
 20,000 training instances; two feature variants are written, `matched` (same 3
 vs 2 review regime, averaged draws) and `full` (5 vs 5 reviews, used for the
-final submission). Settings are stored in `configs/memory_k1_best.json`
-(`configs/memory_best.json` for the two-retriever system).
+final submission). Settings are stored in `configs/memory_s1k2_best.json`
+(`configs/memory_s1_best.json` with one review view,
+`configs/memory_k1_best.json` without the synthetic memory,
+`configs/memory_best.json` for the two-retriever system).
+
+With `--syn_task` the synthetic memory of Stage 10 is added as a second,
+separate index, with the same six features under a `syn_` prefix. It holds
+exactly the products that have no stored reviews in a regime: in the
+simulation the non-training products plus the "unseen" validation items, at
+test time the 30,000 non-training products. Both regimes query it with all five
+reviews (the texts come from metadata, so a query never meets its own reviews
+there).
 
 Note on the simulation numbers. The first of the three cross-validation repeats
 uses the same random permutation as the choice of the "seen" half, so two of
@@ -306,7 +397,7 @@ produced with that selection.
 
 ```bash
 python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
-    --memory_tag memory_k1 --hybrid_tag hybrid3
+    --memory_tag memory_s1k2 --hybrid_tag hybrid3
 python scripts/tune_postprocess.py     # analysis behind the choice (two-retriever system)
 ```
 
@@ -349,6 +440,62 @@ query gets a legitimate rival that the real test set does not contain.
 The final system applies the same step with the same parameters to the scores
 of the three-retriever system.
 
+### Stage 10 - synthetic memory with GPT-4o mini (product metadata only)
+
+```bash
+# Generation: done once. Do NOT run again - it calls the API, and the course
+# allows 1,000 calls in total (801 used). Reproduction only needs the logs.
+python scripts/stage10_select_items.py
+python scripts/stage10_generate_syn.py --dry_run    # prints the first prompt, no call
+python scripts/stage10_generate_syn.py              # the calls
+python scripts/stage10_generate_syn.py --repair     # products missing from good answers
+# Offline check of the committed logs (no API call; run by run_all.sh):
+python scripts/stage10_audit_llm.py --scan_reviews
+```
+
+Stage 8 shows that the training reviews of an item are a strong second
+description of it, but 30,000 of the 50,000 products have no training reviews,
+so the memory can only ever speak for training items. Stage 10 gives those
+products a stand-in: GPT-4o mini writes, for each product, three one-sentence
+shopper-style reviews (at most 20 words) and five search phrases, from the
+product's title, store, features and description (word budgets 40 / 10 / 60 /
+60). The course Q&A board confirmed that keywords and synthetic reviews
+generated from the provided metadata are allowed and that one request with
+several products is one call.
+
+- Products: the 30,000 non-training products plus the 2,000 validation items
+  (needed for the Stage 8 simulation), 40 per call.
+- Calls: 801 in total. Prompt version 1 (JSON mode, 2 pilot calls) answered only
+  45 of 80 products: the model closed the list early. Version 2 (799 calls)
+  uses Structured Outputs with a strict schema that has one required field per
+  product and text type, so an answer cannot end before every product is
+  written; it returned usable texts for every product it was given. The last
+  of these calls re-sent the 35 products missing from the pilot. All 32,000
+  products have texts. No call failed. Tokens: 6.15 M input, 2.19 M output.
+- Safeguards (`src/llm_client.py`): the model name is a constant; a request is
+  written to the ledger before it is sent (failed ones included), the SDK's
+  automatic retries are off, and the client refuses to send once the ledger
+  holds 1,000 lines. The prompt file is written before the request leaves the
+  machine.
+- Audit (`llm_logs/audit_report.json`): 801 calls, all to `gpt-4o-mini`, all 801
+  prompts identical to their rebuild from `catalog.json`. As an extra,
+  informational scan, 47 of 100,000 training reviews and 124 of 99,290 test
+  reviews share a 10-word sequence with some prompt; since every prompt is
+  rebuilt from metadata alone, these are reviews that repeat catalog text (for
+  example a product name), not review text that was sent.
+
+Results. On its own, the synthetic text of the gold product is in the top 10
+of 31,000 indexed products for 50.1% of the 1,000 unseen validation queries
+(top 1: 19.6%, top 100: 89.0%; BM25 k1 = 2.4, b = 0.9). Added to the
+reranker, it is neutral in the simulation (Recall@10 0.7257 -> 0.7248; unseen
+queries +0.33 points, seen queries -0.50 points; 20 queries gained and 28
+lost, paired standard error 0.35 points), and raises the Kaggle score from
+0.79726 to 0.80279 with the same one-to-one correction (one submission, no
+setting tuned on the leaderboard). As with the training-review memory, the
+simulation is a weak guide; a likely reason (not tested) is that its seen
+queries have only 2 stored reviews to set against the synthetic texts of
+competing products, while at test time the stored reviews are 5 against 5.
+
 ## Large artifacts
 
 Model checkpoints and intermediate files of the submitted run are not stored in
@@ -366,6 +513,8 @@ outputs/hybrid3/raw_val.npz                candidates and retrieval features (va
 outputs/hybrid3/raw_test.npz               candidates and retrieval features (test)
 outputs/crossencoder/k1/ce_val.npz         cross-encoder scores of the top-50 (validation)
 outputs/crossencoder/k1/ce_test.npz        cross-encoder scores of the top-50 (test)
+outputs/crossencoder/k1_tail/ce_val.npz    the same with the second review view (validation)
+outputs/crossencoder/k1_tail/ce_test.npz   the same with the second review view (test)
 ```
 
 Unpack it in the repository root and run `bash run_from_artifacts.sh`.
@@ -387,10 +536,15 @@ src/rerank.py           retrieval features and the listwise MLP reranker
 src/category.py         taxonomy levels, softmax category classifier, agreement features
 src/crossencoder.py     BERT cross-encoder: pair encoding, listwise loss, scoring
 src/memory.py           BM25 over stored training review sets, memory match features
+src/llm_client.py       GPT-4o mini client: call ledger (1,000-call limit), prompt / output logs
+src/llm_syn.py          metadata-only prompts, answer parsing, reading the logs
+src/synmem.py           synthetic memory index and features
 src/postprocess.py      test-time post-processing: inverted softmax, capped Sinkhorn
 src/submit.py           submission writer and validator (dummy-baseline asserts)
-scripts/                one entry point per stage, plus tune_postprocess.py and
-                        compare_submissions.py
+scripts/                one entry point per stage, plus tune_postprocess.py,
+                        compare_submissions.py and the cross-encoder view tools
+                        (ce_input_stats.py, ce_view_eval.py, ce_average_runs.py)
 configs/                selected hyper-parameters (committed)
+llm_logs/               every GPT-4o mini prompt and output, call ledger, audit report
 outputs/                generated files (not committed)
 ```

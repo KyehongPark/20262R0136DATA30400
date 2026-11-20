@@ -35,6 +35,34 @@ Scoring another candidate set with an already trained model (the scores go to
 outputs/crossencoder/<run_name>/, the model is read from <model_run>):
     python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 \
         --run_name r1 --model_run main --hybrid_tag hybrid3 --dense_run2 contriever
+
+A second view of the reviews (K2, test-time ensemble). The query text keeps,
+of every review, its first words within a shared word budget, in the given
+review order, and the tokenizer cuts the end at --q_max_len tokens. With
+--review_view tail the same model reads the reviews in reverse order and keeps
+the *last* words of each review instead, i.e. mostly text the default view
+never shows; scripts/ce_average_runs.py then averages the two score files:
+    python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 \
+        --run_name k1_tail --model_run k1 --review_view tail --splits val \
+        --hybrid_tag hybrid3 --dense_run2 contriever
+
+A second view of the metadata (M1). The metadata text is title | store |
+features | description cut at --i_max_len tokens, so for most products the
+description is never read. With --item_view desc the same model reads
+title | store | description | features instead (products without a
+description get the same text as before):
+    python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 \
+        --run_name k1_desc --model_run k1 --item_view desc --splits val \
+        --hybrid_tag hybrid3 --dense_run2 contriever
+
+A second, independently trained cross-encoder (K3) for the ensemble: another
+seed (other negatives, data order and head initialization) and, with
+--tail_prob, training queries that keep the last words of their reviews
+instead of the first, so the model also learns the tail view it is scored
+with. --tail_prob 0 (default) leaves training exactly as before:
+    python scripts/stage6_crossencoder.py --mode train --run_name k3 --hybrid_tag hybrid3 \
+        --dense_run2 contriever --group_size 16 --q_max_len 320 --micro_batch 2 --accum 8 \
+        --seed 43 --tail_prob 0.5
 """
 from __future__ import annotations
 
@@ -74,6 +102,8 @@ from src.crossencoder import (  # noqa: E402
     score_candidates,
 )
 from src.data import (  # noqa: E402
+    ITEM_FIELDS,
+    allocate_budget,
     as_text,
     build_item_index,
     gold_indices,
@@ -99,6 +129,9 @@ from src.rerank import (  # noqa: E402
 from src.submit import validate_submission, write_submission  # noqa: E402
 
 META_FILE = "crossencoder_meta.json"
+# Field order of the metadata text per item view (empty fields are skipped).
+ITEM_VIEWS = {"default": tuple(ITEM_FIELDS),
+              "desc": ("title", "store", "description", "features")}
 CE_FEATURES = ["ce_z", "ce_prob", "ce_logrank", "ce_scored"]
 RERANKER_CONFIGS = [("linear", 0), ("mlp16", 16)]
 ALPHAS = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
@@ -130,6 +163,9 @@ def parse_args():
     p.add_argument("--i_max_len", type=int, default=160, help="metadata tokens per pair")
     p.add_argument("--min_reviews", type=int, default=3)
     p.add_argument("--no_augment", action="store_true")
+    p.add_argument("--tail_prob", type=float, default=0.0,
+                   help="training: probability that a query keeps the last words of its "
+                        "reviews instead of the first (0 = training as before)")
     # training
     p.add_argument("--group_size", type=int, default=8, help="1 positive + (group_size-1) negatives")
     p.add_argument("--neg_depth", type=int, default=30,
@@ -159,6 +195,14 @@ def parse_args():
                    help="suffix for the fuse outputs and submissions (e.g. _n50), so that "
                         "results of an earlier setting are not overwritten")
     p.add_argument("--smoke", action="store_true", help="6 real-size training steps, tiny eval")
+    p.add_argument("--review_view", default="head", choices=["head", "tail"],
+                   help="--mode predict only: which words of the reviews the query text keeps "
+                        "(head = training view; tail = reverse order, last words of each review)")
+    p.add_argument("--item_view", default="default", choices=sorted(ITEM_VIEWS),
+                   help="--mode predict only: field order of the metadata text "
+                        "(desc = description before features)")
+    p.add_argument("--splits", default="val,test",
+                   help="--mode predict only: which splits to score, e.g. 'val' for a quick check")
     return p.parse_args()
 
 
@@ -216,9 +260,55 @@ def load_context(args, base_out: Path) -> SimpleNamespace:
     )
 
 
-def query_texts(instances, q_max_len: int):
+def window_text(reviews, budget_words: int, tail: bool, sep: str = " | ") -> str:
+    """Reviews joined in the given order under the shared word budget.
+
+    Every review gets its share of the budget (allocate_budget); tail=False
+    keeps its first words, exactly like src.data.concat_reviews, tail=True
+    keeps its last words.
+    """
+    words = [str(t).split() for t in reviews]
+    alloc = allocate_budget([len(w) for w in words], budget_words)
+    if tail:
+        parts = [" ".join(w[len(w) - a:]) for w, a in zip(words, alloc) if a > 0]
+    else:
+        parts = [" ".join(w[:a]) for w, a in zip(words, alloc) if a > 0]
+    return sep.join(parts)
+
+
+def tail_query_text(reviews, budget_words: int) -> str:
+    """Second view of a review set: reverse order, last words of every review.
+
+    Each review gets the same share of the word budget as in the default view
+    (allocate_budget), but keeps its *last* words. Reversing the order moves the
+    review that the tokenizer cuts at the end of the default view to the front.
+    The cross-encoder was trained on random review subsets in random order, so
+    only the choice of words inside a long review is new to it.
+    """
+    return window_text(list(reversed(list(reviews))), budget_words, tail=True)
+
+
+def train_query_text(reviews, budget_words: int, rng, min_reviews: int,
+                     tail_prob: float) -> str:
+    """Training query text: random review subset in random order (as before) and,
+    with probability tail_prob, the last words of each review instead of the first.
+
+    With tail_prob == 0 this is build_query_text itself, so the random draws and
+    hence a K1 retraining stay exactly as they were.
+    """
+    if rng is None or tail_prob <= 0.0:
+        return build_query_text(reviews, budget_words, rng, min_reviews)
+    reviews = list(reviews)
+    k = rng.randint(min(min_reviews, len(reviews)), len(reviews))
+    reviews = rng.sample(reviews, k)
+    return window_text(reviews, budget_words, tail=rng.random() < tail_prob)
+
+
+def query_texts(instances, q_max_len: int, view: str = "head"):
     """Deterministic (no augmentation) query text of each instance."""
     budget = int(q_max_len * WORDS_PER_TOKEN)
+    if view == "tail":
+        return [tail_query_text(review_texts(inst), budget) for inst in instances]
     return [build_query_text(review_texts(inst), budget) for inst in instances]
 
 
@@ -280,9 +370,9 @@ def run_train(args, ctx, device, run_dir: Path):
     warmup_steps = int(round(total_steps * args.warmup_ratio))
     pairs_per_forward = args.micro_batch * args.group_size
     log("Cross-encoder training: queries={:,}  group_size={}  micro_batch={} x accum={}  "
-        "steps/epoch={}  epochs={}  max_len={}+{}+3  lr={}".format(
+        "steps/epoch={}  epochs={}  max_len={}+{}+3  lr={}  seed={}  tail_prob={}".format(
             len(ctx.fit_pos), args.group_size, args.micro_batch, args.accum, steps_per_epoch,
-            args.epochs, args.q_max_len, args.i_max_len, args.lr))
+            args.epochs, args.q_max_len, args.i_max_len, args.lr, args.seed, args.tail_prob))
 
     no_decay = ("bias", "LayerNorm.weight", "LayerNorm.bias")
     decay_params, plain_params = [], []
@@ -306,7 +396,9 @@ def run_train(args, ctx, device, run_dir: Path):
     monitor_tok = encode_side(tokenizer, query_texts(ctx.val[:n_monitor], args.q_max_len),
                               args.q_max_len)
     meta = {"base_model": args.model_name, "q_max_len": args.q_max_len,
-            "i_max_len": args.i_max_len, "group_size": args.group_size}
+            "i_max_len": args.i_max_len, "group_size": args.group_size,
+            "seed": args.seed, "augment": not args.no_augment, "min_reviews": args.min_reviews,
+            "tail_prob": args.tail_prob}
     history = []
     global_step = 0
     if device.type == "cuda":
@@ -328,7 +420,8 @@ def run_train(args, ctx, device, run_dir: Path):
                     positions = order[begin:begin + args.micro_batch]
                     q_tok = encode_side(
                         tokenizer,
-                        [build_query_text(train_reviews[int(p)], budget, aug_rng, args.min_reviews)
+                        [train_query_text(train_reviews[int(p)], budget, aug_rng,
+                                          args.min_reviews, args.tail_prob)
                          for p in positions],
                         args.q_max_len)
                     pair_q, pair_i = [], []
@@ -444,10 +537,13 @@ def run_predict(args, ctx, device, run_dir: Path, loaded=None) -> None:
     q_max_len, i_max_len = int(meta["q_max_len"]), int(meta["i_max_len"])
 
     model, tokenizer, item_tok = loaded if loaded is not None else (None, None, None)
-    splits = (
-        ("val", ctx.val, ctx.top_val, ctx.val_gold),
-        ("test", ctx.test, ctx.top_test, None),
-    )
+    wanted = {s.strip() for s in args.splits.split(",") if s.strip()}
+    splits = [s for s in (("val", ctx.val, ctx.top_val, ctx.val_gold),
+                          ("test", ctx.test, ctx.top_test, None)) if s[0] in wanted]
+    if not splits:
+        raise ValueError("--splits must name val and/or test")
+    log("Query view: {} | item view: {} ({})".format(
+        args.review_view, args.item_view, " | ".join(ITEM_VIEWS[args.item_view])))
     for name, instances, rows, gold in splits:
         path = run_dir / "ce_{}.npz".format(name)
         cached_scores = None if args.force else load_ce_scores(path, rows)
@@ -457,8 +553,11 @@ def run_predict(args, ctx, device, run_dir: Path, loaded=None) -> None:
             continue
         if model is None:
             model, tokenizer = load_cross_encoder(model_dir, device)
-            item_tok = encode_side(tokenizer, ctx.item_texts, i_max_len)
-        q_tok = encode_side(tokenizer, query_texts(instances, q_max_len), q_max_len)
+            texts = ctx.item_texts if args.item_view == "default" else \
+                [item_text(item, ITEM_VIEWS[args.item_view]) for item in ctx.catalog]
+            item_tok = encode_side(tokenizer, texts, i_max_len)
+        q_tok = encode_side(tokenizer, query_texts(instances, q_max_len, args.review_view),
+                            q_max_len)
         # Only the columns that were not scored before are sent to the model.
         todo = np.ascontiguousarray(rows[:, done:])
         log("[{}] scoring {:,} queries x {} candidates (columns {}..{}, {} reused)".format(
@@ -693,6 +792,17 @@ def main() -> None:
         raise ValueError("group_size must be at least 2.")
     if args.model_run and args.mode != "predict":
         raise ValueError("--model_run only makes sense with --mode predict.")
+    other_view = args.review_view != "head" or args.item_view != "default"
+    if args.mode != "predict" and (other_view or args.splits != "val,test"):
+        raise ValueError("--review_view, --item_view and --splits only apply to --mode predict.")
+    if not 0.0 <= args.tail_prob <= 1.0:
+        raise ValueError("--tail_prob must be in [0, 1].")
+    if args.tail_prob > 0 and (args.mode == "predict" or args.no_augment):
+        raise ValueError("--tail_prob is a training augmentation (needs --mode train / all and "
+                         "augmentation on).")
+    if other_view and not args.model_run:
+        raise ValueError("--review_view / --item_view need their own --run_name and the trained "
+                         "model given by --model_run, so the default scores are not overwritten.")
 
     base_out = Path(args.out_dir) if args.out_dir else config.OUTPUT_DIR
     run_dir = base_out / "crossencoder" / (args.run_name + "_smoke" if args.smoke else args.run_name)

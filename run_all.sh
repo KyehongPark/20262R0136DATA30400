@@ -51,6 +51,12 @@ python scripts/stage6_crossencoder.py --mode train --run_name k1 --hybrid_tag hy
     --dense_run2 contriever --group_size 16 --q_max_len 320 --micro_batch 2 --accum 8
 python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k1 \
     --hybrid_tag hybrid3 --dense_run2 contriever
+# K2: the same cross-encoder reads a second view of each review set (reverse
+# order, the last words of every review instead of the first); the two scores
+# are averaged (raw logits, same model).
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k1_tail \
+    --model_run k1 --review_view tail --hybrid_tag hybrid3 --dense_run2 contriever
+python scripts/ce_average_runs.py --runs k1,k1_tail --out_run k1_tta
 
 # Ablations and analysis only (none of these changes the final submission):
 # the first cross-encoder (7 negatives, two retrievers) and its results, the
@@ -68,13 +74,38 @@ if [ "$RUN_ABLATIONS" = "1" ]; then
         --model_run main --hybrid_tag hybrid3 --dense_run2 contriever
     python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
         --ce_run r1 --tag memory3
+    # retrained cross-encoder + memory, without the synthetic memory (Kaggle 0.79726)
+    python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
+        --ce_run k1 --tag memory_k1
+    python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
+        --memory_tag memory_k1 --hybrid_tag hybrid3 --out_name final_k1
+    # synthetic memory with the single-view cross-encoder (Kaggle 0.80279)
+    python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
+        --ce_run k1 --tag memory_s1 --syn_task syn_memory_v1
+    python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
+        --memory_tag memory_s1 --hybrid_tag hybrid3 --out_name final_s1
+    # K2 check on validation (head view alone vs the average of the two views)
+    python scripts/ce_view_eval.py --base_runs k1 --new_runs k1_tail
 fi
 
-# Stage 8: training reviews as a k-NN memory; memory features for the reranker.
+# Stage 10: synthetic memory texts written by GPT-4o mini from product metadata.
+# NO API CALL HAPPENS HERE. The texts were generated once (801 of the 1,000
+# allowed calls) with scripts/stage10_generate_syn.py, and every prompt and output
+# is committed under llm_logs/. This step only re-checks those logs offline
+# (call count, model, and that every prompt is rebuilt exactly from catalog
+# metadata); it stops the pipeline if a check fails.
+if [ ! -d llm_logs/syn_memory_v1/calls ]; then
+    echo "Missing llm_logs/syn_memory_v1/calls (committed GPT-4o mini logs)." >&2
+    exit 1
+fi
+python scripts/stage10_audit_llm.py
+
+# Stage 8: training reviews as a k-NN memory, plus the synthetic memory of the
+# products without training reviews; memory features for the reranker.
 python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
-    --ce_run k1 --tag memory_k1
+    --ce_run k1_tta --tag memory_s1k2 --syn_task syn_memory_v1
 
 # Stage 9: final submission file with the one-to-one correction (inverted softmax,
 # parameters in configs/postprocess_best.json).
 python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
-    --memory_tag memory_k1 --hybrid_tag hybrid3
+    --memory_tag memory_s1k2 --hybrid_tag hybrid3
