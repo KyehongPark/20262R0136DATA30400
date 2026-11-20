@@ -1,0 +1,643 @@
+{
+ "call_id": "00778",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T04:41:52+0000",
+ "local": {
+  "batch_id": "b0778",
+  "item_ids": [
+   "I45557",
+   "I45812",
+   "I45857",
+   "I46461",
+   "I47424",
+   "I47563",
+   "I48608",
+   "I49441",
+   "I49545",
+   "I00458",
+   "I01466",
+   "I01639",
+   "I02077",
+   "I02312",
+   "I02325",
+   "I02485",
+   "I02501",
+   "I03640",
+   "I05181",
+   "I05401",
+   "I05795",
+   "I06578",
+   "I06614",
+   "I06701",
+   "I06960",
+   "I07108",
+   "I08220",
+   "I08566",
+   "I09550",
+   "I10301",
+   "I11578",
+   "I11652",
+   "I12489",
+   "I12657",
+   "I12957",
+   "I13524",
+   "I13576",
+   "I14264",
+   "I14942",
+   "I16293"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: Kangaroo Cup (1, Red)\nStore: Imagiroo\nFeatures: Very stable - resists tipping/spilling if bumped or knocked Stacks neatly for compact storage in cupboard Legs keep body off table, no need for coaster or saucer Great conversation starter Stable on any surface from the ground to a mattress\nDescription: Originally invented by a 9 year old for her grandfather, the Kangaroo Cup is simply a better mug for anyone. Fewer spills on the keyboard at the office, fewer messes at home. Who wants to chase guests around with coasters?\n\n[2]\nTitle: KB Designs - Revolving 16 Pair Shoe Rack Storage Organizer, Chocolate\nStore: KB Designs\nFeatures: KB Designs - Revolving 16 Pair Shoe Rack Storage Organizer, Chocolate The Shoe Rack offers space for up to sixteen pairs of shoes on four shelves in a compact design, perfect for doorways or bedrooms. The Chocolate wood adds beauty to your space, and the entire rack smoothly rotates for ease of access. Finish: Chocolate. Material: Wood. Leg Material: Plastic. ...\nDescription: KB Designs - Revolving 16 Pair Shoe Rack Storage Organizer, Chocolate Product Description The Shoe Rack offers space for up to sixteen pairs of shoes on four shelves in a compact design, perfect for doorways or bedrooms. The Chocolate wood adds beauty to your space, and the entire rack smoothly rotates for ease of access. Features Finish: Chocolate Material: Wood. ...\n\n[3]\nTitle: Ikee Design Premium Acrylic Souvenir Spoon Display Case Wall Mountable Organizer Storage Holder\nStore: Ikee Design\nFeatures: Imported Wood frame ACRYLIC SPOON DISPLAY CASE - 24 custom slots for holding your souvenir spoon collections. SOUVENIR SPOON DISPLAY CASE - It can be hung on the wall or placed on the table. STORAGE DISPLAY BOX - The case comes with magnet for door closure. MATERIAL & SIZE - Premium acrylic; overall: 13 7/8”W x 1 3/4”D x 10 ...\nDescription: This lockable clear display case is a great showcase for your collection. Protect and show off your favorite souvenir high-quality acrylic case. You can also hang it on your wall to save space.\n\n[4]\nTitle: Girls reversible flower and polka dot quilt set (Twin) by quilt set\nStore: quilt set\nFeatures: Polyester Microfiber Set includes: Quilt, two shams (only one sham in twin set) 100-percent polyester microfiber Machine washable Quilt is reversible with colorful flowers on one side and pink with polka dots on the other Quilt is reversible with colorful flowers on one side and pink with polka dots on the other\n\n[5]\nTitle: Talon Fish Fillet Pack\nStore: Havalon\nFeatures: Country Of Origin: India Model Number: HV7XT3 Item Package Dimension: 48.25\" L x 3.75\" W x 0.38\" H Item Package Weight: 0.16 lb\nDescription: Talon Fish Fillet Pack\n\n[6]\nTitle: Zayton 10-Inch Medium Plush Eurotop Pillowtop Innerspring Fully Assembled Mattress And 8-Inch Wood Boxspring/Foundation Set Twin\nStore: Zayton\nFeatures: ▶𝐐𝐔𝐀𝐋𝐈𝐓𝐘 𝐘𝐎𝐔 𝐂𝐀𝐍 𝐅𝐄𝐄𝐋 Only the best in raw materials are used to ensure durability and practicality The high density foam used makes the mattress highly durable & long-lasting The high number of coil counts gives the mattress the comfort level desired ▶𝐏𝐈𝐋𝐋𝐎𝐖 𝐓𝐎𝐏 𝐏𝐋𝐔𝐒𝐇 𝐋𝐀𝐘𝐄𝐑 The pillow top provides superior softness and resiliency for unsurpassed comfort The plush layer ...\n\n[7]\nTitle: Sanitaire & Eureka Mighty Mite Canister Style MM Cloth Bag Part # 39633\nStore: Eureka\nFeatures: Designed for Eureka Mighty Mite models: 3630A, 3631A, 3650A, 3624A, Eureka 3684F Pet lovers, 3670, 3670A, 3671A-1, 3670G, 3672A, 3676, 3681, 3682D, 3683, 3684, 3684A It also fits 3684B, 3685B, 3685A, 3682B, 3682A, 3679B, 3676B, 3679A, 3676A, 3672B, 3682A, 3682B, 3682D, 3684A, 3684B, 3685B and 3685A Reusable cloth vacuum bag by simply dumping and tossing in the washing machine to ...\nDescription: Sanitaire & Eureka Mighty Mite Canister Style MM Cloth Bag Part # 39633\n\n[8]\nTitle: Bean Products Bean Bag Filling 10 Cubic ft. 283 liters Virgin Recycled New Eco Friendly Polystyrene EPS Bead beanbag Refill Made in USA\nStore: Bean Products\nFeatures: Comfortable expanded bean bag bead, 2, 4, 8, or 10 Cubic Feet to recharge your flat beanbag chair or fill a pet bed or water float, great for packing items for safe shipping, arts and crafts, ottomans, floor pillows. Recycled - environmentally friendly, non-toxic, safe, no out gassing like toxic foam. Real Bead - Not cheap regrind, all new expanded ...\n\n[9]\nTitle: RLsales Universal Air Conditioner Remote Control for York R91/BGCE R91/BGE R92/BGCE R92/BGE\nStore: RLsales\nFeatures: No Programming needed. package content:1xremote control not including direction remote was in Celsius,not Fahrenheit\nDescription: General Universal Air Conditioner Remote Control for YORK R91/BGCE R91/BGE R92/BGCE R92/BGE\n\n[10]\nTitle: Sink Splash Guard, Anti-Splash Water Baffle Dish Washing Baffle Sink Board Protector Retaining Water Separator Prevent Splashing Kitchen Tool\nStore: YOEDAF\nFeatures: The water splash guard is easy to attach and remove, convenient for you to move according to your needs. Very practical. Kitchen sink water basin oven, Oil or water splash sink flaps. Give you a dry and comfortable kitchen, You don't have to worry about getting wet clothes and shower curtains. Please clean your sink thoroughly and dry before attaching, ...\nDescription: kitchen organizer shelf prateleira wall shelf sucker splash water baffle pool board kitchen rackbathroom accessories sink shelfSpecification:Condition: 100% brand new and high quality.Material: PlasticSize: 24cmx28cmColor: As the pictures shownQuantity: 1 PcApplication: Kitchen sink water basin ovenFunction: Oil or water splash sink flapsPackage includes:1pc x Water Baffle Note:1. Transition: 1cm=10mm=0.39inch2. Please allow 1-2cm error due to manual measurement. pls make sure ...\n\n[11]\nTitle: Gemco 4-Ounce Measuring Glass - colors may vary\nStore: Gemco\nFeatures: Measurements on glass Commercial quality Perfect for small measurements Easy to use\nDescription: This 4-ounce measuring glass by Gemco can measure in 4 different measurements: tablespoons, teaspoons, milliliters, and fluid ounces. Achieve perfect results and measurements with this great addition to any kitchen.\n\n[12]\nTitle: Epic 91-443 5 Inch Metallic Bike Chain and Sprocket Tool Bottle Opener\nStore: Epic\nFeatures: Perfect gift for those that love bottle opener Great design and craftmanship Measurement: H: 2.25 x W: 5 The bike chain bottle opener\nDescription: This gorgeous 5 inch metallic Epic Bike chain and sprocket tool bottle opener has the finest details and highest quality you will find anywhere! 5 inch metallic Epic Bike chain and sprocket tool bottle opener is truly remarkable.5 inch metallic Epic Bike chain and sprocket tool bottle opener details: condition: brand new; item sku: 91-443; dimensions: H: 2.25 x W: ...\n\n[13]\nTitle: Elegance Heim Concept Silver Plated Horse Knife Rests Set of 6\nStore: Elegance\nFeatures: To keep tablecloths clean from stains, knife rests were used to prop the knife blade up and off the table. These classy antique rests are silver plated and shaped as horses. Add these to your place settings for a fancy dinner party.\nDescription: To keep tablecloths clean from stains, knife rests were used to prop the knife blade up and off the table. These classy antique rests are silver plated and shaped as horses. Add these to your place settings for a fancy dinner party.\n\n[14]\nTitle: ARCOS Salmon Knife / Fish Knife 12 Inch Nitrum Stainless Steel and 300 mm blade. Ergonomic Polypropylene Handle. Series 2900. Features different handle colors to make it easier. Color Blue.\nStore: ARCOS\nFeatures: The 2900 Series Salmon Knife 300 mm allows you to handling and preparing fish. It has a wide blade and smooth edge design. In addition, it has a stable structure and the right support to cut even the most difficult parts. The knife is an ideal kitchen utensil for easily filleting sole. Guarantees high performance, resistance and durability PRECISION AND ...\nDescription: Introducing the Arcos Series 2900 Salmon Knife/Fish Knife, the perfect tool for all your fish cutting needs! This knife is designed and engineered for prolonged and heavy use, making it a reliable addition to your kitchen. One of the standout features of this knife is the exclusive NITRUM stainless steel blade, which is highly usable and long-lasting. This ensures that ...\n\n[15]\nTitle: UCO Original Candle Lantern Kit with 2 Survival Candles, Light Projector and Cocoon Case, Green\nStore: UCO\nFeatures: Camping Lantern Kit: A backpacking, hiking, and camping gear must-have, our classic, clean-burning candle lantern kit comes with 2 9-hour emergency candles, a light reflector, and a protective cocoon case Adventure-Ready Design: Collapsible lantern collapses down to 4.25 inches tall; Lightweight, durable aluminum construction complete with a powder-coated finish Safe, Reliable Lighting: Emergency lantern candle holder features a spring-loaded base ...\nDescription: This trusted lantern kit includes 2 long-lasting candles, a side reflector, and a cocoon case. Ideal for outdoor pursuits, this lantern set provides cozy heat and natural light for up to 9 hours per candle. Surrounded by a sturdy metal frame and glass chimney, each candle lights in a flash — slide the chimney down to light the exposed wick. ...\n\n[16]\nTitle: Happybuy Folding Chair Cart 42 Chairs Capacity Folding Chair Storage 374lbs Load Capacity Folding Chair Rack for Hanging Folding Chairs\nStore: Happybuy\nFeatures: Durable Material: This folding chair holder is made of durable steel, provides non-deformation and stable folding chair holder. Ensuring the stability and security. Large Capacity: This chair storage cart can hold up to 42 folding chairs with 374lbs load capacity, giving more space for limited place. Smooth Move & Stop: Four locking industrial swivel casters allow this lifetime chair cart ...\nDescription: High Quality Material This folding chair holder constructed with rolled steel, providing a durable and stable rack for folding chairs with long-term use. Non-slip material ensures the folding chairs hanging firmly. Heavy Duty Cart Rolled steel material offers a non-deformation and stable cart that can bear things in 374lbs. It is solid and not easy to fracture, making the folding ...\n\n[17]\nTitle: Bear Paws Butcher Shop Meat Cuts Magnet Pack - Butcher Art - Refrigerator Magnets - Art Decor for Kitchen - Foodie, Grill, Gifts - Beef and Pork Magnets\nStore: Bear Paws\nFeatures: HANDY - Ready to hang on your refrigerator, this Butcher’s Beef and Pork Cuts Magnets are a handy and decorative way to “beef” up on your knowledge of popular meat cuts. You will find it will help you make smarter buying decisions at the grocers, too INFORMATIVE - What meat cuts come from the rump? Where are short ribs found? ...\n\n[18]\nTitle: Hand blenders Electric blender, hand blender, for coffee, egg for cooking with milk\nStore: Rodipu\nFeatures: Handle design conforms to ergonomics, comfortable grip, time-saving and labor-saving, is a good helper in the kitchen. It is compact in size, light in weight, convenient to carry at any time, and simple in use. Perfect for making cappuccinos, white coffee and milkshakes at home, can be used at home to beat eggs or froth milk, convenient and fast, saving ...\nDescription: Feature: 1. Handle design conforms to ergonomics, comfortable grip, time-saving and labor-saving, is a good helper in the kitchen.2. It is compact in size, light in weight, convenient to carry at any time, and simple in use.3. Perfect for making cappuccinos, white coffee and milkshakes at home, can be used at home to beat eggs or froth milk, convenient and ...\n\n[19]\nTitle: US Shell, Assorted White Armoured Starfish, Pack of 6\nStore: U.S. Shell, Inc.\nFeatures: 4-5\" Starfish Contains 6 pieces Genuine Natural Excellent Décor Item\nDescription: The US Shell Assorted White Armoured Starfish is a natural product that is perfect for many applications. Great for Home Décor and any arts and craft project.\n\n[20]\nTitle: Glass Coffee Containers with Shelf,Coffee Station Organizer,Glass Storage Jars with Spoon,2x48oz Coffee Bean Storage with Airtight Locking Clamp Glass Coffee Canister for Coffee Bean,Ground Coffe,Nuts\nStore: Cheeorry\nFeatures: ☀Glass Coffee Canister with Shelf: 2*48oz High Borosilicate Glass Storage Jars; 1*Paulownia Wood Shelf; 1*Stainless Steel Spoon, 4*Anti-slip Pads. ☀Large Capacity Food Storage Jar for Kitchen: 2 x 48oz glass jars can hold most general food like coffee beans, various nuts, pasta, flour, etc. And they are easy to clean. ☀Coffee Container for Ground Coffee: Featuring a \"Coffee Bar\" lettering, ...\n\n[21]\nTitle: Edgar Allan Poe Secular Saint Candle - 8.5 Inch Tall Glass Prayer Votive - Made in The USA\nStore: The Unemployed Philosophers Guild\nFeatures: Show your devotion to St. Edgar, the patron saint of Bohemians, a cryptographers, and detectives. The front of the devotional candle features Poe's image. The back shows his patronage, saint's day, and a unique prayer to inspire and enlighten. Made in America. Measures 8.5\" tall, 2\" diameter. Unscented. Made of glass with a satisfying matte textured image and faux gold ...\n\n[22]\nTitle: 5 in 1 Multifunctional Shrimp Line Fish Maw Knife, Stainless Steel Fish Scale Planer, Shrimp Cleaner Knife, Double-row Knife Blade Seafood Knives Shrimp Deveiner Tool\nStore: YCNASSS\nFeatures: Stainless Steel- The fish knives use Stainless Steel, safe and this steel is very tough, wear-resistant and rust-free. Double-row Knife - One long and one short two rows of blades, can perfectly accomplish all these complex tasks of delineating, dividing, descaling, chopping and gutting. Eagle-beak Design - One end is designed with an eagle-beak, which can directly penetrate into the ...\nDescription: Specifications. Material: 304 Stainless Steel Category: Kitchen Gadgets Color: Silver Weight: 39 Grams / 0.08 Pounds Package Includes: 1/2 × 5 in 1 Multi-functional Shrimp Line Fish Maw Knife\n\n[23]\nTitle: Harper & Bright Designs Twin Loft Bed with Slide for Kids, Wood Low Sturdy Loft Bed, No Box Spring Needed, White\nStore: Harper & Bright Designs\nFeatures: [STURDY WOOD LOFT BED] Pine Wood Frame, 8 Plywood Slats for Strong Support (Weight Limit : 175 lbs), No Box Spring Needed, Perfect Mattress Foundation; Solid, Knot-Free Premium Hardwood Construction, Non-Toxic; Standard Twin Size Loft Bed (78.2L x 42.3\"W x 44.4\"H), Perfect for Kids, Toddlers [TWIN LOFT BED WITH SLIDE] Loft Slide Bed for Boys and Girls, Knot-Free Hardwood Construction ...\n\n[24]\nTitle: This Travel Coffee Machine Bag / Case fits the Breville Nespresso Essenzo Mini and De'Longhi Pixie and CHULUX Single Serve Coffee Maker and Capsules\nStore: StraightAway\nFeatures: Travel Bag for a Nespresso Essenza Mini, Nespresso Pixie,CHULUX Single Serve Coffee Maker Coffee Machine Travel Bag/Case\nDescription: NEW IMPROVED VERSION: EXTRA INTERIOR PADDING FOR PROTECTION If you travel and don't want to leave your Nespresso Essenza Espresso machine behind, then you'll love the Cafe Carrier! Our bag is designed to fit the Breville or De'Longhi Essenza Mini, Pixie, as well as the CHULUX Single Serve Coffee Maker along with your favorite coffee capsules. This rugged and padded ...\n\n[25]\nTitle: Divino Nino 3\" Inch Statue Divine Child Base\nStore: Unknown\nFeatures: 3\" Inch Statue\nDescription: Brand New\n\n[26]\nTitle: EcoDecors Symmetry Shower Bench Natural Teak Wood Shower Bench with Shelf and LiftAide Arms 30\" Long Wood Shower Stool in EarthyTeak Finish for Indoors and Outdoors\nStore: EcoDecors\nFeatures: Nullify Imported 🛠️FULL SIZED DURABLE DESIGN: EcoDecors shower bench is a contemporary design 30\" long with a unique comfort seat and LiftAide arms add elegance and functional practicality to your shower. The LiftAide handles on the sides of the seat provide safe ergonomic support for transitioning from sitting to standing. The included utility shelf provides extra storage to hold a ...\nDescription: EcoDecors celebrates the natural beauty of sustainably sourced teak wood. We focus on using proprietary finishing techniques that accentuate the natural color variations and strong grains found in native, certified plantation-grown teak wood. Teak and shower benches provided by EcoDecors are manufactured in small rural workshops in Indonesia. Our teak furniture provides the ability for this teak furniture to be ...\n\n[27]\nTitle: Farnsworth & Lloyd Black Stainless Steel Double Wall Espresso Cups, Set of 4, 2 oz\nStore: Farnsworth & Lloyd\nFeatures: Set of four 1/4 cup (0.25 cup; 2oz) capacity black espresso cups in handsome gift box. Durable double wall stainless steel espresso cups construction keeps contents warm without burning your hands. Each black demitasse cup measures 2 1/8 inches Wide by 1 3/4\" inches High. Black espresso cups' condensation Free Design protects table tops and other surfaces. Black Demitasse Cups ...\nDescription: Why choose an Espresso Cup Set from Farnsworth & Lloyd? Farnsworth & Lloyd set out to build a set of espresso cups that were handsome, functional, durable, and affordable. After exploring the other espresso cup sets available we knew we could do better. We needed espresso cups that could look good and work well in the office or at home. ...\n\n[28]\nTitle: GreenR3 4-Pack Replacement Humidifier Wick Filters for Relion WF813 Fits Relion RCM832 RCM-832 RCM832N RCM-832N DH832 DH-832 Duracraft DH-830 Robitusin DH-832 ProCare PCCM-832N AC813 PCWF813 Protec\nStore: GreenR3\nFeatures: This Wick filter Set is a 4-pack. Compatible with Relion WF813 Fits Relion RCM832 RCM-832 RCM832N RCM-832N DH832 DH-832 Duracraft DH-830 HC832 Robitusin DH-832 ProCare PCCM-832N AC813 PCWF813 Humidifiers This Wick filter is robustly built with premium matieral with an extra outer net to keep the wick stand and sturdy Please replace your filter every 30~60 days to keep your ...\nDescription: Compatibility: --please use CTRL+F to find your model below: Relion 832 Duracraft DH-830 Honeywell HC832 Robitusin DH-832 Relion RCM832 Relion RCM-832 Relion RCM832N Relion RCM-832N Relion DH832 Relion DH-832 Relion DH830 Relion DH-830 ProCare PCCM-832N ProCare AC813 ProCare PCWF813 ProCare PCWF813-24 Protec WF813 Protec WF-813 - Compatible Part Number (P/N): Relion WF813 - Disclaimer: This product is a generic item ...\n\n[29]\nTitle: Essential Oil Pine Wood Case - 25 Slot or 64 Slot | Holds 10ml Roller Bottles & 15ml | Handmade Oil Holder, Removable Slots | Carrying Oil Organizer, Travel Display Box | Free: Stickers,Foam,Pipettes\nStore: Zen Earth Oil\nFeatures: BEST ESSENTIAL OIL PINE WOOD CASE: Stores 10ml Roller Bottles Standing upright. Most oil organizers make you lay 10ml bottles flat (causes spills.) This elegant high quality wooden case for essential oils stores 5, 10, most 15ml, & some 30ml bottles. Your essential oil glass bottles deserve a sanctuary! The wood case is 100% natural pine wood. Each compartment is ...\nDescription: ►The Most Natural Handmade Essential Oil Storage Case Has Finally Come & It's A Keeper! If you are in the essential oil industry, if you like to share your oils with others or simply love to travel with the company of your essential oils, this custom handmade wooden box is perfect for you! Finally you can store your 10ml roller ...\n\n[30]\nTitle: Achim Home Furnishings Precious - Printed Tier & Swag Set - 57x24\nStore: Achim Home Furnishings\nFeatures: 100% Polyester Imported 3 piece set Light filtering 1.5 inches rod pocket Machine washable polyester 100Percent polyester\nDescription: Precious printed tier swag set - adorable cats and dogs will put a smile on your face and joy in your heart whenever you enter the room. the swag has a fur-baby footprint pattern with a ruffled animal border. each piece has a 1.5 inch rod pocket, is trimmed in Navy and made of machine washable polyester. precious printed tier ...\n\n[31]\nTitle: Pouioa Illinois Fighting Illini Pennant Full Size fieltro\nStore: Thompson Enamel\nFeatures: plastic sifter sifter enameling enamel tool\nDescription: Small Plastic Sifter (0.5\"dia. X 0.5\"d.) Lightweight plastic sifters with 40 mesh screen. Use to sift enamel colors onto metal. Use of mask while sifting enamels is advised.\n\n[32]\nTitle: Tramontina C-422DS Professional Series Kitchen Shear\nStore: Tramontina\nFeatures: NSF Certified. Dishwasher-safe. Lifetime Warranty, Made in Brazil with imported components, packaged in the USA.\nDescription: Tramontina's Professional Series Kitchen Shears are the perfect complement to any knife set and are ideal for cutting open bags and other miscellaneous items in the kitchen. The shears are forged from a single solid piece of premium high-carbon stainless steel for unrivaled strength and durability. The design of the handle maintains the traditional style preferred by executive chefs with ...\n\n[33]\nTitle: Kitchen Craft Kitchencraft Novelty Plastic Animal Jelly Mould, one size, pink\nStore: Kitchen Craft\nFeatures: Strong plastic material\nDescription: Recreate those childhood days, summer parties with jelly and ice-cream !\n\n[34]\nTitle: Vktech® Stainless Steel Clothes Socks Shorts Underwear Drying Rack Hanger 20 Clips\nStore: Vktech\nFeatures: Hanger-style drying rack for socks, stockings, gloves, lingerie, shirts, diapers, bra, underwear etc It would save you space by drying cloth all in one spot,Includes 20 hanging pins to securely hold clothes Made from stainless steel with a gleaming, rust-resistant chrome finish Hooks over closet rod or shower bar for drying lots of pieces in a small space A durable ...\nDescription: 100% Brand new and high quality A durable stainless clothes drying rack with 20 sturdy swival clothespin clips for your drying needs It would save you space by drying cloth all in one spot Hanger-style drying rack for socks, stockings, gloves, lingerie, shirts, diapers, bra, underwear etc Made from stainless steel with a gleaming, rust-resistant chrome finish Hooks over closet ...\n\n[35]\nTitle: SHARNDY Towel Warmer Polished Chrome for Bathroom Wall Mounted Drying Rack Plug-in Electric Heated Towel Rack Stainless Steel Square 6 Bars Bath Towel Heater ETW84-4 80W 20.87x20.47x4.13 inches\nStore: SHARNDY\nFeatures: 【TOWEL RACK DESIGN】SHARNDY electric heated towel warmer rack features 6 durable square bars to evenly distribute heat and warm up to towels or bathrobes. Dimension: H20.87\" x W20.47\" x D4.13\". It is great fit for bathroom in humid weather and areas. While it warms the towels, it serves more as a drier. Silent heating, do not bother your life. Keep ...\n\n[36]\nTitle: Busch Light Beer Tractor FOR The Farmers CORN Can Cooler Coolie\nStore: Generic\nFeatures: Rare - Limited Edition Officially Licensed - 100% Authentic Sublimated graphics BREWED FOR THE FARMERS\nDescription: 12oz coolie. Beer Tractor FOR The Farmers CORN Can Cooler Coolie\n\n[37]\nTitle: Aussie Chiller Bushie Perforated Golf Hat Grey Large\nStore: Aussie Chiller\nFeatures: Aussie Chiller Bushie Perforated\nDescription: Soft Wireless Brim, Holds Its Shape, Excellent Ventilation, Ultra Light, Washable, Crushable, Soak for an Instant Chill\n\n[38]\nTitle: kieragrace Lucy Picture Frame, 4 by 6\", Black with Silver Beading\nStore: Kiera Grace\nFeatures: Holds 4x6\" image Picture frame overall size: 6.25x8.25x0.63\" Black frame with silver beading Hangers on the back for vertical or horizontal wall display Easel back for tabletop display\nDescription: Transform the look of your home or office with this Kiera Grace, Lucy photo frame. A forever popular traditional design, this black with silver beading picture frame will provide a stunning accent to your decor. With its simple yet elegant design it can be combined with other frames or sizes for a unique look. The Lucy picture frame can be ...\n\n[39]\nTitle: CHATEAU FINE TABLEWARE 32 Pack Stemless Plastic Wine Glasses Disposable 12 Oz Gold Rim - Shatterproof Recyclable and BPA-Free, Stylish Drinkware for all Beverages, Cocktail Parties, Wedding Reception\nStore: CHATEAU FINE TABLEWARE\nFeatures: FINE DISPOSABLE STEMLESS WINE GLASSES: Style and elegance were not compromised when making these stemless disposable wine glasses. The shape allows your wine to aerate, and the smooth, gold rim is gentle on your lips and adds a touch of elegance. SHATTERPROOF & BPA-FREE: Let your guests and loved ones enjoy their reds and whites without worrying about breaking these ...\n\n[40]\nTitle: Winco - 7 1/2\" Clam Knife, Shucker, Shellfish, Seafood Knife, SS, Set of 2\nStore: Winco\nFeatures: Stiff stainless steel blade Secure triple-riveted firm grip smooth wood handle Classic single-edged blade clam knife 2-knives per order DIMENSIONS: Length - 7 1/2, Length (blade) - 3 1/2 Inches, 7/8 Inches\nDescription: Ideally designed for opening/shucking clams safely and effectively, this clam knife features a stiff stainless-steel blade that's single-edged blade (dull to finger touch but sharp enough) getting in-between the initial lip of the clam to part opposing shells, also severing that tough muscle hinge of the clam. This clam knife also features a smooth wooden comfortable and triple-riveted secure handle. ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

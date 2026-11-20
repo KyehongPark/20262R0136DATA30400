@@ -1,0 +1,643 @@
+{
+ "call_id": "00771",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T04:41:07+0000",
+ "local": {
+  "batch_id": "b0771",
+  "item_ids": [
+   "I14304",
+   "I14344",
+   "I15862",
+   "I15932",
+   "I16298",
+   "I16331",
+   "I16664",
+   "I16706",
+   "I16900",
+   "I16967",
+   "I17724",
+   "I18123",
+   "I18941",
+   "I19026",
+   "I19407",
+   "I19545",
+   "I19585",
+   "I19878",
+   "I20365",
+   "I20474",
+   "I20658",
+   "I21208",
+   "I21304",
+   "I22869",
+   "I23191",
+   "I23354",
+   "I23836",
+   "I24698",
+   "I25136",
+   "I25157",
+   "I26118",
+   "I26724",
+   "I28391",
+   "I28609",
+   "I28671",
+   "I29092",
+   "I29284",
+   "I29475",
+   "I29861",
+   "I30109"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: Set of 2 Challenge Coins Display Stand, 3D Floating Clear Case, Jewelry, Specimen, Military Medal Holder Frame\nStore: HillSpring\nFeatures: Package includes two pieces frames and stands. Material: plastic frame / stand, durable PET membranes. Frame size: 2.8\"x2.8\"x0.8\" , clear membrane size: 2.3\"x2.3\". If there is a wrinkle on the membrane, you can smooth out it by using a hair dryer. Challenge coin not included.\n\n[2]\nTitle: As Seen On TV NutriBullet Teal Blender\nStore: NutriBullet\nFeatures: 12-piece set includes: 1 tall cup, 1 short cup with a handheld comfort lip ring, 1 high-torque power base, 1 flat blade, 1 emulsifying blade, 2 stay-fresh resealable lids Dishwasher safe 24 oz. capacity Pulse action\nDescription: The 12-piece set that comes with the NutriBullet blender includes one tall cup for when you are cooking for the gang and one small cup for when you only need a little something. You also get the high torque powerful base, one flat blade, one emulsifying blade and two stay-fresh resealable lids.\n\n[3]\nTitle: DREAMUS ENHYPEN Album - Manifesto : Day 1 (ENGENE Random) Album, Multicolor\nStore: DREAMUS\nDescription: Package(ENGENE / Random ver.) Package : 140 x 140 x 16mm CD Photobook : D 48Pages / J 52Pages / M 52Pages Photocard : Random 2 out of 14 Sticker Poster With Lyrics(Folded) Release Date JULY 5th 2022\n\n[4]\nTitle: Laura Ashley Pearl Double Border 20 x 32\" 2 Piece Bath Mat Set, Berber\nStore: Laura Ashley\nFeatures: 100% Cotton Imported 100% Cotton imported Easy care, machine washable polyester Non-skid latex backing and slip resistant surface for added safety Perfect for any living space, bedroom, bathroom, kid's room\nDescription: Exceptionally plush and super soft, the Laura Ashley pearl bath rug collection represents an exceptional blend of classic beauty and contemporary style, perfect for transforming ordinary bathrooms into warm and inviting home-spa getaways. Sink your feet into luxurious comfort and softness each time you step out of the shower or bath. Each bath rug is crafted of high-pile sheared fibers ...\n\n[5]\nTitle: LZYMSZ 3D Simulation Butter Bread Pillow, 23.6 Inch Baguette Soft Lumbar Back Cushion Stuffed Plush Bread Shape Pillow, Sugar-Coated Bread Body Pillow Toy Gift for Sofa Bedroom Office(15.8, Butter)\nStore: LZYMSZ\nFeatures: 【Skin-friendly Material】🥖3D butter bread pillow is made of high quality plush fabric with PP cotton filling, extremely comfortable and elastic, realistic and vivid, very soft and fluffy. Lightweight but sturdy enough, tightly sewn, won't deform, great for cuddling. 【Product Size】🥖Cute food bread plushies size: L:23.6*9.8*5.9in/60*25*15cm;S:15.8*7.9*2.4in/40*20*6cm.Soft lumbar back cushion provides enough space for you to lean on and hug it. It ...\n\n[6]\nTitle: Oenophilia Afterglow Bottle Candelabra - 3 Small Pillars\nStore: Oenophilia\nFeatures: What can you do with empty wine bottles? Use the Oenophilia Afterglow Bottle Candelabra with Three Pillars Holders to create an elegant candelabra Perfect for any party or everyday décor, this piece instantly emits a beautifully unique ambiance Featuring a matte black finish, this candelabra is an ideal gift for any environmentally conscious person or a wine lover With a ...\nDescription: What can you do with empty wine bottles? Use the Oenophilia Afterglow Bottle Candelabra with Three Pillars Holders to create an elegant candelabra. Perfect for any party or everyday décor, this piece instantly emits a beautifully unique ambiance. Featuring a matte black finish, this candelabra is an ideal gift for any environmentally conscious person or a wine lover. With a ...\n\n[7]\nTitle: 2023 New Keep Fit Salad Meal Shaker Cup with Fork and Salad Dressing Holder, Fresh Salad Cup with Washing Brush, Health Salad Container, Portable Vegetable Breakfast to Take Away\nStore: Nchampionba\nFeatures: 【Fresh Salad Cup to Go】: Take Freshest Salad with You to Make You Enjoy Easily Anytime, No More Soggy Salads and Keep Eat Healthy. 【High Quality】: Salad Cups Are Made of High Quality Pp Material, Bpa Free - Food Safe. 【Fresh Salad Cup with Washing Brush】: Fresh Salad Cup with Washing Brush, Salad Shakers Wrap Includes Fork & Salad Dressing ...\nDescription: Specification: Product Color: Blue Product Weight: 300g Product Size: 19*11*11 Cm/ 7.48*4.33*4.33in Product Material: Food Grade Pp Plastic Package Include: Fresh Salad Cup Set *1 Cup Washing Brushes*1\n\n[8]\nTitle: Forzaddik Wooden Sofa Couch Armrest Clip-On Table, Recliner Armrest Organizer Tray for Coffee/Snacks/Electronics (Cherry)\nStore: Forzaddik\nFeatures: ★CONVENIENT & MULTIPURPOSE: excellent for holding foods, remote control, books, electronics, and more daily purposes, especially for elders with mobility difficulty ★HEAVY DUTY & DURABLE CONSTRUCTION: made of heavy duty eco-friendly rubber wood with strong spring-loaded clip legs, secure sofa arm stably, fits in both round and square sofa arm ★SUPER SPACE SAVING DESIGN: compact design, replace huge console side ...\n\n[9]\nTitle: Oenophilia Bamboo Corkboard Trivet Kit\nStore: Oenophilia\nFeatures: Trivet kit includes 9-by 11-inch bamboo trivet frame and glue to hold corks in place A great way to recycle used wine bottle corks Trivet protects countertops and surfaces from hot dishes Makes a great gift for the wine lover Comes packed in an attractive gift box\nDescription: Wine lovers often find themselves with an abundance of corks, help put them to good use, protecting kitchen counters and tabletops. The cool thing about corks is their natural versatility. They're fantastic insulators, both of air and temperature, and that quality translates well into a trivet. Simply set up the paste kit, arrange the corks, and you've got a homemade ...\n\n[10]\nTitle: Atlantic Game Central M Media Storage - Game Storage, Holds 4 Controllers, 60 Games, plus 4 Shelves for Consoles, Games and Accessories PN38806136\nStore: Atlantic\nFeatures: The Game Central M organizes all your accessories. Four controllers wait on hooks for easy access, while four shelves hold three consoles, games and small accessories. Outboard hooks stow two guitars. This Game Central M is here to prove that keeping your domestic arcade neat and organized can look cool, too. *2 guitar hooks *4 controller hooks *Holds 60 games ...\nDescription: Atlantic, Inc. 38806136 The Game Central M organizes all your accessories. Four controllers wait on hooks for easy access, while four shelves hold three consoles, games and small accessories. Outboard hooks stow two guitars. This Game Central M is here to prove that keeping your domestic arcade neat and organized can look cool, too.\n\n[11]\nTitle: Riverbay Furniture 5 Piece Set Faux Marble TV Tray Table Stand in Brown, 4 Tray Tables & 1 Stand\nStore: Riverbay Furniture\nFeatures: Set includes Four Tray Tables and Storage Stand Crafted from rubberwood, faux marble paper and MDF Easy to move from one room to another with the handle on top. Set in stand is 19\"w x 13\"d x 31\"h. Individual tray (open) is 19\" Wide x 15.75\" Deep x 26.25\" High Brown Faux Marble\nDescription: The Brown Faux Marble Rectangular TV Table Set has a distinctive look with its sturdy wood construction and faux brown marble top. This set includes foldable TV trays and one storage stand. The handle on the top of the stand makes it easy to transport the entire set from one room to another. A true home furnishings staple. This Riverbay ...\n\n[12]\nTitle: 6 Pack Dirt Bags Replacement Parts Compatible with iRobot Roomba i7 i7+ i7 Plus (7550) E5 E6 s9+ (9550) I & S Series Clean Base Automatic Dirt Disposal Bags\nStore: KVLZ\nFeatures: 6 bags of iRobot automatic sewage bag, each bag contains 30 boxes of garbage. Vacuum cleaner dust bag replacement parts are compatible with all cleaning base automatic dirt treatment models. Suitable for iRobot Roomba i7 i7+ i3 i3+ i6 i6+ i8 i8+/ + s9 s9+. Compared with traditional dust removal methods, the dust removal bag has strong sealing performance, convenient ...\nDescription: Compatible with all clean base automatic dust removal models, compatible with iRobot Roomba i7 i7+(7550) i3 i3+(3550) i6 i6+(6550) i8 i8+/Plus (8550) s9 s9+(9550). Please Note: This is not an OEM product. It is just a replacement package.\n\n[13]\nTitle: Oriental Furniture 6\" Fu Dog Statues\nStore: ORIENTAL Furniture\nFeatures: Shoshana resin Set of two statuettes Traditional Fu Dog guardian statues Package Dimensions: 26.67 L x 17.272H x26.416Wcentimeters\nDescription: Each one of these beautiful Fu Dogs stands six and a half inches tall and is made of burgundy Shoushan resin. A mirrored pair, the male rests his paw on an orb to represent power and strength while the female rests her paw on a playful cub to symbolize nurture and care. Traditionally placed on either side of a building ...\n\n[14]\nTitle: 6\" x 12\" Stainless Steel Wall Mount Draft Beer Drip Tray\nStore: Home Brew Stuff\nFeatures: Mounts to wall or refrigerator door. Drip tray for your single or double tap draft beer system. Collects faucet drips and pint glass run-off. Made of sanitary 304 food grade stainless steel. Dimensions: 12\"W x 6\"H x 3/4\"D.\nDescription: Catch faucet drips and beer pint glass run-off before it ends up on your floor. This tray mounts to a wall under your beer faucets or to the door of your kegerator. Tray is the ideal width for a double tap draft system. Rest your glasses on the tray while filling multiple pints or letting foam settle. Made of durable, ...\n\n[15]\nTitle: Gonesh Incense Sticks Extra Rich Collection - Frankincense 5 Packs (100 Total)\nStore: Gonesh\nFeatures: 5 Packs, 100 Total Incense Sticks Extra Rich Collection Classic and Unmistakable Spicy and Balsamic Aroma Made in USA\nDescription: The spicy, balsamic aroma of Gonesh Extra Rich Frankincense Incense is classic and unmistakable. Light one stick and you will see why this spicy, peppery, and lemon-like this fragrance has been sought by kings throughout history and was one valued as highly as gold.\n\n[16]\nTitle: 12 Pack Kitchen Appliance Cord Winder Cord Holder Cord Wrapper Cord Organizer for Appliances Stand Mixer, Coffee Maker, Pressure Cooker and Air Fryer\nStore: AAiphuwew\nFeatures: Keep Appliances Tidy: This The cord organizer for appliance saves you from having to worry about the messy power cords of small kitchen appliances, help you put all of the extra cords in one place neatly, No more dangling cords, keeps your kitchen organized, get a neat and clean cabinet Reusable And Durable: This This cord wrapper for appliances is ...\n\n[17]\nTitle: Fire Poker for Fireplace. 40 in Heavy Duty Fireplace Poker. Wrought Iron Steel Fire Pit Poker. Rust Resistant Black Finish Fire Poker for Fire Pit. Outdoor and Indoor Fireplace Fire Pit Tools\nStore: TAFEIDA\nFeatures: 🔥【Extra-long Protection】40 Inc long heavy duty fireplace poker. 0.47 inch thick of the solid round bar steel fire pit poker. 🔥【Super Durable】TAFEIDA Fire poker is made of solid Q235 alloy steel. Lifetime warranty. 🔥【Multi-Purpose】Fire pit accessories. Fire poker for camping, heating, use of wood stove and fireplace poker sets. 🔥【Unique Design】Handle is made in one piece with fire poker. Unique ...\n\n[18]\nTitle: Vinyl Quote Me ButterOnce Corn Butter Knife (one-pack)\nStore: Vinyl Quote Me\nFeatures: Ergonomic non handed handle Dishwasher safe Stainless Steel Blade with full tang Riveted color handle 6 1/2\" H x 1 1/2\"w\n\n[19]\nTitle: BOWERY HILL 28\" Round Glass Top LED Lit Pub Table in Chrome\nStore: BOWERY HILL\nFeatures: Contemporary round LED bar table with chrome electroplated tulip base Clear tempered glass tabletop Bar table features transitioning LED lights: Red, blue, green, magenta, yellow, and aqua (batteries not included) Steel construction Metal finish: Chrome\n\n[20]\nTitle: Darlene Harts Black Heat Block Patio Curtains 40 Inches Long Cartoon Sonic The Hedgehog Front Door Curtains Panel for Bedroom 55x40 Inch\nStore: Darlene Harts\nFeatures: ☃ SET INCLUDE：W27.5 x L40 x 2 Panels Blackout Curtins for Bedroom ☃ USAGE : Use For Door Cover,Window Curtains,Tapestry,Wedding background,Room Divider, Wall Curtains, Window Hanging,Doorway curtains ☃ MULTIPLE FUNCTION: These soft and durable curtains feature high performance on room darkening, thermal insulated, noise reducing, energy saving , efficiency and privacy protection ☃ DESIGN: Sliding Door Curtains front printing:sonic the ...\nDescription: Buyer Notes: 1.Please allow 1-2 Inches differs due to manual measurement, thanks! 2.due to equipment, light and display, and other factors may lead to color, the final color to the actual delivery of the sample shall prevail. ※ NATURAL - Fresh & generous style,exquisite craft,well-proportioned stitches,fine workmanship ※ PEACEFUL - Reduce unwanted noises,86% blackout,ensure you a quite and private environment,just ...\n\n[21]\nTitle: XGATML Berkshire Blanket & Home Home Peanuts Snowflake Fair Isle Snoopy Christmas Winter Holiday Sheet Set (Snowflake Fair Isle, Queen)\nStore: XGATML\nDescription: 1\n\n[22]\nTitle: Sango Nova Black Lasagna Dish\nStore: Sango\nFeatures: Sango Nova Black rectangular lasagna dish Constructed from oven proof ceramic Handcrafted pattern showcases a variety of hues Complements entire collection of Nova Black tableware items Microwave- and dishwasher-safe\nDescription: Product Description Lasagna Baker, approx. 7\" x 12\", bakeware body, over proof up to 500* Amazon.com Inspired by the artisan pottery of Central Java, Indonesia, Sango dinnerware items are handcrafted so that no two pieces are exactly alike. Guests will be delighted by the simple construction, slightly retro-Asian style, and the use of rich, earthy shades of color progressing from ...\n\n[23]\nTitle: Homesweet Bamboo Belt Organizer for Closet Drawer, Belt Rack for Closet Wall Mount Free Standing, 5-Grid Easy Clear Belt Storage Organization for Men Women\nStore: Homesweet\nFeatures: 5-Grid Easy & Clear Belt Storage Organizer - Enough is the Best. Patent Pending. Nice & Tidy - Find your belt at a glance every time. Never lose your belt in your clothes again. Natural Bamboo - Our belt rack is made of natural bamboo, which is environmentally friendly and durable for long-time use. Wall Mount & Free Standing - ...\n\n[24]\nTitle: Frankincense Resin Tears 1lb. Olibanum Boswellia Papyrifera 100% Pure Natural Gum Aromatic Rock Incense\nStore: Plant Guru\nFeatures: 100% Pure Frankincense Resin Large Tears Botanical Name: Boswellia Papyrifera Origin: Ethiopia Biblical Church Incense\nDescription: Premium Grade - Frankincense Resin - Biblical Frankincense BOTANICAL NAME: Boswellia Papyrifera Plant Family: Burseraceae Frankincense and the oil produced from it has been known for its healing powers and its ability to improve communication with the creator in the Middle East for thousands of years before it was made a gift of to Christ by the Magi. There are ...\n\n[25]\nTitle: New! Innovia Countertop Touchless Paper Towel Dispenser in Grey\nStore: Innovia\nFeatures: COUNTERTOP MODEL. Set on any countertop, NO MOUNTING REQUIRED. Touchless paper towel dispenser makes it easy to grab a paper towel when your hands are full SET UP YOUR DISPENSER to dispense 1 full or ½ sheet of paper towel for best results. If you need more sheets, simply keep your hand in front of the sensor to dispense additional ...\n\n[26]\nTitle: Serta Perfect Day iSeries (Applause Firm) Vantage Firm Mattress Set (Queen)\nStore: Serta\nFeatures: Traditional firm feel with the benefits of gel memory foam Cool Action™ Dual Effects® Gel Memory Foam helps relieve pressure while providing targeted support and enhanced cooling comfort Serta® Support Foam creates a firmer feel Duet® Coil Individually Wrapped Coil-in-Coil Support System responds to each sleep partner individually for cradling comfort and deep postural support Replaces #1 rated Applause model ...\n\n[27]\nTitle: German Incense Smoker Winterchild Girl with stollen - 20cm / 8inch - Hubrig Volkskunst\nStore: Authentic German Erzgebirge Handcraft\nFeatures: Hand Painted in Germany Hubrig is famous for his wide range of miniatures, all of which carry the unmistakable, romantic, playful and colorful Hubrig design Hubrig Volkskunst takes care to create motifs which can be displayed through all seasons Most products are individually carved from wood and all are 100% hand painted using the finest craftsmanship and quality that Hubrig ...\nDescription: The winderchildren by Hubrig are world famous. These smokers all show typical scenes of life in winter with all ist magical sides. They are used with regular smoking cones, which are available in many different scents.\n\n[28]\nTitle: 25 Pack Green Swirl Bread Bags 5 x 2 x 11 Size Food Grade Bread Bags Food Packaging Paper Bread Bags Grease Resistant Natural Bags with Front window by A1BakerySupplies\nStore: A1 Bakery Supplies\nDescription: Food Grade Bread Bags Food Packaging Paper Bread Bags Grease Resistant Natural Bags 5 x 2 x 11 25 Bags Green Swirl With 2\" Clear Plapanel Front Window\n\n[29]\nTitle: Speed Queen 56461P Laundry Appliance Idler Pulley Shaft Genuine Original Equipment Manufacturer (OEM) Part\nStore: Speed Queen\nFeatures: This part is compatible with models including; SWTX21QN,SWTX21QM,SDE607QF,SWT320LA,SDE507LF,SSG009QF,SWTW21LN,SDG009LF,LTZA7AQN2802,SDEF07WJ,SWT420QM,SSE117QF1500,SWT420QA,LTSA9AWN3000,SSG109LF1124,LTSA7AWN1500,SWT420QD,SSEZ17QF,SSG919WF,SDG109QF,SSEZ17QF1500,SSE507QF,SWTY21WM,SWTY21WN,FEU17AWF1702,SSET07LF1500,SDE707WF,SSG719LF,SWT520WM,SWT621WD1121,SWTB20LM,SWTB20LN,SWT520WN,LTUA9AQN,SWT2A0LN1124,SDET07WF,SDG109WF99L7,LTUA7AWN,SDE107LF1724,SDG109WF99L6,SDEH07QJ1500,SSG109WF99L6,SSG109WF99L7 This is a manufacturer substitution. Part may differ in appearance but is a functional equivalent to prior parts including; 56461P Genuine Original Equipment Manufacturer (OEM) part. Compatible Brands: Speed Queen,Alliance This idler pulley shaft (part number 56461P) is for laundry appliances Unplug the appliance before installing this part\nDescription: Genuine Original Equipment Manufacturer (OEM) parts! This idler pulley shaft (part number 56461P) is for laundry appliances. Idler pulley shaft 56461P holds the idler pulley to the idler lever arm while allowing the pulley to rotate. Unplug the appliance before installing this part. Wear work gloves to protect your hands. For Speed Queen & Alliance.\n\n[30]\nTitle: Ball Maker, Kibbeh Rolls Maker, Large Size Meatball Maker, DIY Meat Ball Mold (4 Grids)\nStore: Barbas & Zacári\nFeatures: High-quality Materials: Kibbeh mold is made of safe, non-toxic, and environmental protective materials. Lightweight, durable, easy to clean, and can be used in dishwashers. Upgraded 4-Grid Grinding Tool: You can make 4 large meatballs at a time. The meatball size is about 7*4.5cm, and the mold size is about 19.5*26*5cm. A simple and easy tool that can save your food ...\nDescription: Specification: Name: Large Size Meatball Maker Material: ABS Color: white 9 Grids Mold size: about 27*18*5cm/10.63*7.09*1.97in 9 Grids Meatball size: about 7*4.5cm/2.76*1.77in 9 Grid Weight: about 610g 4 Grid Mold size: about 19.5*26*5cm/7.8*10.4*2in 4 Grid Meatball size: about 7*4.5cm/2.8*1.8in 4 Grid Weight: about 190g Packing List: 4/9 Grids Large Size Meatball Maker Notes: Due to manual measurement, there will be ...\n\n[31]\nTitle: Bamboo Salad Server Set, Quality Bamboo Salad Servers, 12-inch Salad Lifters…\nStore: OTURGC\nFeatures: Large High Quality Bamboo Salad Servers Set containing one spoon and one fork 12 inches long and 3 1/2 inches wide Farmhouse style make these great for entertaining, and everyday use.\nDescription: Large Solid Bamboo salad servers, beautiful in look and feel. Farmhouse style make these great for entertaining, and everyday use. They are 12 inches by 3 1/2 inches at their longest points. The sturdy design has a smooth feel, with a wide, round grip for a comfortable serving experience. Ideal on any surface as these will not scratch. Made of ...\n\n[32]\nTitle: Silikomart Silicone Wonder Cakes Collection Sugar Lace Mats for Cake Decoration, Birds\nStore: Silikomart\nFeatures: Silicone sugar lace mat for creating intricate lace details, birds pattern; measures 3 Inch x 15.75 Inch Easy to use: spread icing, bake, peel and decorate; peel and cut sections to use for decorating cupcakes, desserts, cakes Platinum based liquid silicone (lsr) uses injected molds rather than stamped molds; allows for greater details, flexibility and longer wear Can be used ...\nDescription: Silikomart was established in 2002 as a product of the experience and belief of its founder Dario Martellato. Silikomart offers a wide range of refined and innovative products, with a functionality, practicality and beauty which meet the needs of all those who love to cook. The company has continuously strived to offer its customers a superior product. For this reason, ...\n\n[33]\nTitle: Mudra Crafts Tibetan Tealight Vanaspati Ghee Butter Lamp Candle Set for Meditation, Ceremonies, Rituals, Altars, Diwali (Lotus Glass Jar)\nStore: Mudra Crafts\nFeatures: Traditional Tibetan candles made from natural Vanaspati oil; No added chemicals or animal ingredients; Long lasting burn time; Mellow, calming, and warm light; Unscented; Great ghee Diya for Buddhist ceremonies, religious rituals, altar decor, offerings, Yoga, meditation, essential oil warmers, and Indian and Himalayan holidays such as Dawali; Bulk supplies: 6 packs with lotus glass jars; Size: 2.75 X 2.75 ...\n\n[34]\nTitle: PackIt Freezable Lunch Bag with Zip Closure, Treasure Map\nStore: PackIt\nFeatures: This lunch bag features PackIt's patented cooling technology. Freezable gel is permanently built into the bag, so you will never waste money on separate ice packs or gel packs again! To use, simply fold the PackIt Lunch Bag flat and store in the freezer overnight (12 hours). In the morning, the walls of the lunch bag will be completely frozen ...\nDescription: PackIt’s Freezable Lunch Bag is the original bag with built-in cooling that keeps anything you pack cooler, longer. The secret is PackIt’s patented cooling technology. Freezable gel is permanently built into the lunch bag so you’ll never need to buy separate freezable ice packs or gel packs again! To use, fold the PackIt Freezable Lunch bag flat and store it ...\n\n[35]\nTitle: Alchemade 100% Pure Copper Tumbler - 16 Oz Derby Cup Without A Handle For Moscow Mules, Mint Juleps, Cocktails, Mixed Drinks, Or Your Favorite Beverages\nStore: Alchemade\nFeatures: Upgrade The Taste Of Your Next Mint Julep Or Favorite Drink! - These Mint Julep Tumbler Glasses Keep Your Drinks Colder, Longer - Enhancing The Taste And Freshness Of Any Beverage. 100% Pure Copper Mint Julep Cup - Our Cups Are Made Of Superior Grade Copper. Alchemade Products Are The Real Deal, Unlike Other Generic Mugs Made Of Zinc, Nickel ...\n\n[36]\nTitle: Trudeau Oyster Knife Set\nStore: Trudeau\nFeatures: Oyster knife set by Trudeau 2-Piece set includes knife and clamp style holder Knife has a patented beveled stainless steel blade Set stores together for safety and convenience By Trudeau - letting you savor life's little moments\nDescription: Bi-Coastal Necessity Quickly and easily shuck oysters with Trudeau’s 2pc Oyster Knife Set. This innovative concept features an oyster knife with a patented, beveled stainless steel blade and a clamp style holder with integrated safety holder. An easy and safe design: simply place whole oyster in holder, insert knife and twist to open. Product Specifications No need for a bulky ...\n\n[37]\nTitle: Keeswin Portable Blackout Shades, 118 x 57 Inch Curtains Free to Cut, No Drill Temporary Blackout Blinds for Baby Nursery, Bedroom and Travel\nStore: Keeswin\nFeatures: 100% Blackout: Keeswin blackout shades are made of strong and durable thick Oxford fabric. The silver coating on the back can effectively block sunlight and UV rays, 100% shade and reduce indoor heat, which can create a comfortable sleeping environment for you and protect your privacy. Upgraded Adhesive Tape: 26 pieces of upgraded adhesive tape come with a strong adhesive ...\n\n[38]\nTitle: American Amber Homebrew Beer Ingredient Kit\nStore: Brewer's Best\nFeatures: Brewer's Best American Amber Pale Ale malt combined with medium caramel malt creates a rich, copper color Contents: Ingredients, Priming Sugar, Grain Bag(s), Bottle Caps, Brewing Procedures Manufactured in united states\nDescription: Pale ale malt combined with medium caramel malt creates a rich, copper color. Bitterness is balanced to match the malt character. Smooth clean finish with moderate Carbonation level.\n\n[39]\nTitle: Rice Dispenser, Rice Storage Container comes with 2 Measuring Cup and Cleaning Brush, Rice Container 25 Pounds, BPA-Free Rice Storage, Grain Dispenser Kitchen, Dry Food Dispenser Grey\nStore: Generic\nFeatures: Large Capacity Rice Container: Our rice dispenser includes a measuring cup and cleaning brush. This rice container has a 25 lbs capacity of rice. Rice storage container help store your rice clean and dry to stave off damaged or moisture. Easy to use: With this grain dispenser you can quickly and easily quantify rice and grains by gently pressing the ...\nDescription: Our rice dispenser includes two measuring cup and cleaning brush. This rice container has a 25 lbs capacity of rice. Rice storage container help store your rice clean and dry to stave off damaged or moisture. With this grain dispenser you can quickly and easily quantify rice and grains by gently pressing the button without opening the lid. Flour dispenser ...\n\n[40]\nTitle: Cake Boss Countertop Accessories Metal Cookbook Stand with \"My Kitchen, My Rules” Decal, Cream\nStore: Cake Boss\nFeatures: Metal Cookbook Stand The metal cookbook stand is crafted from durable tin and protectively coated to resist warping and rust The cookbook stand's surface area, sturdy legs, and generous base and lip provide solid support for books, magazines, and electronic reading devices The metal cookbook stand features vintage styling and a retro My Kitchen, My Rules decal Cake Boss Countertop ...\nDescription: Keep hands free for more enjoyable baking and decorating by propping up cookbooks and even electronic devices on this stylish Cake Boss Countertop Accessories Metal Cookbook Stand with \"My Kitchen, My Rulesa€ Decal. With its lively retro design, this metal cookbook stand makes consulting your favorite print and digital kitchen literature fun and easy. The metal stand is crafted from ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

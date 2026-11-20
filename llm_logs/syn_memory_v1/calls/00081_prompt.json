@@ -1,0 +1,643 @@
+{
+ "call_id": "00081",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T03:19:09+0000",
+ "local": {
+  "batch_id": "b0081",
+  "item_ids": [
+   "I10682",
+   "I11395",
+   "I11431",
+   "I11596",
+   "I12964",
+   "I13468",
+   "I18098",
+   "I18912",
+   "I20659",
+   "I20716",
+   "I22596",
+   "I23135",
+   "I24369",
+   "I27301",
+   "I30541",
+   "I33709",
+   "I34611",
+   "I36488",
+   "I37144",
+   "I42090",
+   "I44168",
+   "I45949",
+   "I46448",
+   "I47177",
+   "I00883",
+   "I02661",
+   "I02823",
+   "I03775",
+   "I04613",
+   "I04913",
+   "I09114",
+   "I09610",
+   "I11150",
+   "I11970",
+   "I12273",
+   "I12861",
+   "I12880",
+   "I13263",
+   "I13909",
+   "I16571"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: Walfos Bread Knife with Sheath, Serrated Bread Knife with Upgraded Stainless Steel, Ultra-Sharp, 8-Inch Blade, Bread Slice Knife for Slicing Homemade Bread, Bagels, Cake\nStore: Walfos\nFeatures: ★ HIGH QUALITY STAINLESS STEEL – WALFOS Bread Knife blade is made of food grade high quality stainless steel with high rust resistance and wear resistance performance, it has a higher hardness after heat treatment (quenching and tempering). Sturdy and more duranble than others. ★ QUICK & CLEAN CUT THROUGH BREAD – Ultra-sharp serrated edge on blade provide a quick ...\n\n[2]\nTitle: Daewoo 180-watt 85gm Capacity Coffee Grinder, 220 to 240 Volts\nStore: Daewoo\nFeatures: 220/240 Volts Not for use in USA & Canada 85 Grams of Coffee Ergonomically designed Power : 180 WATTS Elegant Chrome plated body\nDescription: Ideal for grinding up to 85 grams of coffee each time Ergonomically designed Elegant Chrome plated body Durable stainless steel blades Handy Cord Storage at bottom of mill.\n\n[3]\nTitle: LIANYU 13-Piece Silicone Kitchen Cooking Utensils Set with Holder, Wooden Handle Utensils for Cooking, Kitchen Tools Include Spatula Turner Spoons Soup Ladle Tong Whisk, Black\nStore: LIANYU\nFeatures: 13Pcs kitchen utensils, this 13 pieces black cooking utensils include spatula, spoon, round spatula, slotted spoon, turner, slotted turner, soup ladle, pasta fork, tong, whisk, skimmer, basting brush, utensils holder, attached a plastic holder for easy storage Healthy material, the black kitchen utensils set is made out of food grade silicone ensures healthy of cooking, soft silicone head will not ...\n\n[4]\nTitle: MagikFlame Electric Fireplace with Mantel - Artemis White - 30 Flames, Large, Freestanding, 5,200 BTU Heater, Crackling Log Sound, Bluetooth, App - New Home Design, Remodels, Family Atmosphere\nStore: MagikFlame\nFeatures: PERFECT FOR NEW HOMES, REMODELS: Whether you are an interior designer, architect, or electric fireplace enthusiast, a MagikFlame is ideal for any living space. Our Artemis is a large white, freestanding electric fireplace that is a cozy focal point for the family atmosphere. It also includes built-in 5,200 BTU infrared quartz heater, warms up to 1,000 sq/ft. as secondary heat ...\n\n[5]\nTitle: DEZ Furnishings QGPO450720 Cordless Light Filtering Top Down Bottom Up Shade, 45W x 72L Inches, White\nStore: DEZ FURNISHINGS\nFeatures: 100% Non-woven Polyester 1\" single cell with 3/8\" pleats Top Down Bottom Up shades feature a cordless design to offer a clean and contemporary look. The Top Down Bottom Up Shade provides privacy and allows extra light into the room from either the top or bottom of the shade. Shade Actual Size is: 45W x 72L , Fits window 45.5 ...\nDescription: The DEZ Cordless Light Filtering Top Down Bottom Up Cellular Shade is a stylish choice when you desire natural outdoor light that can stream in from either the top or the bottom of the window. This light-filtering window shade is easy to adjust by simply holding the bottom rail and then gently raising or lowering the shade by hand. The ...\n\n[6]\nTitle: Trudeau Stainless Steel 6 inch One-Hand Thumb Mill Salt Grinder, 6\", Silver\nStore: Trudeau\nFeatures: Grind fresh salt easier than ever with this Trudeau One Hand Thumb Salt Mill. Thumb activated grinder makes this great for one handed use. Easy to refill ~ Includes salt - filled in the USA Stainless steel construction Product Dimensions: 6\" tall x 1. 25\" diameter\nDescription: One-hand use makes seasoning a breeze. Easy to use and easy to fill. Comes filled and ready to use\n\n[7]\nTitle: Shinowa 2 Tier Tray, Bathroom Organizer Countertop Storage Shelf Cosmetic Organizer Holder Kitchen Spice Rack, Rectangle, Black\nStore: Shinowa\nFeatures: 🌲 Large 2-tier Shelf: The shelf measures 11.02*7.09*13.78 inch (28*18*35 cm, L/W/H). With 2-tier design, the shelf will definitely help you organize the countertop without taking up too much space. 🌲 Classy Look: The modern and simple Nordic style design brings you a splash of luxury and displays your items in a gracious way. It is the best solution to ...\n\n[8]\nTitle: Webake 4 Pack Mini Tart Pans with Removable Bottom, Rectangular Baking Pan Non-Stick Cake Tin for Oven and Insta Pot Baking\nStore: Webake\nFeatures: Dimension: 4.5\" (L) X 2.4\" (W) X 1\" (H) Webake quiche baking pans are made of high quality heavy duty carbon steel, superior heat conductivity, reinforced steel rim prevents warping. FDA approval. Non-stick surface and removable base for easy release. Heat resistant up to +446 degrees Fahrenheit.Easy to clean & dishwasher friendly. Perfect for making tart, pie, quiche etc.\nDescription: Item Name: Webake Non-stick Rectangular 4.5 inch Tart Pan, Quiche Pan with Removeable Bottom Item Dimension: 4.5\"X 2.4\"X 1\" . Product Features: (1)Made of high-quality heavy carbon steel,very sturdy and durable to use.(2)Super great heat conduct performance,ensure smooth and evenly heating for food.(3)Removable Bottom for easily is perfect for making tarts, quiches. Try us, order it today! Remember to pick ...\n\n[9]\nTitle: 2pk- 2 Cavity Egg Poacher - Microwave In One Minute - BPA Free - For Quick & Healthy Breakfast, white\nStore: Generic\nFeatures: 2 Cavity Microwave Egg Poacher - for quick & healthy meal! BPA Free, Dishwasher & refrigerator safe! Add ham, meats and veggies and whatever spices you need. Prick each egg ONCE with a fork. This is done so the egg doesn’t pop when you cook it. Make sure to close it properly! Pour 1 tbsp of water on top of ...\nDescription: Do you love poached eggs? Think that poaching eggs is too complicated? Do you crave eggs but avoid cooking them because you don’t feel like watching them on the stove and washing the pots and pans? Here’s the solution for a lazy cook: cooking eggs in a microwave! You must be thinking now: how do I cook eggs in a ...\n\n[10]\nTitle: LANTIME Window Blinds Roman Shades, Made to Order Elegant Light Filtering Grey Fabric Window Roman Shades for Windows, Doors\nStore: LANTIME\nFeatures: PRODUCT: Our Contemporary Roman Shades take roman shades to a whole new level of sophistication. They offer the soft, dimensional elegance of traditional roman shades. You can choose blackout beige liner or unlined light filtering custom roman blinds as you desired. Washable and replacable. INSIDE MOUNT: 2 Inches window depth required for inside mount, measure window frame inside width and ...\nDescription: Product Features Fabric and Functions Roman Shades are as versatile as they are functional. These roman shades deliver excellent light control while providing a clean, stylish look. Designed for privacy and warmth, they can be utilized for bedrooms, bathrooms or open living areas. Polyester based fabrics are low maintenance and easy to clean. Light Filtering/Blackout Our Roman Shades provide varying ...\n\n[11]\nTitle: USBLUEWAVE 1700W 10-in-1 Large Digital Air Fryer Oven Convection Rotisserie Oven Toast/Bake/Broil/Roast/Dehydrate 24Qt (SILVER)\nStore: USBLUEWAVE\nFeatures: 【1700W Strong Power】The 1700W Strong Power Provides Air Circulation Targets to Food with Fast, Super Heat-Convection Airflow from all directions. It makes Fries food to be golden well efficiently in short time and more Juicy, Crispy and Healthy! 【24Qt Large Capacity】23Lt/24Qt Interior Capacity allows variety of cooking options and meeting various scenarios. It can carry 4LB Whole Chicken/20 Chicken Wings/2 ...\nDescription: This Compact Air Fryer Oven with 10 Preset Smart Programs includes most of features of traditional Large standing Gas Oven and even more in counter space saving design. It services family from toast for breakfast, baking for brunch to roasting chicken for dinner. This value machine fulfills all your need throughout the whole day.\n\n[12]\nTitle: Glass Candle Holder for Pillar Candles - Large Glass Vases for Table Decoration, Clear Hurricane Candle Holder for Wedding Christmas Halloween Party Centerpiece Dining Room Decor, Gifts for Women\nStore: NUPTIO\nFeatures: Multipurpose: Match with candle holders and flowers. Prefect for wedding table centerpieces, party decorations, event decorations. It is also suitable for home décor, living room, coffee shop, bar, hotel. Updated Package: New and improved packaging. Each glass candle holder are secured in sturdy styrofoam, ensures safe shipping of these stunning glass items! Great Gift Idea: Perfect for housewarming, Christmas, thanksgiving, ...\n\n[13]\nTitle: Gaggia 90500 Titanium Super Automatic Espresso Machine, Silver\nStore: Gaggia\nFeatures: Automatic espresso machine A stainless steel lined brewing boiler and additional steaming boiler; 15 bar pump 60-ounce water reservoir; built-in conical burr grinder; 18 adjustable grind settings Frothing wand; rapid steam for froth with no wait time; 8-1/2-ounce bean hopper; cup warmer Measures 11 by 15-3/8 by 15-1/6 inches\nDescription: By combining first rate technology, contemporary style and a solid steel construction, Gaggia has created the ultimate coffee center. The Titanium boasts a cobalt blue LCD and seven push buttons that operate many of the features on this well-built machine. Five temperature settings, an on/off timer and clock, three coffee volume settings, pre-infusion, and a pre-grinding feature are all programmable ...\n\n[14]\nTitle: Regal Flame Veranda Ventless Indoor Outdoor Fire Pit Tabletop Portable Fire Bowl Pot Bio Ethanol Fireplace - Realistic Clean Burning Like Gel Fireplaces, or Propane Firepits (White)\nStore: Regal Flame\nFeatures: DESIGNED FOR: This vent free portable tabletop fire pit bio ethanol fireplace can be used indoor or outdoor. It can also be used instead of Gas Logs, Wood Log, Electric Log, Electric Fireplace Insert or Wood Burning Fireplace. The flame is 360 degree viewable and acts as a double-sided fireplace. You may also add a set of Regal Flame logs ...\nDescription: Veranda Tabletop Portable Bio Ethanol Fireplace in White Elevate the heart and uplift the mind with a liberated white Veranda ventless bio ethanol tabletop fireplace. The modern table top fireplace with two safety glasses confines the floating fire. Its sophisticated yet elegant, with all the benefits of a bio ethanol fireplace has to offer. Perfect present for anyone as it ...\n\n[15]\nTitle: Pastry Chef's Boutique Easy Bake Paper Mini Loaf Cake Pans - Small Rectangle Loaf 3 1/8'' x 1 9/16''x 1 5/8''- Beige - 25pcs\nStore: Pastry Chef's Boutique\nFeatures: Moulds of modern shape, the unavoidable ones today ! Practical use : these cardboard moulds can be used for deep-freezing, baking and micro-waves as well.With or without greaseproof film. Natural beige or brown color, for a perfect presentation. Made in France.\nDescription: Moulds of modern shape, the unavoidable ones today ! Practical use : these cardboard moulds can be used for deep-freezing, baking and micro-waves as well.With or without greaseproof film. Natural beige or brown color, for a perfect presentation. Made in France.\n\n[16]\nTitle: Thermocouple Metric Thread 39\" ODS Vent Free Heaters Gas Log Fireplace 181975\nStore: THERMO-COUPLE PRODUCTS\nDescription: Single Wire Thermocouple with Metric Threads. 39\" Long Popular on Vent Free Heaters and Gas Log Fireplaces manufactured by Desa and FMI under brand names of Enerco, Mr Heater, Comfort Glow, Glow Warm, Vanguard, Hearth Side and Grainger\n\n[17]\nTitle: Mr. Beer 1 Gallon Heavy Duty Glass Fermenter with Spigot Total Capacity 1.5 Gallons, Perfect for Homebrewing Beer, Wine, Kombucha, Kefir or Cold Brew Coffee\nStore: Mr. Beer\nFeatures: This 1-gallon glass fermenter is perfect for brewing any homebrewed beverage Beer, Wine, Kombucha, Kefir, Cold Brew Coffee or any other fermented beverage. Made from heavy duty glass this fermenter is one of kind with a built in spigot and simple air lock. The spigot makes this fermenter unique for 1-gallon brewing. No more syphoning or transferring to another vessel, ...\nDescription: Welcome the first Mr. Beer fermenter to be offered in glass, and now our smallest fermenter, to the Mr. Beer fermenter line-up! Brewing small batches will mean fresh, new beers that get cycled through quickly. You'll have just enough room to experiment with recipes. Small also means easy to store. Watch your beer ferment through the glass, and get familiar ...\n\n[18]\nTitle: SMYLLS Hand Drip Coffee Maker For Pour Over Coffee,3 Cup(12 oz) Glass Carafe with Permanent Stainless Steel Filter (Medium, Black)\nStore: smylls\nFeatures: PERFECT MATERIAL. High quality glass, will resist thermal shock, and does not absorb any odors, or residue. NEW DESIGN. This filter Laser-cut stainless steel can use over and over, and it without robbing you of any essential oils like paper filters.never buy another paper filter again! HEAT-RESISTANT. The collar lets you hold the carafe and pour even while your coffee ...\n\n[19]\nTitle: Entcook 5 Pieces Silicone Chocolate Molds for Chocolates Hard Candy Cake Decoration Soap Crayons Candles Silicone Flower Shape Molds for Ice Cube Cake Gummy Hard Candies Jelly Jello Soap\nStore: Entcook\nFeatures: 【Package Includes】 5 pieces fancy flower shaped chocolate molds, you can make 75cute chocolate/candy in one go. 【Reliable Material】 These Christmas silicone molds are made of quality silicone, soft, flexible and durable, can be cleaned with only water and wet paper tissues; Convenient to use, available to serve you a long time. 【Temperature Range】Can be used in Microwave, Oven, Refrigerator, ...\n\n[20]\nTitle: Best Choice Products 30-inch 2-in-1 Solid Steel Heavy Duty Fireplace Grate Firewood Log Burning Rack for Indoor Outdoor Chimney Hearth, Wood Stove w/Ash Catcher Tray\nStore: Best Choice Products\nFeatures: RAISED FOR AIRFLOW: Keeps firewood lifted from the chimney floor for improved airflow and visual appeal; also designed with 7 steel bars that have a V shape to help keep wood secure ASH TRAY INCLUDED: Maintain cleanliness in your fireplace and surrounding areas, as the included tray collects ashes from burning wood. Built-in handles let you easily carry the tray ...\n\n[21]\nTitle: Chocolate Candy Mold Silicone Trays + Recipes eBook - Nonstick, BPA-Free and FD Approved - Make Fun Chocolate Shapes, Gummy Candies, Hard Candy and Ice (Stars, Shells, Hearts & Spoons - 4 trays)\nStore: BETTERLINE\nFeatures: 🍬 FUN SHAPES FOR SWEETS - mold your food into fun and playful shapes that are fun for children and the whole family. Great for birthday parties, occasions, holidays, and events. 🍬 MULTI-PURPOSE - These molds are great for making candy molds, chocolate treats, fat bombs, cake molds, ice cubes, crayon molds, jell-o, cake toppers, cake decorations or fat bombs ...\nDescription: HOW DO YOU MAKE EATING FOOD MORE FUN? The answer is simple: mold your food into fun and playful shapes. These silicone molds are great for making candy, chocolate treats, fat bombs for those on a low carb keto diet, cake decorations, jell-o treats, ice cube shapes and mini cakes. With such versatile use, you will be using these often ...\n\n[22]\nTitle: Nordic Ware Lasagna Pan 15 Inch X 11 Inch\nStore: Nordic Ware\nFeatures: Extra large pan with high sides for lasagna Santa Fe Red exterior Non-stick interior surface Great roasting pan Large pan lip for easy pick-up\nDescription: Extra large pan with high sides for lasagna and oven roasting. NoridicWare's non-stick oven to table cookware is made from their special tri-ply metal for excellent heat retention and conduction.\n\n[23]\nTitle: Mega Candles - Unscented 3\" Floating Disc Candles - Ivory, Set of 24\nStore: MEGA CANDLES\nFeatures: Unscented 3\" Floating Disc Candle, Set of 24 Burn time - Up to 8 hours 100% Cotton Wick, 100% Paraffin Wax Color - Ivory Bulk Pack\nDescription: B00SIBKEOA\n\n[24]\nTitle: ABOCIDE Custom Blackout Cellular Shades Cordless, Top Down Bottom Up Pleated Window Blinds, Room Darkening Honeycomb Shades for Bedroom, Child Room, 1.5'' Single Cell (White,Blackout)\nStore: ABOCIDE\nFeatures: SOUND & HEAT INSULATION: The cordless cellular shades is made of non-woven fabric and polyester fiber fabric,100% shading,unique hexagonal honeycomb structure, built-in aluminum foil, can effectively heat insulation, heat preservation and reduce noise.In summer, it can effectively block outdoor heat,and in winter, it can effectively store indoor heating, thereby saving energy costs. TOP DOWN BOTTOM UP SHADES: Single cell cellular ...\n\n[25]\nTitle: Yechen Coffee Table for Living Room, Coffee Table Set of 3, Living Room 3-Piece Table Sets, 2-Tier Round Coffee Table & 2 Accent End Tables, 2-Tier White Table Top with Gold Metal Frame\nStore: Yechen\nFeatures: Modern & Elegance Looking：The elegant white round tabletop design (imitate marble texture veneer) and smooth gold legs compatible well with any of your living room furniture to make modern and in your family. The edge of the tabletop also has a marble texture design. Note: The table top is made of MDF board, it is not real marble. Saving Space ...\n\n[26]\nTitle: JERFYUT Anime Blanket 50x40 inch Super Soft Flannel Throw Blanket Lightweight Shaggy Air Conditioner Blanket Cooling Blankets Cooling Summer Blanket Towel Blanket for Couch Kids Girls & Adults\nStore: JERFYUT\nFeatures: 🚀Blanket Size: Please Note The Size Is 50\"x40\" Suitable for Kids Girls & Adults 🚀Adorable Throw Blanket: perfect to use when cold nights watching TV, reading a book on a coach, watching a movie or fireside chats. 🚀Warm And Comfy Blanket: Warm You Up With This cartoon Design Blanket, Extra Soft, And Cozy Throw Blanket And Feel Refreshed! 🚀Quality Fabric: ...\nDescription: Color:Anime Characters | Size:50inchx40inch Material: 100Percent Flannel polyester Pattern: Anime Characters Blanket type: flannel Season: Spring, Summer, Autumn, Winter Packing: 1x blanket Washing instructions: Machine wash or hand wash, tumble dry under low heat, avoid direct heating, no bleaching Super soft cozy: Get cozy and warm with this extremely luxurious soft and fluffy plush blanket, perfect for snuggling up on ...\n\n[27]\nTitle: Black Marble Tray with Rose Gold Metal Handles - Real Marble Decorative Tray for Vanity - Chic Modern Perfume Tray (Rectangle, Black + Rose Gold)\nStore: ATP MODERN\nFeatures: REAL SOLID MARBLE - ATP Modern uses only the best natural black marble to create an elegant one of a kind decorative tray with handles. MULTIFUNCTIONAL - Use as a perfume tray, vanity tray, end table tray, cheese tray or dessert tray. Use in your kitchen, bedroom or bathroom to add a modern style to any room. DIMENSIONS - This ...\n\n[28]\nTitle: HOMI CHEF Mirror Polished NICKEL FREE Stainless Steel 1.75 QT(Quart) Sauce Pan with Glass Lid (No Toxic Non Stick Coating, Whole-Clad 3-Ply) 1011\nStore: HOMICHEF\nFeatures: MIRROR POLISHED & ERGONOMIC DESIGN - This noble & elegant mirror polished 1.75 QT sauce pan cuts a fine figure in kitchen and at dining table - Ergonomic fist-loop handle with Y-shaped connection stays cool; is easy and secure to grip - See-through tempered glass lid circulates heat & moisture - Whole 3-ply construction for optimal heat conduction - Great ...\nDescription: ENJOY THE FINE ART OF EVERYDAY COOKING 1. With shiny MIRROR-POLISHED pan body, you will cut a fine figure both in the kitchen and at the dining table.2. Ergonomical fist-loop handle with Y-shaped connection stays cool and is easy and secure to grip.3. See-through TEMPERED GLASS lid circulates heat and moisture.4. Great for cooking vegetables, melting butter and simmering sauces, ...\n\n[29]\nTitle: Fielegen Hanging Photo Display Wall Decor, Macrame Wall Hanging Boho Room Decor, Picture Frame Collage with String Lights, Mothers Day Bedroom Apartment Home Decor Gifts for Mom Grandma Teen Girl\nStore: Fielegen\nFeatures: ✅ 【HAND WOVEN ART SHOW YOUR PERSONALITY】-- Meticulously handcrafted, sturdy, and durable. The hanging photo display wall decor are made of natural, high-quality cotton rope and a wooden dowel. Approx 16.9\" Width x 34.8\" Length (from top to the ends of the longest fringe). Come with 30 wooden clips and 20led copper lights.This boho wall hanging photo display decorations creates ...\n\n[30]\nTitle: Calyx Interiors Cordless Fabric Roman Shades Light Filtering with white backing, Ivory, 34.5 Inch Width X 60 Inch Height\nStore: Calyx Interiors\nFeatures: Fabric Our fabric roman shades provide privacy while still allowing the glow of outside light. A white woven backing is added to the fabric that adds slightly more privacy and a white street-facing look. We ship true to size. This measurement of each shade is 34.5 inch wide. For an inside mount, the window must be at 34.75 inch width ...\nDescription: Our Ivory with backing Cordless fabric roman shades window blinds lightly filters sunlight giving the room a warm glow. Its cordless feature makes this shade easily height adjustable, and friendly for children and pets.\n\n[31]\nTitle: Cuisinart GG192-18 Green Gourmet Hard-Anodized Nonstick 2-Quart Saucepan with Cover\nStore: Cuisinart\nFeatures: 2-Quart hard-anodized aluminum saucepan with ceramic-based nonstick coating Stay-cool riveted handles made from 70-percent recycled stainless steel Secure-fitting lid helps trap heat, moisture and nutrients Hand wash; oven-safe up to 500 degrees F; broiler-safe Measures approximately 15 by 5 by 8-1/2-inches; limited lifetime warranty\nDescription: Cuisinart GreenGourmet Hard-Anodized Nonstick Cookware Series Inspired by the great French kitchens, Cuisinart began making professional cookware over 35 years ago. Constructed of the finest materials available to perfectly perform all of the classic cooking techniques, Cuisinart GreenGourmet Hard-Anodized cookware continues a long tradition of excellence. Today, more and more home cooks are going green… and so is Cuisinart cookware! ...\n\n[32]\nTitle: Zest Candle 24-Piece Floating Candles, 2.25-Inch, Orange\nStore: Zest Candle\nFeatures: Prices are per box of 24 candles Size: 2 1/4\" Diameter x 0.75\" H Burn Time: 4 - 5 Hours Traditional Style 100% Handpoured\nDescription: Round floaters are a must for events such as housewarmings and weddings. Illuminate these floaters on waters to maximize the atmosphere. These unscented floating candle discs burn exceptionally long and have solid color all the way through. PLEASE NOTE: Actual color may differ from the color shown in the image(s) due to monitor displays.\n\n[33]\nTitle: Bard's Fruitwood Ornament Stand, Mini, 4.625\" H x 2.875\" W x 3.5\" D\nStore: Bard's\nFeatures: OVERALL SIZE: 4.625\" H x 2.875\" W x 3.5\" D measured to the nearest .125\" DIMENSIONS of DISPLAY AREA: 3.375\" H x 1.75\" W x 1.75\" D indicating a display hanging height of 3.375\" measured to the nearest .125\" MATERIALS: Fruitwood toned Base stand USES: Great addition to display of your unique collection. Festive and eye-catching stands to help accentuate ...\nDescription: Bard's Fruitwood Ornament Stand, Mini, 4.625\" H x 2.875\" W x 3.5\" DWhat size display to order? Measure your item by its height, width, and depth. Because you want to allow your item to be hanging, take into account room for the item to hang freely. Don't forget to include the items original hanging string or attacher.What is this stand's ...\n\n[34]\nTitle: Hillman 853037 1-1/4\" Closet Rod Center Support - White Finish 1-Pack\nStore: Hillman\nFeatures: Supports closet rods to improve stability Supports a 1\" pipe Package includes mounting hardware and hanging instructions Made of a durable steel material 1 per retail package Size: 1-1/4\" White finish\nDescription: Product Description Maximize your storage space with a Closet Rod that features durable metal construction and a white finish. The rod features a center support, fixed ends and adjusts for versatility. Closet rods are great for adding hanging storage to closets, garages, laundry rooms and more. From the Manufacturer Maximize your storage space with a Closet Rod that features durable ...\n\n[35]\nTitle: Amber Home 17\" Shiny Gold Strong Metal Hanger 30 Pack, Gold Clothes Hangers, Heavy Duty Coat Hangers, Standard Suit Hangers for Jacket, Shirt, Dress (Gold, 30)\nStore: Amber Home\nFeatures: 【Space Saving】Set of 30. Full adult standard size: Length:17'', Diameter of the wire: 4.0mm. Suitable for both men and wowen. The hangers feature an ultra-slim space-saving design, will be able to maximize storage space and fit in more clothes, save your messy clothes and wardrobe. 【Groove Design】The special shoulder groove design prevents clothing from falling, great for hanging garment including ...\n\n[36]\nTitle: Erosebridal Tie Dye Comforter Cover Blue Spiral Room Decor Duvet Cover Watercolor Bedding Set Swirl Shape Soft Quilt Cover for Kids Boys Girls Teens 1 Duvet Cover with 2 Pillow Cases Queen Size\nStore: Erosebridal\nFeatures: Microfiber 【Material】100% High Polyester Microfiber,Ultra Soft, Comfortable, Breathable, and Durable Material,This Vivid Modern 3D Print Bedding Set Will Aake Additional Bedtime Fun and Cloud-Like Feel,Appropriate for All Seasons. 【Size】This Decorative Duvet Cover Set does not Include a Duvet or Comforter,Twin Size (1x Duvet Cover: 68\"x90\";1x Pillow Sham:20\"*30\")Full Size (1xDuvet Cover 79\"*90\"; 2xPillow Shams 20\"*30\" )Queen Size (1xDuvet Cover 90\"*90\"; 2xPillow ...\nDescription: Package Include: 1*Duvet Cover,1*Pillowcases High-end Duvet Cover Set Pattern Bedding Set, simply decorating your rooms any time you want, bringing you fresh feel for year round use! Long-lasting: Made from 100% polyester microfiber, the sheet set offers long-lasting strength,a noticeably soft hand feel. Size Information:: Twin size (2pcs duvet cover set): 1 Duvet Cover 68\" x 90\"(173 x 228cm), 1 ...\n\n[37]\nTitle: Valmont Media Electric Fireplace in Chestnut Oak by Real Flame\nStore: Real Flame\nFeatures: Constructed of solid wood, veneered MDF and powder coated steel Includes mantel, electric firebox, remote control, hardware, and 79\" power cord Heat Output of 4,780 BTUs. Heating power: 120V/60Hz, 1500W, 12.5 amps Provides supplemental heat for up to 1,000 sq. ft Adjustable thermostat settings: 72, 75, 78, 82, 86, 99 °F (22, 24, 26, 28, 30, 37 °C). Thermostat turns ...\nDescription: Our company was founded more than 25 years ago and our mission is simple: we want to make beautifully designed, good quality, safe fire features so consumers can experience the charm and comfort of a fireplace without any hassle.\n\n[38]\nTitle: NEW!!! OTOTO TOCO - Apple Peeler, Slicer & Corer- Heavy Duty - Easy and Safe to Use Fruit Cutter - Upgraded Apple Slicer - Corer, Cutter, Wedger Tool - Thin Apple Slicer - Cut Spiral Apple Slices\nStore: OTOTO\nFeatures: Slice, Slice, Baby- Toco is ready to swoop in and cut apples into pretty spiral slices for you. She'll fly down from the trees to make snack time a breeze! Made by the Design Awarded OTOTO Studio, Toco, the thin apple slicer, corer, and cutter is the best friend you never knew you needed! Say goodbye to sharp knives and ...\n\n[39]\nTitle: Boning Knife - Yi Fillet Knife 5.5 Inch Damascus Cleaver Knife Professional Kitchen Knife Japanese Chef Knife with Ergonomic Handle for Home Kitchen [Gift Box], Stainless Steel\nStore: N\\C\nFeatures: [Super Sharp - Damascus Boning Knife] Made of superior Japanese VG-10 High Carbon Stainless Steel(HRC 60±2). Forged in fire knives with high-tech, Yi boning knifes for meat ensures sharpness, durable, anti-rusting, wear-resistant, stain resistant, superb edge retention, easy to clean and care. [High Balanced - Ergonomic Handle] Yi filet knifes for meat adopt unique blue resin & wood handle - ...\nDescription: Yi -Professional Damascus Knife Brand: Yi is a professional brand specialized in the production of high end Kitchen Knife products. We are Professional Chefs Knife widely recognized and trusted by users, can meet different kind of customers needs and satisfactory experience. All of Chef Knife products comply with international quality standard and are greatly appreciated in a variety of different ...\n\n[40]\nTitle: KitchenAid KES0503ER Nespresso, Empire Red (Renewed)\nStore: Amazon Renewed\nFeatures: Easy loading capsule system Brew strength selector All-Metal, die-cast construction 1.3-Liter Removable water tank\nDescription: This pre-owned or refurbished product has been professionally inspected and tested to work and look like new. How a product becomes part of Amazon Renewed, your destination for pre-owned, refurbished products: A customer buys a new product and returns it or trades it in for a newer or different model. That product is inspected and tested to work and look ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

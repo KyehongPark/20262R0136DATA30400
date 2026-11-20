@@ -1,0 +1,643 @@
+{
+ "call_id": "00241",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T03:39:06+0000",
+ "local": {
+  "batch_id": "b0241",
+  "item_ids": [
+   "I49909",
+   "I00447",
+   "I00823",
+   "I01069",
+   "I01756",
+   "I01806",
+   "I02004",
+   "I02612",
+   "I02666",
+   "I02819",
+   "I03025",
+   "I03167",
+   "I03212",
+   "I03330",
+   "I03485",
+   "I03805",
+   "I04113",
+   "I04356",
+   "I04366",
+   "I04478",
+   "I04584",
+   "I04716",
+   "I05427",
+   "I05506",
+   "I05609",
+   "I05937",
+   "I05953",
+   "I06199",
+   "I06307",
+   "I06768",
+   "I06816",
+   "I06927",
+   "I06990",
+   "I06999",
+   "I07154",
+   "I07389",
+   "I07731",
+   "I08097",
+   "I08454",
+   "I08646"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: 1 X Soy Sauce Pot with stainless Steel Cap. by Azvel\nStore: ASVEL\nFeatures: Fill with your soy sauce and use on your dinner table! Drip resistant pour spout Nice for restaurant use, too! Easy to clean Demension: 5\"(H) 2-1/4\"(D-Bottom)\nDescription: 1 X Soy Sauce Pot with stainless Steel Cap. by ASVEL\n\n[2]\nTitle: Under Sink Organizer, 2 Tier Under Bathroom Cabinet Storage, Black Counter Organizer with Hooks, Pull Out Sink Storage Rack, Multi-purpose Under Sink Shelf Organizer for Bathroom/Kitchen, 2 Packs\nStore: Bulkniu\nFeatures: ★Need something easy and accessible to organize your under-sink supplies? Give this under-sink organizer for a try. You can place your items into the two tiers, using the hooks to hang the things like a dish cloth on. Note that the maximum height of the bottle that can be accommodated in the bottom area is 11.4 inches. It works well ...\n\n[3]\nTitle: 1 Pcs 9 Inch and 4 Pcs 4 Inch Quiche Pan with Removable Bottom Pizza Pan Tart Pan Non-Stick Pie Tart Baking Dish Pan Carbon Steel For Kitchen Cooking Baking 5 Pack in Total\nStore: TAIKUU 久の物\nFeatures: 2 Sizes : The large size (9 inch) fits to bake big cake or pizza，the small size (4 inch) is suitable for baking egg tart, small size cake, both two sizes are good for sharing delicious food with families and friends, specially in party. --Premium Material: Our non-stick tart dish pan is made of carbon steel, durable and sturdy, not ...\n\n[4]\nTitle: Trinity Candle Factory - Sandalwood - Reed Diffuser Oil - Refill - 8 oz.\nStore: Trinity Candle Factory\nFeatures: A bold woodsy Sandalwood blend. Very nice fragrance! Reed Diffuser Refill is a great solution when you already have a vase. This super scented Reed Diffuser Refill will absolutely scent any room with your favorite aroma. Made IN USA 100% Satisfaction Guarantee\nDescription: Trinity Candle Factory Premium Scented Sandalwood - Reed Diffuser Oil - Refill. This elegant style Reed Diffuser Refill comes in all fragrances, premium scented for maximum fragrance throw. Our Sandalwood fragrance is a nice, earthy and woodsy blend all rolled into one great smelling fragrance. An all time favorite. 100% Satisfaction Guarantee.\n\n[5]\nTitle: Amazer 2 Pack Shower Curtain Hooks Rings, Stainless Steel Rust-Resistant Shower Curtain Rings and Hooks-Set of 24-Yellow\nStore: Amazer\nFeatures: Rust-resistant stainless steel - The heavy duty brass and stainless steel construction allows years of use in the harsh bathroom elements. The stainless steel shower curtain hooks, non-magnetic metal is corrosion-free, meaning it will last indoors and outdoors without rusting. Yellow acrylic balls - The hooks feature acrylic rolling balls with playful pastel yellow color. The yellow balls add brightness ...\nDescription: Product Features - Stainless Steel - Corrosion Free - Rust-proof Plated - Polished for a Great Look - Easy to Install - Friction Free, Gliding Action Sturdy and Secure Structure Allows Effortless Movement With all our products manufactured to the highest quality standards, we are confident that you will enjoy Amazer shower curtain hooks for many years to come. The ...\n\n[6]\nTitle: Presto 01784 23-Quart Induction Compatible Pressure Canner, Silver, Aluminum\nStore: Presto\nFeatures: Extra-large 23-quart induction compatible pressure canner. Easy, confident home pressure canning—the only safe method recommended by the USDA for canning vegetables, meats, poultry, and seafood. Doubles as a boiling water canner for fruits, jams, jellies, pickles, and salsa Heavy-gauge aluminum with induction compatible stainless steel-clad base. Works on gas, electric, smooth-top, and induction ranges.\nDescription: Deluxe pressure gauge registers the complete range of processing pressures, which is especially important at higher altitudes. Works on induction, gas, electric, and smooth-top ranges. Constructed of heavy-gauge polished aluminum with a stainless steel-clad base.\n\n[7]\nTitle: QIFU-Hand Painted Enameled Rabbit Style Decorative Hinged Jewelry Trinket Box Unique Gift For Home Decor\nStore: QIFU\nFeatures: 【Size（L * W *H ）】:2.24*1.34*2.44 in,【Weight】: 2.47 oz 【Unique Design】: Inspired by rabbit, exclusive design of QIFU, more than 10 years experience craftsman hand-made 【New Material】: The main body is a new material called zinc alloy, high quality rhinestones and colorful enamel 【Variously Use】: Very suitable for jewelry collection, home decoration, art collection and high-end gifts 【Variously Use】: Very suitable ...\n\n[8]\nTitle: XLH Alarm Clock 7 LED Color Changing Wake Up Bedroom with Data and Temperature Display (Changable Color) Customize The pattern-367.Potato The Pug, Pugtaters, Chillin' not Like a Villain but…\nStore: XLH\nFeatures: ?START the day on the POSITIVE note - Bright, friendly colors lit up the room when it’s time to wake up - Refreshing, but not too harsh alarm beeping allows you to start the day smoothly and pleasantly - Upgraded 2017 model guarantees improved and stable functionality, so you always wake up on time ?Successful wake up even for HEAVY ...\n\n[9]\nTitle: SHARDOR Coffee Grinder Electric, Coffee Bean Grinder Electric, Herb Grinder, Nut Grain Grinder with 1 Removable Stainless Steel Bowl, Black\nStore: SHARDOR\nFeatures: 【Grinding Coarse or Fine Coffee Beans as you Please】Just by simply pressing the lid for different seconds to get coarse or fine coffee powder. 【Rapid Grinding】High power with 20000-24000 r/min allows you to get your desired coffee powder within 8-15 seconds. 【Dishwasher Safe】The stainless steel cups can be removed from the base. The removable cups are dishwasher safe and easy ...\n\n[10]\nTitle: Westinghouse WFS1025 Select Series Seasoned Cast Iron 10 1/4 Inch Skillet\nStore: Westinghouse\nFeatures: Super versatility - use on a stove top, oven, broiler or even over a campfire** Pre-seasoned and ready to use. Basic maintenance required, including drying after each cleaning. Refer to user manual for details. Value added integrated opening in the handle allows for easy hanging Heats evenly and retains heat well, making it ideal for keeping foods warmer longer **Not ...\nDescription: This Westinghouse seasoned cast iron 10 ¼” inch skillet screams versatility, allowing you to make an almost endless assortment of delicious foods all in one pan. Use it over high heat to brown foods perfectly. If you’re sear roasting, it’s a great choice since it can be transferred directly to a hot oven with no worries. Create restaurant-quality French toast ...\n\n[11]\nTitle: Cute Cat Birthday Candles Cake Topper Animal Candles for Birthday Festive Party Supplies and Wedding Favor (Cat)\nStore: iLikePar\nFeatures: Pack of 1 candle with character woolen cat. Perfect size for cakes (Gift Box): 3.2 in. X 2.4 in. X 3.1 in. Our candles are painted by hand. It's made of vegetable wax 85%±5%,beeswax 15%±5%. Novelty decorations for birthday party, wedding venue ornament, festival celebrations etc.\n\n[12]\nTitle: Cuisinart TOB-260n-1 Chef's Convection Toaster Oven\nStore: Cuisinart\nFeatures: Spacious 0.95 cubic-foot capacity oven fits 13\" pizza and 9\" x 13\" baking pan 1875 watts of power; 15 cooking functions, including innovative Dual Cook and Speed Convection; door sensor to activate oven; auto-slide out rack Digital controls with large blue backlit display and LED buttons; interior light; adjustable 2 hour timer and 2 hour automatic shutoff Front pull-out crumb ...\nDescription: Cuisinart's Chef's Convection Oven boasts 15 cooking functions and offers special settings for speed convection, sandwiches and bagels. Heating power of 1875 watts provides quick heat up time, precise temperature and perfect results every time. The easy-clean nonstick interior is so roomy it can hold a 13-inch pizza, 9 slices of bread, a 9\" x 13\" baking pan or an ...\n\n[13]\nTitle: iDesign Clarity Tumbler Cup for Bathroom Vanity Countertops - Clear/Rose Gold\nStore: InterDesign\nFeatures: Bathroom tumbler for storing toothbrushes or small bath accessories Great for keeping cosmetic items organized Modern design enhances the look of any bath décor Made of durable, clear plastic with rose-gold accents 2.5\" Inches x 2.5\" Inches x 4\"\nDescription: The InterDesign Clarity Tumbler Cup features clean lines and modern details. Use this tumbler cup to store toothbrushes, eyeliners, tweezers or makeup brushes. Its versatility and sleek styling make it a perfect accent in any bath decor.\n\n[14]\nTitle: Kangahanger 4 Pack S-Type Stainless Steel Pants Hanger Closet Storage Organizer for Pants, Jeans, Skirts, and Scarves (14.6in x 13.4in)\nStore: Kangahanger\nFeatures: SAVE YOUR SPACE - There are 5 layers for each rack that make it compact and organized. Save the space in your closet that offers you more space to store some other things. Protect Your Good Clothes - High quality, smoothly stainless steel can protect clothes from scratching and eliminates creases. It will keep your pants or clothes neat and ...\nDescription: Great closet space saver, S-style Magic Pants Hanger Material: Stainless steel hanger with silicone non slip coating. Size of pants hangers: 13.4(L) * 14.6(H) * 0.4(W) inch Features: -Multi hangers for pants, slacks, clothes, dress, skirts, towels, ties and leggings. -Each bar with \"non skid\" coating, never worry about pants will slip off. -Compared with a traditional slack hanger, it ...\n\n[15]\nTitle: Bamboo Mortar & Pestle Hand Grinder/Chopper, for Garlic Press, Coffee Grinder, Herb Spice Masher, Ginger Crusher, Spice Grinding, 2 Pc. Set/Natural Wood\nStore: Ideal Home Products\nFeatures: Multi-use: Mortar and pestle set can easily pulverize, guacamole, crush garlic, ginger, vanilla, pepper, nut fruit, coffee beans and various spices, when you add them to cooking, you can get the best taste. The mortar pestle not only grinds food, it also grinds supplements, herbs and pills. Usage: It consists of a mortar and a pestle, and it's very simple ...\nDescription: The grinding set includes a mortar and a pestle, perfect for crushing and grinding garlic, ginger, vanilla, pepper, sesame seeds, nut fruit, coffee beans and various spices and herbs, pills, etc. The whole structure is made of high quality bamboo, more healthy, sturdy and durable in use. Easy to clean, wipe with a damp cloth, tough and durable. Bamboo grinding ...\n\n[16]\nTitle: Minuteman International X304130 Black Candelabra\nStore: Minuteman International\nFeatures: Measures 20-inch w by 13-inch d by 13-inch h Black finish Candles not included\nDescription: Hearth candelabra provide the warm ambiance of a fire without heat or mess, and are an elegant way to enliven your fireplace when it is not in use, particularly during summer months. Their compact, elegant designs make them equally suitable for tables or sideboards. With a hearth candelabrum your fireplace will remain the focal point of your room all year ...\n\n[17]\nTitle: Thermos Vacuum Insulated Stainless Steel Tumbler, 14-Ounce, Keeps Beverage Hot for 4 Hours, Cranberry\nStore: THERMOS\nFeatures: Thermos vacuum insulation technology locks in temperature to preserve flavor and freshness to keep beverages hot for 4 hours or cold for 8 Durable 18/8 stainless steel interior and exterior withstand the demands of everyday use Flip-up drink lid makes it easy to enjoy your beverage anywhere Slim body with silicone rubber grip is comfortable to hold and fits most ...\nDescription: Timeless. Natural. Enduring. These principles guide the development of every Thermos brand product. Products that help you savor every moment with a hot cup of coffee or tea. Products designed to endure and enhance your life's many experiences. Thermos brand is built to exacting standards. In terms of quality and performance, you will not find a better made insulated beverage ...\n\n[18]\nTitle: Fruit Fork Stainless Steel 12 Pieces Small Appetizer Forks, BUY&USE Gradient Rose Gold 5.5-Inch Oyster Fork\nStore: BUY&USE\nFeatures: Package includes 12pcs Gradient Rose Gold 5.5 inches fruit forks Made of stainless steel with safe plating color Well balanced and have a smooth appearance without complicated pattern Suitable for casual dinning service, restaurants, hotel, buffet, plain pattern, mini size Dishwasher safe without harsh detergents, easy to clean\nDescription: 💎About the Product Buy&Use fruit fork Material: stainless steel Color: Gradient Rose Gold Dimension: 5.5 inches (14 cm) Weight: 0.03 Ib (15 g) Due to process reasons, a small number of products will have a little flaw, hope to know. 💎Feature Suitable for fruit, oyster, dessert and so on. 💎Care Tips Please clean it for the first time. After using, ...\n\n[19]\nTitle: 14\" Granton Edge Roast Beef Slicer - Columbia Cutlery\nStore: Columbia\nFeatures: These 14” Granton Edge Slicers are the perfect knives for carving stations. Nice, long blade that's razor sharp for carving big slices of prime rib, brisket, pork, or any other cut of meat. It's fantastic for slicing prime rib, ham, or any other large cuts of meat. We professionally sharpen this before shipping, so you will get a fantastic better-than-factory ...\nDescription: 14 Blade 5 Handle 3/8 Blade Width 19 Overall Black Fibrox Handle This is a great carving and slicing knife. It's 14 (blade length) with a granton edge to keep food from sticking to the knife.It's fantastic for slicing prime rib, ham, or any other large cuts of meat. This is a must for any restaurant or dining operation that ...\n\n[20]\nTitle: Beautyflier ® Metal Handmade Craft Lighthouse Color Change Flashing LED Light Decor Lamp (LED Lighthouse Tower)\nStore: Beautyflier\nFeatures: Hand painted fantastic color light from the tower lamp make a great atmosphere for your home at night. Also can be used to decorate children's home. (The conch decorate on the tower light body are random shape) Total Height : 5.5 INCH. Mediterranean Style Lovers Best Gift. Great decoration for your home or shop,office and more.\nDescription: Hand painted fantastic color light from the tower lamp make a great atmosphere for your home at night Also can be used to decorate children's home. (The conch decorate on the tower light body are random shape) Total Height : 5.5 INCH Mediterranean Style Lovers Best Gift Package include 1 metal tower night light lamp.\n\n[21]\nTitle: S-9892 Pressure Cooker Gasket Seal - For Mirro Pressure Cooker S9892 9892 M-0296 M-0436 M-0498 M-0536 M-0596 M-0646 M-1952 Replacement ４｜6 ｜ 8 QT Models - 2 Pack\nStore: RO6G\nFeatures: Our pressure cooker gasket are made from high-quality, durable, food-grade silicone, Factory sealed and individually wrapped. PLEASE NOTE: Not suitable for S9882, nor suitable for righr pressure cooker seals. Replacement pressure cooker gasket for select 4, 6 and 8 quart pressure cooker,replacement mirro pressure cooker Part Numbers: S-9892, S9892, 9892. Fits Mirro models (may be partial list): M-0296, M-0436, M-0498, ...\nDescription: Pressure cooker gasket when there is deformation or hardening or inflexibility, it is ideal to upgrade or replace the product. Our pressure cooker gasket are made from high-quality, durable, food-grade silicone, Factory sealed and individually wrapped. pressure cooker rubber gasket Dimensions ： Outside Diameter (OD): 10.08\" Inside Diameter (ID): 10\" Thickness: 0.4\" All dimensions are approximate considering gaskets can stretch ...\n\n[22]\nTitle: ANEWNICE Liphontcta Utensil Holder, Sunflower Kitchen Decor, Sunflower Gifts\nStore: ANEWNICE\nFeatures: ❤【SIZE and MATERIALS】The sunflower utensil holder measure 5.12\" wide and 6.3\" high. And it's a standard Utensil Crock size for your kitchen. This sunflower kitchen decor is made of high-quality ceramics, it is fast and durable, with a non-slip pad on the bottom. ❤【Unique Design】The sunflower and sunflower gnome patterns are combined elements with a sunshine atmosphere. This sunflower kitchen ...\n\n[23]\nTitle: AimtoHome Wall Sconce Candle Holder Iron Retro Leaf Design Hanging Wall Mounted Decorative Candle Holder, Set of 2\nStore: AimtoHome\nFeatures: Retro Candle Sconces: Add an eye-catching look to any space with this fabulous pair of wall sconce candle holders. Each sconce features an openwork leaf silhouette, which could allow you to place pillar candle or flameless LED light to increase brightness. High-Quality Materials: Wall sconce candle holder, forged and cast iron frame, hard, durable and not easily deformed, long service ...\n\n[24]\nTitle: Sunflower Salt and Pepper Shakers Set Farmhouse Cute Modern Farmhouse Kitchen Decor for Home Restaurants Wedding Gorgeous Vintage Yellow Turquoise Glass Shakers with Stainless Steel Lids Gift Ideas\nStore: Nefelibata\nFeatures: 🌻RUSTIC AND UNIQUE DESIGN - Package comes in a set of 2 as shown in the picture. This is a cute sunflower salt and pepper set that is so perfect. Soft yellow sunflowers are added with brown centers and then added dark green rhizomes leaves. Whether matches the blue-green or yellow background that makes you joyful just by looking at ...\n\n[25]\nTitle: iDesign 41282 iDesign InterDesign Toothbrush Holder Stand for Bathroom Vanities-White/Brushed Clarity, 6.35 x 6.35 x 10.16 cm\nStore: InterDesign\nFeatures: Toothbrush holder stores up to two adult or children's toothbrushes and a tube of toothpaste. Also great for storing makeup brushes, eye liner pencils and other cosmetic accessories Modern design enhances the look of any bath décor Made of durable plastic with a brushed nickel accent 2.5\" Inches x 2.5\" Inches x 4\"\nDescription: From the InterDesign Clarity Bath Accessory collection, this Toothbrush Holder Stand accommodates up to two standard-sized toothbrushes and a tube of toothpaste. Add a modern look to your vanity while keeping your dental items organized. Made of durable plastic accented with brushed nickel at the base, this Toothbrush Holder can be mixed and matched with other Clarity Bath Accessories by ...\n\n[26]\nTitle: Joseph Joseph Handi-Zest Multi-Function Zester with Blade Wiper, Green\nStore: Joseph Joseph\nFeatures: Razor sharp, etched stainless-steel blade Integrated cleaning blade ensures no wasted zest Ergonomic handle Protective sheath for safe storage Perfect for zesting citrus fruits and grating spices\nDescription: One of the problems with conventional zesters is that it can be tricky removing all that precious zest from their blades after grating. Handy-Zest, however, comes with its own mini blade wiper that neatly collects any remaining zest from the back of the blade. Using the wiper, simply slide the zest along the length of the blade to the hole ...\n\n[27]\nTitle: BorderTrends Echo 8x8-Inch Square Wall Photo Frame, Espresso Brown (3-Pack)\nStore: BorderTrends\nFeatures: Modern photo frame for wall in espresso brown wood-grain finish; 3-pack Constructed of polystyrene with glass insert; molding width is 0.8 inches Back hanger for wall display Frame holds 8x8-inch square photo (viewable size is 7.5x7.5 inches) Proudly made in North America\nDescription: The BorderTrends Echo Photo Frame is a simple and modern frame that will compliment your photograph or artwork. This frame is constructed of polystyrene in an espresso brown wood-grain finish with a glass insert to protect your picture. The back hanger allows for easy wall display. With a molding width of 0.8 inches, this versatile frame is ideal for displaying ...\n\n[28]\nTitle: Fantes Rotary Cheese Grater, 18/8 Stainless Steel, The Italian Market Original since 1906﻿\nStore: Fante's\nFeatures: Fantes Papa Francesco's Rotary Cheese Grater for finely grating hard and semi-hard cheeses, almonds and other nuts, breadcrumbs, baking chocolate and more 18/8 stainless steel and BPA-free plastic; won’t rust; spring-loaded cover holds items against the drum with gentle pressure for consistent results Place cheese or other ingredient into the hopper, lower brace and hold with firm, gentle pressure while ...\nDescription: Fantes Papa Francesco's Rotary Cheese Grater for grating cheeses, nuts, breadcrumbs, blocks of baking chocolate and other firmer ingredients. Fresh ingredients are tastiest when prepared immediately before use. Compact and portable, Papa Francesco's Rotary Cheese Grater grates ingredients whenever and wherever needed. Perfect for home cooking and baking, it saves valuable time during food preparation. Quickly grate hard cheese, like ...\n\n[29]\nTitle: Collapsible Measuring Cups - 4pc Nesting Silicone Dry Measuring Cup Set (BPA Free)- 1/4 Cup, 1/2 Cup, 1/3 Cup, 1 Cup\nStore: Good Cooking\nFeatures: 4 Piece Measuring Cup Set - 1/4 Cup, 1/2 Cup, 1/3 Cup, 1 Cup Collapsible nesting cups fold down for easy storage and transport Silicone Measuring Cups - BPA Free and Dishwasher Safe Cup handles include holes to use for hanging or linking cups together.\n\n[30]\nTitle: NITRO CONCEPTS S300 Gaming Chair - Galactic Blue - Office Chair - Ergonomic - Cloth Cover - Up to 300 lbs Users - 90° to 135° Reclinable - Adjustable Height & Armrests\nStore: NITRO CONCEPTS\nFeatures: 🔥 BREATHABLE MATERIAL: This chair is covered with a durable fabric cover that is very soft and breathable. In combination with the open-pored cold foam padding, the gaming chair offers an extremely pleasant seated experience. This is especially true for during the warmer summer months when breathability is of even greater importance. 🔥 HIGH-QUALITY MANUFACTURING: German engineering skills and precise ...\n\n[31]\nTitle: King's Brand Faux Marble with Wood Kitchen Buffet Serving Cart, Black Finish\nStore: Kings Brand Furniture\nFeatures: Kings Brand Furniture - Faux Marble with Wood Kitchen Buffet Serving Cart, Black This kitchen cart is a multi-functional addition to your kitchen. It features an attractive faux marble countertop, where you can chop vegetables and fruits while preparing dishes. Keep your wine ware in the glass holder and bottle holder featured on the cart. The storage drawer can be ...\n\n[32]\nTitle: Carving Knife and Fork Set - with 8\" Carving Knife &8 \" Straight Metal Fork Triple-Rivet German Steel Forged Kitchen Carving Set, Professional Meat Carving Knife Gourmet BBQ Tool Set\nStore: Kakamono\nFeatures: BEAUTIFUL CRAFTSMANSHIP - This carving set is designed to look great, and perform even better. The carving knife and fork allow precise carving and slicing of poultry, roasts, and more. Made from the finest German Stainless Steel Forged,Blade shape designed for effortless carving & cutting,Fork with extra long prongs,Handles Triple Rivet are in injected with anti -slip silicone The extra ...\nDescription: Before First Use: You should wash your new Carving sei in warm,soapy water before using for the first time Features: This super sharp knife with it\"s curved blade is perfectfor carving your everydts meats,roasts for your special eventor occasion and of course your poultry.Your Thanksgiving and Holiday will be a real joy to carve! The high quality Stainless steel will ...\n\n[33]\nTitle: Stainless Steel Pancake Batter Dispenser - Great for Baking, Cupcakes, Muffins-Cooking Crepes, Waffles, Cooking Crepes (800 ml)\nStore: sgfbhd\nFeatures: With this cake batter dispenser perfectly and easily pour pancake mix- Quality design lets you pour batter mix right over your pans, simply squeeze the handle to let batter drop Pancake dispenser is made from durable Stainless Steel- For proper maintenance it is best to wash by hand Equipped with an easy to control spring-loaded handle that opens and closes ...\nDescription: Steps for usage:1. Put the prepared batter into the container;2. Inject a batter of the same capacity into each cake mold;3. Put the cake mold into the baking oven or the microwave oven, which is easy to operate.List:batter dispenser *1\n\n[34]\nTitle: Gaming Chair with Footrest Computer Video Gamer Chair for Adults Big and Tall Ergonomic Gaming Chair with Headrest and Lumbar Support (Black and Blue)\nStore: JIASEN\nFeatures: Product Overall Size: 25.20 x 25.20 x 49.21 Inches; Video Game Chair with PU Leather Surface Material Making Chairs Looks More Beautiful, Good Feeling and Easy Cleaning; Ergonomic Office Chaie with High Resilience Sponge Stuffing Making You Feel Comfortable when You Sitting On It, and Rebound Easily and Not Easy to Deform; Big and Tall Chairs with Arms, Adjustable Angle ...\nDescription: Product Description: Product Specification: Product Name: Video Game Chair; Product Overall Size: 25.20 x 25.20 x 49.21 Inches; Adjustable Height: 3.94 Inches; Adjustable Angle: 155 Degree; Back Width: 21.65 Inches; Footrest Width: 12.99 Inches; Seat Measurement: 19.29 x 20.08 Inches; Product Material: PU Leather, Spong Stuffing, Nylon, PVC, Metal; Product Color: Black and Red, Black and Blue, Black and White; ...\n\n[35]\nTitle: YELLOW BLINDS Roman Shades for Windows, Roman Window Shades, Roman Shades, Window Treatments, Window Shades for Home, Window Shade, Lakehouse Cream (Privacy & Light Filtering), 47\" W X 72\" H\nStore: YELLOW BLINDS\nFeatures: Cordless Magnetic Roman Shades: This stylish design is safer for children and pets. It is completely cordless. There is no fussy control mechanism. It is compatibility-wise and can be installed in bedrooms, door windows, kitchen, office, etc. Light Filtering & Privacy: With certified light filtering and thermal insulation fabric, it provides a room darkening effect and enhanced privacy. Simple & ...\n\n[36]\nTitle: Marathon Housewares KW200012GR Premium Silicone Bundt Pan, Green\nStore: NEW\nFeatures: Flexible, easy release non-stick silicone bakeware Oven, microwave, freezer and dishwasher safe Effortless cleaning and storage made easy Perfect for chocolate, vanilla and angel food cakes Colour: Green\nDescription: This is a brand new: Marathon Housewares KW200012GR Premium Silicone Bundt Pan, Green Marathon Housewares silicone bakeware features a non-stick surface that is flexible and easy to release. Bakeware is oven, microwave, freezer and dishwasher safe and is effortless to clean and store. Cooks evenly without burnt edges and cools immediately upon removal from the oven - protecting tabletops and ...\n\n[37]\nTitle: Snuggle Glove, Kids Travel Pillow, The Perfect Companion While Playing at Home or Traveling on an Airplane (Panda)\nStore: Snuggle Glove\nFeatures: TRAVEL PILLOW FOR KIDS: The perfect size to take on all your adventures! We designed Snuggle Glove to replace kid travel activities but also be the perfect kids neck pillow when it’s time to rest those sleepy eyes. PANDA: Panda has left the bamboo fields of Asia to bring its heart full of love on your wildest adventures. With loving ...\n\n[38]\nTitle: Egg Devil (Black)\nStore: DASH\nDescription: Rapid egg cooker: Cooks 6 eggs at a time! Comes with 6 egg tray, measuring cup, and recipe guide. Makes Hard boiled eggs, veggie omelette, deviled eggs, steamed vegetables, steamed edamame, poached eggs, heated tortillas, soft boiled eggs, steamed shrimp, steamed corn, steamed dumplings, steamed salmon and more!\n\n[39]\nTitle: Teamkio 2Pcs 6inch Plate Stand Display, Metal Plate Holder Display Stand, Picture Frame Holder Stand, Easel Display Stand, Book Display Stand\nStore: Teamkio\nFeatures: [Widely Usage] - These Display Stand is very useful for holding wedding place card, canvases, decorative plates,picture frames, cookbooks, musical instruments and any other artworks. [Perfect Size] -- The 4inch display stand fits for 4.5inch--11inch plates or picture frames, the 6inch holder fits for 7inch-- 16inch plates or picture frames. Lip depth: 1inch [Stable and Simple Design] --We made a ...\n\n[40]\nTitle: LEKOCH Manual Adjustable Blade Stainless Steel Mandoline Slicer , Vegetable Cutter Machine & Julienne Slicer Cheese Grater\nStore: Lekoch\nFeatures: There are julienne, slice and waffle cutting options with four slicing thicknesses that vary from 1mm, 3.5mm, 5.5mm and 7.5mm. This mandolin features a blade adjustment knob for a seamless change between the built-in slicing and waffle blades, eliminating loose blades or parts The extra-wide, stainless steel slicing deck allows food to glide easily when secured with the safety hand ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

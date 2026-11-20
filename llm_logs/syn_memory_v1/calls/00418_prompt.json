@@ -1,0 +1,643 @@
+{
+ "call_id": "00418",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T04:01:38+0000",
+ "local": {
+  "batch_id": "b0418",
+  "item_ids": [
+   "I18067",
+   "I18178",
+   "I18189",
+   "I18210",
+   "I18266",
+   "I18317",
+   "I18326",
+   "I18699",
+   "I18770",
+   "I18978",
+   "I19045",
+   "I19064",
+   "I19228",
+   "I19319",
+   "I19402",
+   "I19433",
+   "I19459",
+   "I19538",
+   "I19542",
+   "I19701",
+   "I19707",
+   "I19839",
+   "I19938",
+   "I20056",
+   "I20149",
+   "I20205",
+   "I20336",
+   "I20555",
+   "I20597",
+   "I20656",
+   "I20821",
+   "I20940",
+   "I21006",
+   "I21028",
+   "I21352",
+   "I21412",
+   "I21681",
+   "I21987",
+   "I22110",
+   "I22125"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: Kings Brand Furniture 3 Piece Beveled Glass with Copper Bronze Metal Frame Coffee Table & 2 End Tables Set\nStore: Kings Brand Furniture\nFeatures: 3 Pc. Beveled Glass And Copper Bronze Metal Frame Coffee Table & 2 End Tables Occasional Table Set This distinctive cocktail table set is easy to love and hard to resist. The curvy crisscross base lures the eye with contemporary appeal Metal tube in a shiny chrome finish with a black frame and a tempered glass create a tempting effect ...\n\n[2]\nTitle: Vanity Mirror with Lights,Hollywood Mirror with 3 Color Lighting Modes,14 Dimmable LED Bulbs for Tabletop Mirror & Wall Mounted, USB A and USB C Outlet with Phone Holder,23.6x19.9 Inch,Touch Control\nStore: MINKINH\nFeatures: BRIGHTNESS ADJUSTABLE: Vanity mirror with 14 dimmable bulbs (3.5cm diameter) around offer you sufficient and adjustable brightness, without worried about the unwanted glare or shadows, Detachable 10X magnification spot mirror for your eye makeup,meet all your needs. 3 COLOR MODES: Lighted makeup mirror with white, neutral and warm color available, short touch the left button to change the light color, ...\n\n[3]\nTitle: Coconut Candle Holder Lantern Birdcage Shape Rustic Coco Jar Candle Tealight Holders, Decorative Candle Light Holder for Garden Spa Christmas Wedding Dining Party Home Decor (Scroll Pattern)\nStore: MadeTerra\nFeatures: A MULTIFUNCTIONAL TABLE, WALL AND CEILING CANDLE HOLDER: This holder could be used as a table candle lantern or ceiling or wall candle holder thanks to the attached jute straw rope. The rope makes the candle lantern easily hang on the ceiling or wall. Great for flameless electric candles, light source candles, tea candles, flowers and modern fall candles. You ...\n\n[4]\nTitle: LUCID 12\" Memory Foam Mattress, Full\nStore: LUCID\nFeatures: 12 Thick memory foam mattress with a 2\" Gel-infused 4lb. density memory foam comfort layer, a 2\" 3lb. memory foam center, and an 8\" High-density foam base Exclusive Lucid-Gel formula memory foam is infused with gel beads to capture and distribute heat Silver-infused cover is naturally hypoallergenic Pin-core technology increases airflow throughout the sleep layer and helps regulate sleeping temperature ...\nDescription: Luxury at a Great Price This mattress is pure luxury at a price that makes sense. The 12-inch thick mattress features a 3-inch layer of gel-infused memory foam, a 1-inch layer of bamboo charcoal memory, and an 8-inch high-density foam base. The result is a supportive mattress with a medium feel and has a 4 pound foam density. The Comfort ...\n\n[5]\nTitle: CANDWAX 3x4 Pillar Candle Set of 3 - Decorative Rustic Candles Unscented and No Drip Candles - Ideal as Thanksgiving Candles or Large Candles for Home Interior - Orange Candles\nStore: CANDWAX\nFeatures: Candles Features - CANDWAX orange pillar candles 3x4 have an incredible burning time of 55 hours! To make such long burning candles we choose high-quality wax, 100% natural cotton wicks and hundred variations to test. We want to provide you only with the best experience of use. So we try to do our best while creating orange pillar candles. We ...\n\n[6]\nTitle: SoHome Original Gentle Step Anti-Fatigue Standing Floor Mat, Great for Kitchen/Office/Laundry Room, Waterproof/Easy Clean/Non Slip Backing Phthalate Free 17\" x 32\" Black\nStore: SoHome\nFeatures: ANTI-FATIGUE MAT: These comfortable kitchen standing floor mats are constructed with a thick, long-lasting anti-fatigue memory foam center providing the ultimate comfort for your feet, back and legs. MULTI USE FLOOR MAT: These functional anti-fatigue kitchen rug mat provide a non-skid, non-slip and anti-trip surface for safety and security on any flat surface such as tile, hardwood, or concrete. EASY ...\n\n[7]\nTitle: Design Toscano Large Charcoal Solid Marble Column\nStore: Design Toscano\nFeatures: Expertly hand-tooled by our skilled stone masons Natural solid marble forms the top of this work of furniture art Exclusive to the Design Toscano brand and perfect for your home or garden\nDescription: The ancient Greeks used marble for sculptures and important monuments because of its strength, durability and beauty. Its subtle yet deeply luminous colors continue to make it one of the world's most coveted materials. Perfect for accenting any decor and for highlighting your favorite art, this exclusive arrives in three pieces. There may be variations due to the natural coloring ...\n\n[8]\nTitle: DeepSeaFit Hand Blender & Mixer for Pre-Workout, Protein, Formula, Powder Supplements, Coffee Art, Mixer Stick, Hand Mixer Electric, Milk Frother Batteries Included, Veteran Owned & Operated (Black)\nStore: DeepSeaFit\nFeatures: Multi-Purpose Hand Blender - Take your kitchen versatility to the next level with our handheld mixer. Whether you're making frothy cappuccinos, latte art, or protein-packed shakes, this electric hand blender has you covered. It's even great for whisking and stirring up a warm cup of tea. With this multi-purpose tool, you'll be able to mix, blend, and whip with ease ...\n\n[9]\nTitle: Novogratz Perry Sectional Storage, Convertible Sleeper, Camel Faux Leather Futon\nStore: Novogratz\nFeatures: Note : To ensure proper assembly, please follow all steps provided in the User Manual (provided in pdf below) Soft curves and modern conventional style blend to create a sophisticated living room centerpiece. Sectional futon with reclining backrest, interchangeable chaise and roomy storage compartment. Multi-functional piece turns into a sleeper bed to accommodate guests. Ideal for small spaces. Crafted with ...\nDescription: Resolving to keep your home neat and tidy for the upcoming year? Well, the Novogratz Perry Sectional Futon with Storage is exactly the classic multi-functional piece of furniture that you need to stay organized! Featuring slightly curved contouring along the armrests and upholstery in your choice of lush gray velvet or rich faux camel leather, the sofa exudes a thoroughly ...\n\n[10]\nTitle: WAMPAT Modern TV Stand for up to 100 inch 2 in 1 Entertainment Center TV Console with Storage Cabinets Media Console for Living Room\nStore: WAMPAT\nFeatures: 【Design】Blending industrial-inspired design elements with ample storage, this 2 in 1 TV stand streamlines your streaming sessions. The cabinet doors showcase a perfect blend of hidden door handles and walnut wood grains, while cutouts inside conceal cables. Steel sled legs lighten the look. 【Dimensions】Overall the TV stand：20.1\" H x 112.9\" L x 16.3\" W .Weight limit of top board is ...\n\n[11]\nTitle: PVC Heat Shrink Capsules With Tear Tabs For Wine Bottles - 60 Count (Orange)\nStore: Lonely Mountain Homebrew & Winemaking\nFeatures: Provides a Professional Finishing Touch to your Bottle of Wine Each Package Contains 60 Capsules Easy to apply by dipping in boiling water, using a heat gun, or a blow dryer Regular shrink capsules (30mm x 55mm) fit standard cork finished bottles\nDescription: PVC SHRINK CAPSULES WITH TEAR TABS - Heat shrink capsules. Easy to apply by dipping in boiling water, using a heat gun, or a blow dryer. Regular shrink capsules (30mm x 55mm) fit standard cork finished bottles.\n\n[12]\nTitle: Long Stainless Steel Cocktail Muddler, 11inch Professional Drink Muddler Bar Cocktail Muddler Fruit Mixer DIY Drink Wine Barware Tool\nStore: Aramox\nFeatures: STAINLESS STEEL. It is mainly made of 304 stainless steel, durable, protect it from breaking when mudding. BEST MUDDLER. Food grade PP head is safe, harmless and grid texture for a finer mash effect with less work EASY TO USE. Muddler is ergonomic handle is comfortable to grip and longer handle will be more convenient to use EASY TO . ...\nDescription: Specification: Condition: 100% Brand New Material: Stainless Steel + PP Color: Silver Diameter: approx. 4cm/1.57in Length: approx. 29cm/11.42in Weight: approx. 117g / 4.1oz Package List: 1 * Cocktail Muddler\n\n[13]\nTitle: Ergonomic Kneeling Chair by Comfort Designs | Posture Chair Extra Soft Padding Adjustable Office Kneeling Chair | Ergonomic Kneeling Chair for Health and Posture | Warranty Included (Faux Leather)\nStore: Comfort Designs\nFeatures: BETTER COMFORT THAN MOST STANDARD CHAIRS. We added extra thick cushioning to our seat with a functional design that promotes better posture and a more relaxing and comfortable feel. This chair was built to create the perfect alignment while you are sitting. This alignment creates the unique comfort you will fell immediately. MULTIPLE USE CHAIR. Our DESIGN is just not ...\nDescription: The Comfort DESIGNS Kneeling Chair is the Perfect Chair with soft Faux leather and extra padding. This is a great ergonomic kneeling chair that supports your back and joints. Great for at home or in the Office.\n\n[14]\nTitle: KUSOVILI Coffee Pod Holder, Large Capacity K Cup and Espresso Coffee Pod Organizer for Counter Coffee Bar, Metal Coffee Capsule Storage Basket…\nStore: KUSOVILI\nFeatures: [LARGE CAPACITY] - Large capacity with small footprint, occupies less countertop space. It can store more than 30 K cup pods, 40 VertuoLine pods, 100 Original pods. it's only 7 inches in height and 8 in diameter. [MULTI-FUNCTION] - The inclined opening is large enough to easily access your favorite coffee capsules. You can also store things such as fruits, ...\nDescription: KUSOVILI coffee pod holder is packed in a carton, which is the perfect gift for friends and family on birthdays and various holidays. A good day starts with a great cup of coffee.\n\n[15]\nTitle: Mega Candles 12 pcs Unscented Ivory Floating Disc Candle, Hand Poured Paraffin Wax Candles 2 Inch Diameter, Home Décor, Wedding Receptions, Baby Showers, Birthdays, Celebrations & Party Favors\nStore: MEGA CANDLES\nFeatures: COMPLIMENT EVERY ROOM: Looking for ways to improve your home décor without having to spend a small fortune? Probable searching for our candles, right? With these passionate ivory floating disc candles, you can decorate and add warmth to your house in seconds. BURN FOR UP TO 4 HOURS: Forget all those decorative candles that would burn out in just a ...\nDescription: The Perfect Light In The Dark! Create The Most Romantic Memories With Mega Candles! Tired of home décor candles burning fast? Are you a huge fan of lighting candles all around the house? Want to decorate a special event in your life all by yourself? If so, then our unscented candle is here for you. Carefully hand poured and with ...\n\n[16]\nTitle: Home living Concept Creative Shoe Rack Space Saver 6 Piece Set (6)\nStore: Home living Concept\nFeatures: Organize Your Family Shoes Double Your Storage Space Space Saving in ClothSet Multi Use For Most Shoes Easy & Ready Use\nDescription: Easy to use Organizes & protects shoes & Makes shoes easy to find! Use with Women's Men's & Children's shoes Doubles your closet and storage space Can be used on closet shelves, In cabinets, on shoe racks and on the floor One size works for Stiletto heels, Sneakers and Golf shoes\n\n[17]\nTitle: Vitamix 58625 64-oz Container, Portion System, Touch and Go, BarBoss, Drink Machine, Vita-Prep, Clear - Container Only\nStore: Vitamix\nDescription: Vitamin 758 jar only for 64 oz. # bar boss, blending station, Vita prep 69852\n\n[18]\nTitle: Wilton Triangular Cake Decorating Comb\nStore: Wilton\nFeatures: Material: plastic Dishwasher safe Large, wide surface gives a clean smooth motion when icing Comfortable hand grip is molded to the surface so you know exactly where to hold the product Flat bottom gives an easy surface to rest along the side of the cake\nDescription: Wilton triangular cake decorating comb. Each side adds a different contoured effect to iced cakes. Easy to hold; 5 x 5 inch, plastic.\n\n[19]\nTitle: Simple Life Fully Assembled Mattress Box Foundation, Full\nStore: Simple Life\nFeatures: 6.50-inch profile foundation, Full Size 54\" x 75\" Heavy-duty tubular steel construction provides maximum edge firmness with no side-sway for long lasting durability and noise-free support Ships small parcel for quick and easy delivery and set up Easy to move up or down stairs and around tight corners No tools or assembly required\nDescription: The Simple Life Folding Foundation is a heavy-duty steel foundation that supports your mattress and prevents it from sagging. This product is shipped fully assembled but uses a unique design that allows it to be folded flat. This will save you money on shipping while making it easy to move up stairs and through narrow hallways. Don't waste hours assembling ...\n\n[20]\nTitle: HOYRR K Cup Holder, K Cup Storage Rack, Coffee Station Coffee pods Organizer, 2-Layer Storage Drawer K Cup Holder, K Cup Holder of Wood and Iron,48 Capacity Capsule Pods Storage Organizer.\nStore: HOYRR\nFeatures: steel K Cup Holder·Sturdy and Elegant：Wooden top surface and steel S304L metal structure, sturdy and elegant. Let this durable coffee storage drawer made of premium materials reflect your taste. K Cup Holder·Neat Storage：The wooden simple coffee bag holder can neatly store and display your different kinds of K cups, keurig ,coffee, tea, hot chocolate, etc. It can be used in ...\n\n[21]\nTitle: Mela Artisans Medium Polish Hand Carved Wooden Pillar Candle Holders - Set of 3 | Hana Decorative Style | Crafted from Mango Wood | Rustic Table Centerpiece Decor | Sized 6\", 9\" and 12\"\nStore: Mela Artisans\nFeatures: RUSTIC CANDLE STICK STANDS - Pack of 3 individually crafted pedestals made from solid mango wood with an elegant whitewash finish fitting pillar candles up to 3” in diameter FARMHOUSE DECOR - Decorate your interior in the Hana style prioritizing practicality and simplicity reflecting the aesthetics of rural architecture with these 6, 9 and 12-inch stands CENTERPIECE TABLE DECORATION - ...\n\n[22]\nTitle: Oak Aging Barrel From American Oak Barrel - Age Your Own Spirits (2 Liter, Natural Oak With Black Hoops)\nStore: American Oak Barrel\nFeatures: 2 Liter Size (The Socialite) - decants 2.5 fifths of spirit (1/2 gallon). Includes 90 Day \"Head To Head\" Warranty / Guaranteed To Seal Or We'll Replace It Hassle Free Simple to use. Pour it in & age it up!!!The barrel can be used over and over again up to 8 years. Age your favorite spirits 10x faster than the ...\nDescription: 2 Liter Size (The Socialite) - The 2 Liter Aging Barrel decants 2.5 fifths of spirit (1/2 gallon). Perfect size to have around during the big game! It's a great choice for accommodating occasional guests. Skeeter Tip: The only difference between rot-gut and top shelf is the aging process. Stop paying the distillery to age your spirits when you can ...\n\n[23]\nTitle: SSLine Bathroom Free Standing Cabinet Toilet Side Storage Organizer Tissue Holder with Door and Shelf Corner Bath Rack Chest - White\nStore: SSLine\nDescription: Features: 【ENVIRONMENTAL MATERIAL】 Wood-Plastic composites material light and durable no formaldehyde zero pollution environmental protection for health 【 EASY ASSEMBLY 】 Easy assembly in 5-10 minutes, waterproof. An assembly instruction sheet is included in the package for your reference 【WATER-PROOF AND EASY TO ClEAN】This cabinet color is white, but you don't have to worry about its cleaning problems, the rack ...\n\n[24]\nTitle: Le Creuset Stoneware Petite Tart Dish, 7-Ounce, Cerise\nStore: Le Creuset\nFeatures: 7-ounce petite tart dish made of high-fired stoneware Non-porous enamel finish; resists odors, staining, chipping, and cracking Scallop-edged design; ideal for tarts, flans, quiches, pies, and more Dishwasher-safe; oven-safe up to 500 degrees F Measures approximately 1.4 IN 4.5 IN 4.5 IN\nDescription: PG0600-1167 Color: Cherry, Size: 7 Oz. / 4.25\" Features: -Ribbed rim for easy carrying. -Refrigerator and freezer safe. -Perfect size for any occasion. -Same material as traditional stoneware, so it can be used to cook in as well as serve. -Stoneware maintains even temperatures and prevents scorching. -Dense stoneware blocks moisture absorption to prevent cracking, crazing and rippling. Material: -Stoneware. ...\n\n[25]\nTitle: Hand-held Manual Pancake Cupcake Batter Mixer Dispenser Blender Machine Baking Tool for Making Cakes Waffles Betters\nStore: Wifehelper\nFeatures: PERFECT: The batter dispenser can store the right amount of batter neatly. Simply place the fully mixed batter in the dispenser and pull the handle until the desired size mixture is poured into the pan. Make your baking experience clean and tidy! SQUEEZE ME! Our redesigned pulley handle has been repositioned to ensure quality and durability. In short IT WON'T ...\nDescription: Features: 1. Made of high quality ABS material, which is healthy, durable and . 2. Easy to operate, the batter can be easily dispensed by holding the handle tightly. 3. Simple structure, easy to clean, suitable for making cakes, waffles, batters, etc. 4. Hand-operated design, avoid batter stuck in the bottle mouth, convenient to use. 5. Comes with a scale, ...\n\n[26]\nTitle: Nickelodeon SpongeBob Fish Swirl Comforter, Twin/Full\nStore: Nickelodeon\nFeatures: Polyester Microfiber,microfiber,polyester Fun pattern featuring Sponge Bob and Patrick on 100-percent polyester microfiber Twin/Full Comforter is 72-inch x 86-inch Machine wash cold Non-chlorine bleach when necessary Tumble dry low Do not iron\nDescription: Join Sponge Bob and Patrick as the play with the fishes under the sea. This 100-percent polyester microfiber bedding pattern is soft and the colors are vibrant. The Twin/Full 72-inchx86-inch Comforter features large icons of Sponge Bob and Patrick and reverses to an all over pattern of swirling fishes on a blue ground. Machine wash and dry.\n\n[27]\nTitle: Cello Stainless Steel 3-Tier Tiffin Lunch Hot Food Carrier, Assorted\nStore: Cello\nFeatures: This 3-Tier Tiffin is perfect for a meal or picnic Self-latching top container gives you the flexibility to pack just one or take it in its 3-tiered glory Durable stainless-steel containers will not impart taste or odors to food and are safe to clean in the dishwasher Efficient containers are reusable, lightweight and good for personal health Great for hot ...\nDescription: The Cello 3-Tier Stainless Steel Food Carrier is a cool, sustainable and organized way to pack meals. High-quality, durable and hygienic. Great for school & work lunches. Includes 3 stainless steel food containers and mini container for dressings. Smart alternative to standard lunchboxes, disposable food and takeout containers; Made from high-quality, non-leaching stainless steel Features 3 separate food containers that ...\n\n[28]\nTitle: Yamazaki KT-PW B WH Tool Stand, 約W13×D10×H14.2cm, White\nStore: Yamazaki\nFeatures: TOOL STAND: Use this tool stand to store cooking utensils and tools while staying busy in the kitchen. It will organize your spatulas and large spoons while clearing up space in drawers and cabinets. MODERN DESIGN: The modern look of Yamazaki is meant to match your home decor with a light and airy design. It is made of sleek, metal ...\nDescription: This tool stand by Yamazaki can hold all of your kitchen tools up while you Cook, or store them any time.\n\n[29]\nTitle: Wellboo Navy Bear Comforter Sets Queen Kids Boys Cartoon Animals Bedding Comforters Cotton Blue Woodland Forest Adventure Quilts Bear Fox Rabbit Toddler Cute Soft Comforters Children Dark Blue Bedding\nStore: Wellboo\nFeatures: 【HIGH QUALITY＆DURABLE CONSTRUCTION】 This navy blue comforter is made of COTTON and filled with whole-piece superior microfiber,so this comforter is soft,lightweight,yet durable. 【3 Pcs Queen Comforter Sets】 1 x queen comforter (90\" x 90'') and 2 x standard pillowcases (20\" x 26\"). 【ADD WARM TO YOUR HOME】 Available for all seasons.The navy blue fabric is dirt-resistant and easy to clean.The ...\n\n[30]\nTitle: Mr. Pen- Plastic Baby Hangers, 20 Pack, White, Baby Hangers for Closet, Baby Clothes Hangers, Toddler Hangers for Nursery, Kid Hangers, Infant Hangers, Kids Clothes Hanger, Hangers for Baby Clothes\nStore: Mr. Pen\nFeatures: Package includes 20 plastic hangers for kids' clothes in white color. You can store multiple garments and keep your clothes organized and wrinkle-free. Mr. Pen kids hangers are made of high-quality plastic material. Premium construction with a clean glossy-smooth finish guarantees your clothes are safe. Our white plastic hangers feature a clean and smooth finish offering you the best value ...\n\n[31]\nTitle: Fayeey Replacement Battery for Dyson V8 5000 mAh Compatible with V8 Animal V8 Absolute V8 Fluffy V8 Motorhead V8 Carbon Fiber Cord-Free + 2 Filters\nStore: Fayeey\nFeatures: Large capacity: 5000mAh, battery replacement for Dyson V8 battery, longer working time than the original batteries, with 2 filters. High quality replacement battery for dyson v8, fade-free lithium-ion battery, safe and reliable as rechargeable batteries. Compatible with Dyson V8 vacuum, Animal Cordless HEPA Vacuum, V8 Absolute Cord-Free Vacuum, V8 Fluffy Vacuum, V8 Animal Cordless Stick Vacuum, V8 Animal Cord Free ...\n\n[32]\nTitle: Ghost Papa Gold Meliora Chalice - Stunning Collectible Wine Glass Goblet\nStore: Nemesis Now\nFeatures: Officially licensed ghost chalice. Highly detailed design featuring the sinister face of Papa Emeritus. Cast in high-quality resin before being painstakingly hand-painted. Comes with a dishwasher-safe stainless-steel insert for ease of cleaning. Height: 18cm approx.\nDescription: Officially licensed ghost chalice. Highly detailed design featuring the sinister face of Papa Emeritus. Cast in high-quality resin before being painstakingly hand-painted. Comes with a dishwasher-safe stainless-steel insert for ease of cleaning. Height: 18cm approx.\n\n[33]\nTitle: WASHEE Glass Oil Dispenser Bottle for Kitchen - 12.7 oz with Spouts, Stoppers, Labels - Oil and Vinegar Dispenser Set for Oil, Vinegar, Coffee Syrup & Cooking Wines\nStore: WASHEE\nFeatures: Add a touch of elegance to your home with these stylish dispensers. Works great as a coffee syrup dispenser for your coffee station & it's a perfect olive oil and vinegar dispenser set. Stylish gold stainless steel automatic pour spouts make pouring your favorite liquids a breeze & protects contents from dust. Multilayer sealing ring is durable, prevents leaks & ...\n\n[34]\nTitle: KitchenAid Silicone Ladle\nStore: KitchenAid\nFeatures: Exclusively design heat resistant to 500 degrees Fahrenheit Solid core for strength and durability For nonstick and all cookware Safe to use in dishwasher\nDescription: Product FeaturesExclusively design heat resistant to 500 degrees FahrenheitSolid core for strength and durabilityFor nonstick and all cookwareSafe to use in dishwasher\n\n[35]\nTitle: Nesco Professional 12-Cup Burr Grinder with 17 Grind Settings\nStore: Nesco\nFeatures: Burr coffee grinder offers 17 grind settings from fine to course Large 8-4/5-ounce bean hopper; adjustable timer with auto shut-off Individual measurement markings for 2 to 12 cups Transparent hopper and bin; slip-resistant, vibration-free base Measures approximately 8 by 6-4/5 by 11-3/5 inches\nDescription: More than just sleek, modern, good looks, this electric coffee grinder produces the precise amount of freshly ground coffee needed for each brew, helping to ensure the most flavorful cup of coffee. The unit's large 8-4/5-ounce bean hopper comes with a safety lid, and its adjustable timer with automatic shut-off can be set to grind from 2 to 12 cups ...\n\n[36]\nTitle: Zevro Ice Station Ice Bucket Set\nStore: ZevrO\nFeatures: Elegant stainless steel look 2.64 quart capacity Raised interior bottom keeps melted water away from cubes Includes Two-In-One Ice scoop-Tong Perfect for all at-home bartenders Elegant stainless steel look 2.64 quart capacity Raised interior bottom keeps melted water away from cubes Includes two-in-one IceScoop-Tong Perfect for all at-home bartenders Patent Pending, BPA-Free\n\n[37]\nTitle: Yarlung 3 Pack Imitation Rattan Woven Bread Baskets, 11.8 Inch Poly Wicker Fruit Baskets for Food Serving, Display, Vegetables, Home Kitchen, Restaurant, Outdoor, Brown Rectangular\nStore: yarlung\nFeatures: Include 3 pack poly wicker bread baskets, measure 11.8 x 7.8 x 4 inches. Brown color gives a touch of nature and fit well for any room decor. The basket is constructed of durable hand woven polypropylene fibers in delicate and uniform textures, excellent for displaying. Giving no hard jagged edges, the fruit basket is reinforced at the rim and ...\n\n[38]\nTitle: Prestige Svachh Clip-on 5 Litre Hard Anodised Pressure Cooker, Black\nStore: Prestige\nFeatures: Unique Lid with Spillage control Maximum Safety Induction and Gas Compatible Heat Resistant Handle Toughened Glass Lid\nDescription: Clip on, a multi utility pressure cooker from Prestige! With the new range of all-in-one clip-on, you can now saute, steam, fry, boil and pressure cook .The clip-on range is modular in design, meaning you can use the same unique lid on all the utensils in this range. The lid can be placed in any position and be closed safely ...\n\n[39]\nTitle: T&H Home 3 Pcs Duvet Cover Set Queen Size USA Western Bedding Set, Cowboy Hat with Boots Rope on American Flag Down Comforter Cover with Matching 2 Pillowcases for Adults Women Men\nStore: T&H XHome\nFeatures: Soft Material: Twill, Durable Breathable and Home Bedding Set with Hidden zipper closure, 4 convenient corner ties keep duvet insert stay in place.Comes without Comforter. Unique pattern design for all seasons.With the bed sheets set,your bedroom will look more beautiful and your family will get a sweet night for everyday. This unique pattern design bedding duvet cover set is suitable ...\nDescription: Bedding Set 3 PCS without Comforter Twin size includes:1 x Duvet Cover: 68\" x 86\"2 x Pillow Cases:20\"x30\"Full size includes:1 x Duvet Cover: 86\" x 86\"2 x Pillow Cases: 20\"x30\"Queen size includes:1 x Duvet Cover: 90\" x 92\"2 x Pillow Cases: 20\"x30\"King size includes: 1 x Duvet Cover: 92\"x106\"2 x Pillow Cases: 20\"x36\"\n\n[40]\nTitle: Fred SALT+POWER Salt and Pepper Set\nStore: Fred & Friends\nFeatures: This set includes a salt and pepper shaker. Each shaker is made from plastic. These D-sized battery shaped shakers are a fun way to pass salt and pepper around the table. A window on each shaker shows its \"charge\". Each shaker dispenses from the positive post on the battery. Life like d cell replicas\nDescription: Shake salt and pepper onto your dishes with the Fred and Friends SALT AND POWER Salt and Pepper Shakers. This set includes a salt and pepper shaker. Each shaker is made from plastic. These D-sized battery shaped shakers are a fun way to pass salt and pepper around the table. A window on each shaker shows its \"charge\". Each shaker ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,643 @@
+{
+ "call_id": "00505",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T04:12:06+0000",
+ "local": {
+  "batch_id": "b0505",
+  "item_ids": [
+   "I01276",
+   "I01290",
+   "I01515",
+   "I01692",
+   "I01712",
+   "I01855",
+   "I01976",
+   "I02113",
+   "I02259",
+   "I02335",
+   "I02391",
+   "I02556",
+   "I02586",
+   "I02637",
+   "I02720",
+   "I02793",
+   "I02804",
+   "I02937",
+   "I03085",
+   "I03118",
+   "I03144",
+   "I03195",
+   "I03202",
+   "I03254",
+   "I03367",
+   "I03455",
+   "I03701",
+   "I03852",
+   "I03916",
+   "I03935",
+   "I04200",
+   "I04229",
+   "I04518",
+   "I04568",
+   "I04622",
+   "I04663",
+   "I04773",
+   "I05037",
+   "I05104",
+   "I05191"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: The Forever Cap CCSS817O 8 x 17-Inch Stainless Steel 5/8-Inch Spark Arrestor Mesh Chimney Cap\nStore: The Forever Cap\nFeatures: Will fit masonry clay flue sizes from 6.5\" x 16\" to 9\" x 19\" Hood size is 16\" x 25\" Made in the USA Country of Origin: United States\nDescription: Product Description Will fit masonry clay flue sizes from 6.5\" x 16\" to 9\" x 19\"|Hood size is 16\" x 25\"|Made in the USA|..The Forever Cap CCSS817O 8 x 17-Inch Stainless Steel 5/8-Inch Spark Arrestor Mesh Chimney Cap From the Manufacturer The Forever Cap 5/8 in. Spark Arrestor Mesh Professional Model. Heavy Duty 100% Stainless Steel. Patent 2 piece design. ...\n\n[2]\nTitle: simplehuman Toothbrush Holder with Caddy, Chrome\nStore: simplehuman\nFeatures: Oversized storage spaces: hold both standard and wide-handled toothbrushes comfortably Adjustable top: rotates so the holder can face any direction for easy access Durable die-cast zinc Scratch-resistant chrome finish\n\n[3]\nTitle: ROSMARUS Anti-Fatigue Cushioned Printing Kitchen Rug, 17\"x47\" Non-Slip Kitchen Sink Floor Mat Waterproof Easy to Clean Comfort Standing Kitchen Mat (Brown)\nStore: ROSMARUS\nFeatures: Anti-Fatigue Kitchen Rug -- Our farmhouse kitchen rugs with premium cushioned foam creates a perfect support and softness for standing, helps reducing your ankle fatigue and ache while cooking or doing laundry. Easy to Clean Surface-- The surface of this series of kitchen mats is made of PVC material, which is stain resistant, waterproof, oil-proof and durable. Simply wipe clean ...\n\n[4]\nTitle: OKD Corner Bar Storage Cabinet, 72\" Tall Farmhouse Wine Bar Cabinet w/Barn Door & Adjustable Shelves, Home Bar Cabinet w/LED Lights & Glass Rack for Dining Room, Living Room, Kitchen, Antique White\nStore: OKD\nFeatures: Enjoy Your Private Home Bar: Equipped with an RGB LED light strip that offers more options with 16 color, 4 flashing modes, and brightness adjustment function to make the tall bar cabinet looks so fancy and create a relaxing and cheerful ambiance in the room which is perfect for wine tasting, parties, and showcasing wine collection. With a soft glow ...\n\n[5]\nTitle: Sublime Distressed White Large Lantern 16\"\nStore: Accent Plus\nFeatures: The lantern weighs 2.2 lbs and measures 7.5x7x16\" This beautifully crafted lantern made of iron and glass is both durable and stunning Either hanging or stationary, this lantern will cast beautiful light wherever you display it! Removable glass and wood panel allows the easy replacement of your choice of candle or LED to light up the space and create a ...\n\n[6]\nTitle: 5.8cm / 2.28in Pink Birthday Candles, Cute Candle Cake Topper with Bow Knot Cake Numeral Candles Number Candles for Girls Birthday Anniversary Parties (3)\nStore: SAVITA\nFeatures: High Quality: You will receive 1 pink birthday number candle, made of premium wax, safe and reliable, not easy to corrode and no harm to our body, which can be preserved for a long time. Cute Design: The birthday number candle is design in pink color with the gold word \"HAPPY\", and there is a cute bow knot on its ...\nDescription: Specification: Color: pink, gold Material: wax Product Size: The number height: 5.8cm / 2.28in (including the bow knot) The total height: 10cm / 3.94in (including the bow knot & stick) Package details: 1 x birthday number candle Note: Due to manual measurement, the size and weight may have a certain error. Due to the difference between different monitors, there may ...\n\n[7]\nTitle: Beka Cookware Cheese Fondue Set\nStore: Beka\nFeatures: The cheese fondue set is a great dinner party The ceramic construction offers exceptional resistance to heat The thick handle makes for easy transport from the kitchen out to the party This set serves up to 6 people and comes with 6 fondue forks and a wooden tray Dishwasher-safe parts for quick cleanup\nDescription: With its sleek, modern design, this buffet-style fondue maker adds to the festive mood of any cocktail party, holiday gathering, or intimate dining experience with friends. Use it for dipping pieces of bread, meat, and/or vegetables into melted cheese or for dipping strawberries, pretzels, or marshmallows into melted chocolate as a decadent dessert. The fondue pot's ceramic construction offers exceptional ...\n\n[8]\nTitle: Enlux Bamboo Bathtub Caddy Tray, Expandable Bathtub Caddy Tray for Luxury Bath, Includes Cotton Towel, Soap Dish, Wine Glass Slot and Tablet Holder, Best Gift\nStore: Enlux Home\nFeatures: Premium Quality: Our bathtub table caddy is the result of original craftsmanship and top-quality materials. The wooden tray is made with natural bamboo, which is an eco-friendly, durable, and safe material, so you can enjoy countless home spa sessions. Well-Deserved Self-Care Session: If you had a long day and all you think of is a glass of wine and a ...\n\n[9]\nTitle: MJuAn Premium 6-Piece Cheese Knife Set,Complete Stainless Steel Cheese Knives Collection(Acacia Wood Handle)-Cheese Spreader Knife for Charcuterie,Gift-Ready\nStore: MJuAn\nFeatures: HIGH-CLASS 6-PIECE CHEESE KNIVES SET:This full Cheese Knife Set includes 4 cheese knives, 1 cheese fork and 1 cheese spreader and is everything you need to serve all of your favorite cheeses.The blade is made of food grade stainless steel.Non-Stick, Rust Resistant. COMFORTABLE TO USE AND EASY TO CLEAN: Ergonomic design allows for safe and relaxed handling for slicing, spreading ...\n\n[10]\nTitle: Alessi \"Double\" Bowl, Medium\nStore: Alessi\nFeatures: Designed by Donato D'Urbino and Paolo Lomazzi in 2003 18/10 stainless steel Polished stainless steel interior and exterior Handwash recommended; Do not expose to wetness for prolonged periods \"Double\" bowls is a group of bowls with a double wall, that cleverly exploits the space between the two walls to keep the ice-cream or fruit salad at the right temperature for ...\nDescription: Medium \"Double\" bowl in mirror polished stainless steel with a double wall.\n\n[11]\nTitle: NutriChef Food Dehydrator Machine and Professional Electric Steamer, Cooker, Meat Preserver, Beef Jerky Maker, Fruit Dryer, Steams Rice and Vegetables with Stackable Trays in White - (PKFDSRC10WT)\nStore: NutriChef\nFeatures: MULTIFUNCTIONAL DEHYDRATOR: A multifunctional 3-in-1 food dehydrator which is also a cooker and steamer. Produces nutritious food with very simple preparation. No food will spoil and go to waste with this food preserver. ONE BUTTON OPERATION: Built with an easy to use one operational button. Choose to dehydrate or steam food with just a click. This electric machine has a ...\nDescription: NutriChef Model : PKFDSRC10WT3 in 1 Dehydrator Steamer Cooker3-in-1 Dehydrator & Steamer Food Cooker (White) Features: Revolutionary Kitchen Cooking ApplianceMulti-Function 3-in-1 Design: Cooker + Dehydrator + SteamerSimple One Button Operation with Nutritious ResultsPerfect for Cooking Rice or Steaming VegetablesIncludes Removable Trays for Stacking FoodDehydrate Food for Enhanced PreservationHealthier Alternative than Canning or FreezingPrepare Healthy Snacks for All AgesDries Your Food ...\n\n[12]\nTitle: Molblly Folding Mattress,4.5 Inch Portable Tri Fold Twin Mattress Topper,Folding Memory Foam Mattress Pad Sofa Bed,Fold Up Bed,Camping Padded,Play Mat Floor Foam Mattress Cushion-38X75X4.5''\nStore: Molblly\nFeatures: 【Comfortable Structure】 MOLBLLY 6-inch folding mattress adopts a double-layer design: (1) 1” gel memory foam, which fits the body perfectly and absorbs 95% of body pressure; (2) 5” high-density support foam, from head to toe Provide perfect and stable support for the body, create a moderate firmness, and enjoy a painless sleep. 【Convenience at Home】 MOLBLLY foldable folding mattress can ...\n\n[13]\nTitle: Reed Diffuser, Onesky Ocean Mist Home Fragrance Gift Set for Home Bathroom Office Elegant Decorations, Aromatherapy Oil Refill -3.4 fl oz Essential Oil&8 Reed Sticks&Blue Snowflake Round Bottle\nStore: OneSky\nFeatures: 🍀The natural fragrance mixed with sea breeze, rose, jasmine and musk makes the whole space feel relaxed and pleasant. 🍀Elegant home decorations, put it in the bathroom, kitchen, bedroom, office will be a beautiful artwork. 🍀The fragrance lasts for 90+ days, and it takes 1 or 2 days to insert the reed diffuser to soak in the fragrance. When the ...\n\n[14]\nTitle: Power cord, 3', 1-1/16' spacing, fits roaster ovens.\nStore: Goodmans\nFeatures: Pin spacing between terminals is 1 & 1/16\"\nDescription: Roaster oven and heating appliance cord, 3 foot. Pin spacing between terminals is 1 & 1/16\". Please compare with your appliance to see it if fits. Fits many roaster ovens including Westinghouse.\n\n[15]\nTitle: GEFU/Egg Cracker with Salt Shaker/OVO\nStore: GEFU/Egg Cracker with Salt Shaker/OVO\nFeatures: GEFU Egg Cracker With Salt Shaker Place the cracker on top of the freshly boiled egg, pull the ball and allow it to spring back The shell will be cleanly 'topped' and ready for removal. Upturn the tool and season with salt as required What is in the box: 1 x GEFU Egg Cracker With Salt Shaker\nDescription: What is it? GEFU Egg Cracker With Salt Shaker How to use it It is the easiest and fastest way to enjoy your eggs 1. Place egg in an egg cup, with the narrow end of the egg upwards 2. Place the Egg cracker on the egg 3. Pull the ball and allow it to spring back 4. Remove the ...\n\n[16]\nTitle: BarConic Customizable V-Rod Bottle Opener - Unicorn\nStore: BARCONIC\nFeatures: BarConic Customizable V-Rod Bottle Opener - Unicorn\nDescription: The ability to customize your very own V-Rod Bottle Opener is here! Simply type in your text and we do the rest. This popular bar key is constructed from a high-quality stainless steel and showcases a full-color, vibrant and fun Unicorn design that will last through endless beer cap pops. Great for home and professional bartenders!\n\n[17]\nTitle: Toilet Tattoos, Toilet Seat Cover Decal,Caramel Sponge, Size Elongated\nStore: Toilet Tattoos\nFeatures: Wipes clean vinyl, hygienic No adhesive, clings with static electricity, so won't harm your toilet lid Removable and Reusable Installs in seconds Made in the USA\nDescription: From the Manufacturer Toilet Tattoos is a removable, reusable, decorative applique for the toilet lid. The modern way to enhance your commode. In seconds, transform the look of your lid, simply peel from backer card, place and smooth. Made in the USA from electrostatic vinyl film, it will not harm your lid and wipes clean; No adhesives means you can ...\n\n[18]\nTitle: Kilner Round Clip Top Jar, Large Glass Canister with Airtight Seal for Home Canning, Preserving, and Storing, 51-Fluid Ounces, 1 EA\nStore: Kilner\nFeatures: Lifestyle\nDescription: This Iconic glass Kilner clip top storage jar with airtight seal to keep contents fresh is Exceptionally durable glassware with Kilner brand embossed on the front of the jar Finished with orange rubber seal and the iconic stainless steel clip with These jars are also the perfect companion for preserving fruits, jams and chutneys and Perfect for storing a whole ...\n\n[19]\nTitle: Bamboo Bathtub Tray with Mirror, HAIPUSEN Expandable Wood Bath Tray for Tub with Book Tablet Stand Wine Glass Soap Holder Gifts (Natural)\nStore: HAIPUSEN\nFeatures: Bath caddy size match make-up mirror: Expandable arms to fit any size tub. It measures 20.86 Inches closed and expands up to 35.5 Inches.Save space for you bathroom. HAIPUSEN bathroom board match a mirror, so you can make up more convenient. Adjustable extension: This adjustable bamboo bathtub holder can fit any tub. With the adjustable extending sides, help your tray ...\n\n[20]\nTitle: American Metalcraft TSH1 Taco Holders, Silver, 4-Inches Wide\nStore: American METALCRAFT, Inc.\nFeatures: Sleek, sturdy taco holders Single-slot holders also invert for two slots, creating additional serving compartments Manufactured in a brushed, stainless steel Great for meal presentation, rather than served on a simpler plate or platter Measures: 5-inches long x 4-inches wide x 2-inches in height\nDescription: The American Metalcraft TSH1 Silver Taco Holders are sleek, durable, and made to keep your tasty tacos and similar dishes upright while serving. Made of brushed, stainless steel, these single-slot holders can also be inverted for two slots; this offers more meal opportunities and can make any tabletop look more professional. When you have great presentation, versatile food slots, more ...\n\n[21]\nTitle: KneadAce Spiral Dough Hook Shield For kitchenaid Mixer-Prevents Dough from Clogging Your Bowl Lift Mixer- Mess Free Mixer Accessory Compatible With KitchenAid Dough Hook. For Kitchenaid Attachments\nStore: KNEADACE\nFeatures: No More Dough Climbing Disasters- Attachment designed for spiral dough hook for kitchenaid stand mixer. Your dough mixer stays clean while the shield keeps the dough in the bowl & not up the mixer. Easy to Use- This patent pending mixer attachment for kitchenaid dough hook easily rides on your bread hook. just snap it on your spiral dough hook ...\n\n[22]\nTitle: Konohan Pcs Merry Christmas Car Magnets Christmas Refrigerator Magnets Santa Magnetic Stickers Christmas Tree Gingerbread Man Magnets Holiday Cute Decoration for Car Fridge Xmas Party Decor\nStore: Konohan\nFeatures: What You Will Receive: the package contains 22 pieces of Christmas reflective car magnets in many styles, enough quantities and many styles to satisfy your daily using needs for car decoration Attract People Quickly: the size of Christmas magnets for cars are neither too big nor too small, which can grab a person's eye quickly, please check the picture for ...\nDescription: Features: Suitable gift options: The magnetic Christmas snowman for car are full of Christmas elements and are very suitable for your family, to your family, friends, classmates, neighbors, and others as gifts on Christmas. Add Christmas fun: You can design the Christmas magnets according to your own ideas, which will not only practice your hands skills, but also give you ...\n\n[23]\nTitle: Zeal Cooks Non-Stick Potato Masher-Lime\nStore: Zeal\nFeatures: Zeal premium quality professional potato press, ideal for mashing vegetables, fruit and baby food Soft good grip food crusher with sturdy head for perfectly smooth mash, especially designed to ensure masher edges capture all potato avoiding lumps Non-scratch masher is the perfect kitchen utensil to use on non-stick pans and cookware Comfortable Ergonomic long handle for effortless mashing, crushing, pressing ...\nDescription: Zeal premium quality cook’s potato masher is a high-quality kitchen utensil, it is the perfect manual masher for vegetables, fruit and baby food puree, the masher is non-scratch and is perfect kitchen tool for all non-stick pans and cookware. It is especially designed to ensure the edges capture and crush all the potato avoiding lumps. The comfortable ergonomic long handle ...\n\n[24]\nTitle: 58mm Espresso Dosing Funnel, Magnetic Coffee Dosing Ring Compatible with 58mm Portafilter, Aluminum Alloy Brewing Coffee Tamper Powder Tool\nStore: Tyenaza\nFeatures: Suitable for 58mm Portafilter - Coffee dosing ring magnetic designed to work with the 58mm Portafilter baskets. Our dosage rings are magnetic and can be adsorbed. Safe & Durable - Espresso dosing funnel is made of high quality aluminum alloy, safe, nontoxic and durable non-rust nor corrosive, food grade material, magnetic 58mm dosing ring is safe to your family’s health. ...\n\n[25]\nTitle: MAXWELL Outdoor Wall Mounting Bracket for Air Conditioner Condensing Unit (9K BTU to 36K (up to 380 lbs))\nStore: MAXWELL\nFeatures: Suitable for 9,000 to 36,000 BTU capacity units. Raises the condensing unit above the ground to protect from floods, dirt, debris, snow and other perils Heavy duty construction with 14-gauge galvanized powder-coated steel; corrosion-resistant even through the harshest climates. Height: 18\" 5/16 x Depth: 24\". Supports up to 396 lbs. Set includes all anchoring accessories to assemble and mount an ...\nDescription: The universal extra heavy duty wall mounting bracket accommodates all brands split system and multi-zone air conditioner condensing and heat pump units. The bracket set includes all anchoring accessories to mount an outdoor unit to the exterior wall. It holds a maximum weight capacity of 396 lbs. / 180 kg. and is suitable for 9,000 to 36,000 BTU capacity units. ...\n\n[26]\nTitle: OBANGONG 2 PCS Nonstick Perforated Baguette Pan for French Bread Baking 4 Wave Loaves Loaf Bake Mold Oven Toaster Pan\nStore: OBANGONG\nFeatures: MATERIAL--Our baguette pan is made of food grade stainless steel.Food grade steel for superior heat conduction and even baking results. SPECIAL DESIGN--Our baguette bread pan is with perforated surface allows air to circulate freely around the dough,creating a light,airy interior and a crisp,golden-brown crust. EASE TO USE--Excellent non-stick can be achieved with less natural cooking oil.Less baking time and low ...\nDescription: MATERIAL--Our baguette pan is made of food grade stainless steel.Food grade steel for superior heat conduction and even baking results. SPECIAL DESIGN--Our baguette bread pan is with perforated surface allows air to circulate freely around the dough,creating a light,airy interior and a crisp,golden-brown crust. EASE TO USE--Excellent non-stick can be achieved with less natural cooking oil.Less baking time and low ...\n\n[27]\nTitle: Oneida Marquette Fine Flatware Dinner Forks, Set of 4\nStore: Oneida\nFeatures: Includes: (4) Dinner Forks CLASSIC DESIGN: The look of classic elegance, the love of a modern feel. Defined by its flared end and delicate beading, this is everything traditional, refined, and trustworthy. With Marquette, you take home what's proven to please. HIGHEST QUALITY: What distinguishes silverware to the touch? Finish and weight. This expertly crafted pattern is mirror finished and ...\nDescription: The creation of a unique and unforgettable dining experience – this is Oneida’s mission. Attempts to achieve our ideal over the last nearly 150 years have made us the tabletop industry leader. Since 1880, Oneida has been, and continues to be, a synonym for luxury. There’s silverware. And then there’s Oneida. Satin or mirror, modern or classic, simple or ornate ...\n\n[28]\nTitle: ddLUCK 4 Pack Silicone Collapsible Funnel, Flexible/Foldable/Kitchen Funnel for Water Bottle Liquid Transfer Narrow and Wide Mouth Funnels Hopper\nStore: ddLUCK\nFeatures: ★ SAFE & FOOD GRADE: 100% food grade silicone. Soft and flexible silicone funnel, BPA Free. Heat resistant -40°C to 250°C, No need to worry that the funnel may damage the health of your families. ★ DESIGN : Collapsible funnel has a foldable feature that makes it very small and easy to store in any place. Expand use, fold store. ...\n\n[29]\nTitle: Trudeau Stainless Steel Fondue Forks, Set of 6\nStore: Trudeau\nFeatures: Stainless-steel fork set Set includes 6 stainless-steel forks with stainless steel handles; a bright array of color adorn both ends of the handles Extended length 6 pieces total Gift box\nDescription: Hats off to a marvelous dinner. Trudeau does home entertaining right … right, with fondue. As the perfect party dish, fondue lets guests be their own personal chefs; it is delicious, healthy and fun any time of year. Meat, cheese or chocolate; party, dinner or holiday celebration—turn ordinary into extraordinary! Trudeau is known throughout the world for its high quality ...\n\n[30]\nTitle: Ambipolar Lucky Cat Decorative Bookend, Heavy Duty Cast Iron, Vintage Shelf Decor, Gold, T3-66\nStore: Ambipolar\nFeatures: UNIQUE DESIGN - Ambipolar cat bookends will definitely highlight your books or shelf. MULTIFUNCTIONAL -can be used as a decoration in your garden ,perfect for organizing your books PERFECT SIZE AND GIFT - perfect size for a gift with vintage textured finish ,this present will be remembered in any occasion. HEAVY DUTY METAL -cast iron book-ends makes our Gold bookends ...\nDescription: Ambipolar Decorative Cat Style Book-end A perfect hardware to get your books organized and well arranged to look appealing in the eyes.Ambipolar decorative cat bookend is designed to turn any shelf in your home into a great space saver. Ideal for use in your bedroom, bathroom, caffe ,bookstore ,office, just to name a few.Made of cast iron . The decorative ...\n\n[31]\nTitle: Purbambo 26\" Tall Rolled Towel Rack Wall Mounted, Bathroom Bamboo Towel Holder Shelf, Rolled Bath Towels Storage Organizer\nStore: Purbambo\nFeatures: 🛁 OPTIMIZES VERTICAL SPACE - Purbambo towel rack measures 5.9 * 5.9 * 25.98 inches. Thanks to its compact and slim design, it can be mounted on the wall next to the shower or above the toilet. The vertical design optimizes narrow spaces and saves more floor space in smaller bathroom. 🛁 ENOUGH TOWEL STORAGE - Purbambo towel holder can ...\n\n[32]\nTitle: Ice Cream Bar Holders Ice Cream Bar Neoprene Insulator Sleeves Freezer Ice Cream Bar Holders Bags (5.71 x 1.57 Inch)\nStore: Tatuo\nFeatures: 10 bright colors: each package include 10 bright colors, red, rose red, orange, yellow, light green, pink, light blue, dark blue, purple, grey,children will love all it very much Insulation sleeves: the ice cream bar holders keep fingers warm and clean while keeping the ice cream bar cool, giving you a longer lasting treat with less melt or with no ...\nDescription: Insulation tool: They are nice accessories for most ice cream bars, yogurt sticks, and ice candy sticks; They can keep your finger warm and clean while keeping ice cream bar cool, a kind of necessary tool for your kids in summer. Quality: These sleeves are made of neoprene fabric, so you can use them for many times, and they can ...\n\n[33]\nTitle: Private Label African Giraffe Jungle Mask Africa Decor Wall Hanging Large\nStore: Private Label\nFeatures: Overall Size - Approx. 19 in. High, 5 in. Wide, 2 in. Deep Hand-Carved - Hand Crafted From Sustainable Wood by Highly Skilled Indonesian Artisans Hand-Painted Hand-Crafted in Indonesia Makes A Great Gift - For Yourself or For Friends and Family\nDescription: Made in Indonesia, this approximately 19-inch high, 5-inch wide, 2-inch deep (48 X 13 X 5 cm) African giraffe mask wall hanging is hand-carved from light Albesia wood, and hand-painted. It looks great on walls in patios, outdoor tiki bars, or any other jungle-themed room, and makes a great gift for both friends and family! NOTE: Since these masks are ...\n\n[34]\nTitle: Bathtub Caddy Tray - Luxury Bath Tray for Tub - Adjustable Bamboo Bath Table - Bath Board over Tub, Spa Accessories Organizer with Free Soap Dish & Bath Glove - Gift Choice Fits All Occasions (Walnut)\nStore: Basumuria\nFeatures: ALL-IN-ONE HELPER FOR YOUR BATH: Our bathtub tray consists of many practical components which can meet all needs during your bath time; with a tub table, you’ll have a whole-new bathing experience, for instance, everything you need will be right at your finger tips and you can do whatever you want even if you’re taking a bath CONSIDERATE DESIGN REPLACES ...\n\n[35]\nTitle: OYEAL Pantry Can Organizer, Stackable Soda Can Organizer for Pantry Beverage Holder Dispenser for Cabinet, Refrigerator, Holds 20 Cans Each, 2 Pack\nStore: OYEAL\nFeatures: 🚩【Stability Structure】Stackable soda can organizer is made of sturdy durable metal construction with black coating, which is durable enough to resist scratch and rustproof. Besides, the rounded non-slip ridges design prevents the can organizer from sliding and protecting your countertop. 🚩【Can Organizer Dimension】The refrigerator organizers holds 20 standard sizes 12 oz soda cans, pop, or beer cans. The package included ...\n\n[36]\nTitle: Hatfields London NitroPress Nitro Cold Brew Coffee Maker 500ml/16oz\nStore: Hatfields London\nFeatures: Add Nitrogen Instantly! The Frothy, Airy & Creamy Texture of Dairy can be added to any drink - without the Dairy & Zero Calories. Patented High Pressure Nitro Nozzle + 1 Year Warranty Taste the Difference: The NitroPress with our Pure Nitrogen Cartridges, infused as micro-bubbles to give the a smooth velvety drink. Truly Portable - An elegant way to ...\n\n[37]\nTitle: SkyMall Rolling Pants Trolley Organizer Rack - Holds 18 Pairs of Pants\nStore: SkyMall\nFeatures: Includes eighteen vinyl coated pant hangers Expands closet space, stores under hanging shirts or jackets Pulls out for easy selection Removable wire pant hangers Coated metal 27.5 x 15.5 x 25.5\"\nDescription: Free up Closet Space with this Convenient Pants Trolley Includes 18 vinyl coated removable wire pant hangers Rolls easily in and out of closet for quick selections Stores under hanging shirts and jackets Perfect solution for those overcrowded closets full of wrinkled clothes.Coated metal 27.5 x 15.5 x 25.5\" Great for men, women, children and seniors.\n\n[38]\nTitle: Mr. Pen- Velvet Hangers, 40 Pack, Black Hangers, Clothes Hangers, Felt Hangers, Black Velvet Hanger, Hangers Non Slip, Non Slip Hangers, Black Velvet Hangers, Black Hangers Velvet, Slim Hangers\nStore: Mr. Pen\nFeatures: This package includes 40 black suit hangers with a luxurious velvet surface and notched shoulders to keep clothes securely in place. Mr. Pen velvet hangers have an ultra-slim design for an elegant look, maximum closet space, and a sturdy structure that can support up to 12 pounds. Mr. Pen velvet hangers dimensions of 17.8 x 0.25 x 9.0 inches ensure ...\n\n[39]\nTitle: ANZORG Hanging Baby Shoes Organizer Baby Headband Holder Closet Organizer for Baby Bow Socks Underwear with 30 Clear Pockets (GREY)\nStore: ANZORG\nFeatures: NON-WOVEN FABRIC Baby shoe organizer with 31.9\" height and 16.9\" width. 30 clear pockets with 3.7\" D x 3.3\" W inch, design to hold 0-12 months toddlers' shoes(15 pairs). Please be aware that the pocket size is only suitable for baby shoes, not avaiable for adults' shoes. Baby headband organizer comes with one 360 degree rotating hanger, which can be ...\n\n[40]\nTitle: Stove Splatter Guard Grease Splatter Guard Splatter Shield Nonstick Stove Splash Guard Splatter Screen For Frying Oil Splatter Guard Backsplash Guard\nStore: Guvarog\nFeatures: 1. Reusable: The metal panels can withstand heavy cooking and high temperatures, corrosion and rust-resistant. It can serve you for a long time. Protect your walls, counters, and cooking area easily by using this handy and effective splatter guard! 2. To prevent oil spill: the stove and it's surroundings can be effectively protected from oil or food spills when cooking ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

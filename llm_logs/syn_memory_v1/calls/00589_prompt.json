@@ -1,0 +1,643 @@
+{
+ "call_id": "00589",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T04:21:57+0000",
+ "local": {
+  "batch_id": "b0589",
+  "item_ids": [
+   "I24937",
+   "I24953",
+   "I25172",
+   "I25226",
+   "I25443",
+   "I26008",
+   "I26117",
+   "I26283",
+   "I26674",
+   "I26717",
+   "I26783",
+   "I27189",
+   "I27245",
+   "I27283",
+   "I27293",
+   "I27385",
+   "I27462",
+   "I27654",
+   "I28001",
+   "I28010",
+   "I28187",
+   "I28273",
+   "I28277",
+   "I28313",
+   "I28676",
+   "I28973",
+   "I29361",
+   "I29524",
+   "I29704",
+   "I29983",
+   "I30370",
+   "I30613",
+   "I30772",
+   "I31001",
+   "I31252",
+   "I31259",
+   "I31451",
+   "I31546",
+   "I31711",
+   "I31818"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: QUIDAOSO Cup Holder,Beer Holder, Wine Holder, Drink Holder for Shower(Bathroom), Multi-Functional Silicon Wine Glass Holder, Wine Gifts (New Green)\nStore: QUIDAOSO\nFeatures: ❤️【 Original Patent 】：Built-in rigid bracket, silicone holder. Take use the characteristics of different materials to perfectly combine the two. Wine glasses holder, wine gifts for women, beer gifts for men, birthday gifts for men, which can also be used as bathroom cup dispenser. ❤️【 Strong and Multi-functional】：It can hold up to 8.8 pounds. Can be used as bath accessories, ...\n\n[2]\nTitle: Shoe Boxes Shoe Containers Shoe Organizer for Closet, Shoe Storage Boxes Clear Shoe Boxes Stackable Large Shoe Storage Boxes with Hard Plastic Shoe Boxes Stackable, Clear Shoe Box As your boot & Shoe Boxes Drop Front Shoe Box 2 Pack ...\nStore: WinnerAide\nFeatures: These shoe boxes clear plastic stackable has 2 pack shoe storage boxes with clear acrylic shoe boxes stackable doors, cajas para zapatos. These clear plastic shoe boxes are clear boxes for shoes, They are very large shoe storage boxes that could be used for the shoe display case, and shoe display box. If you are looking for clear stackable shoe ...\n\n[3]\nTitle: WirthCo 94475 Funnel King (3 Quart, 8\" Center Spout Funnel with Removable Brass Strainer Screen, Galvanized, Heavy Duty)\nStore: WirthCo\nFeatures: 3 Quart, Heavy Duty Galvanized Steel Funnel Non-Swirl Design Promotes Rapid Liquid Flow Vent Ridge Stamped Along the Spout Length for Improved Filling Performance 1 1/2 \" Inch Top Band Which is Fully Wired for Added Strength Funnel Comes Equipped with a 50 Mesh Removable Brass Strainer Screen\nDescription: The 94475 is a heavy duty galvanized steel funnel which has a 8 1/2\" top outside diameter, 3 quart capacity, center tube spout and removable strainer. This funnel is a \"Non-Swirl\" design, it has deeply formed ribs on the body which inhibit the liquid from swirling as it is poured through the funnel, thereby promoting rapid filling. For added capacity, ...\n\n[4]\nTitle: Mini Keepsake Urn • Miniature Funeral Cremation Urn fits Small Amount of Ashes • Marble Oak Model • 3 inches Tall\nStore: Liliane Memorials\nFeatures: IMPORTANT This is a keepsake urn, and fits a small amount of cremated remains. It measures approximately 3.0\" in height and 2\" in diameter at its widest point. This high-quality handmade product in 100% Aluminum is handcrafted by experienced artisans in India to meet Liliane Memorials's quality standards. The threaded screw top securely contains the remains of your loved one, ...\nDescription: Liliane Memorials Keepsake in velvet gift box Marble Oak Keepsake Urn Miniature funeral urn is handcrafted of aluminum. Keepsake allows you to share the memory of your loved one with relatives and friends. Time-honored design offers an elegant resting place for your loved one. Attractive keepsake urn will fit well with any decor, particularly at the office or next to ...\n\n[5]\nTitle: ROVSUN Over Sink Dish Drying Rack, 1/ 2 Tier Stainless Steel Anti-Rust Above Sink Shelf Dish Drainer w/ Utensil Holder for Kitchen Counter (Silver-2 Tier)\nStore: ROVSUN\nFeatures: 【Rustproof & Durable】Built with premium stainless steel and processed polishing and welding, effectively prevent the rack from rusting and long lasting with a high weight capacity 【More Storage】This dish drying rack can store series of plates and pots, bowls, the side cutlery rack can hold various utensils & cutting boards, great for a small kitchen, makes your kitchen room more ...\n\n[6]\nTitle: Divine glance Handmade Wooden - Color-Natural Napkin Rings for Wedding Party Decoration Dinning Table Occasion Everyday, (Black concave Set of 12)\nStore: Divine Glance\nFeatures: IMPORTED 2\" Diameter x 1.\" High (outer 2 inch, inner 1.5 inches) in diameter to hold any type of napki MINIMALIST MODERN DESIGN Simple, yet stylish wedding napkin rings are perfect cylinders and appeal to contemporary tastes This set of 12.8.6.4 napkin rings features a beautifully intricate wood designThis set of 12.8.6.4 napkin rings features a beautifully intricate FINEST QUALITY ...\nDescription: Wooden napkin rings and holders, great for indian theme parties, are handcrafted by artisans of moradabd in North India. Is something missing from your tablescape? You can have your napkins rolled or folded in the most stylish way possible, but without napkin rings to keep them neat, your table just can't look its best. The Divine Glance Handmade Wood Napkin ...\n\n[7]\nTitle: Handi-Foil of America 4 oz. Aluminum Foil Cup w/Utility/Cupcake/Ramekin/Muffin (pack of 50) (Original Version)\nStore: Handi-Foil\nFeatures: Premium quality Handi-Foil 4 oz. aluminum foil utility cups. Pack of 50 foil cups with 50 matching clear plastic lids. Save buying in bulk! Dimensions: Top Out: 3-1/4\" l Top In: 2-15/16\" l Bottom: 2-7/16\" l Vertical Depth: 1-9/16\". Capacity (fl.oz) 4.2. Perfect for meal prep, controlled portion sizes. Containers hold 4.2 fl.oz food capacity. Convenient, one-time use cups. Simply ...\nDescription: Premium quality 4 ounce Aluminum foil muffin / utility cups with clear plastic snap-on lids. 50 PAIRS (pack of 50 cups with 50 matching lids). Cup Dimensions: Top Out: 3-1/4\" Top In: 2-15/16\" Bottom: 2-7/16\" Depth: 1-9/16\" Clear Lid Dimensions: Diameter: 3-5/16\" Height: 9/32\" Capacity: 4.2 fl.oz. 50 disposable foil cups w/50 matching clear plastic snap-on lids. Very sturdy cups. ...\n\n[8]\nTitle: 10 Liters Handcrafted American Oak Aged Barrel | Perfect for Aging Your Own Whiskey, Bourbon, Tequila, Rum (Silver Galvanized Hoops)\nStore: The Barrel House\nFeatures: HANDCRAFTED American White Oak Wood Barrel VARNISHED Exterior finishing CHARRED Interior for perfect aroma INCLUDES Wooden stand with rivets, spigot, bung/cork, and digital guides PERFECT Gift idea\nDescription: HANDCRAFTED AMERICAN WHITE OAK WOOD BARREL Are you wanting to age your own whiskey, bourbon or even your favorite cocktails? You can definitely do that now, with our Handcrafted American White Oak Wood Barrel, you may now experience aging your favorite alcoholic and non-alcoholic beverages at the comfort of your own house. Our barrels are perfect for home use, or ...\n\n[9]\nTitle: Elegant Colorful Pattern African Ankara Print Fabric Folding Handheld Hand Fan Hand-Crafted\nStore: Doors To Africa\nFeatures: Beautiful African Fabric Fan with leather handle\nDescription: Durable African Cloth with Leather Handle Measures 9 inches long x 2.5 inches wide when closed Measures 14 inches long x 10.5 inches wide when open Hand Crafted African Art, Imported from Ghana\n\n[10]\nTitle: Oster Mykonos Greek Digital Yogurt Maker, 2-Quart\nStore: Oster\nFeatures: Includes set of (6) 7oz. glass jars with lids, large 1 qt. plastic container/lid and Greek yogurt strainer Makes home made protein rich Greek yogurt in 3 simple steps Uniquely designed Greek yogurt strainer turns creamy yogurt into protein rich Greek yogurt Greek strainer and all containers store neatly and compactly in the same unit\nDescription: Set of 6 x 7oz. glass jars with lids for storing or making personalized sized portions 1 large 17oz. plastic container with lid for making yogurt in larger batches Makes home made protein rich Greek yogurt in 3 simple steps Uniquely designed Greek yogurt strainer turns creamy yogurt into protein rich Greek yogurt Greek strainer and all containers store neatly ...\n\n[11]\nTitle: S4 10\" Inches Jesus Christ White Cultured Marble Statue Handmade One Moment In Time LDS CTR\nStore: One Moment In Time\nFeatures: 10'' Christus Statue Combination The Christus Statue is made of Cultured Marble These items make a wonderful gift Don't wait to get yours today Check out our store for many Christian statues\n\n[12]\nTitle: Danya B. Owl Bookends Decorative Rustic Bookshelf Decor - Owls Bookend Set for Heavy Books - Bronze Finish\nStore: Danya B\nFeatures: The charming owls, which are symbols of wisdom, perfectly compliment any books you want to display and organize. Resin base imitates antique hard cover books in burgundy and green tones. Perfect for any style of home decor. Lined with felt to protect furniture. Dimensions: 8 inches high x 4 3/4 inches wide each x 3 5/8 inches deep\nDescription: Cast a spell with these woodland creatures in Danya B's Owl on Books Bookend Set. The charming owls, which are symbols of wisdom, perfectly compliment any books you want to display and organize. The Resin figures are finished in antique bronze patina, bringing an elegant and timeless touch. Add the Danya B. Owl on Books Bookend set and instantly tie ...\n\n[13]\nTitle: Mcupper-Chinese Sandalwood Fan (Set of 48 pcs) - Baby Shower Gifts & Wedding Favors\nStore: Mcupper\nFeatures: Sandalwood Fan (Set of 48 pcs) - Baby Shower Gifts & Wedding Favors Material: sandalwood Light,foldable,easy to carry and collection Keeping you cool in the hot summer at the same time a very great decoration for your home,office,teahouse,ect\nDescription: For centuries, the delicate scent of sandalwood has captured the imagination. In India, temples have been constructed entirely of this rare, fragrant wood, and have emitted their graceful fragrance for hundreds of years. Imagine hosting your wedding in the midst of such splendor, surrounded by sandalwood's heavenly aroma You may not be able to fly all of your wedding guests ...\n\n[14]\nTitle: Foraineam 12 Pack 6 oz Ramekins Bakeware 6 Colors Porcelain Souffle Dishes Dessert Custard Baking Cups for Souffle, Creme Brulee and Ice Cream\nStore: Foraineam\nFeatures: Set of 12 pieces 6 ounce ramekin with 6 colors. Each measures 3.5” diameter and 2” height. They are ideal for baking and serving souffles, creme brulee, appetizers, casseroles, entrees, desserts, drawn butter, quiche, ice cream, sauces, dressings and much more Bright Assorted Coloring: Colorful ramekins with beautifully fluted edges adds a stylistic touch and complement any table setting. Look ...\n\n[15]\nTitle: WhatsBedding Bean Bag Chairs for Adults, Bean Sofa with Memory Foam Filling, Soft Furniture Bag with Dutch Velvet Cover, Machine Washable, 4 Foot, Black\nStore: WhatsBedding\nFeatures: Soft Bean Bag with Memory Foam: Plush memory foam filling to provide an extra soft and stuffed support. Sitting on this fuzzy bean bag furniture with casual posture, enjoying your relaxing time without worrying about your back. Superior Quality Furniture Cover: Comfy bean bag cover is made of dutch velvet, stain resistant, high quality and luxurious. While giving you an ...\n\n[16]\nTitle: Waring Commercial HGB140 1/2-Gallon Food Blender with 64-Ounce Copolyester Container\nStore: Waring\nFeatures: Half-gallon food blender with 64-ounce BPA-free copolyester container Heavy duty high-performance 1.5-horsepower, 2-speed commercial motor User-replaceable, metal-reinforced rubber drive coupling Perfect for offering faster blending action at 24,500 RPM on high Measures 16-1/2-inch height by 8-inch width by 7-inch depth\nDescription: This half-gallon food blender features 120 volts, 3.3 amps, 60 hertz, heavy-duty 1.5-horsepower, 2-speed commercial motor. High performance and strong enough to power through thick sauces, soups, dressings and almost any food-preparation task. Perfect for offering faster blending action at 24,500 RPM on high. 3-Position toggle switch easy to use and easy to find in dimly lit locations. 64-Ounce BPA-free ...\n\n[17]\nTitle: Mason Cash | In The Forest Teapot\nStore: Mason Cash\nFeatures: DURABLE STONEWARE: Made from high-quality, chip-resistant stoneware that's perfect for retaining heat from boiled water; ideal for making tea, pour-over coffee, hot cocoa and other warm drinks FUNCTIONAL DESIGN: Oval shape allows tea leaves or bags to move freely around the pot and release flavor; alternatively, place a stainless steel infuser inside pot for rich and delicious tea CHARMING AESTHETIC: ...\nDescription: Enjoy a cup of tea or a pour-over coffee with the ‘In the Forest’ 32-Ounce Teapot by Mason Cash. With a detailed woodland pattern inspired by 19th-century folk tales, this beautiful cream teapot will complement any kitchen aesthetic. The design is not just charming, but functional, too. It has an oval shape that allows tea leaves or bags to move ...\n\n[18]\nTitle: Beme International Decopolitan 1/2\" Clear Knob Cafe Telescoping Drapery Rod Set, 26\"-48\", Antique Silver Finish\nStore: Decopolitan\nFeatures: Available in two adjustable sizes: 26-48\" and 48-86\" in either antique silver or white finishes Rod has 1/2 diameter Mounting hardware included Installs in minutes Adjustable length design\nDescription: Decorate your windows and give them that special look with this stylish 1/2 inch diameter telescoping drapery rod set. Authentic materials and durable construction ensure long-lasting use. The rich finish compliments any room design. Perfect for any bedroom, living room, kitchen or bathroom.\n\n[19]\nTitle: DEAYOU 2 Pack Cocktail Mixing Glass, 25 OZ Crystal Stirring Glass for Martini Drinks, Seamless Bar Mixer Pitcher with Thick Wall, Glass Shaker with Weighted Bottom for Bartender, Home, Old Fashioned\nStore: DEAYOU\nFeatures: Lead-Free Thick Glass with Heavy Bottom: Our cocktail mixing pitchers are made of premium food-grade lead-free crystal glass, not easy to crack and durable. Dishwasher safe. The weighted base ensures stability while making stirred craft cocktails. The thick walls are better insulators Value Pack and Large Capacity: Coming with 2 packs of drink mixing glass with weighted bottom. Each bar ...\n\n[20]\nTitle: Joseph Joseph Flavouriser Meat Tenderizer with Citrus Reamer and Pestle\nStore: Joseph Joseph\nFeatures: 4-in1 tenderiser, pounder, pestle and citrus reamer Textured surface for tenderising meat and smooth surface for pounding and flattening meat Pestle for grinding spices for rubs Citrus reamer for preparing marinades Dishwasher Safe\nDescription: Serving up a tender and delicious piece of meat can require the use of many different utensils in its preparation. But with four functions in one, this handy tool is all your need. Flavouriser features two different surfaces for either tenderising or flattening meat, a pestle end for grinding spices for rubs and a citrus reamer for making marinades. It ...\n\n[21]\nTitle: African Style Wood Mask w/ Tribal Carving Safari Jungle Home Decor 39\" Tiki Bar\nStore: Mystika\nFeatures: Handmade Carved from wood Hanger on back 40\" x 6\"\nDescription: Up for purchase is one hand carved African Style mask. This mask is made from albesia wood. This tribal design you see is carved into the mask and painted with gold leaf paint. These masks measure approximately 39\" x 6\". Makes a great gift! Or, put this piece up in your own home or office - it's sure to draw ...\n\n[22]\nTitle: BuLife 28 X 20 Inch Oval Backlit LED Bathroom Mirror Anti-Fog 3 Colors Light Dimmable Wall Mounted Lighted Bathroom Vanity Mirror Smart Makeup Mirror with Touch Switch\nStore: BuLife\nFeatures: 🌟【Brightness & Color Temperature Adjustment】 Simply touch the power switch button for 3 seconds to change cold white light intensity from normal to brightest 6000K. The color temperature can be easily adjusted by simply touching the switch button. Three color temperatures (3000K,4500K,6000K) can be easily switched according to the atmosphere of your room. 🌟【Anti-fog Function】 The anti-fog function is controlled ...\n\n[23]\nTitle: Yens 10B5DVD 5 Discs Storage CD DVD Case with Double Sided Flip Tray & Outer Clear Sleeve, Black, 10 Piece\nStore: Yens\nFeatures: Yens DVD case, made with high quality plastic With a clear outer plastic \"full wrap\" to hold artwork Replace your broken or scratched DVD boxes & keep your collection looking nice\nDescription: Yens DVD case, made with high quality plastic. With a clear outer plastic \"full wrap\" to hold artwork.\n\n[24]\nTitle: ORBLUE Danish Dough Whisk with Silicone Covered-Handle, Stainless Steel Mixer, Black\nStore: Orblue\nFeatures: MIX THOROUGHLY - Our danish whisk is designed to easily glide through batters and doughs. This way you're sure both your wet and dry ingredients are completely mixed. NO MORE OVERWORKED DOUGH - Use our dutch dough whisk hook to blend mixtures more effectively and efficiently to reduce the chances of over-mixing your batter or dough. Enjoy perfectly tender bread, ...\n\n[25]\nTitle: Kyocera Revolution Series 2-Piece Ceramic Knife Set: 5.5-inch Santoku Knife and a 4.5-inch Utility Knife, Red Handles with White Blades\nStore: Kyocera\nFeatures: Culinary Companion: Explore the world of Kyocera ceramic knives with the Revolution 2-Piece Ceramic Knife Set, tailored for cooks seeking exceptional value and performance in the kitchen. Hand-sharpened Proprietary Blades: Made from Kyocera's zirconia material, our Japanese knife blades offer superior quality and performance. With exceptional durability, they outlast traditional blades by up to 10 times. A must-have for your ...\nDescription: The Revolution Series 2 piece knife set is from Kyocera’s most popular line of advanced ceramic knives. Designed with a comfortable, ergonomic handle for precise control. The ceramic blades are made from a proprietary zirconia material produced in Japan and stays razor sharp at least 10 times longer than traditional knives, making them ideal for everyday use. The perfect choice ...\n\n[26]\nTitle: Ofargo Meat Injector, Meat Injectors for Smoking with 3 Marinade Food Injector Syringe Needles, Injector Marinades for Meats, Turkey, Brisket; 2-oz Capacity\nStore: Ofargo\nFeatures: Safe & Healthy Kitchen/BBQ Tool--all components are General Recognized As Safe: 304 stainless steel for syringe barrel and needles; zinc alloy for handle and injector top; safe silicone material for grill pastry brush and seals; keep your family safe and healthy Leak-proof & Heavy Duty for Years--culinary stainless steel/zinc alloy metallic material (a little heavy injector syringe); sturdy meat injector ...\n\n[27]\nTitle: Silicone Spatula Set of 8, 4 Small & 4 Large Non-stick Heat-Resistant Rubber Spatulas with Stainless Steel Core for Cake Cream Cooking Gadget\nStore: Mkyuroa\nFeatures: Package included: The package comes with 8 pieces of silicone spatulas in 4 colors.Two sizes: 4 pack of small size(8.3 inches) and 4 pack of large size(11 inches). Convenient Design: Silicone scraper has two radians to make you fit all kinds of kitchenware better and scrape cleaner.There is a hanging ring at the back of the handle for easy storage, ...\nDescription: Silicone spatulas set with stainless steel core heat-resistant spatulas for kitchen cooking, baking Features: Practical kitchen accessory: The whole spatula features seamless design, easy to clean, the handle is nice and firm to hold, will hold up to the demanding use of home cooks and skilled chefs. Durable to use: The spatulas is made of quality silicone material, durable and ...\n\n[28]\nTitle: Fynigto Round LED Bathroom Mirror with Lights, 36 Inch Backlit Bathroom Vanity Mirror Wall Mounted Mirror with Anti-Fog, 3-Color Dimmable Lights and Brightness Memory\nStore: Fynigto\nFeatures: 【High CRI LED Light】This bathroom mirror with light compared with conventional mirror, this 5mm copper free tempered glass mirror that will give you 35% more clarity. The CRI of over 95 and high lumen ensures perfect color rendering and makes these lights a perfect fit for all those chores looking for accurate color discrimination. 【Dimmable Light and Brightness Memory】This LED ...\n\n[29]\nTitle: Sparkole 3500mAh Replacement Battery Compatible with Eufy Robovac 11, 11S, 11S Max, 12, 15C, 15C MAX, 15T, 25C, 30, 30 MAX, 30C, 30C MAX, 35C& Ecovacs Deebot N79S, N79, DN622.11, DN622, DN622.31,14.4V\nStore: SPARKOLE\nFeatures: Large Capacity: 14.4V 3500mAh lithium-ion battery, which can be used for 3 - 4.5 hours per charge, effortlessly helping you clean the entire house! Enhance home happiness. It takes 5-6 hours to fully charge, and the actual use time depends on your machine model and degree of newness. Long Service Life: Lithium-ion batteries are more durable than other batteries, have ...\n\n[30]\nTitle: American Wick Wick Kerosene Heat AW500 MfrPartNo AW-500\nStore: American Wick\nFeatures: Fits: Perfection 0525M, 730, 735, 750G & all earlier models, Valor 525 & 555 American Wick Easy to Use\nDescription: Fits: Perfection 0525M, 730, 735, 750G & all earlier models, Valor 525 & 555., WICK KEROSENE HEAT AW500 by AMERICAN WICK MfrPartNo AW-500\n\n[31]\nTitle: Generic Pistachio Cracker Plier Opener Tool Indispensable for in Shell Peanuts,Stainless Steel\nStore: Generic\nFeatures: STRONGER MATERIAL: Enamel die casting - Stronger than the handle, durable, wear-resistant and won't break even when used violently. SKILLED DESIGN: The processing pattern on the cracker helps the cracks expand quickly and the hard shell easily broken, which not only can prevent the nuts from being tightened and destroyed, but also can quickly and easily remove the coating. Meanwhile, ...\n\n[32]\nTitle: Carson Home Accents The Original Red Nek Sipper Drinking Jar, 16-Ounce, Set of 2\nStore: Carson\nFeatures: Made in the USA Dishwasher safe Set of 2-16 oz. Ball Mason glass jars with metal screw top lids Reusable acrylic straw Packaged in open-front gift box\nDescription: Carson Home Accents Sipper drinking jar is part of The Original Red Nek collection of creative drink ware. The Sipper is a 16 ounce Ball Mason jar with a metal lid and acrylic straw. Packaged in an open-face gift box, Red Nek drink ware makes a great gift. Sippers are dishwasher safe and made in the USA. Carson Home Accents ...\n\n[33]\nTitle: Finnhomy Bar Table, 47\" Pub Table High Top Table, Rectangular Bar Height Table, Cocktail Tall Table, Dining Table, Kitchen Counter with Bar Chairs, Breakfast for Kitchen, Living Room, Rustic Black\nStore: Finnhomy\nFeatures: 【Vintage & Industrial Style】: Black Wooden Table Top Bringing A Strong Feeling Of Vintage Style, Black Cast Iron Base, Reflects The Design Aesthetics Of Industrial Machinery. Modern And Classic Look, Perfect For Cocktail Hour, Parties, Small Social Gatherings Or Light Dining. 【Sturdy Durable】: 47inch Rectangular Bar Table With Thickness Of 1.57inch X 1.57inch Black Legs, The Height Is 40 Inch. ...\n\n[34]\nTitle: HEBE Anti Fatigue Kitchen Mat Double Sided Cushioned Kitchen Runner Rug Waterproof Non Skid Comfort Floor Mat Standing Mat PVC Foam Anti-Fatigue Mat for Kitchen Office 17”x47”\nStore: HEBE\nFeatures: Double Sided Anti Fatigue Kitchen Mat Runner: HEBE Anti fatigue padded kitchen rug runner designed with unique reversible pattern surface. If you buy this cushioned kitchen floor mat, you have two styles that can be exchanged. Thick Cushioned Anti Fatigue Mat: This anti-fatigue comfort floor mat made from 0.4in(10mm) high-density PVC material. Friendly to use around kids and pets. Strong ...\n\n[35]\nTitle: Maredash Glass Apothecary Jars, 5 oz Bathroom Storage Organizer with lids - Mini Glass canisters Jar Cotton Ball Holder Set of 15\nStore: Maredash\nFeatures: Our glass jars are perfect for storing cotton swabs, cotton balls, cosmetic pads, bath salts and more.Not just for the bathroom, also perfect for Terrarium and tea storage.Simple and clean design, makes your life elegant and classy. High quality: This glass apothecary jarsis made of by heavy duty glass , reusable glass jars is way much better than plastic disposable ...\nDescription: Specification BPA free Easy to clean Moistureproof Heavy duty glass Reusable Durable Wide mouth Set of 15/5oz\n\n[36]\nTitle: Vinotemp VT-50SBW 50-Bottle Wine Cooler with Digital Display (Discontinued by Manufacturer)\nStore: Vinotemp\nFeatures: Wine cooler stores up to 50 standard-size bottles of wine Dual-paned glass door; slide-out metal-and-wood shelves Digital display with adjustable temperature settings; interior light Front-venting exhaust; built-in or freestanding option Measures 23 by 24 by 34-1/2 inches\nDescription: The Vinotemp VT-50SBW wine cooler is a beautiful undercounter refrigerated wine cabinet with an approximate capacity of 50 bottles. The cooler is made with a black cabinet and stainless steel door and includes roll-out wood and metal shelves and has an easy-to-read digital display with adjustable temperature control. The unit has front-vented exhaust, allowing it to be built in as ...\n\n[37]\nTitle: Aigostar Electric Mini Garlic Chopper, Cordless Mini Chopper Food Processor, Portable Small Food Chopper, Mini Garlic Chopper Blender for Onion Ginger Spice Meat, Veggie, Nuts, Baby Food, Puree 250ml\nStore: Aigostar\nFeatures: 🍲 ONE-BUTTON CONTROL: Electric garlic chopper is simple and free your hands. Just press and hold the top button to start the motor, and release it to stop, electric mini chopper makes you control the degree of food shred, convenient and quick, and not hurt your hands. 🍥 CHOPPER WITH POWERFUL MOTOR: 40W strong motor for full stirring, drive 3 ...\n\n[38]\nTitle: Pre Filled Hanukkah Menorah Oil Cups, Wick Ready 100% Olive Oil Menorah Cups, 44 Pk Ohr Lights (! 1/2 Hour)\nStore: Lieber's\nFeatures: Making a Menorah with hand-poured olive oil cups for candle lighting can make a mess. However, with our Wick Ready 100% Olive Oil Menorah Cups, preparation becomes easy and quick. Simply remove the cover and light—100% disposable making cleanup quick and easy. Our 44 count pack will last you through every night of Hanukkah, including the shamash. Original 100 Percent ...\nDescription: Light the Menorah like our Forefathers by using Pure Olive Oil Candle Cups Prepare your Chanukah table faster with our prefilled Candle Menorahs. - Fits most Candle Menorahs - High Quality, 100% pure kosher Olive Oil - Burn time: approx. 3.5 hours - 44 disposable glass cups, the perfect amount for all eight days of Hanukkah candles - 100% cotton ...\n\n[39]\nTitle: mDesign Quilted Dinnerware Storage 5 Piece Set for Protecting and Transporting Fine China, Dishes, Plates, Cups - Holds Service for 12 - Felt Protectors Included with Each Round Bin - Navy Blue/Gray\nStore: mDesign\nFeatures: SMART STORAGE: This premium dinnerware storage set provides you with everything you need to safely store an extra set of dishes; Your fine china, porcelain, dinnerware, inherited and heirloom pieces will be safely stored and protected; The quilted cases will shield your items from dust, dirt and stains; 12 felt dividers are included with each round quilted bag to keep ...\n\n[40]\nTitle: Winco Sieves, 16-Inch, Stainless Steel\nStore: Winco\nFeatures: Winco products are made to meet the high demands of a kitchen Trusted and reliable Winco products range from tabletop to kitchen utensils to food preparation supplies Winco products are used by all foodservice and hospitality industry experts worldwide Good quality product\nDescription: Winco has been a trusted and reliable brand in professional kitchens for over 20 years. Our commercial lines of products, ranging from tabletop to kitchen utensils to food preparation supplies, are used by all foodservice and hospitality industry experts worldwide. While our products are made to meet the high demands of a restaurant kitchen, we are excited to now make ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

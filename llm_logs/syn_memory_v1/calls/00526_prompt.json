@@ -1,0 +1,643 @@
+{
+ "call_id": "00526",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T04:14:39+0000",
+ "local": {
+  "batch_id": "b0526",
+  "item_ids": [
+   "I00551",
+   "I00629",
+   "I00793",
+   "I00841",
+   "I00946",
+   "I00950",
+   "I00974",
+   "I01071",
+   "I01173",
+   "I01204",
+   "I01232",
+   "I01297",
+   "I01300",
+   "I01383",
+   "I01558",
+   "I01634",
+   "I01716",
+   "I01843",
+   "I01966",
+   "I02467",
+   "I02932",
+   "I02961",
+   "I03011",
+   "I03150",
+   "I03294",
+   "I03348",
+   "I03491",
+   "I03798",
+   "I03900",
+   "I03964",
+   "I04157",
+   "I04222",
+   "I04560",
+   "I04680",
+   "I04720",
+   "I04865",
+   "I04896",
+   "I05052",
+   "I05543",
+   "I05561"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: Ice Cube Trays, 4 Pack Silicone Ice Cube Tray Easy Release and Flexible, Ice Trays for Sports, Water Bottles, Whiskey, Spirits & Cocktail, LFGB Certified and BPA Free (Orange, 18)\nStore: NIGUE\nFeatures: 🥃 FOOD-GRADE SAFETY - Ice cube trays are made of food-grade silicone and PP material which are LFGB certified, 100% BPA free. Each tray makes 18 ice cubes for a total of 72. 🥃 EASY ICE RELEASE & CLEAN - The flexible silicone material shapes the bottom well, make it easy to release ice cubes.Smooth silicone surface makes it easy ...\n\n[2]\nTitle: Prime Garden Large Charcuterie Board Set, 21-Piece Cheese Board and Knife Set, Acacia Wood & Slate Serving Tray for Meat, Wine & Cheese, Perfect Choice for Wedding Birthdays Christmas\nStore: Prime Garden\nFeatures: EXTRA LARGE CHEESE BOARD AND KNIFE SET: This giant 17.1” x 13” extra large cheese board set is much bigger than average! You can share more delicious food with your friends or family. SAFE AND EASY TO CLEAN: Made of 100% natural acacia wood, Eco-friendly, no harm for healthy. The cheese plate is easy to clean, dishwasher safe and no ...\n\n[3]\nTitle: J.A. Henckels International Mikado 15-Piece Block Knife Set\nStore: HENCKELS\nFeatures: Authentic D-shaped Japanese handles deliver an unbeatable grip and comfort Mikado character on the end caps nods to the prestige of a Japanese emperor Dishwasher safe; hand wash recommended Bamboo knife block Henckels is acknowledged as one of the world's finest cutlery manufacturers of high-end knives\nDescription: A professional collection of blades forged from German stainless steel provides a precision edge, weight and balance.\n\n[4]\nTitle: Durable Steel Construction Color Coated Large Suction Cups Kitchen Sink Sponge Storage Organizer Holder (Purple)\nStore: Neat-O\nFeatures: Large suction cups adhere to any flat surface: glass, mirror, tile, ceramic, metal, marble, etc Hold sponge or scrub pad in kitchen, bathtub, shower room, etc Color choice beyond classical steel color Durable, sturdy, and rigid. Measures 5-1/2 inches wide, 2-3/4 inches deep, 2-1/2 inches height approximately\nDescription: Mount this beautiful color coated sponge holder by the sink wherever sponges and brushes are needed. Two large, 2-1/8 inches diameter, suction cups adhere to any flat surface, such as glass, mirror, tile, ceramic, metal, marble. Durable, sturdy, and rigid steel construction materials for long-lasting beauty. Keep sponge dry and organized by this functional and beautiful color coated sponge holder ...\n\n[5]\nTitle: Design Toscano Steampunk Apocalypse Gas Mask Statue\nStore: Design Toscano\nFeatures: Hand-cast using real crushed stone bonded with high quality designer resin Each piece is individually hand-painted by our artisans Exclusive to the Design Toscano brand and perfect for your home or garden Including straps, valves, hoses and a back zipper Cast in quality designer resin Hand painted Design Toscano exclusive\nDescription: Get ready for a little anti-establishment, alternate history with our forward-thinking Steampunk gas mask that boasts a gramophone for hearing and no end of techno-Victorian charm! It is cast in quality designer resin with retro details including straps, valves, hoses and a back zipper, it is hand-painted to call attention to the faux leather, brass and copper fittings. 7\"Wx4½\"Dx10\"H. 2 ...\n\n[6]\nTitle: Keurig K55 Coffee Maker\nStore: Keurig\nDescription: Keurig K55 Single Serve Programmable K-Cup Pod Coffee Maker, Patriot Blue\n\n[7]\nTitle: Donox Window Privacy Film Blinds Frosted Glass Window Film Sun UV Blocking Frosting Film Non-Adhesive Static Cling Glass Film for Bathroom Home Office Meeting Room Stripe Patterns 23.6X 78.7 Inch\nStore: Donox\nFeatures: ❀Simple and Classic Striped Blinds Style: This window film has a simple striped design for a soft look and high-end style; no more heavy curtains or blinds; it can be easily applied in minutes at home, kitchen, office, On the window of a meeting room or rental apartment. ❀Reusable and Recyclable: No adhesive, removable, no residue, super electrostatic adhesion, easy ...\n\n[8]\nTitle: Crosley Furniture Camden 48-inch Corner TV Stand with Open Storage, Whitewash\nStore: Crosley Furniture\nFeatures: Fits most TV's up to 50\" with a weight limit of 100lbs Open storage in the center section has an adjustable and removable shelf with a weight limit of 15lbs One adjustable and removable shelf in each cabinet for flexible storage options Two pre-cut holes in back for cable management Rustic design pairs well with modern farmhouse and traditional décor\nDescription: Ideal for smaller living spaces, the Camden 48” Corner TV Stand tucks neatly into any corner. Featuring two cabinets with an adjustable shelf in each, this stand is ready to corral your books, video games, or other media. The open storage in the center offers an adjustable and removable shelf with two pre-cut holes in the back for cable management. ...\n\n[9]\nTitle: Cake Mold and Acetate Sheets for Baking, 6 to12 Inches Adjustable Stainless Steel Cake Ring, 5.5 x 394 inch Mousse Cake Sheets, Cake Collar Cake Mousse Mould, Cake Baking Cake Decor set\nStore: Doyzee Supplies\nFeatures: Ring mold is made from reusable, easy to clean, high temperature resistant and corrosion free stainless steel. Easily adjustable by holding the handles and pulling outwardly to fit the size you want between diameter 6-12 inches. Cake Collar is made of high quality food grade PP, it's easy to use and non-toxic. Acetate Roll size 5.5 inch(W) x 394inch(L) x ...\nDescription: Cake molds for baking is a single adjustable stainless steel baking ring of diameter between 6 inch to 12 inch. Made of food grade, Strong and durable stainless steel material for safe food contact. Baking mold has clear edges and adjusts accurately. Suitable for freezer, dishwasher, microwave, at home, hotel, or restaurant. It's easy to use and easy to clean. ...\n\n[10]\nTitle: Park Tool 360-Degree Swivel Shop Stool, 32-Inch\nStore: Park Tool\nFeatures: Haute qualite Matiere durable Utilite facile Marque: Park Tool, Chrome-plated steel legs and a comfortable padded sear with a three-color Park Tool Logo Seat swivels 360 degrees and is positioned at a height of 32 perfect height for wheel truing or other work at a bench, ParkTool 4510396Ã‚ STL-1.2Ã‚ Stool (Blue)\nDescription: The STL-1.2 Park Tool Shop Stool is the perfect height for wheel truing or other work at a bench or counter. Great in the shop or on the sales floor. Free shipping on orders over $75* Buy STL-1.2 Online Just So You Know E-gift cards must be purchased individually. Adding this product will remove the e-gift card currently in your ...\n\n[11]\nTitle: Boba Cup,Reusable Bubble Tea Cup,Glass Cups Set,4 PCS Mason Jar Cups with Lids and Straws& 4 Airtight Lids,22oz Diamond Texture Wide Mouth Iced Coffee Tumbler,Reusable Smoothie Cups,Smoothie, gift\nStore: LSXKAMIX\nFeatures: BOBA CUP SET-The Boba cup set includes 4 Diamond Texture glass Cups 22OZ,650ml wide mouth mason jars,4 white Lids with hole, 4 airtight white Lids , 4 reusable stainless steel straws.2 * Straw cleaning brushes. Classic design,very practical combination suit. FOOD-GRADE PLASTIC LIDS & LARGE CAPACITY-The mason jar cup is suitable for different purposes, storage jars or drinking cup. Plastic ...\n\n[12]\nTitle: Nordic Ware Blossom Bundt Pan ,Toffee\nStore: Nordic Ware\nFeatures: Made of cast aluminum for even baking Nonstick coating is allows for clean removal Fun design is great for holidays and parties 10 Cup capacity Made in the USA\nDescription: This pan brings lovely organic shapes from the garden indoors to your table. The petals will capture a dusting of confectioners sugar or drizzled glaze for beautiful effect. Heavy cast aluminum ensures uniform baking and browning to enhance our unique and beautiful designs. Oven safe to 400 degrees Fahrenheit. 10-cup capacity. Made in the USA.\n\n[13]\nTitle: iDesign InterDesign Remy Scarf Hanger Closet Organizer, No Snag Storage for Scarves, Ties, Belts, Shawls, Pashminas, Accessories-12 Loops,White/Teal\nStore: iDesign\nFeatures: Closet organizer scarf hanger with 12 no-snag loops Stores infinity scarves, shawls, pashminas and other accessories No installation required -- Hangs over the closet rod Made of durable plastic with vegan patent leather accents 11.5\" x .25\" x 11.75\"\nDescription: The InterDesign Remy closet organizer collection features Essential home storage designs with Vegan patent leather details. This scarf hanger is a stylish, on-trend way to store accessories. Accent your home and closet with the Remy closet organizer collection.\n\n[14]\nTitle: Costzon Electric Ice Shaver, 250W Stainless Steel Snow Cone Maker, 440LBS/H, Ice Crusher w/Safe On/Off Switch for Family, School, Church, Restaurants, Bars\nStore: Costzon\nFeatures: Stainless Steel Construction- Made of premium steel material, you can use this ice shaver machine for many years without the fear of rust. Purchase one with good quality to avoid future defect. Equipped with TWO Commercial Grade 420 Alloy Steel Shaving Blades, it works efficiently at the productivity of around 440 lbs per hour to shave no matter large or ...\n\n[15]\nTitle: Hide & Drink, Rustic Thick Leather Cast Iron Hot Handle Cover (Large), Skillet Panhandle Grips, Frying Pan, Heat Protection, Kitchen Essentials Handmade Includes 101 Year Warranty :: Bourbon Brown\nStore: Hide & Drink\nFeatures: SAFETY FIRST: Keep your hands protected from the heat with this Thick Leather Cast Iron Hot Handle Cover (size large). Leather does not conduct heat, making this handle cover the perfect option for anyone looking for a reliable way to prevent scalds while cooking. Made with Hide & Drink’s Full-Grain-Leather, this Cast Iron Hot Handle Cover is not only guaranteed ...\n\n[16]\nTitle: Fatpig Apothecary Jars with Lids for Bathroom,Acrylic Cotton Ball and Qtip Holder Dispenser Set for Travel\nStore: Fatpig\nFeatures: 【2 Layer Designed】 The first layer apothecary jars with lids to prevent dust in swabs,The second layer with open cut to take out cotton pads or balls easily. 【Acrylic Qtip Holder】The apothecary jar made by acrylics,durable to use. Easy to clean with soap and water 【Easy to Use】The qtip container with wide mouth to make the swabs and cotton ball ...\nDescription: Features The cotton ball and qtip holder with 2 layer to save space The acrylic qtip holder durable The qtip container with wide mouth to make the swabs and cotton ball easily The apothecary jars with lids to hold lipsticks,eye shadows,office supplies,safety pins,nails,cotton balls, cotton swabs, makeup pads, and other bathroom accessories i The qtip holder good for bathroom, vanity ...\n\n[17]\nTitle: Turkey Baster for Cooking, Baster Syringe with Cleaning Brush and Marinade Needles, Blue\nStore: iKusor\nFeatures: ✅ [ BASTERS FOR COOKING ] The turkey baster set is used for cooking and BBQ. Suction the delicious sauce or your favorite juice and inject it into turkey's breast or any meats you like. You also can remove the excess grease with this food baster ✅ [ FOOD-GRADE MATERIAL ] Silicone bulb and marinade needles are food-grade, FDA-Compliant, silicone ...\n\n[18]\nTitle: Infant to Toddler Rocker,Adjustable Infant Bouncer Seat with Removable Cushion and Seat Belt,3 in 1 Kids Recliner,Wooden Rocking Chair for Boys and Girls, Gift for Kids (Navy)\nStore: Philojoy\nFeatures: Safe & Secure : The rocking chair for nursery is hard and stable with rounded surface and strong bearing capacity, making it safe to be used for kids. What's more, the safety belt design on the baby bouncer can protect the safety of toddler. Grow With Your Toddler : Convertible 3-in-1. It has a 3-recline position that can be easily ...\n\n[19]\nTitle: Richards Homewares Wooden Tie and Belt Hanger, Holds Upto 12, Natural\nStore: Richards\nFeatures: Space saving 12 belt hanger: free up limited storage space and conveniently display your belts with this belt hanger organizer from Richards Homewares. Designed to de-clutter your closet and streamline the process of selecting the perfect belt to go with your outfit Handsome and refined style: ditch those cheap clunky plastic hangers and elevate your everyday closet space with an ...\nDescription: Keep your belts in tip-top shape and easy to find when you need them. This hanging belt organizer holds up to 12 belts so you can see them at a glance. Hanging your belts prevents the leather or other material from getting creased (or stepped on!) so they can last longer.\n\n[20]\nTitle: Xuhal Acrylic Business Card Frame 2.5 x 3.5 inch Clear Double Sided Block Set, 20mm Thickness Frameless Magnetic Photo Frames Stamp Display Stand for School Home Office Decorating Supplies (6 Pcs)\nStore: Xuhal\nFeatures: Package Contents: you will receive 6 sets of acrylic magnetic business card frames, the 2.5 x 3.5 inch acrylic frame consists of 2 pieces of acrylic with a total thickness of 20 mm (10+10), the sufficient quantity can meet your daily use needs, or share them with family and friends; Each frame contains a film, please tear off the protective ...\n\n[21]\nTitle: Philorn 2 Set Double Jigger 0.5 & 1 oz 304 Stainless Steel with Recipe 15ml & 30ml Measuring Cup Measure Liquor Quickly Accurately Cocktail Jigger Round Edge and Thin Waist for Comfort Holding\nStore: PHILORN\nFeatures: 304 Stainless Steel: This high quality cocktail measuring cup set is made of 304 stainless steel because we care about your health as muchn as you do. 15ml & 30ml: The vital part of mixing cocktails are all about the correct measurements, this jigger set will give you the control and precision you need when pouring alcohol. Easy Cleaning: Impress ...\nDescription: Measure Liquor Quickly and Accurately with Philorn Double Jigger This ia a stylish 2 set home cocktail measuring cup. It is made of 304 stainless steel and it was designed with a thin waist for comfort holdin g. Easy to Use Equiped with capacity in both ml and oz allows you to measure liquor percisely. Perfect size to hold allows ...\n\n[22]\nTitle: QLOUNI 1200 Pack Paper Baking Cups Cupcake Liners Muffin Liner - Assorted 12 Styles Colorful Disposable Paper Baking Cups Standard Paper Wrappers Baking Cups for Christmas Birthday Wedding Party\nStore: QLOUNI\nFeatures: 【Package includes】each set has 1200 pieces muffin liners in total, enough quantity for your daily use; 12 Different color sets for your selection: 100 pieces each color,12 Pack of 1200 standard baking cups. 【Standard Size Baking cups】1.97x2.68x1.26 inch/ 5.00 x 6.80 x 3.20cm (bottom x top x height), suitable for all kinds of standard muffin/cupcake baking pan. 【Healthy Material & ...\nDescription: QLOUNI Cupcake Liners,Cupcake Baking Cases Muffin Cases Paper Wrappers Rainbow Baking Cups 12 Styles Cupcake Liners for Wedding Birthday Party Cake Balls, Muffins, Cupcakes and Candies Feature: -Value Pack of 1200 pieces in 12 different styles. -The muffin cups safely go in the freezer, microwave, or oven (up to 260℃). -Each measures about 2.68\" top dia. x 2\" bottom dia. ...\n\n[23]\nTitle: KXLIFE Magnetic Hook Rack for Refrigerator (2 Pack), Magnetic Utensil Holder for Refrigerator Grill Oven, Kitchen Magnetic Holder Towel Hook Utensil Rack\nStore: KXLIFE\nFeatures: Strong Magnetism: neodymium magnets inside，excellent bearing capacity Simple style: lightweight,easy to decorate Easy to Install and Remove: no hardware needed,no drilling, and the magnet is wrapped in a transparent film that will not scratch the metal surface Adjustable Hook Position: the position of the hooks can be adjusted according to the size of items Versatile Usage: can be placed on ...\n\n[24]\nTitle: Flash Furniture Mobile Wooden Ergonomic Kneeling Posture Office Chair with Reclining Back in Navy Blue Fabric\nStore: Flash Furniture\nFeatures: Contemporary Style Navy Blue Fabric Upholstery Reclining Back allows you to work sitting or lying down Padded Seat, Back and Knee Rest CA117 Fire Retardant Foam\nDescription: Regain your body's natural posture with this ergonomic kneeling chair with reclining back. The reclining back feature allows you to work in a sitting position or lie back in a more relaxed position. The open angled position encourages a healthier positioning for your body which relieves your spine of the compression when sitting in a office chair. Kneeling chairs sit ...\n\n[25]\nTitle: Nostalgia SCM525WH Vintage Countertop Snow Cone Maker with Snow Cone Syrup Party Kit\nStore: Nostalgia\nFeatures: Approximate capacity - whether party time or snack time, This unit can hold up to 20 (8 oz. ) snow cones at a time. Nostalgia snow cone kits - unit works perfectly with all Nostalgia snow cone kits - try the snow cone kit (Sck800), snow cone syrups (SCS160), or the straws and cups (Scstrawcup20). COMPLETE PARTY KIT - with ...\n\n[26]\nTitle: Toilet Tattoos, Toilet Seat Cover Decal,Shell Game Seashell, Size Elongated\nStore: Toilet Tattoos\nFeatures: Wipes clean vinyl, hygienic No adhesive, clings with static electricity, so won't harm your toilet lid Removable and Reusable Installs in seconds Made in the USA\nDescription: From the Manufacturer Toilet Tattoos is a removable, reusable, decorative applique for the toilet lid. The modern way to enhance your commode. In seconds, transform the look of your lid, simply peel from backer card, place and smooth. Made in the USA from electrostatic vinyl film, it will not harm your lid and wipes clean; No adhesives means you can ...\n\n[27]\nTitle: Meat Tenderizer, 56 Needles Meat Tenderizer Tools Stainless Steel, Kitchen Cooking Tool Best for Tenderizing Steak Beef Fish and Poultry, Black\nStore: Aougula\nFeatures: 【Professional Premium quality】The meat tenderizer is made of food grade material, 56 ultra sharp stainless steel blades with hard texture, corrosion resistance and not easy to get rusty. ABS hand press handle with spring design will bring you much convenience. 【Saving Your Cooking Time】This tenderizer tool helps you to cut the meat easier, and the meat to cook faster and ...\n\n[28]\nTitle: Coastal Nautical Red and White Lobster Butter Warmer Pot Set Cape Shore\nStore: Cape Shore\nFeatures: Lobster butter holder accommodates 4 ounces Hot water holder measures 4\" x 3\" x 2.25\" Butter cup measures 5.25\" x 3.5\" x 1.25 Vibrant, bright colorful design Brand new, top quality product\nDescription: Cape Shore Lobster butter holder accommodates 4 ounces. Butter stays warm from hot water. Two piece set. Made of ceramic. Adorable Red Lobster butter warmer - 2 piece set. Perfect for all your seafood dinners when serving crab legs, lobster, or any dish with warm butter. Cooks and collectors will delight in owning this fun loving set. A welcome gift ...\n\n[29]\nTitle: Silicone Spoon Spatula Cantal 43639CL\nStore: Mrs. Anderson's Baking\nDescription: Product FeaturesColor: CantaloupeSpoon-shaped spatula; perfect for home and professional useMade of 100-percent pure silicone, with no fillersDurable and heat resistant up to 600 degrees FahrenheitConvenient eyelet for creative storage solutions; dishwasher safePart of the Essentials line by HIC - Quality, Function and Value; portion of proceeds supports C-CAP, preparing underserved high school students for college as well as careers in ...\n\n[30]\nTitle: Simple Craft 12-16 oz Can Crusher - Metal Can Crusher Wall Mounted With Easy Pull-Down Mechanism - Heavy Duty Aluminum Can Crusher For Recycling Soda, Beer Cans, Seltzer, & Plastic Bottles (Red)\nStore: Simple Craft\nFeatures: 2-In-1 Function: Our Simple Craft Can Crusher is made of premium quality iron and is constructed with a rubber grip handle that easily crushes any standard size cans and plastic bottles. Saves room in your garbage or recycling bin. Durable Arm & Joints: Its overall solid metal construction won’t easily bend or break, making it effective in crushing multiple cans ...\n\n[31]\nTitle: Wooden Study Desk and Chair for Kids, White Learning Table with Bookshelf, Bulletin Board and Cabinets, for Boys and Girls, 3-8 Y\nStore: Joyspirit\nFeatures: The Study Desk and Chair set is made of MDF wood, include a desk, a chair and 2 Pen holders. Round-edge, non-toxic, odorless paint, and also tested by Professional testing laboratory (CPSIA & ASTM), the desk set is safe enough. There is large Storage Capacity for the white learning table, such as opened storage, Bookshelf, Cabinets & Cork Board. Photo ...\n\n[32]\nTitle: Bidakid Thermoses for Hot Food, 2 Pack insulated food jar for hot, soup thermoses, Lunch box containers for hot cold food with Lid and Folding Spoon (25.4oz+17oz)\nStore: Bidakid\nFeatures: PERFECT INSULATED LUNCH JAR SET - (Bidakid) focus on the convenience and comfort of your life, the package contains 2 different sizes of stainless steel insulation bottle food jars, the large 25.4oz (750ml), the small 17oz (500ml), 2 folding spoons, portable leak-proof PP cover, and 2 carrying bags to meet the needs of everyday life. EXCELLENT VACUUM HEAT INSULATION - ...\n\n[33]\nTitle: Set of 4 - 16-oz Clear Glass Mason Jar Beverage Cups with Handles, 4 Clear Glass Drink Cups with Metal Lids\nStore: GFSmart\nFeatures: Durable set of Four (4) glass Mason Jar Beverage Cups with metal lids. Perfect serving cup for blended drinks, smoothies and other cold beverages. Measures approx: 3\" x 4.5\" x 5.5 High, Capacity 16-oz each. Ideal for wedding, bar, household, party, or any social gathering. Great gift idea for friends and family.\nDescription: Durable set of Four (4) glass Mason Jar Beverage Cups with metal lids, Ideal for wedding, bar, household, party, or any social gathering. Measures approx: 3\" x 4.5\" x 5.5 High, Capacity 16-oz each.\n\n[34]\nTitle: Rod Desyne 1\" Debussy Double Curtain Rod, 66-120\", Bronze\nStore: Rod Desyne\nFeatures: Rod Desyne is pleased to introduce our designer-looking 1 inch diameter curtain rod. This elegant curtain rod will add alluring style and refined touch to your window treatment and home décor Each rod set includes 3 double brackets and mounting hardware Finial measurement: 3-3/4W x 2-1/2H x 2-1/2D Bracket projection: wall to front rod 6-3/4 inch, wall to back rod ...\nDescription: Rod Desyne is pleased to introduce our designer-looking 1 inch diameter curtain rod. This elegant curtain rod will add alluring style and refined touch to your window treatment and home décor\n\n[35]\nTitle: mDesign Decorative Metal Closet Wall Mount Jewelry Accessory Organizer for Storage of Necklaces, Bracelets, Rings, Earrings, Sunglasses, Wallets - 17 Hooks, 2 Mesh Swing Panels,1 Basket - White\nStore: mDesign\nFeatures: ORGANIZING MADE EASY: It is easy to add convenient custom storage to any closet or room with this wall mount accessory organizer; All of your jewelry and accessories are neat, organized and in their place with this storage shelf unit; Maximize unused wall space and turn it into an additional storage opportunity EASY TO USE: This stylish closet organizer easily ...\nDescription: Keep your jewelry and accessories in one stylish place with the Wall Mount Jewelry Organizer from mDesign. Seventeen hooks keep necklaces, bracelets and clutches untangled and easy to see. An upper shelf holds larger accessories, while two earring panels swing outward to make finding the perfect pair simple and easy! Simply mount holder to the wall to create storage where ...\n\n[36]\nTitle: BigOtters Toilet Seat Cover Pads, Washable Toilet Seat Cushion Mat Winter Washable Toilet Seat Warmer (Gray)\nStore: BigOtters\nFeatures: WARM TIPS: Please choose MCpinky to avoid counterfeits. PACKAGE INCLUDED - 1×Grey Toilet Seat Cover Pad，cozy and suitble for all seasons. Warm in winter but not feel hot in summer. Our toilet seat cushion is washable, both hand wash and machine wash are available. Can be dry and reused in a short period. An excellent gift for your friends and ...\n\n[37]\nTitle: DOWAN Kitchen Utensil Holder, 7.2\" Farmhouse Utensil Holder for Countertop, Large Ceramic Cooking Utensil Holder Caddy, Farmhouse Kitchen Decor Spatula Holder\nStore: DOWAN\nFeatures: Kitchen utensil holder for countertop: 6.2 x 7.2 inches, wide and deep farmhouse utensil holder. 7.2\" wide enough that could hold plenty of cooking tools and utensils. Great for storing spatulas, spoons, tongs, whisks, etc. Practical kitchen decor caddy: The kitchen utensil holder with a matte texture is made of porcelain, so lead-free, sturdy, and chip-resistant. Orange Bohemian style cooking ...\n\n[38]\nTitle: Taylor 1443 Pro Series Refrigerator/Freezer Digital Thermometer 4 x 3.2 x 0.6 inches\nStore: Taylor\nFeatures: Temperature range -4 to 140°F (20 to 60°C) Bold 0. 8” digits are easy to read Monitor the internal temperature of refrigerator and freezer attach with clip, magnet or use stand. 2% temperature accuracy\nDescription: Help avoid food spoilage with a thermometer in your refrigerator and freezer. Know the ambient temperature of your refrigeration units with a glance with the Taylor 1443 digital refrigerator / freezer thermometer! This compact thermometer displays temperature from -4 to 140 degrees Fahrenheit on a large 1\" display so you can view it from a distance. It can conveniently switch ...\n\n[39]\nTitle: QIQIXIN A Set of 9 Different Crystal Gemstone Chips in Glass Bottles-Chakra Healing Tumbled Gem Reiki Wiccan Stones Set\nStore: QIQIXIN\nFeatures: Bottle Size Detail: Width: About 22 mm; Height: About 40 mm Quantity: 1 Set (included 9 pcs of mini bottles),Weight: About 210 Gram Gems included: amethyst,citrine,carnelian,fluorite,garnet,green aventurine,rock quartz,rose quartz,sodalite Feature: The cyrstals jars are great for modern witch starter kit, dowsing, meditation, energy healing and chakra balancing,each spiritual healing stone has a specific color ,emitting positive energy to cleanse your ...\nDescription: You will receive 9 bottles full of crystals and gemstones. Each gem is unique, so there are some wonderful changes in the color, size and texture of each gem. You will receive products similar to the pictures, which are perfect for display, healing, chakra balance, meditation, gifts, etc. If you have any questions or suggestions, please feel free to let ...\n\n[40]\nTitle: CrystalAge Standard Egg and Sphere Stand - Black\nStore: CrystalAge\nDescription: These black acrylic stands are ideal for displaying your crystal egg or sphere collection. They are ideal for spheres up to around 7.5cm (3\") in diameter, or eggs upto about 8 cm. (Not Ostrich eggs!) (Egg Not included) Product Code: EX13"
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

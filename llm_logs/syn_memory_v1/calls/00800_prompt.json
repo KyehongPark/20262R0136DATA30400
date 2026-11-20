@@ -1,0 +1,643 @@
+{
+ "call_id": "00800",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T04:44:14+0000",
+ "local": {
+  "batch_id": "b0800",
+  "item_ids": [
+   "I21020",
+   "I36044",
+   "I39461",
+   "I42639",
+   "I04525",
+   "I07386",
+   "I11493",
+   "I14643",
+   "I17072",
+   "I18605",
+   "I28274",
+   "I28359",
+   "I40846",
+   "I41230",
+   "I49599",
+   "I12728",
+   "I23049",
+   "I26752",
+   "I37414",
+   "I39234",
+   "I39341",
+   "I09375",
+   "I09623",
+   "I26427",
+   "I47082",
+   "I03580",
+   "I07285",
+   "I17515",
+   "I46645",
+   "I23966",
+   "I44995",
+   "I10337",
+   "I14363",
+   "I19286",
+   "I31737",
+   "I10729",
+   "I23814",
+   "I20165",
+   "I10971",
+   "I12646"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: Kynup Digital Calipers, 0-6 inches Vernier Caliper with LED Screen, Inch and Millimeter Conversion Measuring Tool Blue\nStore: Kynup\nFeatures: 【Precise Measurement】The measurement range of the digital caliper is 0 - 6''/ 0 - 150mm; Resolution: 0.01”/ 0.1mm; Accuracy: ±0.2mm/0.01\". Perfect and accurate caliper measuring tool for household/DIY measurement. Please choose stainless steel digital caliper for more accurate measuring. 【Large LCD Screen &Two Extra Batteries】High quality digital vernier caliper, the large and easy-to-read LCD display helps you get precise results ...\nDescription: . Product Description Easy-operating measuring tool is suitable for many people from different walks of life, like jewelers, hobbyists, wood workers, machinists and more. Features High Accuracy Measurement Range: 0 – 6in and 0 - 150mm;\n\n[2]\nTitle: American Metalcraft TR24 Stainless Steel Slide Ticket Rack, 24-Inch\nStore: American METALCRAFT, Inc.\nFeatures: Organizes tickets in a fast-paced environment Uses marbles in the track to hold and slide tickets without clips Easily attaches to walls and shelves Durable design made of stainless steel Measures 24 inches long and 3.5 inches wide\nDescription: Keep track of tickets and receipts with American Metalcraft’s TR24 Ticket Rack! Made of stainless steel, this durable ticket rack is a must-have for busy kitchens and helps organize tickets and receipts in a fast-paced environment. Available in a variety of sizes, this 24-inch rack easily attaches to any wall or shelf. Glass marbles inside the groove hold the tickets ...\n\n[3]\nTitle: Lavnis Men's Cotton Shirt Jacket Button Down Shirts Casual Corduroy Thicken Fleece Shirt Coat\nStore: Lavnis\nFeatures: 100% Cotton Button closure Hand Wash Only Material: Cotton fabric, feel soft, comfortable and warm Sizes: X-Small, Small，Medium, Large; For baggy or tight fitting, please check size info in the product description before purchase it Various colors, long sleeve, point collar, button-down closure, chest pocket designed polo shirt for spring, fall and cold weather Slim fit, lightweight shirt match with ...\n\n[4]\nTitle: Debuyer WBV12015 Pyramid Bomber Type, 3023-15, Stainless Steel, France\nStore: De Buyer\nFeatures: Inner Dimensions: 5.9 x 5.9 x 3.9 inches (150 x 150 x 100 Product weight: 290g Material: 18-10 stainless steel France\nDescription: Manufacturer Part Number: 1 x 1 x Depth (inner dimensions): 10.2 x 5.9 inches (3023 - 15 cc); Capacity: 5.9 x 5.9 x 3.9 inches (150 x 150 x 100 cc); *France\n\n[5]\nTitle: THE COMFY Original Jr\nStore: THE COMFY\nFeatures: 100% Polyester\n\n[6]\nTitle: Moms Diner Black and Red Vinyl Decal Set Stand Mixer Kitchenette Kitchen Retro Style\nStore: DOOMSDAYDECALS\nFeatures: high quality vinyl comes with decals for both sides for your mixer\nDescription: Get retro with the awesome kitchenaid decal set of Mom's Diner\n\n[7]\nTitle: American Metalcraft TR18 Stainless Steel Slide Ticket Rack, 18-Inch\nStore: American METALCRAFT, Inc.\nFeatures: Organizes tickets in a fast-paced environment Uses marbles in the track to hold and slide tickets without clips Easily attaches to walls and shelves Durable design made of stainless steel Measures 18 inches long and 3.5 inches wide\nDescription: Keep track of tickets and receipts with American Metalcraft’s TR18 Ticket Rack! Made of stainless steel, this durable ticket rack is a must-have for busy kitchens and helps organize tickets and receipts in a fast-paced environment. Available in a variety of sizes, this 18-inch rack easily attaches to any wall or shelf. Glass marbles inside the groove hold the tickets ...\n\n[8]\nTitle: BLUETAIL Stainless Steel Non-Stick Rose Cookie Maker Achappam Maker with hot Free Handle (Black,)\nStore: BLUETAIL\nFeatures: Makes traditional Achu Muruku rose cookie maker with premium nonstick coating. This Achu murukku maker Rust proof and ease to use as it has non- stick coating. Non-Stick Rose cookie maker is eco friendly and easy to Handle. Makes traditional Achu Muruku (Rose cookie) And Easy to operate, ideal for long life. Achappam Mould. Environment friendly .PFOA (Perfluorooctanoic acid) free ...\nDescription: BLUETAIL NON-STICK Achu Murukku Maker ,Rose cookie maker Features: This rose shaped cookie maker(Achu murukku) has Food grade non stick coating and stainless steel handler with Bakelite Gripper so BLUETAIL rose cookie maker is completely safe, Durable,rust proof and is easy to make delicious achappam,Achu murukku,Rose cookie Material: 99.6% food grade Aluminium. Material: 99.6% food grade Aluminium. Two layer GREBLON ...\n\n[9]\nTitle: 18 Qt. Dishpan [Set of 12]\nStore: Sterilite\nFeatures: Designed to fit standard single or twin sinks Durable heavy duty construction Ideal for household tasks, 18 quarts Ideal for household tasks such as dish washing\nDescription: 06588012 Features: -Dishpan. -Fits easily in a single or double sink. -Perfect for household tasks such as soaking laundry or doing the dishes. -Capacity: 18 Quarts. -Heavy duty construction. -Color: White. Product Type: -Sink Caddy. Finish: -White. Number of Items Included: -12. Dimensions: Overall Height - Top to Bottom: -7\". Overall Width - Side to Side: -14.13\". Overall Depth - ...\n\n[10]\nTitle: Clearsounds Bed Shaker\nStore: ClearSounds\nFeatures: Sold Individually\nDescription: Clearsounds Bed Shaker- Clearsounds bed shaker accessory- For use with suitable Clearsounds products only (CLS-40XLC CLS-CS-CL1)- Connect the shaker jack into the socket located behind your phone or Wake 'n' Shake- Place the shaker where you can feel it under your pillow or cushion for a silent alarm- Ideal for people with hearing impairments or when you don't want to ...\n\n[11]\nTitle: Soft Cotton Rope- 10m Multi-Function Natural Durable Long Rope - Variety of Color (Black Pink)\nStore: CraftCurl\nFeatures: HIGH STRENGTH: Not like some ropes with inner foam-like Nonwoven Fabric, this rope is made of 100% Cotton. It is constructed from cotton blending which results softness and good shock absorption Characteristics. CLASSIC COLOR: The colors of these solid braided twisted ropes come in classic colors, suitable for various occasions and are easy to match. The rope has a slightly ...\n\n[12]\nTitle: NEW Jack Lalannes JLSS Power Juicer Deluxe Stainless-Steel Electric Juicer\nStore: Juicers\nFeatures: ✔【6 Pack】 You will get [3pcs Screen Protectors+3pcs Camera Protectors] for Samsung Galaxy S20 FE (6.5\"). Specially designed Tempered Glass screen protector and camera protector for Samsung Galaxy S20 FE. ✔【360° Full Protective】: We provide both Samsung Galaxy S20 FE screen protectors and Samsung Galaxy S20 FE camera protectors, which will protect your phone from screen to camera all around. ...\n\n[13]\nTitle: Bluetooth Headphones Wireless Earbuds Sports 35H Play Time Earphones IPX7 Waterproof Ear Buds for Women Running Gym Outdoor Sport (Pink)\nStore: Satily\nFeatures: 【35H Upgraded Ultra-long Play Time】Thanks to the Bluetooth 5.0 chip with lower power consumption, the bluetooth headphonescan offer 5 hours of continuous play time. In addition, the 600mAh charging case can charge the earphones 6 times, so the total play time can reach up to 35 hours. Just enjoy the music from morning till night! 【Ultra Stable & Comfortable】After numerous ...\n\n[14]\nTitle: RotoMetals Gallium Spoon Mold-Create a Magic Disappearing/Bending/Melting Gallium Spoon, Includes Syringe\nStore: Roto Metals\nFeatures: Use again and again! Gallium Sold separately, Buy at least 20 grams to Fill Great gift for scientists of all ages! Includes complete instructions, hardware, syringe, and backing plates\nDescription: This gallium spoon mold can be used over and over again. It includes all instructions necessary for the use and maintenance of the mold. This listing does not include the gallium necessary to make the spoon. It takes about 13-15 grams of gallium to fill the mold. It's best to have at least 20g of gallium for the process to ...\n\n[15]\nTitle: KAHLA Cafe Sommelier Coffee Mill, White Color, 1 Piece\nStore: KAHLA - PORCELAIN FOR THE SENSES\nFeatures: Cafe sommelier coffee mill Hard porcelain Dishwasher-safe white, special coffee concept Pro eco, gift box\nDescription: Preparing coffee begins with the hand mill to grind the coffee beans fresh and to the right coarseness. The ground coffee falls from the CAFÉ SOMMELIER mill directly into the aroma-friendly porcelain vessel. The mill is made of stainless steel and has a ceramics grinding gear. In the beginning there was coffee. How to design a cup so the coffee ...\n\n[16]\nTitle: Jockey Mens Classic Crew Neck T-Shirt (4-Pack)\nStore: Jockey\nFeatures: 100% Cotton Imported Pull On closure Machine Wash StayDry moisture-wicking fabric keeps you cool & dry STAYNEW Technology reduces pilling, shrinking and fading, so it will look brighter and feel new wash after wash. Reinforced collar Tag-free Crewneck Short sleeves Combed cotton Machine wash Imported Comfort zone. Featuring StayDry moisture wicking technology and a soft combed-cotton construction, these men's Jockey ...\nDescription: Comfort zone. Featuring StayDry moisture wicking technology and a soft combed-cotton construction, these men's Jockey tees keep you feeling great all day. Free bonus tee included. In white. PRODUCT FEATURES StayDry moisture-wicking fabric keeps you cool & dry STAYNEW Technology reduces pilling, shrinking and fading, so it will look brighter and feel new wash after wash. Reinforced collar Tag-free Crewneck ...\n\n[17]\nTitle: Bamboo Ring Top Panel\nStore: Versallies Home Fashions\nFeatures: Bamboo Curtains Ring Top 24X36 Espresso Year: Make: Model: BRP06 4836-93\nDescription: Natural \"Enviro\" Bamboo Ring Top Tier features patented Easy Glide mounting system. Rust Resistant dark brown rings slide side to side for easy opening without the dangerous cords - pet and child friendly product. The look of Roman shade bamboo material and trimmed with 100-Percent cotton fabric (dark brown). Clean with a vacuum or soft brush. This curtain covers 48-inch ...\n\n[18]\nTitle: Champion Virginia 2019 Basketball Plays - Slate Coasters (Set of 4)\nStore: PointsAndPints\nFeatures: 4 Coasters: Set of four slate coasters with felt backing Greatest Virginia plays: Each coaster is laser-etched with a different great play Historical Play Details: Coasters include player movements, date, score, and relevant play details Perfect gift for a true Virginia basketball fan Rest your pint on history\nDescription: Relive four of the greatest moments in Virginia basketball history. Each set comes with four laser-etched coasters depicting these historic plays: 2019 National Championship Hunter sends it to OT Virginia vs Texas Tech 0 - 0 8 April, 2019 U.S. Bank Stadium Minneapolis MN 2019 Sweet Sixteen Go-ahead three Virginia vs Oregon 0 - 0 28 March, 2019 KFC Yum! ...\n\n[19]\nTitle: ZM Engine Oil Level Dipstick Indicator Oil Level Gauge for Mazda 2 1.5L 2011-2014 ZJ0210450\nStore: XGATML\nFeatures: Made from high quality materials for durability Fitment: fits for 2011-2014 Mazda 2 1.5L Interchange Part Number: ZJ0210450 ZJ02-10-450 All oil dipstick come with 1 year warranty, If you encounter any quality problems in use, please feel free to contact us, we will handle it within 24 hours. Please buy with confidence. Ensure fit–to make sure this part fits your ...\nDescription: 1\n\n[20]\nTitle: VantaKool 132 Digital Meter 0.01 Resolution Pocket Size Quality Tester with ATC 0-14 pH Measurement Range for Household Drinking Water, 1\nStore: Anolon\nFeatures: 9-inch bread knife for neatly slicing soft fresh loaves or tomatoes Forged German carbon steel blade resists rust and stains Ice-hardened blade for strength; smooth glass-finished edge for sharper cut Full tang and counter balance cap for control and balance Ergonomic Santoprene handle for secure, comfortable grip; limited lifetime warranty\nDescription: Product Description Digital PH Meter, VANTAKOOL PH Meter 0.01 Resolution Pocket Size Water Quality Tester with ATC 0-14 pH Measurement Range for Household Drinking Water, Aquarium, Swimming Pools, Hydroponics(Blue) Amazon.com Branching out from its already successful cookware line, Anolons Advanced collection features high-grade materials with substantial weight. This 9-inch serrated bread knife cuts focaccia into neat squares or crusty French ...\n\n[21]\nTitle: HSYTEK Food Storage-3\nStore: HSYTEK\nFeatures: HSYTEK Food Storage-3 HSYTEK Food Storage-3 HSYTEK Food Storage-3 HSYTEK Food Storage-3 HSYTEK Food Storage-3\n\n[22]\nTitle: diollo 10gm Apothecary Scale with Velvet Box Vintage Brass Weight Scale Home Décor Antique Weight Balancing Scale Taraju\nStore: diollo\nFeatures: Handicrafted Brass Apothecary Scale. Size : 6 Inch Approx. Traditional and Unique Design. Made by Brass. Beautiful Apothecary Scale for decorative purpose.\nDescription: Traditional art of Indian artists by offering you the most beautiful handicraft products made by the rural artists of India. All are made by Rural Artists of India!Handicrafted Brass Apothecary Scale.Size : 8 Inch Approx.Box Size – 6.5 inches wide, 4 inches long and 1 inch height.Traditional and Unique Design.Made by Brass.Beautiful Apothecary Scale for decorative purpose. Weight Included1) 1 ...\n\n[23]\nTitle: The Rockabye Glider Taylor Glider, Micro Tan\nStore: The Rockabye Glider\nFeatures: Smooth glide, rocking and swivel motion Easy cleaning with mild soap and water Slip covered cushions for easy care Cozy feel and comfort Proudly made in USA\nDescription: From the Manufacturer The Taylor Glider swivels, glides and rocks. This best selling style glider is now offered in new fashion fabrics that are so soft to the touch, and easy to clean with mild soap and water. Sink in and relax in this custom comfort glider. Coordinating ottoman available to complete the look and maximize your comfort. The long ...\n\n[24]\nTitle: Dash Cam, 1080P Full HD DVR Dashboard Camera Night Vision Dash Camera 3\" LCD Screen Wide Angle Car Driving Recorder with WDR, G-Sensor, Parking Monitor, Loop Recording, Motion Detection by iMirror-US\nStore: imirror\nFeatures: 【HD IMAGE 3 INCH LED FULL HD 1080P】 - Car Dash Camera 1920x1080P high-speed video recording captures fast-moving scenes, the dash camera provides evidence for insurance claims to prevent disputes. The 3-inch large screen shows the realtime image, it helps you see every details more clearly when playing back. The dashboard cam versatile brings you a relaxed and safe driving ...\n\n[25]\nTitle: The Rockabye Glider Taylor Glider, Chenille Chocolate Brown (Discontinued by Manufacturer)\nStore: The Rockabye Glider\nFeatures: Smooth glide, rocking and swivel motion Easy cleaning with mild soap and water Slip covered cushions for easy care Cozy feel and comfort Proudly made in USA\nDescription: From the Manufacturer The Taylor Glider swivels, glides and rocks. This best selling style glider is now offered in new fashion fabrics that are so soft to the touch, and easy to clean with mild soap and water. Sink in and relax in this custom comfort glider. Coordinating ottoman available to complete the look and maximize your comfort. The long ...\n\n[26]\nTitle: Wilesco 10 steam Engine D10, 155 ml Boiler Contents, Including Safety Valve and Whistle-Pipe\nStore: Wilesco\nFeatures: Model Number: 10 Package Dimensions : 27.0L x 20.5W x 16.0H (centimeters) Package Weight: 10 grams Item Package Quantity: 1\nDescription: Wilesco D 10 steam engine with mirror polished and nickel plated boiler, diameter 1.75 in, length 4.5 in, boiler capacity 9.4 in, with water gauge glass. Boiler house true to life, colored and copper plated, with embossed brick type walls, 2 footbridges. Double-action reversible brass cylinder with flywheel, spring loaded safety valve, dome whistle, flywheel of 3.0 in diameter with ...\n\n[27]\nTitle: Vanilla House Four Corners Apron Ptrn VanillaHouseDesignApron, White\nStore: Vanilla House\nFeatures: Vanilla House four corners apron pattern Vanilla House four corners apron pattern- this quick-to-make apron is perfect for the beginning sewer, but clever enough to appeal to all sewers Selecting the coordinating fabrics is so easy because it looks good in everything These aprons have a coordinating neck strap, ties, pocket and bottom & top trim This is very comfortable ...\nDescription: Vanilla House four corners apron pattern- this quick-to-make apron is perfect for the beginning sewer, but clever enough to appeal to all sewers. Selecting the coordinating fabrics is so easy because it looks good in everything.\n\n[28]\nTitle: MEOOEM Umbrella Acces.\nStore: VOSIN\nDescription: MEOOEM Umbrella Acces.\n\n[29]\nTitle: P-38 Can Openers - US Shelby Model P38 - GI Military Gan Openers - Stainless Steel Can Openers (5)\nStore: Tag-Z\nFeatures: US SHELBY P-38 CAN OPENERS - 2 Pack, 5 Pack, 10 Pack, 20 Pack and 100 Pack STAINLESS STEEL - Our Tag-Z US Shelby P-38 Can Openers are made from Stainless Steel and have been manufactured exactly to the US Shelby Government Issued specifications 1.5 INCHES LONG - The P-38 can openers are 1.5 inches long have a hole for ...\n\n[30]\nTitle: Coaster Palmer Velour Chaise, Chocolate\nStore: Coaster Home Furnishings\nFeatures: Coaster Palmer Velour Chaise in Chocolate Coaster Palmer Velour Chaise in Chocolate Coaster Palmer Velour Chaise in Chocolate Coaster Palmer Velour Chaise in Chocolate Coaster Palmer Velour Chaise in Chocolate Coaster Palmer Velour Chaise in Chocolate Coaster Palmer Velour Chaise in Chocolate Coaster Palmer Velour Chaise in Chocolate Coaster Palmer Velour Chaise in Chocolate\nDescription: Coaster Palmer Velour Chaise in Chocolate\n\n[31]\nTitle: ABLAZE Trim Tray Bin Bud Trimming Pollen Sieve Sifter Trimmer Trays with 150 Micron Screen 1 Pack\nStore: Ablaze\nFeatures: ❤️ TALL WALLS FOR SIMPLE TRIMMING - Patent Pending Design ❤️‍🩹 180 - DAY QUALITY WARRANTY - We value your hard-earned money , therefore we offer 180 day item quality warranty , all the quality issues will be solved within 12-24 hours after we received your message. 💰 PACKAGE INCLUDES - 1 Top Bin with 150 Micron Stainless Steel Screen, ...\n\n[32]\nTitle: Aspen Pittman Designs DT-1 Dual Top Condenser Handheld Vocal Microphone\nStore: Aspen Pittman Designs\nFeatures: Condenser Microphone with Removable Foam Cushioned Top\nDescription: From the mind of the man that gave the world Groove Tubes comes the Aspen Pittman Designs DT1 Dual Top condenser microphone, for live and studio use. It's a great condenser design that excels at picking up a warm vocal tone with incredible detail, but what sets the DT1 apart is the removable wind screen. This handy feature makes it ...\n\n[33]\nTitle: VEVOR Simulator Cockpit with Real Racing Seat, Driving Simulator Seat Height Adjustable, Racing Wheel Stand fit for Logitech G25G27G29G920, Wheel and Pedals Not Included, Cockpit Racing Simulator Seat\nStore: VEVOR\nFeatures: 【PREMIUM MATERIAL】- Color: Black; Load Capacity: 200kg(440lbs); Made of carbon steel, this racing simulator cockpit is anti-rust, non-break, stable and works for longer time.Note:This product is divided into two packages. If you receive one package, don't worry, you will receive the other package soon. 【MULTI-PARTS ADJUSTABLE】- This race wheel stand supports adjustment in several parts: simulator stand is stretchable and ...\nDescription: Driving Simulator Seat with Gear Shifter Mount fit for PCs PS2 PS3 PS4 Xbox The Play seat Evolution provides dynamic gaming and racing capability with ultimate comfort and style to boot. Reinforced steel tube framework eliminates excess wobble and allows for easy slide of the framework for adjustment. The Play seat Evolution also comes equipped with Play seats patented fold ...\n\n[34]\nTitle: I Accept Bitcoin Cryptocurrency Logo T-shirt\nStore: Accept Bitcoin T-shirts 247\nFeatures: Solid colors: 100% Cotton; Heather Grey: 90% Cotton, 10% Polyester; All Other Heathers: 50% Cotton, 50% Polyester Imported Pull On closure Machine Wash I accept bitcoin tshirt is perfect for any BTC miner, lover, trader who believes in crypto currency. Many believe mining cryptocurrencies like Bitcoin, Ethereum, Litecoin and Waves is the future. The chart represents the 2010 to 2017 ...\nDescription: A cool I accept Bitcoin T-shirt which is a perfect conversation starter for like minded BTC people.\n\n[35]\nTitle: PinMart Autism Awareness Pin – Nickel Plated Enamel Lapel Pin - Inspiring Symbols of Autism Support - Secure Clutch Back for Hats, Scarves and Backpacks\nStore: PinMart\nFeatures: AUTISM AWARENESS PUZZLE PIECE PIN: A symbol of support for someone special; the Autism Awareness Puzzle Piece uses the Autism symbolic colors and puzzle symbol to clearly show your support for loved ones with Autism NICKEL PLATED PIN: The high-quality awareness pin is made with jeweler’s grade metal and nickel plated; the premium lapel badge features the Autism colors in ...\n\n[36]\nTitle: 4 Pcs Onion Goggles Glasses, 4 Color Anti-Fog Tear Free Eye Protect Onion Security Goggles with4 Glasses earmuffs, Green Kitchen Gadget Tearless Onion Goggles Glasses for Cooking\nStore: N/W\nFeatures: Polycarbonate (PC) frame Polycarbonate lens Anti-Fog Coating coating\n\n[37]\nTitle: MECHCOS Compatible with 2019 2018 Jeep Wrangler JL 2-Door 4-Door 82215335 Gas and Brake Pedal Cover\nStore: MECHCOS\nFeatures: Compatible with 2019 2018 Jeep Wrangler 2-Door (JL),2019 2018 Jeep Wrangler Unlimited 4-Door (JL). OE part moulding, exact size and model match and fit the original padels. Package Included: 1 Fuel Gas Accelerator Pedal Cover and 1 Brake Pedal Cover. Safer Driving: Non-slip surface design with polished stainless steel with rubber substrate.When you drive Jeep, with the help of non-slip ...\nDescription: Tips: Pedal Covers are designed specifically to fit your production pedals. Made from 304 polished stainless steel with Santoprene rubber substrate. Hot water and car panel tools are helpful in your installation. Material: Stainless Steel + Black Antislip Rubber Substrate, Surface Brushed Treatment Compatible with Vehicles: Compatible with Jeep Wrangler 2-Door (JL) Compatible with 2019 Jeep Wrangler 2-Door (JL) Compatible ...\n\n[38]\nTitle: Godinger 25517 Dublin Hurricanes - Set of 3,\nStore: Godinger\nDescription: Dublin Set Of 3 Hurricanes by Godinger.\n\n[39]\nTitle: TIFENNY Plus Size Sexy Black Lingerie Bra Underpant Set Babydoll Sleepwear Underwear Appeal Lingerie for Sex\nStore: TIFENNY_Shirts\nFeatures: ❤️❤️Material:Cotton + Polyester ❤️❤️Available all year round, comfortable to wear ❤️❤️This is the best gift for a good friend, girlfriend. closure Hand Wash Only Women's Vintage Floral Lace 3/4 Sleeves Floor Length Retro Evening Cocktail Formal Bridesmaid Gown Long Maxi Dress Women's V Neck Open Back Beaded Satin Prom Dress Long Formal Evening Gown with Pockets A Line Spaghetti Straps ...\nDescription: ❤️ NOTE:❤️ Please check your TEL and delivery address carefully before pay your order ❤️we wish you have a good shopping ❤️ Size Chart (Unit:cm/inch) Size:S Under Bust:62~80cm/24.4\"~31.5\" Waist:64-80CM/25.2-31.5\" Hip:80-100CM/31.5-39.4” Size:M Under Bust:66~84cm/26.0\"~33.1\" Waist:68-88CM/26.8-34.6” Hip:84-104CM/33.1-40.9“ Size:L Under Bust:72~88cm/28.3\"~34.6\" Waist:72-96cm/28.4-37.8\" Hip:88-108CM/34.6-42.5” Size:XL Under Bust:76~92cm/29.9\"~36.2\" Waist:75-102CM/29.5-40.2“ Hip:92-112CM/36.2-44.1“ Size:2XL Under Bust:80~96cm/31.5\"~37.8\" Waist:78-106CM/30.71'' Hip:96-116CM/37.8-45.7\" Size:3XL Under Bust:84~100cm/33.1\"~39.4\" Waist:82-110CM/32.3“-43.3 Hip:100-120CM/39.4-47.2\" Cover Up Crochet Lace Bikini ...\n\n[40]\nTitle: Tearcam assssssssssss saaaaaaaaaaaaaa, asssssssssssss, Blue\nStore: Tearcam\nFeatures: dsssssssss assssssssssss\nDescription: 1assssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

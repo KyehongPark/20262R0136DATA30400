@@ -1,0 +1,643 @@
+{
+ "call_id": "00057",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T03:15:31+0000",
+ "local": {
+  "batch_id": "b0057",
+  "item_ids": [
+   "I35920",
+   "I04731",
+   "I25904",
+   "I28902",
+   "I36357",
+   "I38038",
+   "I48023",
+   "I05066",
+   "I09566",
+   "I29087",
+   "I29482",
+   "I36149",
+   "I45937",
+   "I47253",
+   "I02879",
+   "I14835",
+   "I16764",
+   "I35474",
+   "I41548",
+   "I44379",
+   "I05786",
+   "I06988",
+   "I09188",
+   "I37728",
+   "I42746",
+   "I43323",
+   "I11264",
+   "I15485",
+   "I17584",
+   "I18462",
+   "I19646",
+   "I21159",
+   "I26888",
+   "I29578",
+   "I41945",
+   "I46220",
+   "I02300",
+   "I07431",
+   "I12009",
+   "I23372"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: Non-Stick Double Pan,Double Side Non-stick Ceramic Coating Flip Frying Pan,Round Grill Pan with Long Handle, Pancake Maker Household Kitchen Cookware\nStore: HOUSEEN\nFeatures: 【High Quality Material】The double-sided non-stick pan is made of non-harm, PTFE and PFOA-free cast iron. Cook healthy food, no oil, non-stick pan, low fat. The frying pan is safe, sturdy and durable in use 【A Great Helper for Homemade Desserts】This double-sided frying pan is a wonderful kitchen cookware. You can use it make pancake, toasted bread and fried egg.Great for ...\nDescription: Description:1. Good thermal conductivity: Made of titanium steel, with good thermal conductivity, energy saving and time saving.2. Applicable stove surface: Suitable for all stoves, including gas, electric, halogen or ceramic, but not suitable for induction stoves.3. Applicable occasions: Suitable for family, outdoor, party, barbecue, cake making.4. Double-sided use: The double-sided pressure cooking function makes the operation process more practical.5. Durable: ...\n\n[2]\nTitle: Dounx Lotus Candle Holder for Small Pillar Candles and Tea Light Candles, Gold Metal Stand, fits up to 1.5 in Candles, Use to Dinner Table, Wedding Centerpieces, Living Room or Home Decor\nStore: Dounx\nFeatures: 🕯️THE SIZE🕯️ The candle holder's candle hole width is 1.5 inches (3.8 cm) ,suitable for pillar candles or tealight candle less than 1.5 inches in diameter, the full height is 7.6 inches (19.5 cm), and the base diameter is 3 inches (7.8 cm), the width of the lotus flower is 4.3 inches (11 cm). 🍭2 COLOR ARE AVAILABLE🍭This crystal lotus ...\n\n[3]\nTitle: Tezzorio Store and Pour 2 Qt. Bottle with Red Pour Spout and Cap, 64 oz Flow-N-Stow Bar Fruit Juice & Liquor Storage Containers, Professional Bartender Supplies\nStore: Tezzorio\nFeatures: Easiest way to store and pour liquid products at bars or restaurants. Can also be used to mix and store sour mixes. White semi-clear polyethylene container has curved edges so it won't harbor any bacteria. Professional Quality. Textured neck provides a secure, no-slip grip. SAN plastic spout's vent hole promotes fast, controlled pouring for quick, efficient service. Plastic cap fits ...\nDescription: This 2 qt. white pour bottle kit with assorted spouts and caps will help you serve and store salad dressings, juices, and simple syrups with ease! The durable containers are made of acrylonitrile styrene and boast straight walls with no sharp interior edges, ensuring they won't collect food particles or harbor bacteria. While the included necks provide your employees with ...\n\n[4]\nTitle: BALLARINI Marsala Nonstick Fry Pan, 8-inch, black\nStore: BALLARINI\nFeatures: Pure, cold-forged aluminum body delivers thermal efficiency and ensures lasting use Extremely durable Keravis nonstick interior coating is fork-proof, metal-safe and exceptionally scratch-resistant Black aluminum exterior finish Suitable for use on most stove types, except induction Innovative Thermopoint handle turns red when hot and green when cool to let you know when cookware temperature is just right for cooking and ...\nDescription: Perfect for frying and even browning, the Marsala Nonstick Aluminum Fry Pan features pure, cold-forged aluminum construction for rapid, even heating. Metal-safe and scratch-resistant Keravis nonstick interior coating ensures easy food release and cleanup.\n\n[5]\nTitle: Esjay Cake Baking Pan Set Compatible with Ninja Foodi 6.5, 8Qt, Accessories Compatible with Instant Pot 6, 8Qt, Air Fryer Accessories Cake Baking Pan Set for 5.8 QT\nStore: Esjay\nFeatures: CAKE PAN SET COMPATIBLE WITH NINJA FOODI - Our baking pans compatible with instant pot 6qt,8qt, also compatible with Ninja Foodi 6.5qt,8qt, Air Fryer and toaster oven (For the 8 qt, the size of the cake pans are small but they worked really well). Great Christmas gift for your family and friends. MULTI-USE - Perfect cake molds compatible with instant ...\n\n[6]\nTitle: Mac Knife Superior Bread Knife, 10-1/2-Inch\nStore: Mac Knife\nFeatures: 2mm Blade, rust-resistant, exceptionally sharp, made out of high carbon and keeps the edge for a long time Lightweight Pakka wood handle Hand wash is recommended Not dishwasher safe Made In Japan\nDescription: The scalloped serrated blade makes it a breeze to cut through roasts and breads without shredding them apart. The blade's extra length allows you to cut thin slices with little effort. Mac knives are Known as some of the sharpest knives, They have razor-like edges for effortless slicing, they are hard so they stay sharp longer, One slice with MAC ...\n\n[7]\nTitle: Delta Children 4 Piece Toddler Bedding Set for Boys - Reversible 2-in-1 Comforter - Includes Fitted Comforter to Keep Little Ones Snug, Bottom Sheet, Top Sheet, Pillow Case - Blue Stars\nStore: Delta Children\nFeatures: Innovative top flat sheet and comforter have ELASTIC bottoms/corners to keep them in place The 4-piece reversible boy toddler bedding set includes: reversible toddler comforter w/ ELASTIC bottom, flat top sheet w/ ELASTIC bottom, fitted bottom sheet and standard size pillowcase Fits a standard size US crib/toddler mattress 27\" x 52\" | Quilt: 51.5\" L x 27\"W | Pillowcase: 27.5\"L ...\nDescription: Create the best sleep space for your child with this 4-Piece Toddler Bedding Set in Starry Night from Delta Children. This boys’ toddler bedding set includes a fitted sheet, flat top sheet, reversible comforter and standard size pillowcase that are printed with outer space-inspired star patterns in shades of blue. Constructed from a soft poly/cotton blend, these sheets will provide ...\n\n[8]\nTitle: CUSTOM CUT | Up to 72\" | HEAVY DUTY Chome Closet Rod | 1 5/16\" Dia. | w/Matching End Brackets\nStore: Desunia\nFeatures: ✅CUSTOM CUT - We do the hard part so you don't have to! Just give us the size you want and we'll take care of the rest! ✅HEAVY DUTY - Between the 1 5/16\" diameter and the thick .050 side walls, this rod can handle just about anything you can throw at it ✅FLAWLESS FINISH - Rods are polished smooth ...\nDescription: Help Has Arrived!!!! Upgrading your closet is supposed to be easy, except for the dreaded chore of cutting the rod to length because it's a HUGE HEADACHE. The slipping hacksaw blade, the crooked cuts, the jagged edges... Arrrrg! Well, those days are over and your life just got 10X easier. We got this! Easy-Peezy Ordering Just click the \"Customize Now\" ...\n\n[9]\nTitle: AmazonCommercial 8\" Stainless Steel Aluminum-Clad Fry Pan\nStore: AmazonCommercial\nFeatures: 8-inch fry pan with a wide, flat shape and stainless-steel cooking surface—perfect for searing, sautéing, browning, and more; designed for residential and commercial use Made of sturdy, 22-gauge, food-grade 18/8 stainless steel with an aluminum-clad base for fast, evenly distributed heat Reinforced stainless-steel handle for a safe, secure grip; loop at the end of the handle allows for convenient hanging ...\nDescription: An Amazon Brand\n\n[10]\nTitle: Animal Adventure Sweet Seats | Soft Plush Children's Character Chair-Curious George, Red/Brown\nStore: Animal Adventure\nFeatures: OFFICIALLY LICENSED: This wonderful soft seat is based on the iconic Curious George character and is sure to become a favorite spot for your toddler to rest! ULTRA SOFT BUDDY: This functional Curious George chair is made with extra-soft and luxurious fabrics making it the perfect spot for sitting, relaxing, reading, or dreaming up your next big adventure! CHILD-SAFE ZIPPER: ...\nDescription: Curious George is an explorer of science Engineering and math He lives To find new things to discover touch spill and chew Everything is new to George and worth investigating His curiosity will propel him into miss-adventures but he always manages to pull himself out of it and sometimes even saves the day! Animal Adventure is proud to bring this ...\n\n[11]\nTitle: Valentines Day Gifts for Him Her Boyfriend Girlfriend Couples Gifts for Wife Husband Romantic Love Picture Frame Photo Holder Anniversary Birthday Wedding Engagement - Love You Most The End I Win\nStore: Tiblue\nFeatures: 💓IDEAL VALENTINES DAY GIFTS FOR HIM HER💓 Unique and elegant Design, this cute Anniversary Gift For Men Women Couple Photo Frame is made of sturdy wood in classic black style and high-definition plexiglass cover, unbreakable & long-lasting, cute and romantic, exactly the best gift choice to express a symbol of deep love & appreciation. Ideal Anniversary Gifts him her, Wedding ...\n\n[12]\nTitle: Asvert Mini Butter Melting Pot, Butter Coffee Milk Warmer with Spout 18/10 Tri-Ply Stainless Steel (450ml)\nStore: Asvert\nFeatures: Dual-lipped edge, The spouts work really well, and it’s great that there’s one on each side, so it doesn’t matter whether you’re pouring with your left or right hand. The handle is very securely riveted to the pan and long enough to avoid heating excessively while using. Another space-saving feature with this is the hole in the handle, allowing me ...\nDescription: Nice pan. It’s sturdy and well constructed. This little stainless steel, Induction-compatible pot is extremely well made, and heavy-duty. Totally unexpected quality for sure! Dual-lipped edge, The spouts work really well, and it’s great that there’s one on each side, so it doesn’t matter whether you’re pouring with your left or right hand. The handle is very securely riveted to ...\n\n[13]\nTitle: Premium Quality Coffee Espresso Tamper 100% Stainless Steel Base (51mm)\nStore: Maya Italy\nFeatures: Tampers are brand new and never been used. Commercial premium quality, made in Israel. 100% 304 Stainless steel flat base. The handle made from Delrin (a crystalline plastic which offers an excellent balance of properties that bridge the gap between metals and plastics). Delrin possesses high tensile strength, creep resistance and toughness. It also exhibits low moisture absorption. It is ...\nDescription: From the Manufacturer: This tamper is perfect for anyone who wants the weight and the correct pressure applied on the coffee powder. We know the importance of a quality espresso tamper to optimize a shot of espresso. These coffee tampers provide the quality you need with style at affordable price. Not dishwasher safe. Buy with confidence: We only use top ...\n\n[14]\nTitle: Taylor TruTemp Digital Cooking Thermometer with Alarm\nStore: Taylor\nFeatures: Cooking Thermometer, digital type, 32° to 392°F (0° to 200° C) temperature range, LCD readout, built-in stand & magnetic back, stainless steel probe with 4 ft. silicone cord, on/off switch, uses (1) AAA battery (included)\nDescription: Cooking Thermometer, digital type, 32° to 392°F (0° to 200° C) temperature range, LCD readout, built-in stand & magnetic back, stainless steel probe with 4 ft. silicone cord, on/off switch, uses (1) AAA battery (included)\n\n[15]\nTitle: KYTD 12.5\" Nonstick Frying Pan with Lid - Octagonal Shape Design Woks & Stir-Fry Pans, Bakelite Handle, Saute Pan, Non-Stick Wok, Cookware, Skillet, Green\nStore: KYTD\nFeatures: CLASSY & ELEGANT DESIGN - This frying pan is designed with octagon looking surface which is modern & fashion. With the ergonomic soft touch wooden looking handles, this nonstick fry pan is a beautiful addition to your kitchen. STURDY DIE-CASTING ALUMINUM BODY - This fry pan is constructed of heavy-duty cast aluminum to make it everlasting. Break resistant & does ...\nDescription: wok with lid\n\n[16]\nTitle: IKO Stratum Triple Layer Ceramic Non Stick Sauce Pan with Lid (3 Qt)\nStore: IKO\nDescription: 3qt. stainless steel sauce pan with lid non stick triple layered ceramic dishwasher safe\n\n[17]\nTitle: Non Stick Frying Pan Set 3 Piece, ,Non Stick Skillet Pan for Gas/Electric/Induction Cooktop Warp Base, Nonstick Fry Pan Cookware Set Scratch-resistant 8 Inch 9.5 Inch and 11 Inch,Dishwasher-Safe\nStore: EJOYWAY\nFeatures: 🍳 SET INCLUDES -- The skillet include 3 non stick frying pan (8 inch 9.5 inch 11inch) 🍳 GOOD-MATERIALE -- Durable integral die-casting body, fast heat conduction and even heating. The induction compatible bottom provides stable heat distribution during cooking. Beside, it benefits to fast heating, saving time and energy. 🍳 FOOD-SAFE NON-STICK COATING -- The non stick frying pan ...\n\n[18]\nTitle: Norpro Meat Grinder Mincer & Pasta Maker\nStore: Norpro\nFeatures: 2 screens: coarse and fine 3 pasta attachments: rigatoni, spaghetti and linguine Sausage funnel attachment Secure suction base with locking key Includes recipes and instructions\nDescription: Norpro Meat Grinder Mincer & Pasta Maker\n\n[19]\nTitle: ESLITE LIFE Deep Frying Pan with Lid Nonstick Jumbo Cooker Saute Pan with Granite Coating (11 Inch)\nStore: ESLITE LIFE\nFeatures: Nonstick\n\n[20]\nTitle: Richland Gold Hexagonal Glass Holders (12, Small)\nStore: Richland\nFeatures: (12) Richland Gold Hexagonal Glass Votive Holders Small Quality Glass Holder with added Hexagonal Gold Metallic Design Pair with our Richland Votive or Tealight Candles (not included) Dimensions: 2.25\"(W) x 2.5\"(H) Not dishwasher or detergent soap safe. Perfect for Weddings, Special Events, and Home Décor!\n\n[21]\nTitle: Norpro Grip-Ez Apple/Fruit Wedge & Corer, 1 EA, as shown\nStore: Norpro\nFeatures: Diameter is 3.5 inches/9cm Cores and slices into eight even sections Stainless steel blades and santoprene grips on handles Hand washing recommended\nDescription: Norpro Grip-Ez Apple/Fruit Wedge & Corer\n\n[22]\nTitle: Norpro 12 by 16 Inch Stainless Steel Roast Lasagna Pan, 16 IN, Gray\nStore: Norpro\nFeatures: Measures 16 inches x 12 inches x 2.5 inches/40.5cm x 30.5cm x 6cm Heavy gauge stainless steel body with removable rack and spatula Hand washing recommended Color: Gray\nDescription: Norpro 12 by 16 Inch Stainless Steel Roast Lasagna Pan\n\n[23]\nTitle: All-Clad Stainless Steel Chef's Pan with Domed Lid Cookware, 12-Inch, Silver\nStore: All-Clad\nFeatures: Rounded, wok-like, 12-inch pan with flat bottom pan for stir-frying Three-ply: stainless-steel layers sandwich pure aluminum core for even heating Long, comfortable, stay-cool handle riveted for strength; includes helper handle Dishwasher safe, but hand washing recommended Lifetime warranty against defects\nDescription: Product description Great kitchens start with top-quality, high-performance All-Clad cookware. The popular stainless steel collection is constructed of a durable, hand-polished 18/10 stainless steel surface and a pure aluminum core. It features extra-long, stay-cool handles and snug-fitting lids. Whether you're an accomplished home cook or just a beginner, let All-Clad cookware be your kitchen companion for years to come. All-Clad ...\n\n[24]\nTitle: QCen Kitchen Island on Wheels with Large Storage Cabinet and Drawers Carts,Rolling Serving Cart with Adjustable Shelves,Rubber Wood Top, Easy to Assembly,Black\nStore: QCen\nFeatures: ✔【Easy Assembly and Great for Use】This versatile kitchen storage cart is great for kitchens, apartments, hallways, or anywhere you need more extra storage. Assembly instruction is detailed and specific. All parts are given a number and each assembling step is listed. ✔【Rolling Kitchen Island with Wheels】The kitchen cart is designed with 4 smooth universal wheels that can be rotated 360 ...\n\n[25]\nTitle: 4 Pack 8.5 X 11 Magnetic Picture Frame Use for 8 X 10 Photo, Children's Artwork Frame, Magnetic Calendar Plastic Refrigerator Insert Holder Sleeve Pocket by Freeze-a-Frame Made in the USA\nStore: Gift Boutique\nFeatures: Includes 4 of 8.5\" x 11\" Magnetic Picture Frames. Perfect for 8\" x 10\" pictures. Great way to display photos of your loved ones on the fridge at home or metal cabinet at work or school. Flexible magnetic backing securely holds photo pocket frame to refrigerator or any metal surface. Snug fit ensure pictures hold either vertical or horizontal. High ...\nDescription: Includes 4 of 8.5\" x 11\" Magnetic Picture Frames. Perfect for 8\" x 10\" pictures. Great way to display photos of your loved ones on the fridge at home or metal cabinet at work or school. Flexible magnetic backing securely holds photo pocket frame to refrigerator or any metal surface. Snug fit ensure pictures hold either vertical or horizontal. High ...\n\n[26]\nTitle: Wusthof Classic Demi-Bolster Paring Knife - 3.5\"\nStore: Wüsthof\nFeatures: Peels, cuts, trims and dices Precision Forged from one piece of German steel 30 Percent lighter compared to Wusthof Classic Series Exceptionally sharp with Wusthof's PEtec sharpening process Made in Solingen Germany 3-1/2-inch Le Cordon Bleu paring knife peels, cuts, trims and dices Precision Forged from one piece of German X50CrMoV15 steel 30 Percent lighter compared to Wusthof Classic Series ...\n\n[27]\nTitle: Philips Saeco RI9724/47 Incanto Deluxe Automatic Espresso Machine, Stainless Steel\nStore: PHILIPS\nFeatures: Saeco Brewing System allows you to choose the strenghth and consistancy of your coffee by turning a dial 3 programmable beverage settings and ceramic disc grinder Rapid Steam technology, you can easily froth milk to quickly turn an espresso into a cappuccino or latte Adjustable dispensing head that can accommodate large cups and be removed for easy cleaning Removable 68 ...\nDescription: Part of the Incanto family of automatic machines, the Incanto Deluxe features innovative Saeco technologies including a LCD Digital Display, 3 programmable beverage settings and ceramic disc grinder. With the Saeco Brewing System, or SBS, the Deluxe makes it easier than ever before to customize and brew espresso at home; and thanks to the Rapid Steam® technology, you can easily ...\n\n[28]\nTitle: Father's Day Gifts from Wife for Husband, Boyfriend - Anniversary Funny Gifts for Her - I Love You Gifts for Him, Husband, Boyfriend on Fathers Day - Gifts for Couples - Husband 20oz Tumbler\nStore: BETHEGIFT\nFeatures: Gifts for Him Her on Anniversary, Fathers Day – This coffee mug is a funny gift for him her, your boyfriend, girlfriend, wife, husband, best friend, coworker, employee, boss, brother, friend, show them how much you love they care and tell them how special they are to you! Fathers Day Gift For Husband, Boyfriend – This stainless steel coffee mug ...\n\n[29]\nTitle: Creative Scents White Shower Curtain Hooks - Set of 12 Shower Curtain Rings for Bathroom Shower Curtain Rod - Decorative Shower Hooks for Shower Curtain - (Vintage White Collection)\nStore: Creative Scents\nFeatures: The Shower Curtain Hooks Are Made of High Quality Resin Exquisite Design: Our Shower Rings For Curtain Modern Vintage Styling With Silver French Fleur Delis Motif Will Turn Your Bathroom Into A Glorified Spa Worthy Of A Magazine Cover. Shower Curtain Rings Rust Proof: Our Shower Rings Are Made Of Pure Durable High Quality Long Lasting Resin Material, Giving The ...\nDescription: TURN YOUR BATHROOM INTO A LITTLE SPA… None of That Red! It’s insanely frustrating, right? You buy some fittings for your bathroom only to end with nasty rust not too long after. But Creative Scents is determined to ensure you never wrinkle that forehead again! We’ve used the finest material to create shower hooks that are 100% rust-free. So it ...\n\n[30]\nTitle: MAXIHAUSE Air Fryer Lid For Pressure Cooker Air Fryer Instant Pot Lid Crisp Top for 6&8 QT pot With Basket Trivet Silicone Mat Tongs Recipe Turn Your Pressure Cooker Into Air fryer 99% less Oil Crisp For Healthier Diet\nStore: MAXIHAUSE\nFeatures: ✅Perfect FIT FOR ALL 5Quart/6 Quart/ 8 Quart Pressure Cooker and INSTANT POT-- The MAXIHAUSE Air Fryer Lid make Your Pressure Cooker Multi-Functional,Also It could easy turn your Instant pot into air fryer. Especially perfect work for instant pot 6QT/8QT pressure cooker. Don’t have to buy a whole air fryer appliance. Save your counter space and money.Its an ideal instant ...\n\n[31]\nTitle: Lawei Cast Iron Dutch Oven Set - 2 In 1 Cooker, Pre-Seasoned Cast Iron Skillet - 5 Quart Casserole Pot 10 Inch Frying Pan for Bread, Frying, Cooking\nStore: Lawei\nFeatures: 2 in 1 Cast Iron Dutch Ovens, included 5 quart deep Casserole Pot and 10 inch cast iron frying pan. Use the 5Qt pan and 10 inch skillet separately, or use the frying pan as a lid to create a 5 quart double dutch oven Made with heavy-duty cast iron, the cookware retains heat well and distributes it evenly. Heat ...\n\n[32]\nTitle: Wusthof Silverpoint II 7-Inch Hollow-Ground Santoku Knife\nStore: Wüsthof\nFeatures: The 7-inch hollow-ground santoku is ideal for chopping, mincing, and slicing, since the dimples on the blade create air pockets so food won't stick Expertly crafted in Solingen, Germany from high-carbon no-stain steel; laser cut instead of stamped for higher precision Compound-tapered blade laser tested for sharpness and correct cutting angle; specially tempered to maintain its edge for a long ...\nDescription: The 7-inch hollow-ground santoku is ideal for chopping and mincing, crushing garlic, and scooping chopped items from cutting board to waiting pots and pans. It's also handy for slicing, since the dimples on the side of the blade cause air pockets to form, allowing food to release easier from the blade. The knife was expertly crafted from high-carbon, no-stain steel ...\n\n[33]\nTitle: Victorinox VIC-5.7223.20 Fibrox Pro Black Breaking 8\" Granton Blade,Multi\nStore: Victorinox\nFeatures: Dependable, sturdy, easy to carry Great for everyday use Swiss made precision\nDescription: A rock solid heritage, exacting commitment to Swiss precision and a consistent focus on quality and innovation are the absolute cornerstones of our business. Founded on integrity and family values, today we operate in over ten countries worldwide. The original Swiss Army knife, created by Karl Lesner in 1897, embodies the essence of Victoriana. Directional, intrepid and pioneering on the ...\n\n[34]\nTitle: Norpro 9-Inch Stainless Steel Cake Pan, Round (2 Pack)\nStore: Norpro\nDescription: Norpro is constantly at the forefront of product innovation. Traveling around the world to study trends allows us to create cutting-edge products and introduce customers to the latest technologies and innovations in the industry. Their products reflect the highest quality and are manufactured with superior materials and craftsmanship.\n\n[35]\nTitle: Real Flame Chateau Corner Gel Fuel Fireplace Finish: White\nStore: Real Flame\nFeatures: New\nDescription: 5950-W Finish: White Features: -Includes mantel, firebox, hand-painted cast concrete log and screen kit. Style: -Contemporary. Finish: -Espresso. Finish: -Walnut. Finish: -White. Material: -Wood. Material: -Manufactured Wood. Dimensions: Overall Height - Top to Bottom: -37.6 Inches. Overall Width - Side to Side: -40.94 Inches. Overall Depth - Front to Back: -25.28 Inches. Overall Product Weight: -65.4 Pounds.\n\n[36]\nTitle: GE PSA1201RSS Profile Advantium 1.7 Cu. Ft. Stainless Steel Over-the-Range Microwave\nStore: General Electric\nDescription: GE Profile Advantium 120 Above-the-Cooktop Oven\n\n[37]\nTitle: Everlasting Glow LED Wax Candles With Drip Effect, Ivory, Set of 3, 4\" x 2\"\nStore: The Gerson Company\nFeatures: Set of three 4\" x 2\" candles Ivory color, real wax with drip effect LED flicker-like flame looks best when not in direct light CR2032 battery included with each candle and replaceable, lights for up to 120 hours Use in candle scapes, in sand, candle holders, with greenery or floral, or as is\nDescription: Set of three 4\" x 2\" ivory colored candles with wax drip effect. Real candle was featuring LED flicker-like flame. Great for home décor, celebrations, weddings, and parties. Use in candle holders, luminarias, and floral and greenery displays. Gerson Company brings you the best in flame free, smoke free and worry free battery operated candles.\n\n[38]\nTitle: AVACRAFT Kitchen Utility Knife, High Carbon German 1.4116 Stainless Steel, Cutting Chopping Carving Knife, Ergonomic Wooden Handle, Razor Sharp, 5inch Knife with Custom Storage Case\nStore: AVACRAFT\nFeatures: HIGH CARBON STEEL: High Quality, High Carbon, German 1.4116 stainless steel. 8 inch long, sturdy, thick blade with custom made plastic case for storage to protect sharpness. Carefully hand polished & vacuum heat treated blade to create perfectly tapered edge for performance. ERGONOMIC HANDLE: Beautiful pakka wood handle. Specially shaped handle for ergonomic grip. Balanced design as home utility knife ...\n\n[39]\nTitle: Kithchen Countertop Organizer, Cupboard Stand Spice Rack, Cabinet Pantry Shelf, Counter Organization and Storage For Kitchen Bathroom Office (White, 13.70 inches)\nStore: KC FELL\nFeatures: 【STYLISH DESIGN】: Hollow design allows you to easily place stored items up and down, fashion atmosphere. Storage, display, drying. Natural wood handles make it's convenient to pull out from cabinets or easily to move. 【HIGH QUALITY MATERIAL】: Made of sturdy thickened carbon steel, with strong carrying capacity. high temperature spray paint,not easy to rust. The bottoms of the shelves are ...\nDescription: The best choice for your home A smart way to create instant extra counter space and maximize storage in your kitchen cabinets or pantries. make your home clean, modern-looking and clutter-free. Multi-Purpose Storage Perfect shelves to keep everything organized in kitchen cupboard, pantry, bathroom cabinet, closet, countertop, under the sink, or anywhere you need extra space. Nice Simple Design Matte ...\n\n[40]\nTitle: Calphalon Precision Series Chef's Knife, 8-Inch\nStore: Calphalon\nFeatures: Precision-honed for optimal edge retention High carbon, no stain German steel Fully forged blade, bolster and tang Unique bar-riveted handle Labeled handles for easy knife identification\nDescription: Engineered to exacting standards, Calphalon Precision Series Cutlery stays sharp over 20% longer than Calphalon Contemporary cutlery. Blades are precisely tapered for optimal edge retention and deliver exceptional performance when chopping, slicing, mincing and more. Knives are fully forged from high-carbon, no-stain German steel and feature a full tang for better balance and strength and unique, bar-riveted handles. Each knife ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

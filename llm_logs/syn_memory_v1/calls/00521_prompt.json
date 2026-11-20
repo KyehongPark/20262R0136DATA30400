@@ -1,0 +1,643 @@
+{
+ "call_id": "00521",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T04:13:55+0000",
+ "local": {
+  "batch_id": "b0521",
+  "item_ids": [
+   "I25374",
+   "I25376",
+   "I25486",
+   "I25976",
+   "I25998",
+   "I26006",
+   "I26230",
+   "I26263",
+   "I26320",
+   "I26354",
+   "I26633",
+   "I26957",
+   "I27094",
+   "I27419",
+   "I27632",
+   "I27828",
+   "I27941",
+   "I27942",
+   "I28186",
+   "I28197",
+   "I28290",
+   "I28451",
+   "I28489",
+   "I28516",
+   "I29018",
+   "I29082",
+   "I29108",
+   "I29175",
+   "I29183",
+   "I29300",
+   "I29371",
+   "I29410",
+   "I29495",
+   "I29556",
+   "I29798",
+   "I29804",
+   "I29847",
+   "I30248",
+   "I30365",
+   "I30486"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: TTOYOUU Set of 6 Alloy Delicate Vintage Peacock Napkin Rings with Colorful Diamonds for Dinner,Banquet,Parties (Vintage Peacock)\nStore: TTOYOUU\nFeatures: Set of 6 napkin rings. Material:Metal and Alloy. Size:diametre of the ring 1.65\". Elegantly peacock crafted napkin rings with bright colorful diamonds around it,unique and long lasting shine. Perfect for wedding party,engagement,baby shower,graduation party,banquet,holidays or everyday dinners.\nDescription: Feature: This set comes with 6 napkin rings featuring vinatge peacock design,which symbolizes elegance,happiness and peace.There are some bright colorful diamonds around it.Creating a perfect look for each place setting and your table. Made of quality alloy and metal,sturdy and tough, light-weight,top grade napkin rings,easy maintainance. These napkin holder rings measures about 1.65\",can be perfectly complement your high end dining ...\n\n[2]\nTitle: OLURE 43\" Ergonomic Adjustable Kneeling Chair with 5\" Thick Comfortable Memory Foam Cushion - 330 lbs Max Capacity - Home Office Stool with Back Support for Improving Posture - Accessories Included\nStore: OLURE\nFeatures: ✅ Save Your Spine - This desk chair sports an ergonomic design to keep your back straight while seated. This may help with correct spine alignment, core strengthening, and alleviating lower back pain. ✅ Customize According To Your Needs -This kneeling stool is equipped with a state-of-the-art adjustable piston. You can adjust the knee pads, top bar, and footrest to ...\nDescription: Not getting enough back support from your current work chair? The majority of today's workforce spend a huge chunk of their working hours sitting - from writers to graphic designers and architects and many others. It's no wonder that at the end of the day, they end up with a slumped posture and lower back pain. If you're one of ...\n\n[3]\nTitle: Qualtex Tur Samsung Microwave Oven Glass Turntable Cooking Tray Plate 11.25\" DE74-20102B\nStore: Qualtex\nFeatures: Qualtex Samsung Microwave Oven Glass Turntable Cooking Tray Plate Equivalent to genuine part number - DE74-20102B Fits multiple models, please see our description below for full list to find your match. PLEASE NOTE THE SIZE OF THIS PRODUCT AND THE NUMBER OF INDENTION'S. MAKE SURE TO CHECK YOUR CURRENT PLATES SIZE AND CHECK FOR COMPATIBILITY BEFORE ORDERING.\nDescription: Qualtex Samsung Microwave Oven Glass Turntable Cooking Tray Plate 11.25\" DE74-20102B\n\n[4]\nTitle: Sweese 503.404 Porcelain Ramekins for Baking - 12 Ounce Souffle Dish - Set of 4, Red\nStore: Sweese\nFeatures: VERY VERSATILE & FUNCTIONAL - The use of 12oz porcelain ramekin dishes are endless! They are not only perfect for main course souffle, creme brulee, individual pot pies, french onion soup, molten lava cake, cheese, quiche, cobblers, bread pudding, baked mac, snacks. But a great holder for dipping sauce, sour cream, olives, taco toppings, assorted nuts, chocolates or ice cream. ...\n\n[5]\nTitle: EUREKA ERGONOMIC Gaming Chair Gamer Chair Computer Game Chair,Ergonomic Backrest and Seat Height Adjustable Swivel Recliner Desk Chairs with Headrest and Lumbar Pillow,Gamer Chair for Teens (Green)\nStore: EUREKA ERGONOMIC\nFeatures: Ergonomic Design: Eureka ergonomic gaming chair adopts ergonomic structure , focusing on health and comfort to make the best gaming chair for pro gamers. The wing back and high back ,Luxurious and soft headrest and lumbar pillow are perfectly combined to support the spine and lumbar.Keeping you comfortable after long hours of game or work. Hight Quality Material: Eureka Game ...\n\n[6]\nTitle: Black & Decker 90627870 Replacement Vacuum Charger HNV115J\nStore: Generic\nFeatures: Genuine, OEM Replacement Part Replacement vacuum, part number 90627870 Compatible with: HFVB315J22 Type 1, HFVB320J27 Type 1, HHS315J01 Type 1, HHS315J06 Type 1, HHVI315JO32 Type 1, HHVI315JO42 Type 1, HHVI320JR00 Type 1, HHVI320JR02 Type 1, HHVI320JRS02 Type 1, HHVI325JR Type 1, HHVI325JR22 Type 1, HHVI325JR22TG Type 1, HHVJ315JDP07 Type 1, HHVJ315JDP27 Type 1, HLVA315J Type 1, HLVA315J22 Type 1, HLVA315J32 ...\nDescription: Compatible with: HFVB315J22 Type 1, HFVB320J27 Type 1, HHS315J01 Type 1, HHS315J06 Type 1, HHVI315JO32 Type 1, HHVI315JO42 Type 1, HHVI320JR00 Type 1, HHVI320JR02 Type 1, HHVI320JRS02 Type 1, HHVI325JR Type 1, HHVI325JR22 Type 1, HHVI325JR22TG Type 1, HHVJ315JDP07 Type 1, HHVJ315JDP27 Type 1, HLVA315J Type 1, HLVA315J22 Type 1, HLVA315J32 Type 1, HLVA315J62 Type 1, HLVA320J Type 1, HLVA320J00 ...\n\n[7]\nTitle: Amazon Basics Trifold Mattress, Twin XL, Grey\nStore: Amazon Basics\nFeatures: Multi-fold Twin XL sofa bed that can be used for sitting or sleeping Great for sleepovers, out of town guests, family night, camping, and more Constructed with supportive high-density foam Breathable mesh cover can be removed and machine washed as needed Lightweight design is portable and easy to set up and store\nDescription: Product Description Amazon Basics Trifold Mattress, Twin XL, Grey From the Manufacturer Amazon Basics\n\n[8]\nTitle: Coavas Kids Desk Chair Mid-Back Mesh Task Study Chair Adjustable Height Ergonomical Chair for Students Teens Children Home Office Computer Gaming Studying (Grey) FLYING-18\nStore: Coavas\nFeatures: ❤️Kids Desk Chair❤️ – COMFORTABLE & ADJUSTABLE– Pneumatic seat-height adjustment and thick padding for a personalized level of comfort and a back-friendly support. ❤️Kids Desk Chair❤️– BREATHABLE – Mesh breathable fabric that allows back airflow for a better cooling and no sweat while working for a long period of time. ❤️Kids Desk Chair❤️– STURDY & MOVEABLE – Sturdy chair with ...\n\n[9]\nTitle: 100% Organic Grass Straws Drinking - Pack of 100 Natural Eco Friendly Biodegradable Drinking Straws - Disposable, Safer, Healthier Than Reusable Bamboo Straws Reusable, Paper, Wheat, Plastic Straws\nStore: HAPIKAY\nFeatures: 𝟏𝟎𝟎% 𝐍𝐚𝐭𝐮𝐫𝐚𝐥 𝐒𝐞𝐝𝐠𝐞 𝐆𝐫𝐚𝐬𝐬 𝐒𝐭𝐫𝐚𝐰𝐬 - fashioned into 𝐬𝐭𝐫𝐨𝐧𝐠, 𝐝𝐮𝐫𝐚𝐛𝐥𝐞 straws. Made of 𝐩𝐫𝐞𝐦𝐢𝐮𝐦 plant shoots. Carefully chosen, cut, cleaned, sun dried, salt cured, oven baked and quality inspected. 𝐂𝐨𝐦𝐩𝐨𝐬𝐭𝐚𝐛𝐥𝐞 𝐁𝐢𝐨𝐝𝐞𝐠𝐫𝐚𝐝𝐚𝐛𝐥𝐞 𝐄𝐜𝐨-𝐅𝐫𝐢𝐞𝐧𝐝𝐥𝐲 𝐏𝐫𝐨𝐝𝐮𝐜𝐭𝐬 - Made of 𝟏𝟎𝟎% 𝐨𝐫𝐠𝐚𝐧𝐢𝐜 plants that are a plentiful 𝐫𝐞𝐧𝐞𝐰𝐚𝐛𝐥𝐞 𝐫𝐞𝐬𝐨𝐮𝐫𝐜𝐞. This grows super fast requiring very little energy. None of the harsh treatments were used ...\n\n[10]\nTitle: Calphalon Simply Calphalon Traditional Hard-Anodized Nonstick 2-Quart Sauce with Cover\nStore: Calphalon\nFeatures: Durable and convenient nonstick surface Hard-anodized exterior that will not crack, chip or peel Oven safe to 375 degrees Hand wash with mild detergent\nDescription: Calphalon Simply Traditional Hard Anodized Nonstick - Cook like a pro with the Simply Traditional Cookware from Calphlaon. It features a nonstick cooking surface and hard-anodized exterior that won't crack, chip or peel. Handles remain cool to the touch and tempered glass lids. Designed for durable everyday use. Oven safe to 375 degrees. Hand wash. Hard-anodized aluminum construction provides even ...\n\n[11]\nTitle: Felt Back Vinyl Table Pad Size 52\" x 90\" Cut to Fit\nStore: Homestyle\nFeatures: FELT BACK VINYL TABLE PAD - Cut to fit makes pad available for many household purposes SIZE - 52\" x 90\" (132cm x 229cm) - Cuts easily with a household or craft scissor FELT BACKING - 100% vinyl face with a flannel backing makes it soft on delicate tables and surfaces TABLE PROTECTION - Protects your valuable table from spills ...\nDescription: 52x70 inches padded easy wipe\n\n[12]\nTitle: Cop Rose Fruit and Vegetable Cleaning Machine, Cordless Working Kitchen Gadget, Compact size, 4400mah and Wireless Charging, For Cleaning Fruit Vegetable and Meat (Blue)\nStore: Cop Rose\nFeatures: Fruit and Vegetable Cleaning Machine\n\n[13]\nTitle: Artliving (6 Pack Ornament Display Stand, Black Iron Hanging Stand Rack Holder for Hanging Glass Globe Air Plant Terrarium, Witch Ball, Christmas Ornament and Home Wedding\nStore: Artliving\nFeatures: Stable and Sturdy- Made of high quality iron, the round metal base keeps your ornament steady and safe, it doesnâ€t wobble or drop down. Color:Black,White Size:9 inches tall with a 4 inch round diameter base Match various ornaments- Classic hanging stand can match any decoration, include witch ball, glass terrarium, Christmas ornament etc. You can also hang different ornaments according ...\nDescription: HIGH QUALITY: The stand is 100% brand new, high quality and well made. It is made of sturdy iron which is durable and last for long time. GRATE FOR DISPLAY: Design for home garden wedding decor and can hang planter terrarium, witch ball, mini lantern and Christmas ornament etc.e. ELEGANT DESIGH: Gracefully curved display stand can adds elegance to any ...\n\n[14]\nTitle: Ganen Aluminum Electric Tobacco Herb Grinder Assorted\nStore: G Ganen\nFeatures: Colors are send in random Material: Aluminum Powered by 3x AAA Batteries ( not included ) Fast metal sharp spin teeth Size:Approx.5.9x1.6 Inch (Height*Diameter)\nDescription: Buddies Aluminum Electric Grinder can grind up your filler tobacco or legal smoker herbs and turn it into great shag, and doesn't need to be ground up by hand like most other grinders. After its turned into shag, mix up some different blends, and then roll them into some rolling paper and find out your favorite kind of blend.\n\n[15]\nTitle: Ortarco 10 Inch Stainless Steel Muddler for Cocktail and 10 Inch Mixing Bar Spoon, 2 Pices Home Bar Tool Set\nStore: Ortarco\nFeatures: FOOD GRADE MATERIALS: The bar spoon and cocktail muddler is constructed of high grade stainless steel and nylon head. BPA free and dishwasher safe. THE MUST-HAVE SET FOR PRO AND HOME BAR: The grooved nylon head for muddler can easily mashes fruits herbs and spices. TWO-IN-ONE BAR SPOON: The mixing spoon with fork is perfect for mixing, stirring, drainage and ...\n\n[16]\nTitle: TeamFar 6 Inch Square Cake Pan with Lid (2 Pans & 2 Lids), Stainless Steel Square Baking Lasagna Brownie Pan with Lid for Meal Prep Storage Transporting Food, Healthy & Heavy Duty, Dishwasher Safe\nStore: TeamFar\nFeatures: TIGHT FITTED PLASTIC LIDS: Each of square cake pans equipped with clear cover, Sturdy lids closely fit the pans, Keep you food fresh and avoid tainting the flavor, Tight fitting lids are great for food storage in fridge and easy to carry out, Visible for quickly finding the stuff you need VERSATILE: 6’’x 6’’x 2’’ square cake pans, 2 Pans ...\nDescription: TeamFar Stainless Steel 6 Inch Square Cake Brownie Baking Pan with Lid Set is made of pure stainless steel and food grade plastic, healthy for daily use. 2 in deep side is better to shape square cake. The lids to tightly cover the pans to keep food fresh without using plastic wrap. This 6 inch square cake pan set is ...\n\n[17]\nTitle: Creekside 24 Bottle Stackable Wine Cube, 12\" Deep, Pine\nStore: Creekside Manufacturing\nFeatures: One full-depth 24 bottle pine wine cube (12\" x 20\" x 20\") 12\" depth conceals the entire wine bottle beautifully, fits all 750ml wines Strong sturdy construction, stack and arrange how you like Made from solid high-quality, clear pine and hand-sanded to perfection Some assembly is required, Wine rack quality and satisfaction are guaranteed\nDescription: Exclusive 12\" deep design conceals entire wine bottle. Furniture quality. Easy and fast assembly. The best solid wood wine cube found online. Classic design with fitted shelf corners and hand-sanded wood. 12 inch deep design conceals entire wine bottles inside the rack.\n\n[18]\nTitle: Meat Injector Kit Stainless Steel Food Syringe & 3 Marinades Needles for BBQ Grill Professional Smoker Seasoning Culinary Barbecue Syringe & Meat injectors for Smoking\nStore: Asvero\nFeatures: Metal Marinade Needles For All Needs: BBQ injector set includes four needles to cover all of your marinade meat injector needs, two designed for turkey, steaks and chicken fillets - for flavor injection into big pieces and two of influsing garlic and herbs - for injection into small pieces. Lifetime Guarantee & ECO Friendly : 100% safe & healthy kitchen ...\n\n[19]\nTitle: DHP 6-inch Coil Futon Mattress with CertiPUR-US certified foam, Full Size - Merlot\nStore: DHP\nFeatures: SUPREME COMFORT: 8-inch futon mattress made from quality foam and polyester layering between cover and independently-ecansed coils SMOOTH AND LUXURIOUS: Tufted microfiber cover provides the suede-like modern luxurious appeal and smooth feeling to the touch, allowing you to kick back and relax anytime DESIGNED TO FIT: Made to perfectly fit any standard FULL-SIZED futon frame. Available in stylish colors: black, ...\nDescription: DHP's 6 inch microfiber futon mattress provides comfort and support with its open sprung coils. It is the perfect complement to any futon. Available in chocolate brown, black and tan color. Futon arms and frame sold separately.\n\n[20]\nTitle: Nostalgia Snow Cone Shaved Ice Machine - Retro Table-Top Slushie Machine Makes 20 Icy Treats - Includes 2 Reusable Plastic Cups & Ice Scoop - White\nStore: Nostalgia\nFeatures: NOSTALGIA SNOW CONE KITS: Works perfectly with all Nostalgia snow cone kits - try the Snow Cone Kit, Snow Cone Syrups, or the Straws and Cups. STAINLESS STEEL CUTTING BLADES: The precision-cut stainless steel cutting blades equipped with this ice shaver machine work quickly and efficiently to shave ice cubes into delicious, fluffy snow-like ice. PARTY PLEASER: A fun and ...\nDescription: Bring the party indoors and create a number of delicious and refreshing iced drinks. Precision-cut stainless steel cutting blades transform regular ice cubes into frozen treats that the whole family will love. Simply fill the top with ice cubes, secure the lid, and let the snow fly. This machine is sure to delight kids and adults alike.\n\n[21]\nTitle: Loving Hearts Keepsake Cremation Urn for Ashes, Brass, Red Urn, Keepsake Sized Cremation Urn, 3 Inches High\nStore: Silverlight Urns\nFeatures: MADE FOR REMEMBRANCE: Keepsake urns are a scaled-down version of standard adult urns & designed to hold just a small amount of ashes. They can be purchased in sets to share with significant people in your loved one’s life. These mini urns are also perfect to be placed on a bedside table, shelf, or mantel as a reminder of your ...\nDescription: The Loving Hearts Keepsake Urn -- with its shining red finish and trio of hearts -- is a small urn that can express the love felt for a very special person. Tucked on a nearby table or shelf, this small urn can be a colorful and loving reminder every day. The hearts are hand engraved on the front, and the ...\n\n[22]\nTitle: NFL Salt & Pepper Shakers\nStore: Siskiyou Sports\nFeatures: Imported Matching glass salt & pepper shakers that are 3.75 inches tall Lids feature a P and S design No tailgate party is complete without this officially licensed salt & pepper shaker set featuring bright team graphics The glass shakers are 3.75 inches tall and the screw top lids have holes that spell out P and S These team shakers ...\nDescription: No tailgate party is complete without this officially licensed Salt & Pepper shaker set featuring bright team graphics. The glass shakers are 3.75 inches tall and the screw top lids have holes that spell out P and S. These team shakers are great grill accessory whether you are barbequing on the patio, picnicing or having a game day party.\n\n[23]\nTitle: Ecos Living 14 Inch High Rustic Solid Wood Platform Bed Frame with Headboard/No Box Spring/No Squeak (Brown, Queen)\nStore: Ecos Living\nFeatures: Concise style - the frame encloses the mattress to prevent slipping. Headboard included for back support and perfect relaxing. 9.53\" height of underneath space for out-of-seasons stuffs or luggage. Strong pinewood construction and wood slats help increase mattress life. Easy Assembly– all the required hardware are included.\nDescription: Ecos Living 14 Inch deluxe solid wood platform bed frame with Headboard is pure and fresh design- the frame encloses the mattress to prevent slipping.This beautiful and sturdy bed-frame that is made of wood brings it's natural color to life will match any mattress.Assembly is seamless and easy – all the required hardware are included.Modern,simple design - will be compatible ...\n\n[24]\nTitle: Stainless Steel Professional Bottling / Racking Kit with Siphon Crane, Tubing, Shut Off Clamp, Bottle Filler for Beer Wine Kombucha Kitchen Aqua Gardening (27)\nStore: UBREW USA\nFeatures: ✔ COMPLETE KIT Stainless Steel Professional Bottling Set. Includes 27\" Stainless Steel Racking Cane, 14\" Stainless Steel Bottle Filler wand, 6.5 feet of 3/8\" (190cm x 1cm) NSF 51 Certified food grade high temperature transfer tubing, a vinyl cleaning brush and stop flow clamp. ✔ BUILT TO LAST - Machined from premium, food grade AISI 304 stainless steel for a ...\n\n[25]\nTitle: Oliven 3 Pcs Girls Mermaid Quilts Twin Size Summer Floral Mermaid Bedspread Fish Star Ocean Themed Bedding Blue Beach Coverlet Kids Home Decor\nStore: Oliven\nFeatures: Mermaid Quilt Set Package Include：1 Quilt + 2 Pillow Shams.Quilt Set Twin Size：Quilt：172cm*220cm（68\"*86\"),Standard Pillow Shams：51cm*66cm+5cm (20\"*26\"+2\"). Kids Bedspreads：Light blue ocean themed cute floral mermaid fish starfish seaweed printed bedspread,cute design coverlet set,The whole quilt is a childlike style,with a very funny feeling. Lightweight Summer Coverlet：Polyester microfiber bedspread touched soft and comfortable,the quilts set is very thin and lightweight,suitable for hot ...\n\n[26]\nTitle: Salad Spinner, Vegetable Washer Dryer Easy to Draining Lettuce Spinner with Lid Lock Rotary Handle Large 4.5L Green\nStore: N\\W\nFeatures: 【High Quality Material & BPA Free】- When you make salad, you care about most is well secured. salad spinner is made from high quality, 100% BPA free and food grade PP plastic material. It's non-toxic, durable, safe and reliable for holding lettuce, vegetable and fruit. It's a good choice for your family. 【Easy To Use & Clean】 Salad Spinner has ...\nDescription: Engineered For Your Convenience Salad Spinner has an innovative glide wheel motion that results in smooth operation and a consistent, fast movement effectively drying. This upgraded model of a classic includes an approved ergonomic handle design and break button. This products comes with a sturdy bowl for serving the salad after drying. Simply wash your salad in the basket / ...\n\n[27]\nTitle: St.Mandyu Entryway Console Table with Outlet USB Ports, Industrial Long Hallway Sofa Table Behind Couch, 71 Inch TV Stand Entertainment Center Media Stand for Living Room, Natural\nStore: St.Mandyu\nFeatures: 【Console Table with Charging Station】 The industrial soft table is designed with 2 standard outlets and 2 USB ports. You can always charge your phone or computer, adapter-free. 【Widely Application】 It can be used not only as a console table, but also as a sofa table, entry table, hallway table, or even a TV cabinet! It is suitable for for ...\nDescription: Description It can be used not only as a console table, but also as a sofa table, entry table, hallway table, or even a TV cabinet! It is suitable for for living room, entryway, dining room, study, balcony, office, hallway, bedroom. Features TV Stand with Storage Cabinet Console Table with Charging Station Durable Structure and Scratch-resistant Storage Shelves Large storage ...\n\n[28]\nTitle: Sonax Cruise 25-Inch Wide Midnight Black Component Stand\nStore: Sonax\nFeatures: Ample storage for audio/video components Tempered glass shelves Wire management backing Contemporary design Midnight black lacquer finish\nDescription: The striking CR-2420 Cruise collection component stand adds impact to any room This stylish stand provides your components with plenty of air circulation, allowing them to function efficiently for long periods of time Featured in our signature Midnight Black lacquer finish and accented with modern metal piping to give your components a sleek, aerodynamic presentation Bring home this contemporary furniture ...\n\n[29]\nTitle: Wine Stoppers, Decorative Wine Bottle Stoppers with Gold stand. Set of 3 Crystal Wine Corks, Stainless steel Champagne Toppers, Wine accessories, gift and more by Wanda Living\nStore: WANDA LIVING\nFeatures: SAVE NOW, SAVOR LATER – Left uncorked, wine and champagne lose body and bubbles. Keep remaining wine pleasing to the palette by preserving it with your wine stopper set of 3 by Wanda Living. TASTEFUL DECOR – Beautify your bar with Wanda Living. Your 3 crystal wine saver stoppers add sophisticated style and simple convenience to your bar since they ...\n\n[30]\nTitle: Anolon Advanced 7-Inch Santoku with Hollow-Ground Blade\nStore: Anolon\nFeatures: 7-inch santoku for mincing vegetables and slicing raw fish, poultry, meat Forged German carbon steel blade; hollow-ground edge prevents sticking Ice-hardened blade for strength; smooth glass-finished edge for sharper cut Full tang and counter balance cap for control and balance Ergonomic Santoprene handle for secure, comfortable grip; limited lifetime warranty\nDescription: Product Description A cleaver and chef knife combined, excellent for mincing and slicing, especially good for cutting raw fish, poultry and meat. Amazon.com Branching out from its already successful cookware line, Anolons Advanced collection features high-grade materials with substantial weight. Blades are forged from high-quality German carbon steel that resists rust and food stains. The stainless steel is ice-hardened for ...\n\n[31]\nTitle: Whipped Cream Dispenser- Professional Cream Whipper 1 Pint with 2 Stainless steel Nozzles and 1 INJECTOR TIP, Uses N2O Cartridges (Not Included), comes with a Dual Head Cleaning Brush\nStore: CREAMISSIMO\nFeatures: Includes 3 nozzles: (2 stainless steel, 1 professional grade plastic and 1 INJECTOR TIP) for various effects to dazzle your guests and serve deserts like a pro. Special gift includes One more Head Gasket. The only whipper provided with a SPECIALLY DESIGNED BRUSH TO CLEAN THE INTRICATE PARTS and another special mini Brush for cleaning the nozzle and ACCESSORIES! to ...\nDescription: Dazzle your guests with drinks made like a pro barista or impress a date with a chef's touch to any dessert. This professional grade cream whipper is the only one supplied with a carefully selected brush made to perfectly and easily clean your whipper so you may enjoy it longer with less hassle, ensure maximum hygiene and have perfect fresh ...\n\n[32]\nTitle: Bride and Groom Wedding Cake Knife and Server Set (2 Pieces)\nStore: Sparkle and Bash\nDescription: Wedding Cake Knife and Server Set- Silver A SLICE OF LOVE: Celebrate your special day and enjoy delicious pastries and desserts with these lovely rustic wedding cake knife and server set dressed in a grooms tuxedo and a bridal gown DIMENSIONS: Cake knife measures 13.2 inches; Cake server measures 10.8 inches A WEDDING TO REMEMBER: This cutlery set can add ...\n\n[33]\nTitle: ULEE 3D Christmas Cookie Cutters Set - 8 Piece Stainless Steel Cookie Cutters Including Christmas tree, Snowman, Deer & Sled Shapes\nStore: ULEE\nFeatures: 8-In-One Design: 8 pieces are grouped into 4 sets which give 3D effects of Christmas tree, snowman, deer and sled; about 3.1”-3.5” at the longest side Good Quality Material: Christmas Cookie Cutter Set is made of premium stainless steel, with strong seams that won’t come unstuck, thus these cutters will hold their shape for years Easy Use And Clean Up: ...\n\n[34]\nTitle: Wine Enthusiast Classic 165 Bottle Wine Refrigerator - Freestanding Touchscreen Wine Cooler, Black\nStore: Wine Enthusiast\nFeatures: STYLISH HOME BAR - Sleek in design and state-of-the-art in performance, the Classic Series Freestanding Wine Refrigerator by Wine Enthusiast is sure to bring your home bar or game room to a whole new level. FITS UP TO 165 BOTTLES - Ample space to accommodate your favorite wine or champagne. Capacity is based on using standard Bordeaux size bottle, pull-out ...\n\n[35]\nTitle: Supco ST06 Stainless Steel Horizontal Freezer Refrigerator Thermometer, -40 to 80 Degrees F\nStore: Supco\nFeatures: REFRIGERATOR THERMOMETER - The freezer refrigerator thermometer is ultra-durable and comes with wire clips for easy hanging. The temperature range is -40°F to 80°F (-40°C to 27°C). PREMIUM REPLACEMENT - Supco ST06 horizontal freezer thermometer is made from stainless steel and includes an unbreakable lens. HIGHEST-QUALITY PARTS - Supco parts are built to last and a popular choice among repair ...\nDescription: Supco ST06 Stainless Steel Horizontal Freezer Refrigerator ThermometerDesigned for refrigerator and freezer applications. Provided with two integral stainless steel wire clips for ease of hanging on wire shelves. The horizontal design minimizes shelf storage obstruction. Reads in both Centigrade and Fahrenheit. Temperature range: -40 - 80 degree F. Application: refrigerators/freezers.About Supco Founded in 1945 in the Bronx, NY by two ...\n\n[36]\nTitle: 2pcs Napkin Holder For Tables Tissue Organizer Paper Freestand Metal Paper Napkin Holder Dispenser For Kitchen Heavy Duty Dining Deco Matte Black\nStore: Puyi\nFeatures: This Black Napkin Holder With Its Special Classic Design Makes Itself Comfortable As A Centerpiece At Any Table a Special Napkin Holders For Kitchen Our Metal Napkin Holder is A Perfect Ideal Size 2\" X 5.5\" X 4.7\" For Your Kitchen Island, Bar, Countertop, Or Dining Table. Napkin Holder For Table Come with 2 Pieces of Life Tree Theme Anti-Skid ...\nDescription: Our Napkin Holder is Good Deco For Kitchen Interior Due To The Modern Home Design Siutable For Kitchen Tables And Countertops Etc....Also Make The Great Present For Those Looking To Finish Their Home Acres Collection, Great Looks That Never Out Of Style.\n\n[37]\nTitle: Skybar WP0550 ONE 1-Chamber Wine Preservation System\nStore: skybar\nFeatures: Chill wine to the ideal serving temperature based on 15 preset wine varietals Manual temperature controls allow you to further adjust temperature to your liking Vacuum technology preserves an open bottle of wine for up to 10 days Metropolitan design with premium finishes, digital back-lit display, soft touch dial control and LED bottle lighting Accommodates 750-mL and 1.5-liter wine bottles\nDescription: Chill wine at home for any occasion Set the temperature per wine type Wine chills to the set temperature The skybar One Wine System Form Meets Function Easy to use digital control panel Enjoy your perfectly chilled wine Beautifully designed and stylishly functional, the skybar One Wine System is the perfect accessory for entertaining with wine in your home. Entertain ...\n\n[38]\nTitle: Cake Pop Sticks 200Pcs Lollipop Paper Sticks 6 Inch White All Purpose Sticks Suitable for Cake Pop Chocolates Candies Desserts Biscuits Bakery Supplies(Long)\nStore: SUJUDE\nFeatures: 【QUANTITY & SIZE】Package contains 200 Pcs white cake pop sticks. The length of paper sticks is 6 inches and the diameter is 3.5 mm. The material is hard and will not stick to food. It is the perfect paper stick for cakes, chocolate and fruit candy 【HIGH QUALITY】Cake pop sticks are made of high quality papery material, non-toxic, sturdy and ...\nDescription: Package contains 200 Pcs white cake pop sticks. The length of paper sticks is 6 inches and the diameter is 3.5 mm. The material is hard and will not stick to food. It is the perfect paper stick for cakes, chocolate and fruit candy\n\n[39]\nTitle: Hemoton Fruit and Vegetable Brush Veggie Brushes Vegetable Scrubber Cleaning for Carrot Potato Kitchen Supplies 2pcs (Random Color)\nStore: Hemoton\nFeatures: Lovely design. Flexible, non-slip grip curves to fit comfortably in your hand. Easy to store: The scrub brush is small enough to place in a drawer and also has a hook for hanging. Special design makes the cleaning of vegetable or fruit easier and more effective. Perfect for potatoes, carrots, beets, broccoli and more. This flexible scrubber will follow the ...\nDescription: Description This is a premium vegetable fruit brush. It is made from plastic material, which can be used for cleaning fruits and vegetables, but also clean the stove. Dig hole design, easy to remove dirty things. Easy to clean, no smell. Features - Color: Random.- Material: plastic.- Size: About 6.3x6x3cm.- The bristles are soft and durable, comfortable to the touch ...\n\n[40]\nTitle: Gold Accented Cinderella Slipper Placecard Holders | 36 Place Card Holders | Use for Quinceanera, Wedding, or Themed Birthday Party\nStore: Factory Direct\nFeatures: Acrylic Cinderella Slipper Placecard Holders with Gold Accents Size: 3-3/4\" long x 2\" high (at highest point) Package of 36 slipper placecard holders Beautiful for Quinceanera, fairy tale weddings or Princess themed birthday party\nDescription: Today's your day to put your own twist on the classic Cinderella tale. And these enchanting placecard holders add just the right touch of the story's undeniable charm! Use these Slipper place card holders for Quinceanera, wedding, party, bridal shower or other special events. Size: 3-3/4\" L x 1\" W x 1-1/2\" H"
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

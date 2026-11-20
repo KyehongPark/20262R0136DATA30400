@@ -1,0 +1,643 @@
+{
+ "call_id": "00364",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T03:54:01+0000",
+ "local": {
+  "batch_id": "b0364",
+  "item_ids": [
+   "I25453",
+   "I25496",
+   "I25693",
+   "I25718",
+   "I25912",
+   "I25999",
+   "I26229",
+   "I26375",
+   "I26381",
+   "I26474",
+   "I26651",
+   "I26832",
+   "I27109",
+   "I27174",
+   "I27306",
+   "I27510",
+   "I27598",
+   "I27599",
+   "I27633",
+   "I27704",
+   "I27968",
+   "I28065",
+   "I28134",
+   "I28312",
+   "I28543",
+   "I28586",
+   "I28836",
+   "I28949",
+   "I29103",
+   "I29302",
+   "I29376",
+   "I29621",
+   "I29866",
+   "I29990",
+   "I30067",
+   "I30249",
+   "I30255",
+   "I30467",
+   "I30513",
+   "I30599"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: Home Brew Ohio Dial Thermometer Kettle Pot, Stainless Steel, 12\"\nStore: Home Brew Ohio\nFeatures: Brewcraft 12\" SS Dial Thermometer Homebrew Brew Kettle Brew Pot Easy To Read Numbers Has Clip To Attach To Brew Pot\nDescription: This dial thermometer has a large face and a 12\" probe that gives quick and accurate readings. Monitor the temperature easily by using the metal clip to attach to the lip of the mash ton or boil kettle. Reads temperatures from 0 to 220 degrees Fahrenheit in two degree increments.+-2% accuracy>.\n\n[2]\nTitle: Fette Filter - Air Clean Filter Compatible with Miele Vacuum Cleaner Super 3944711. Pack of 6\nStore: Fette Filter\nFeatures: Contains - 6 Replacement Filters Compatible with Miele Vacuum Cleaner Super Air Clean. This Multi Pack Keeps Extra's on Hand. Fit - Compatible with Miele models- PARKETT & CO 700, S233, S242, S254, S224, S234, S246, S255, S227, S234I, S247, S256I, S227I, S235, S248, S262, S228, S236, S249, S267, S229, S237, S250, S290, S230, S238, S251, S312I, S231, S240, S252, ...\nDescription: Fette Filter - Air Clean Filter Compatible with Miele Vacuum Cleaner Super 3944711. Contains - 6 Replacement Filters Compatible with Miele Vacuum Cleaner Super Air Clean. This Multi Pack Keeps Extra's on Hand. Fit - Compatible with Miele models- PARKETT & CO 700, S233, S242, S254, S224, S234, S246, S255, S227, S234I, S247, S256I, S227I, S235, S248, S262, S228, S236, ...\n\n[3]\nTitle: 20 Pcs Christmas Stickers for Ornaments, Christmas Decorations,Christmas Decals Vinyl Sticker, Face Stickers for Cups, Stickers for Home Project, Party Decorations Supplies.\nStore: SOCOLL\nFeatures: 💖【CHRISTMAS FACE DECALS FOR CHRISTMAS ORNAMENTS】Great for Making Ornaments, Christmas Decal to Apply on Christmas Bulbs, Add More Joyful Atmosphere to Christmas, Make This Christmas Special. 💖【PERFECT SIZE&DESIGN】3 X 3 Inches X 20 Pcs. Yellow Eye Design, Can be Pasted on All Kinds of Smooth Objects, Great Quality Vinyl Material,Adhesive and Durable,Non-Peeling,Waterproof, and Image Never Fade. 💖【EASY TO PASTE - ...\nDescription: Christmas is Coming.Think about how to Decoration your Home. These Christmas Stickers for Ornaments is A Nice Idea! Decoration Sticker: 20 Pieces X Decorations Stickers Using These Stickers to Decorate Your Christmas Ornaments.Post Them Where You Want to Post, It’s Your Unique Design！ Great Keepsakes.\n\n[4]\nTitle: ESEOE Kids Velvet Hangers, 50 Pack Children Clothes Hangers Ultra Thin Non Slip Clothes Racks with 8 Pcs Baby Clothing Dividers (Blue)\nStore: ESEOE\nFeatures: SAVE SPACE KIDS HANGERS: The Size of the Eseoe Baby Hangers is 11.75 X 7.5 X 0.2\", the Ultra-thin Design Maximizes the Storage Space and Fully Utilizes Your Children's Wardrobe and Room Making It Clutter-free. Kids Hangers Slim Shape Can Increase Your Kid's Closet Storage by Up to 50% Allowing You to Hang More Clothes in the Same Amount of ...\n\n[5]\nTitle: TLT 2.5 Inch Hand Painted Resin Mini Snowy Owl Perch on a Log Statue\nStore: TLT\nFeatures: Perfect gift for those that love Bird Great craftmanship. Measurement: H: 2.5 Material: Hand-Painted Resin\nDescription: This gorgeous 2.5 Inch Hand Painted Resin Mini Snowy Owl Perch on a Log Statue has the finest details and highest quality you will find anywhere! 2.5 Inch Hand Painted Resin Mini Snowy Owl Perch on a Log Statue is truly remarkable.2.5 Inch Hand Painted Resin Mini Snowy Owl Perch on a Log Statue Details: ; Condition: Brand New ; ...\n\n[6]\nTitle: Cuisipro Yogurt Cheese Maker, Red\nStore: Cuisipro\nFeatures: Easy to use: just fill strainer with home-made or store bought yogurt and get creamy cheese in a few short hours Convenient lid for storage and to prevent odor transfer Healthy alternative to cream cheese and mayonnaise BPA-Free plastic Dishwasher safe\nDescription: Yogurt cheese is a low-fat alternative to cream cheese, mayonnaise, sour cream and whipping cream. It's healthier than cream cheese - perfect for spreads, dips and icing. Cuisipro's Yogurt Cheese Maker converts yogurt into yogurt cheese in just a few hours. Unit consists of BPA free plastic container and stainless steel fine-mesh strainer. Sealed container prevents odor transfer and provides ...\n\n[7]\nTitle: 18 Pieces Police Party Favors Police Party Gift Bags Police Goodie Candy Bags Police Themed Drawstring Bag Police City Warning Line Drawstring Backpack for Kids (Novel Style)\nStore: Woanger\nFeatures: Ample Quantity: you will receive 18 pieces of police party bags, including 6 styles, 3 for each style, enough to meet your daily use, sharing needs and replacement needs Enough Capacity to Accommodate Items: the size of police party favor bags is about 25 x 30 cm/ 9.84 x 11.81 inches, can accommodate many small objects, light weight, easy to ...\nDescription: Features: Novel and vivid patterns: Police birthday party supplies for kids are printed with police badges, police cars and other patterns, cute and vivid, ideal for storing party favors and will win the praise of your guests and make your party more charming. Share with others: Police bags with drawstrings are functional and practical with exquisite design, which can be ...\n\n[8]\nTitle: Bissell Powerforce Compact Vacuum Brush Belt, 1604895\nStore: Realize Handwork\nFeatures: Brand new, Bissell Powerforce compact vacuum brush belt for model 1520, 1604895. Product Details Replaces part numbers: Fits Models: 1520, 1520L, 1520N, 1520R, 1520U, 1520V, 1520W, 1520X, 1520Z\nDescription: Bissell Powerforce Compact Vacuum Brush Belt, 1604895 Brand new, Bissell Powerforce compact vacuum brush belt for model 1520, 1604895. Product Details Replaces part numbers: Fits Models: 1520, 1520L, 1520N, 1520R, 1520U, 1520V, 1520W, 1520X, 1520Z\n\n[9]\nTitle: Lynn Manufacturing Pellet Stove 6\" Round Gasket, Exhaust or Combustion Blower - Single, 2100J\nStore: Lynn Manufacturing\nFeatures: 2100J REPLACES: This is an industry standard size that replaces many parts numbers including Napoleon W290-0120, Enviro EF-012, Breckwell C-G-105, Quadrafire 61020015, Englander PU-CMG, Kozi GKT00208 and many more. FITS: This is a standard 6'' round pellet stove blower gasket that fits many makes and models. SIZE: Single Round 6'' OD x 4-1/2'' ID x 1/8'' Thick MATERIAL: Superwool Plus ...\nDescription: Lynn 2100J Pellet Stove 6\" Round Gasket, Exhaust or Combustion Blower - Single\n\n[10]\nTitle: eZAKKA Egg Tart Mold Puto Molds Tin Pans Aluminum Pie Cupcake Cake Cookie Pudding Jello Chocolate Cup Mould Baking Tool, Heat Resistant Non Stick, 10-Pack\nStore: eZAKKA\nFeatures: STURDY & REUSABLE - This egg tart mold is made of sturdy aluminum material, can be used many times. Durable and reusable. Size: upper diameter 7CM, under diameter 4CM, 2CM high SAFE & CLEAN - The mini tart pan's material used to make it is food-grade aluminum which will ensure your food clean and safe. EASY TO CLEAN - The ...\n\n[11]\nTitle: INIUNIK Glass Qtip Holder Dispenser, 2 Pack Glass Apothecary Jars with Lids, Sealed Q Tip Holder Cotton Ball Round Pad Swab Holder Funny Bathroom Canisters Jars for Vanity Restroom Décor and Storage\nStore: INIUNIK\nFeatures: Glass Qtip Holder: The cotton ball holder is great quality glass and not plastic, with a nice thickness. Make organizing and displaying q-tips and cotton balls in the bathroom more aesthetically pleasing. Bamboo Lids with Nice Seal: This qtip dispenser have bamboo lids sanded smooth. The lids have rubber seal on the inside, seal tightly and stay closed, to keep ...\n\n[12]\nTitle: The Crew Furniture 991610 Traditional Kids Microfiber Recliner Chair Estate Blue\nStore: THE CREW FURNITURE\nFeatures: 100% Polyester Microfiber Imported Cute child -sized Recliner designed especially for little kids. Great for watching their favorite TV shows, relaxing, and snoozing Sturdy Durable Frame Constructed of Sustainable Forestry, Green Approved, NAUF engineered wood. Safe for little kids and the planet. Generously stuffed with recycled polyester fiber SUPER SOFT AND COMFY POLYESTER MICROFIBER UPHOLSTERY IN TRENDY COLORS. Traditional styled ...\nDescription: The Crew Furniture Traditional Kids Microfiber Recliner Chair was designed especially for little kids. That's why they love relaxing in it to watch their favorite TV shows and reclining it for an afternoon snooze. This sturdy chair is constructed of Green approved, engineered wood and generously cushioned with recycled polyester fiber batting, so it's safe for little kids and the ...\n\n[13]\nTitle: Soft Stretch King Fitted Sheet & 2 Pillowcases Set(No Flat Sheet) - Jersey Knit Microfiber, Super Stretchy & Stay Put for Mattress (Deep: 5\"-13\"), Wrinkle Resistant, Cal King/King, Taupe\nStore: Mrs Awesome\nFeatures: *Premium Jersey Knit Microfiber: Super stretch to fit snugly for most mattresses (shallow or deep: 5”-13” in depth). Create a smooth surface, softer than cotton, comfortable & cozy, ease of care by machine wash and perfect for all seasons *Non-Slipping All Night: 4-way stretch is easy to fit your mattress securely without any clips or straps, no more popping up, ...\n\n[14]\nTitle: Large Spinning Spiral Egg Skelter Dispenser, Upgrade Sturdy Base Rotatable Egg Organizer with 2 Egg Cups, Modern Design Metal Egg Storage Display Rack for Kitchen Countertop, Green\nStore: TAMAYKIM\nFeatures: 360 Degree Rotatable Base - Sturdy widening construction helps keep your eggs safely stored. Rotating rack allows you to easily access to different eggs. Durable Material: Durable metal wire construction, simple and elegant. The resists water and rust finish combines both elegance with functionality. Stylish green finish and contemporary design will look great on any countertop. Spiral Design - Deluxe ...\nDescription: ✪ Spiral design, deluxe & modern appearance ✪ Perfect for storing eggs, space saving ✪ Sturdy metal construction, keep eggs safely ✪ With carry handle design, easily to take it anywhere.\n\n[15]\nTitle: MANTELSDIRECT Titus Metal Stainless Steel Mantel Shelf - Shadow Iron 52 Inch Beautiful Modern Shelf Perfect for Electric Fireplaces and More! Mantels Direct\nStore: MANTELSDIRECT\nFeatures: 🔥🔥 52 INCH SHADOW IRON - We offer beautiful timeless colors and sizes to pair with any size project you might have 🔥🔥 SLEEK MODERN DESIGN - Add a clean and modern appeal to any space with this fireplace mantel shelf 🔥🔥 DURABLE CONSTRUCTION - Non-combustible surface and 100% stainless steel provide extreme sturdiness 🔥🔥 VERSATILE DESIGN - Complements a ...\n\n[16]\nTitle: Taprite 3 Way Secondary CO2 Regulator\nStore: Taprite\nFeatures: A secondary regulator will allow you to regulate the pressure of each keg individually. To protect dispensing systems each regulator has a built-in high volume external safety relief valve Forged brass body for greater durability. Maximum delivery pressure: 50 PSIG All regulators are pressure tested for leaks and defects prior to delivery\nDescription: Secondary regulators are used when you are attempting to dispense two or more kegs off of the same CO2 tank. A secondary regulator will allow you to regulate the pressure of each keg individually.\n\n[17]\nTitle: Plastic Baster\nStore: Home Brew Ohio\nFeatures: Plastic Baster Used to take Wort Samples - 18 1/4\" Easy To Sanitize, Easy To Use Easy Sample Extraction\nDescription: For taking samples of wort or must from carboy or Barrel. Works great. Easy to sanitize and easy to use. One of our favorite tools. 18. 25 inches long. Reaches down into carboys and buckets for easy sample Extraction. Plastic baster, country of origin - United States, manufacturer name - Home Brew Ohio.\n\n[18]\nTitle: Disney Frozen Celebrate Love Bed Pillow, 20\" x 26\"\nStore: Disney\nFeatures: 100% Polyester Imported Frozen Celebrate Love Bed Pillow is 20\"x26\" Made of 100% soft polyester micro mink front/solid back This bed pillow is spot clean only\nDescription: This Disney Frozen Celebrate Winter 20\"x26\" Bed Pillow features Elsa, Anna and Olaf. Printed micro mink front and solid micro Raschel back. Made of 100% polyester. Spot clean only.\n\n[19]\nTitle: Wizard of Oz Wicked Witch Cuckoo Clock With Lights, Sound, Motion by The Bradford Exchange\nStore: The Bradford Exchange\nDescription: Officially licensed This Wizard of Oz cuckoo clock is handcrafted in gorgeous detail, with an accurate quartz movement, a clock face boasting the Wizard of Oz logo, and an elegant pendulum and pine cone weights It lights up! The clock case is shaped like the castle of the Wicked Witch, with windows and torches that glow from within Features seven ...\n\n[20]\nTitle: CoTa Global Pacific Starfish Beach 3.5x3.5 Frame - Star Fish Photo Frame for Summer Vacation Memory, Handmade Tropical Seashell Nautical Picture Frame For Tabletop - 8 Inches\nStore: Puzzled\nFeatures: THE PACIFIC STARFISH BEACH FRAME COMES WITH A UNIQUE DESIGN YOU WILL LOVE - Shaped like a starfish, the beach theme picture frame puts up your cherished summer photo with your loved ones. Preserve your best memories with the ocean picture frame or input your beach vacation memories and set up the Starfish vacation photo frame as a refreshing beach ...\n\n[21]\nTitle: Homotte Wood Risers for Display, Wooden Square Pedestal Stand with Wooden Beads Garland, 8 Inch Small Cute Farmhouse Tray for Bathroom Decor Kitchen Sink Soap Plant Holder\nStore: Homotte\nFeatures: 1. STURDY & LIGHTWEIGHT - Assembly was simple, take only a minute to screw 4 legs to the board and this lightweight thing can withstand weights over 40 lbs. The premise of quality assurance, appearance also catch your eyes. 2. CHIC & CUTE - Modern and farmhouse style universal. Clear wood grain, beautiful deep wood tone, small but extraordinary chic. ...\n\n[22]\nTitle: Chef'n PalmZester Citrus Zester, Avocado\nStore: Chef'n\nFeatures: FUN VEGGIE PREP: The ergonomic design of our citrus zester fits comfortably in your hand for effortless zesting. MORE ZEST, LESS MESS: Whether you're adding fresh lemon zest to your homemade blueberry muffins or garnishing a cocktail, our PalmZester collects more zest with less mess. It comes with a cap so you can easily collect your tart flavor, without getting ...\nDescription: Zest with ease with the reimagined PalmZester, now with double the capacity, an ergonomic design, and the added benefit of a channel knife. Chef’n designs fun and innovative gadgets to encourage exploration in the kitchen, and make pesky cooking tasks more enjoyable. Clever cooking and happy kitchens with Chef’n!\n\n[23]\nTitle: HSYP WOOD Oil Sprayer for Cooking, 100ml Olive Oil Dispenser, Oil Spray Bottle, Vinegar Soy Sauce Dispenser, Oil Mister with Stainless Steel Cap, for Kitchen, Air Fryer, Salad, Baking, Grilling,\nStore: HSYP WOOD\nFeatures: ➹【Premium Quality】- The oil sprayer for cooking is made of premium 304 stainless steel and food grade glass bottle. The non-slip and ergonomic handle design, the hand can comfortably hold the lid, your oil can be sprayed evenly by simple pressing, and it is convenient to use. There is anti-slip texture on the top of the bottle cap, which makes ...\n\n[24]\nTitle: Thymes Reed Diffuser 6.5 Fl Oz Lavender\nStore: Thymes\nFeatures: Rattan Reeds: Rattan reeds absorb Thymes scented oils, releasing a halo of graceful, evocative fragrance in the air. Elegant, consistent, simple and maintenance-free. Artisan Design: Inspired by botanicals in art and nature, Thymes is passionate about creating products that have refreshing fragrances, high-quality ingredients, and beautiful presentation. Fragrance Details: Lavender - Velvety lavender. Warm rosewood. Fresh clary sage. Earthy violet. ...\n\n[25]\nTitle: Hives and Honey Shelby Chest Jewelry Box Organizer, Walnut\nStore: Hives and Honey\nFeatures: Hand painted, antiqued walnut finish with contoured brass drawer pulls and a curvaceous design 2 Large side doors with 8 metal necklace hooks 4 Spacious pull-out drawers with divided compartments The lid holds a vanity mirror with 10 ring rolls and 4 divided compartments Fully lined with anti-tarnish felt\nDescription: The Shelby Jewelry Chest is the perfect accent to any decor. The spacious storage options are the perfect way to store and display your most prized possessions.\n\n[26]\nTitle: WÜSTHOF Classic 7\" Fillet Knife, Black\nStore: Wüsthof\nFeatures: WÜSTHOF CLASSIC SERIES – 7\" Thin Fish Fillet Knife with full tang triple riveted synthetic polypropylene handles that resist fading, discoloration, heat and impact. The WÜSTHOF Classic Series has been our best-selling series for generations PRECISION FORGED – WÜSTHOF's Classic Series Knives are forged from a single block of High Carbon Stainless Steel and tempered to 58-degree HRC. The Precision ...\nDescription: The Wusthof Fillet knife has a sharp, narrow blade that is perfect for filleting delicate fish. The narrow blade moves easily around bones.\n\n[27]\nTitle: OHENNY Lemon Zester & Cheese Grater and Vegetable Peeler Set, With Stainless Steel Swivel Blade, Y Shaped Peelers for Kitchen, for Potato, Carrot, Apple, Citrus, Cheese, Ginger, Nutmeg, Chocolate\nStore: OHENNY\nFeatures: [Multi-functional and basic kitchen utensils] This exclusive combination includes:1 x Y-shaped peeler, 1 x straight peeler, 1x cheese grater, and 1 safety cover, which can easily cope with various tasks in the kitchen. This is a must-have kitchen tool for chefs! [High Quality] The peeler and lemon zester are made of the highest quality food-safe stainless steel, which is wear-resistant, ...\nDescription: 2Pack knife-peeler\n\n[28]\nTitle: HiGift 5 Pack Ornament Display Stand Holder, Moon Shaped 10'' Tall Iron Hanging Rack for Hanging Globe Air Plant, Terrarium Plant, Witch Ball Stand for Bauble Home Party Wedding Craft Christmas Decor\nStore: HiGift\nFeatures: glass terrarium, christmas balls and other hanging decors. The 4.7inch/12cm big size round base keep your ornament stand steady and safe. Durable Material: Made of sturdy iron with black coated, durable and last for long time. Match various ornaments: HiGift ornament display holder are suitable for a lot of decoration, such as glass terrarium, Christmas ornament, Chirstmas ball, keepsake etc. ...\n\n[29]\nTitle: Disney Star Wars Episode 7 Butterfly Chair\nStore: Disney\nFeatures: Perfect for any Star Wars fan! Ideal for reading, watching TV, and more! Foldable frame for easy storage when not in use Sturdy metal frame with soft polyester cushions - No Assembly Required Dimensions: 25\" W x 20\" L x 35.5\" H\nDescription: Bring the Force to your room or space with the Star War Episode 7 Action Repeat Butterfly Chair! The chair is perfect for any Star Wars fan. The foldable frame makes the butterfly chair easy to store when not in use. Ideal for reading, watching TV, and more! Sturdy metal frame and plush polyester fabrication. Seat height - 20\"; Seat ...\n\n[30]\nTitle: SafePro 4.5EBC, 4.5-Inch White Oblong Paper Baking Cups\nStore: SAFEPRO\nFeatures: An indispensable item in the arsenal of any commercial bakery, coffee shop, restaurant or cafe, these amazing baking cups are a perfect way to serve your signature ùclairs. Standardly sized, they will fit into your cupcake forms and pans to make baking efficient and convenient. Use them for ùclairs and similar desserts to delight your guests with crispy fragrant crust. ...\nDescription: SafePro 4.5EBC, 4.5-Inch White Oblong ?clair Paper Baking Cups, Best Quality Standard Size White Cupcake Paper Liners are indispensable in the arsenal of any commercial bakery. Standardly sized, they will fit into your cupcake forms and pans to make baking efficient and convenient. Use them for muffins and similar desserts to delight your guests with crispy fragrant crust. These cups ...\n\n[31]\nTitle: EBTOYS Chalkboard Sign Message Board with Jute Hanging String Framed Chalkboard for Weddings, Kids Crafts，Wall Decoration\nStore: EBTOYS\nFeatures: Material: Wood.Size：30*20cm/12*8in. Message Board is made of wood.Lightweight and good for you to write some mesage. The Chalkboard Sign writes down by chalk.Easy to clean with a wet cloth or damp sponge The Framed Chalkboard is Double-Sided Message Board,you could use it on both size.Come with jute hanging strings attached, so you can hang it wherever you like High quality ...\nDescription: Features: -Material: Wood.Size：30*20cm/12*8in. -Message Board is made of wood.Lightweight and good for you to write some mesage. -The Chalkboard Sign writes down by chalk.Easy to clean with a wet cloth or damp sponge. -The Framed Chalkboard is Double-Sided Message Board,you could use it on both size.Come with jute hanging strings attached, so you can hang it wherever you like. -High ...\n\n[32]\nTitle: Revel Roti CTM 630 Tortilla Flatbread Maker with Temperature Control, 10-Inch\nStore: Revel\nFeatures: Revel Roti CTM 630 Tortilla Flatbread Maker with Temperature Control, 10-Inch, Black Color Electric Tortilla, Flatbread & Flat bread Maker Non-stick Surface Roti, Puri, and Chapati Maker 10-Inch size Easily make tortillas Auto On/Ready Light Compact Stand Up Design Adjustable Temperature Knob Touch Reinforced body with hardened plastic and extremely safe. Included Components: Manual\nDescription: Electric Tortilla, Flatbread & Flat bread Maker Non-stick Surface Roti, Puri, and Chapati Maker 10-Inch size Easily make tortillas Auto On/Ready Light Compact Stand Up Design Adjustable Temperature Knob Touch Reinforced body with hardened plastic and extremely safe. Included Components: Manual\n\n[33]\nTitle: Ivilon Drapery Window Curtain Rod - End Cap Style Design 1 Inch Pole. 48 to 86 Inch Color Warm Gold\nStore: Ivilon\nFeatures: Complete Modern Treatment Decorative Window Hardware Curtain Rod. The strong metal rod is 1 in diameter. For more sizes please check last images of the product. Solid Metal finials. Ivilon drapery rod sets comes with telescoping rod, Metal finials, brackets, hardware and instructions. Matching Ivilon color Clip Rings available separately. Each set is carefully checked for quality assurance.\nDescription: The Ivilon End Cap Design Rod Set will bring a new look of elegance to a wide variety of decor. Versatile with a extendable telescoping design for rod adjustment, this set is easy to install with instructions and hardware included. Ideally suited for any room in your home, this set features a minimalist and modern design and is simple design ...\n\n[34]\nTitle: Staub Cast Iron Dutch Oven 4-qt Round Cocotte with Glass Lid, Made in France, Serves 3-4, Cherry\nStore: STAUB\nFeatures: Made in France Borosilicate tempered glass lid is tight-fitting and retains moisture, while letting you keep an eye on food as it cooks Smooth enamel bottom works on all stovetops Rough texture interior results in exceptional browning Requires no seasoning\nDescription: Experience our perfect pot, now with a handy glass lid. The STAUB cocotte is unsurpassed for slow-cooking meats and vegetables to tender perfection, and for simmering hearty stews and soups. Cast iron possesses exceptional heat-retaining qualities, so the pot heats evenly throughout. With a heavy weight, tight-fitting borosilicate tempered glass lid that retains moisture, you can expect moist, perfectly cooked ...\n\n[35]\nTitle: 50 Sets Roll Cake Box, Swiss Roll Plastic Containers Sandwich Paper Box with Clear Lids Muffin Cheese Pastry Dessert Box Sushi Fruits Display Food Storage Holder Cupcake Container Box (White)\nStore: Lainrrew\nFeatures: 【Great Value Cake Box Set】- You will receive 50 sets roll cake boxes and 50 pcs long sealing stickers, you can tape the stickers onto the cake box for securely closure, it also add a decorative touch to the box. 【Food Safe & Reliable Material】- These clear plastic cake boxes are made of high quality food grade cardboard and plastic ...\nDescription: 50 Pack Clear Cake Box with Lids Sandwich Craft Paper Box with Clear Lids Pastry Dessert Display Containers for Swiss Roll Cheesecake Cookies DIY Your Own Special Gift Box: These clear paper box with lids can be decorated with gift twine or ribbon to DIY your own unique gift box, can be used as cookie packaging boxes or Christmas gift ...\n\n[36]\nTitle: SOTECH Bread Box Vintage for Kitchen, Food Grade Light-weight Stainless&Metal Style Container for Storage Bin,Countertop Keeper with Roll Top Farmhouse, Rustic Holder Counter (Black Cute Box)\nStore: Sotech\nFeatures: 🍞[Cute yet compact Keep Fresh]The bread box provides enough storage space to extend the freshness of the bread.The bread bin measures approximately 11.81 inch by 10.23 inch by 6.69 inch.Light-weight and no assembly required. 🍞 [Excellent Design]This bread box Optimized handle design, the box cover feels smooth, better than ordinary bread box. Easy to clean, the elegant design goes well ...\n\n[37]\nTitle: 600 Pieces Valentine Heart Doilies 4 Inch Heart Shaped Paper Doilies Valentine's Day Mini Doilies Disposable Lace Paper with 3 Colors, Red, Pink and White for Crafts Wedding Party Decoration\nStore: Zonon\nFeatures: Sufficient Quantities: you will receive 600 pieces of Valentine's Day heart shape doilies in 3 colors, 200 pieces in each color, sufficient quantities and various styles to meet your daily and party use needs, you can replace them at will Suitable Size: the size of the lace paper doily is approx. 4 x 4 inches/ 10 x 10 cm, which ...\nDescription: Features: Practical doilies: These disposable doilies are safe for use with your food items, which can provide a barrier between dishes and your tabletop or table cloth, protecting your table from stains, grease, dirt and more. Use occasions: These paper doilies can be applied for decorating different festive or party occasions, such as birthday parties, Valentine's Day, Christmas, weddings, tea ...\n\n[38]\nTitle: Amazon Brand – Pinzon Lightweight Cotton Flannel Duvet Cover - Full/Queen, Taupe\nStore: Pinzon\nFeatures: 100% Cotton Imported Full/Queen duvet cover measures 86-by-86-inches Lightweight 160-gram 100% cotton flannel; comes pre-washed and lightly brushed for softness Hidden button closure keeps your duvet in place Solid color ensures effortless mixing and matching Machine washable and dryable for easy care. Made in Portugal.\nDescription: An Amazon Brand.\n\n[39]\nTitle: Lifetime 80382 Commercial Fold-In-Half Table, 6-foot, Almond\nStore: Lifetime\nFeatures: Commercial grade fold-in-half table Superior strength and durability UV-protected high-density polyethylene (HDPE) top Auto-Locking technology for safe and easy set up.Table Top Thickness:1.8 inch Unique bypass frame offers thin storage profile\nDescription: With Lifetime’s 6-foot commercial fold-in-half table, you’ll not only have enough table space, but enough space for your table. This banquet table folds up to half its length, making it very convenient for storage when you’re not using it for family feasts, yard sales, or big craft projects. Lifetime’s indoor/outdoor 6 ft. fold-in-half heavy-duty banquet table is constructed from high-density ...\n\n[40]\nTitle: 21 Mixed Sola Flower Reed Diffuser for Home Fragrance Aroma Oil by Plawanature\nStore: plawanature\nFeatures: Natural material. Sola flower made of Sesbania skin / Reed stick made of Rattan wood. Fragrance Diffuser includes different 21 Popular Tropical flowers such as Jasmine , Rose , Gerbera,Pineapple , Zinnia (not include vase and oil ). Flower diameter 1\"-2 \", Reed length 8\" Apply by soak rattan stick into aroma oil bottle to absorb and diffuse the odor ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,643 @@
+{
+ "call_id": "00792",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T04:43:26+0000",
+ "local": {
+  "batch_id": "b0792",
+  "item_ids": [
+   "I27602",
+   "I28316",
+   "I31247",
+   "I31462",
+   "I33037",
+   "I33461",
+   "I33880",
+   "I34190",
+   "I34627",
+   "I35810",
+   "I37086",
+   "I37376",
+   "I38202",
+   "I38674",
+   "I40687",
+   "I43171",
+   "I43292",
+   "I43426",
+   "I43712",
+   "I48385",
+   "I49083",
+   "I49476",
+   "I00338",
+   "I00368",
+   "I02939",
+   "I08713",
+   "I09755",
+   "I11459",
+   "I15976",
+   "I16910",
+   "I17177",
+   "I17844",
+   "I18086",
+   "I20496",
+   "I22615",
+   "I27566",
+   "I30762",
+   "I32062",
+   "I32704",
+   "I32965"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: Giantex Accent Modern Coffee Tea Table Living Room Tables\nStore: Giantex\nDescription: coffee table\n\n[2]\nTitle: Imusa for Stuffing Tostones Tostonera, Brown\nStore: Imusa\nFeatures: Makes great totsones for stuffing. Mold diameter 2 3/4 inches Sturdy wood construction Overall lenght 8 Convenient strap for hanging\nDescription: Tostonera for stuffing tostones. by Imusa\n\n[3]\nTitle: Large Coin Bank Jar for Adults - Giant One Gallon Glass Piggy Bank for Adults with Gold Slotted Metal Lid, Clear Tip jar for Money, Coin Jar for Adults, Money jar for Adults, Raffle Ticket Holder\nStore: ME Decor\nFeatures: 💲Made in the USA: The large coin bank jar is made of thick limestone glass in a factory located in Arkansas. The gold mason jar lid is manufactured from thick metal and will not buckle from all the money passing through it. 💲Versatile: The Clear Piggy Bank for Adults comes with a huge 6 x 4 inch erasable chalkboard label. ...\n\n[4]\nTitle: Melissa & Doug Bella Butterfly Lunch Bag\nStore: Melissa & Doug\nFeatures: Ages 3+ Ages 3+ Ages 3+ Ages 3+ Ages 3+\nDescription: 6580 Features: -Bella butterfly lunch bag. -Stand-up base and carry-handle complete this \"taste-full\" package. -Make Bella part of your daily routine. -Make packing delicious, healthy lunches extra-special. -Unzip the durable, double-pull zippers to \"open wide\" and place today's yummy lunch inside this fully insulated bag. -Mesh pocket provides the perfect place for a small freeze-pack, utensil storage, or a cookie ...\n\n[5]\nTitle: Joseph Joseph 12-Inch by 8-Inch Worktop Saver, Citrus Miby Design\nStore: Joseph Joseph\nFeatures: 12-inch by 8-inch worktop saver; the ultimate surface for preparing and serving food Made of toughened glass Heat resistant to 536-degree f Odor and stain resistant; lifetime guaranty against breakage; dishwasher safe Made in the united kingdom; by joseph joseph, masters of form and function 12-inch by 8-inch worktop saver; the ultimate surface for preparing and serving food Made of ...\nDescription: This worktop saver not only saves your worktop counter and tabletops, it also provides a hygienic, odor and stain resistant work surface for all of your food preparation tasks. Unfortunately, counter and tabletops often house harmful germs and bacteria. When food comes into contact with these contaminates, food becomes tainted and tainted food can make us very ill. Joseph Joseph's ...\n\n[6]\nTitle: iRobot Braava Authentic Replacement Parts - Braava Jet 200 Series Washable Wet Mopping Pads (2-Pack) - 4475783\nStore: iRobot\nFeatures: Compatible with the iRobot Braava jet 200 Series Robot Mop only Washable and reusable, uses water only and contains no detergents Triple-pass cleaning in an efficient, systematic pattern tackles dirt and stains For use on well-sealed floors such as hardwood, tile and stone Convenient 2-count pack iRobot does not certify the quality or authenticity of products purchased from non-authorized resellers ...\nDescription: iRobot Authentic Replacement Parts- Braava jet 200 Series Washable Wet Mopping Pads (2-Pack)\n\n[7]\nTitle: 1 Pre-Filled Hangover Kit for Bachelorette Party Favors, Birthdays, Bridal Showers & Wedding Party Favors | The Rally Bag 7 Pcs Bulk Hangover Kit Supplies & Bags Adult Party Favors by Real Vitamins (1 Kit)\nStore: Real Vitamins\nFeatures: ✅ PRE-MADE HANGOVER KIT: When you have an event that includes multiple days of celebration, having a game plan of items to keep the party going after a night of drinking is essential. Instead of moaning and groaning wishing you had prepared better to battle your post-drink blues, we created this curated kit of necessary items to make it easy! ...\n\n[8]\nTitle: Large Bread Bags for Homemade Bread with Ties Perfect for Christmas Bread Bags Holiday Bread Bags Challah Sourdough Gift Bread Bags\nStore: The Bread Bag Lady\nFeatures: 50 Bread Bags with 50 Ties Christmas bread bags turn bread into a beautiful gift! Perfect for bread made with sourdough starter Highest quality bags do not tear. Freezer quality\nDescription: Bread Bags for Homemade Bread with Ties\n\n[9]\nTitle: Officially Liscenced Product The Beatles Gift Bags: Abbey Road (Small)\nStore: Officially Liscenced Product\nFeatures: 100% Cotton Polyester lining Dry Cloth Clean Artist : Beatles Product : Gift Bag Design : Abbey Road Size: 17,5 x 23 x 10 cm Colour : multicolour\n\n[10]\nTitle: Enesco 6003735 DC Comics Ceramics Batman and Catwoman Salt and Pepper Shakers, 3.5 Inch, Multicolor\nStore: Enesco\nFeatures: Batman and cat woman salt and pepper shakers from the DC Comics ceramics collection from Enesco Hand-crafted from high-quality stoneware and hand-painted Hand-washing is recommended to preserve the life of this piece These salt and pepper shakers are perfect for any DC Comics fan! 3. 5\" Height (8. 89 cm)\nDescription: The world’s most recognized and celebrated comic book superheroes and heroines come together in this pop culture collection of sculpted cookie jars, salt and pepper Shakers and children’s Banks. Choose from Superman, Batman and wonder Woman to the Anti heroes Lex Luthor, Joker and Harley Quinn, there is something for every fan at every age. On their toes ready to ...\n\n[11]\nTitle: Mostop Rice Dispenser, 24 Lbs Dry Food Storage Container with Measuring Cup, 2 in 1 Large Sealed Integrated Grain Container, Rice Container Kitchen Organization for Rice, Beans, Cereals\nStore: Mostop\nFeatures: [Large Capacity Grain Container] 24 Lbs dry food container is designed with 2 zones to store rice, grains,beans, cereals and so on. Full transparent scale window design make it convenient to check the remaining capacity of rice and add rice into the dispenser in time. [Good Sealing Rice Dispenser] This rice dispenser is made of good plastic and it is ...\n\n[12]\nTitle: Sunny Designs Nook Set Side Bench\nStore: Sunny Designs\nFeatures: Kitchen tables and chairs Breakfast nook set Natural slate Reversible seat Storage space under seat\nDescription: Founded in 1980, Sunny Designs, Inc. has pursued diligently to provide our customers the very best value without compromising exceptional quality and service. Continuous efforts to develop new products, to create more value and to meet customer needs, make Sunny Designs a leading Manufacturer/Distributor in the home furnishing industry. We provide high quality products in dining, home entertainment, home office, ...\n\n[13]\nTitle: Bamfan Bamboo Corner Shower Bench Waterproof Stool with Space-Efficient Storage Shelf - Shower Stool Seat for Indoor or Outdoor Use\nStore: Bamfan\nFeatures: ✔WATER RESISTANT: Corner shower bench with slatted surface features excellent water resiatance; The waterproof coating can not only ensure the long-term use but also can extend the service life ✔EXCELLENT MATERIAL: The bamboo shower stool is made of 100% natural bamboo; Bamboo is more eco-friendly than wood and has the characteristics of renewable and short growth circles, which conforms to ...\n\n[14]\nTitle: WACACO Minipresso Tank+, Accessory for Minipresso NS or Minipresso GR, Large Water Tank for Lungo Espresso\nStore: WACACO\nFeatures: The Minipresso Tank+ is just an accessory! It is a larger water container fully compatible with Minipresso GR/NS. Put in place of the standard water tank, it allows you to prepare longer espresso (100ml). Enhance your Minipresso NS/GR to get the most from it. Two servings of water tanks and cups let you share the perfect coffee with your lover. ...\n\n[15]\nTitle: Certified International Fiesta 76 oz. Bean Pot, Multicolor\nStore: Certified International\nFeatures: Includes: Fiesta 76 oz. Bean Pot Item Dimensions:8.25\" Diam x 6.25\" Fun, colorful Southwest motifs Great for serving your favorite beans, rice or stew Handy Lid Helps Keep Food Warm\nDescription: Have a party in your home year-round with Certified International’s Fiesta Covered Bean Pot designed by artist Veronique Charron. The warm, bright colors and playful motifs of the Southwest decorate this ceramic Covered Bean Pot. Be sure to get the matching dinnerware and serveware items to complete your festive table\n\n[16]\nTitle: 6 PCS Non Slip Mattress Gripper, Mattress Slide Stopper, Anti Slide Mattress Stopper, Mattress Retainer Bar for Adjustable Bed Frames, Keep Mattress from Sliding(0.47 Inch(1.2cm))\nStore: zhouzhou\nFeatures: [ Keep Mattress from Sliding] Tired of having to push your mattress back in place every morning？Here is the perfect solution for sliding mattress-Mattress Slide Stopper. You can install these mattress retainer bar very easily, just place 6 non slip mattress gripper on the 3 sides of the bed frame, and then tighten the screws moderately (tightening too tightly will ...\nDescription: Friendly Reminder: Measure the thickness of the bed frame before purchasing our mattress slip stopper to make sure the mattress stabilizer bar fits the bed frame and holding the mattress in place. The opening of the mattress retainer bar to prevent sliding has three different sizes: 1.2 cm (0.47\"\"), 1.8 cm (0.98\"\"), 3cm (1.18\"\"). Application: The mattress slide stopper can ...\n\n[17]\nTitle: Merax Modern Luxury Tufted Button Full Size Upholstered Daybed, Living Room Sofa Bed with Wingback and Wood Slats, No Box Spring Required, Gray\nStore: Merax\nFeatures: √√[Multifunctional Design] Our daybed combines functionality and style and matches a variety of home decor styles. This simple and stylish bed could suit for different decor style. It not only can be used as a full size bed, but also used as extra seating or a sofa. √√ [Modern and Stylish Wood Daybed] Wood structure combination simple slatted shape, this ...\n\n[18]\nTitle: Jubilantex White Gold Butterfly Shower Curtain for Bathroom Farmhouse Waterproof Bathroom Decorative Rustic Kids Shower Curtain with 12 Rust Proof Grommets for Spa Hotel, 70x76 Inches\nStore: Jubilantex\nFeatures: 【NOVEL DESIGN】- The shower curtain features a beautiful design of golden butterflies that create a stunning visual impact. The butterflies are delicately placed on a white background that makes them stand out and adds a touch of elegance to your bathroom. 【HIGH-QUALITY MATERIAL】- The White shower curtain is made of high-quality fabric. The fabric feeling fabric with very heavy duty, ...\n\n[19]\nTitle: 200 Pieces Tumbler Care Instructions Cards, Cup Mug Care Instructions Cards\nStore: zaxayan\nFeatures: You will receive 200 tumbler care instruction cards. Each tumbler care instruction card measures 3.5 x 2 inches. They are the right size to fit in your shopping package and are easily noticed by customers when they open the package. Made from high-quality paper, these cup care instruction cards are sturdy and reliable, have fade-resistant text and graphics, and are ...\nDescription: Package includes 4 pack Cards, 50 pieces of each pack.\n\n[20]\nTitle: Rancilio Silvia Rubber Feet\nStore: Rancilio\nFeatures: Replacement feet for Rancilio Silvia Peet off and stick on the base of your machine. Stop the wobble in your machine by replacing the missing feet.\nDescription: Replacement feet for your Rancilio Silvia Espresso Machine. Just peel off and stick on.\n\n[21]\nTitle: Gexmil Unbreakable Large Cereal Bowls - 30 OZ Wheat Straw Fiber Lightweight Bowl Sets 4 - Dishwasher & Microwave Safe - for Cereal，Salad,Soup, Noodle, 4 Pieces\nStore: Gexmil\nFeatures: WHEAT STRAW MATERIAL - These bowls are made of wheat straw fiber, starch and food-safe PP material, a sustainable product.Free of BPA and other unhealthy material USER-FRIENDLY DESIGN - Designed with space-saving style and smooth round edges, giving you good touch. Deep enough for the food not to splashed out. Perfect for cereal, salad, fruit, rice and noodle 100% ECO ...\n\n[22]\nTitle: Home Essentials & Beyond Home Essentials 6\" Green Ceramic Turino Pitcher, 32 ounces\nStore: Home Essentials & Beyond\nFeatures: Includes 1 Pitcher Capacity of 32 ounces Creatively designed with your needs in mind.\nDescription: Includes 1 PitcherCapacity of 32 ouncesCreatively designed with your needs in mind.\n\n[23]\nTitle: 100 Pieces Handmade Umbrella Picks Cocktail Umbrella Picks Green Tropical Coconut Palm Tree Paper Umbrellas Cocktail Parasol Picks Cupcake Toppers Picks for Tropical (Coconut Tree, Octagon Style)\nStore: Geiserailie\nFeatures: Quality material: natural bamboo pole and green coconut paper are safe and odorless, the handmade umbrella picks are an ideal decorations for cocktails, fruits, ice cream and other food and drinks; And the picks easily pierce through food without splintering, convenient and simple to use, increasing a pleasant dining and party experience Practical features: there is a ring on the ...\nDescription: Features: Convenient to operate: There is a ring on the topper which acts as an switch controller, also helps the umbrella keep opening all the time, adding a little surprise to your food offerings with this adorable umbrella pick. Wide application: Appropriate for home, bar, restaurant, fruit shop, as well as birthday, wedding, Hawaiian Luau party, pool party for Ice ...\n\n[24]\nTitle: Almay Longwear and Waterproof Eye Makeup Remover Liquid, 4 Fl Ounces (Pack of 4)\nStore: Almay\nFeatures: Oil free makeup remover liquid Hypoallergenic Dermatologist tested\nDescription: This listing is for 4 bottles of Almay Eye Makeup Remover Liquid. Each bottle contains 4.0 Ounces of makeup remover liquid, so you will receive 16 Ounces of product in total. Almay Gentle Eye Makeup Remover removes all traces of makeup that soap and water can leave behind. A botanical blend of aloe, cucumber and green tea, it sweeps away ...\n\n[25]\nTitle: Country Lane Candle Thermometer\nStore: Country Lane\nFeatures: Country Lane Candle Thermometer Country Lane Candle Thermometer- When creating candles the temperature of the wax is what is important when you want to achieve professional candle results. Country of origin: China Package Dimension: 0.75\" L x 0.13\" W x 11.0\" H\nDescription: Country Lane Candle Thermometer- When creating candles the temperature of the wax is what is important when you want to achieve professional candle results. Comes with instructions and wax temperature pouring chart to use as a guide line for whatever type of candles you may want to create. Features a metal clip to attach to the edge of the melting ...\n\n[26]\nTitle: GLENCAIRN COLOURED WHISKY GLASS, FULL SET OF 5 COLOURS IN GIFT CARTON\nStore: GLENCAIRN\nFeatures: WHISKY TASTING SET - This set of 5 Glencairn Glasses is perfect for blind tasting sessions. It features the world’s favourite whisky glass in 5 different colours: Black, Blue, Green, Gold and Red. THE OFFICIAL WHISKY GLASS- In the long and illustrious history of whisky, there has never been a single definitive glass that the whisky world could call its ...\nDescription: This set of 5 Glencairn Glasses is perfect for blind tasting sessions. It features the world’s favourite whisky glass in 5 different colours: Black, Blue, Green, Gold and Red.\n\n[27]\nTitle: BedStory 12 Inch Gel Hybrid Mattress Twin XL, Black Luxury Spring Mattress Individually Encased Pocket Coil Mattress Built-in 2 Layers Airflow Convoluted Foam Medium Firm Euro Top\nStore: BedStory\nFeatures: ✪Gel Hybrid Mattress: Gel-infused memory foam integrates much better with the human body, which gives your shoulder, back and hips good cushioning support. The infused gel beads foam with open cells which helps dissipate the heating and adjust the mattress temperature automatic. ✪Cooling Mattress: Double layers of premium density convoluted foam add the ventilation of the mattress, which can make ...\n\n[28]\nTitle: Picnic Time 'Chardonnay' Basket with Wine Service for Two\nStore: PICNIC TIME\nFeatures: Picnic Time Chardonnay wine basket with service for two; Great for wine tasting excursions Features durable willow construction with premium leatherette accents Includes two hand-blown wine glasses, two cotton napkins, plus a waiter's style corkscrew Lined with a cottom/poly blend in traditional red and white check gingham Measures 12.5 by 8.5 by 16.5 inches; Backed by the Picnic Time Family ...\nDescription: The Chardonnay wine basket by Picnic Time is best described as \"simply elegant\". The Chardonnay basket comes with wine service for two and features willow construction with premium leatherette accents and cotton/poly blend red and white gingham lining. Included in the basket are two 7-ounce handblown wine glasses, two 14-inch 100% cotton napkins, and a stainless steel waiter's-style corkscrew with ...\n\n[29]\nTitle: Gitachi EASY Coconut Husk opener 17 inch Tall- Stainless\nStore: Gitachi 2 in 1\nFeatures: peeler,coconut opener, opener, coconut husk opener, coconut husk peeler,husk peeler\nDescription: This is a tool to open coconut husk .And it is made with electroplated steel, This item coming with a white board if you want to fix it in a concrete or wooden bench, please remove the 4 screws from the white board and directly install on the surface.\n\n[30]\nTitle: CPELLESSE 2 Pcs Coconut Tool Coconut Knife Coconut Shell Removal Tool Stainless Steel Coconut Scraper Coconut Meat Removal Coconut Shell Orange Coconut Opener\nStore: CPELLESSE\nFeatures: ★Material: The handle of this coconut tool is made of silicone material, and the knife part is made of stainless steel. Corrosion-resistant, the handle feels comfortable to hold. ★Size: The length of the handle of this coconut tool is 120mm/4.72inch, the part of the knife is 126mm/4.96inch, and the width is 17mm/0.66inch. ★Design Features: This coconut tool is designed with ...\nDescription: Welcome to use this coconut knife, you can reduce a lot of time wasted on opening the coconut, and at the same time you can quickly enjoy the taste of coconut, allowing you to easily drink delicious coconut juice.. Product name: Coconut Tool. Material: Stainless steel. Color: Orange Weight: A coconut tool weighs about 119 grams. Packaging: It contains 2 ...\n\n[31]\nTitle: Ossur Cold Rush Therapy Machine System with Right Hip Pad- Ergonomic, Adjustable Wrap Pad Included- Quiet, Lightweight and Strong Cryotherapy Freeze Kit Pump\nStore: Ossur\nFeatures: EFFECTIVE, SOOTHING AND LOCALIZED TREATMENT: Designed to reduce localized pain and swelling following surgical procedures or trauma. Offering ice cold relief for post operation discomfort and reducing joint pain, inflammation and tenderness. Improve joint function and quality of life. Ideal for post work-out recovery. Ergonomic pads mimics the body’s contours to provide localized treatment. STAY COOLER, LONGER! The highest ice-to-water ...\n\n[32]\nTitle: VALICLUD Bento Wrapping Cloth Cherry Flower Rabbit Printed Handkerchief Japanese Style Bento Lunch Bandana Cover Bag Decorative Table Cloth for Home Picnic Camping Outdoor Pink\nStore: VALICLUD\nFeatures: You can wipe the tears, snot sweat, cover nose and mouth with them. Suitable for home, outdoor etc. They have the good sewing workmanship details, you will use them for a long time. They are easy to dry and clean. Made of premium material, they are safe, soft and durable and not easy to deform and fade\nDescription: Description These products are handkerchiefs, made of premum material, they are durable, soft and safe. flower printing design with exquisite detail makes them beautiful, you will have the good mood. you can feel very comfortable. they are easy to clean and dry. Features -Material: Untwisted yarn- Made of premium material, they are safe, soft and durable and not easy to ...\n\n[33]\nTitle: ARCOS Slicing Knife / Ham Knife Nitrum Stainless Steel and 300 mm blade. Used for slicing or carving various types of food with precision and ease. Series 2900. Color Black\nStore: ARCOS\nFeatures: The 2900 series 300 mm Slicing knife is specially designed for cutting ham and other large pieces of meat. Exclusive to Arcos, this is a knife designed for kitchen specialists. This meat knife is a tool with excellent cutting force. Its smooth edge will facilitate the cutting of slices of cold cuts. In addition, it is essential for workers in ...\nDescription: Designed and engineered for heavy use, the Arcos 2900 line of kitchen knives is ideal for both professional settings as well as home kitchens. Made in Spain using an exclusive Arcos stainless steel formula called Nitrum, the blade of this 12-inch slicing knife (300 mm) is enriched with nitrogen for hardening and added durability. And this knife features an NSF-certified, ...\n\n[34]\nTitle: Maximum HEAT Protection For Baking-Grilling-Managing Hot Items. Great Sale-Off For The Up-Coming Grilling Season!!! Time Limited Offer.! [Orange]\nStore: PERFECT CHEF\nFeatures: Heat Resistant up to 425 F with 2mm Layer Thickness-The Newest Technique for Your Maximum Protection! The Highest Standard: FDA/BPA free/PA free/PVC free/Phthalate free-We confidently propose our certificate standard! 100% Pure Food Grade Silicone with NO Fillers. The Most Endurable Material- Stay with Time! 100% Waterproof. Anti Slip Texture with 10 seperate fingers- NOTHING can be MORE COMFORTABLE! MULTI-PURPOSE: Cooking/BBQ/ ...\n\n[35]\nTitle: Fire Hydrant Ceramic Cookie Jar Fireman Firefighter\nStore: Things2Die4\nFeatures: Pacific Trading Fire Hydrant Ceramic Cookie Jar 10 inch\nDescription: Material: Ceramic\n\n[36]\nTitle: Forest Fastness DIY Graffiti Decorative Coloring Pillowcase Pattern, 18 Inch Square with Bonus A Set of Doodle Color Pens\nStore: DNNY\nFeatures: Pillowcase is light, soft and wrinkle-free and durable in color, and has an invisible zipper on the bottom side of the pillow cover with bonus a set of paint pens are safe, non-toxic, harmless, environment friendly, quick-drying and water resistant Dress up your space: perfect item to decorate your room, sofa, cars and chairs, etc. Perfect family game and fit ...\nDescription: Pillowcase size: 18x18’’ Pillowcase material: 100% polyester fibers The DIY color pillowcase is a perfect gift for kids who love colors! It can builds the kids’ abilities such as concentration, confidence, handwriting, hand-eye coordination, color & pattern recognition, art therapy develop logic & creativity, and social play. The pillowcase is very suitable for adults and children play together, accompanied by ...\n\n[37]\nTitle: Barista Kit Includes Milk Thermometer, 600ml Jug, Cocoa Shaker and 16pc Stencil Set - Ideal For Coffee Latte Cappuccino Mocha\nStore: Thermometer World\nFeatures: ESSENTIAL BARISTA KIT - Barista Kit Includes: 1 x 175 mm Milk Thermometer, 1 x 600 ml Milk Jug, 1 x Cocoa Shaker and 1 pc Stencil Set EASY TO USE MILK THERMOMETER - Milk thermometer incorporates blue, yellow, green and red zones enabling fast and easy temperature reading of your milk MAKE PERFECT BARISTA COFFEE - It assists in ...\nDescription: Barista Kit Includes Milk Thermometer, 600ml Milk Jug, Cocoa Shaker and 16pc Stencil Set - Ideal For Coffee Latte Cappuccino Mocha 1 x Milk Jug - This high quality 600ml frothing milk jug gives you the professional edge so you can enjoy perfectly steamed or frothed milk any time you want it. 1 x Milk Thermometer - Make the best ...\n\n[38]\nTitle: Large Size Coffee Knock Box, SANTOW Stainless Steel Construction Black Espresso Knock Box with Removable Knock Bar and Non-Slip Base (Silver)\nStore: SANTOW\nFeatures: HIGH QUALITY MATERIAL - The Knock Box body is made of 201 stainless steel and surface is highly polished, the special coating around the aluminum bar is made from high quality silicone and will absorb most of the shock. LARGE SIZE – This Espresso Knock box measures 5.6\" L x 5.6\" W x 5.7\" H, Large size is perfect for ...\nDescription: For the professional barista as well as home users of espresso machines it is essential to use a stable and solid knock box for the quick disposal of espresso grounds. The heavier the container, the easier it will be to knock out the espresso puck from the portafilter. SANTOW Knock box is designed to make handling and cleaning fast, efficient ...\n\n[39]\nTitle: Head Shaver for Bald Men,6 in 1 Electric Shavers for Bald Head Cordless,Waterproof Wet Dry Men's Electric Razor for Head Face Shaving,USB Rechargeable Grooming Ket Rotary Shaver for Man Face Hair\nStore: Gbuild\nFeatures: IT FROM OBLTEA MATERIAL AND CIDENGY PARTMENT AND Quauthor LONVER\n\n[40]\nTitle: Tennessee Small State Magnet by Classic Magnets, 3.5\" x 1\", Collectible Souvenirs Made in The USA\nStore: Classic Magnets Made with Pride in the USA\nFeatures: Classic vintage souvenir magnet of Tennessee Durable .100\" Thick Flexible Molded Rubber Construction Made in the U.S.A. by Ideaman, Inc., the manufacturers of the Original Classic souvenir magnets! Magnet Measures 3.5\" x 1\" Fabulous for the Souvenir Magnet Collector! Collector's magnet board available (sold separately)\nDescription: Our Tennessee Map Magnet measures approximately 2.5 square inches (roughly 1.5\" x 1.75\" - varies by shape) and has a thickness of 0.1\". This Classic Tennessee Map Magnet is perfect for any refrigerator or metal surface and makes a great gift or souvenir! Like all of our refrigerator magnets, this Tennessee Map Magnet is made of flexible molded rubber and ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

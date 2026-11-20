@@ -1,0 +1,643 @@
+{
+ "call_id": "00200",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T03:34:36+0000",
+ "local": {
+  "batch_id": "b0200",
+  "item_ids": [
+   "I34383",
+   "I34400",
+   "I34443",
+   "I35218",
+   "I35560",
+   "I36444",
+   "I36537",
+   "I36841",
+   "I36861",
+   "I36872",
+   "I36947",
+   "I37029",
+   "I37499",
+   "I37694",
+   "I37830",
+   "I38164",
+   "I38232",
+   "I38457",
+   "I38507",
+   "I38601",
+   "I39192",
+   "I39331",
+   "I39417",
+   "I39895",
+   "I40808",
+   "I40964",
+   "I41117",
+   "I41247",
+   "I41368",
+   "I41868",
+   "I42306",
+   "I43020",
+   "I43186",
+   "I43317",
+   "I43910",
+   "I44700",
+   "I44844",
+   "I45215",
+   "I45222",
+   "I45384"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: Vacuum Sealer Bags 6\" x 8\" 100 Pcs Vacuum Seal Bags for Food Heavy Duty Puncture Prevention, Boilsafe to 280°F Freezable, BPA Free, Reuseable, Commercial Grade Fit Sous Vide Vacuum Sealer PreCut Bags\nStore: KEYLUXE\nFeatures: Clear Vacuum Bags - Works with all vacuum sealers. Economical and precut bags 100pcs vacuum sealer bags 6x8, quality materials and design increase bag strength, improve durability, sealability, bring better puncture and tear resistance. Vacuum packaging keeps food locked in for freshness, flavor and nutritional value with no freezer burn or dehydration. Tough Enough for Any Job - Need a ...\n\n[2]\nTitle: OXO Meat Tenderizer\nStore: OXO\nFeatures: Smooth side for pounding Tenderizer surface is textured for optimum use Contoured, soft handle fits comfortably in your hand Non-slip handles either wet or dry Dishwasher Safe\nDescription: OXO SoftWorks Meat Tenderizer\n\n[3]\nTitle: 8 Pack Replacement Filter VF110 Compatible with Black & Decker Cordless Handheld Vacuum CHV1410L, CHV9610, CHV1210, CHV1510, CHV1410, HHVI315JO32, HHVI315JO42, HHVI320JR02, HHVI325JR22, BDH2000L\nStore: Leacheery\nFeatures: Good Value Package - 8 Pack Replacement Vacuum Filters VF110 Compatible with Black and Decker. Works the same as original filter. Filter fits Hand Vacuum models: CHV9610, CHV1210, CHV1410, CHV1410B, CHV1410L, CHV1510, HHVI315JO32, HHVI315JO42, HHVI320JR02, BDH2000L. Replaces part # 90558113-0 Effective Cleaning Experience - Effectively block debris and dust, replacing filters regularly helps improve the suction power of your vacuum ...\nDescription: 8 Pack VF110 Replacement Filter Compatible with Black & Decker Dustbuster Compatible with Black and Decker Models: CHV9610, CHV1210, CHV1410, CHV1410B, CHV1510, CHV1410L, HHVI315JO32, HHVI320JR02, HHVI325JR22, BDH2000L. Replaces Part # VF110, 90558113-01. Dimensions: 3.86 inches (H) x 4.72 inches (W) x 4.97 inches (D) Change your filter every 3 months to keep your house truly clean. Effectively block debris and ...\n\n[4]\nTitle: iDesign Aria BPA-Free Plastic Bathroom Tumbler Cup - 3.25\" x 4.25\", Frosted/Chrome,11000\nStore: InterDesign\nFeatures: MULTI-PURPOSE TUMBLER: Ideal for storing toothbrushes and toothpaste on the bathroom countertop, organizing makeup brushes on the vanity, or as a drinking cup next to the sink VERSATILE STORAGE SOLUTION: Can also be used in the office to hold items such as pens, pencils, highlighters, and other desk accessories MODERN DESIGN: Frosted cup and polished chrome finish bottom match a ...\nDescription: Organize your bathroom vanity in style with the iDesign Aria Tumbler Cup. Designed with style and function in mind, this multi-purpose cup is ideal for storing toothbrushes and toothpaste on the bathroom counter, organizing makeup brushes and applicators on the vanity, or as a rinsing and drinking cup next to the sink. This versatile tumbler can also be used in ...\n\n[5]\nTitle: Marvel Heroes Avengers Battle Shield Plush Throw Blanket\nStore: Marvel\nFeatures: 100% Polyester Measures 46\" by 60\" Made from 100% polyester Soft, warm and comfortable Machine Washable Officially licensed merchandise.\nDescription: Cuddle up with this warm, soft and comfortable plush throw. Printed on blanket is the Captain America shield. Quality throw made by The Northwest company.\n\n[6]\nTitle: Chocolate Chip Mold Silicone 3 PACK ~ NEW LFGB Professional Grade Silicone Chocolate Chips Candy Molds - Make Non Dairy & Sugar Organic Chocolate Chips & Mini Gumdrop\nStore: Avery Road Homewares\nFeatures: EASILY MAKE HOMEMADE CHOCOLATE CHIPS THAT LOOK REAL! - Now make dairy or sugar free chocolate chips for your cookies! Use organic ingredients and stay creative. Perfect for mint, butterscotch, colorful chips. Even make PROTEIN mini gummies and much more! PURE PROFESSIONAL HIGH GRADE LFGB SILICONE - 100% Food Grade - We use the highest grade silicone in these trays. ...\n\n[7]\nTitle: Tenby Living Premium Anti-Fatigue, Kitchen Comfort Mat (Large) - Double-Sided.\nStore: Tenby Living\nFeatures: *Check out 2-PACK for best deal: $37.95 | New and Improved: Now Thicker (5/8\" Thickness) Phthalate-Free Flexible PVC: No Harmful Chemical Treatment Anti-Fatigue: Reduces pressure on your knees, feet and joints Double-Sided: Switch up! Colorful on one side and subdued on the other Multi-Purpose: Brighten up your kitchen, living room or office\nDescription: Anti-Fatigue: Reduces pressure on your knees, feet and joints Double-Sided: Switch up! Colorful on one side and subdued on the other Multi-Purpose: Use it in kitchen, bathroom or office. Brighten up the place! Thickness of 0.5 inch for optimal comfort\n\n[8]\nTitle: STRATA CUPS SKINNY TUMBLERS 4 Colored Acrylic Tumblers with Lids and Straws | Skinny, 16oz Double Wall Clear Plastic Tumblers With FREE Straw Cleaner & Name Tags! (Multicolor, 4)\nStore: STRATA CUPS\nFeatures: ✅COLD DRINKS STAY COLD! And warm drinks stay warm! Forget about single-walled tumblers. Sure, they can hold a drink, but sooner or later you’ll wish that cold drink hadn’t gone warm, or left condensation rings all over your surface. Strata Tumblers with their double walls, thermo-regulate your drinks so you can enjoy them down to the last refreshing drop. ✅4 ...\n\n[9]\nTitle: CUXIN Glass Oil Spray Bottle,Great for Kitchen Cooking, BBQ, Roasting, Grilling and More(White)\nStore: CUXIN\nFeatures: Color: black/white Made of high grade ABS and glass, which is nontoxic, odourless, not easy to break. For low-fat high-flavor food: The oil sprayer produces an even, pure mist. It makes a healthier diet, less oil but the tastes just as good. Easy to clean: You can fill in some hot water, shaking evenly and then spaying out by the ...\nDescription: Weight: 145g Size: 205*60mm Color: black/white Package list:1 x oil spray bottle Capacity: 210ml Material: ABS, glass Features: < < < < < < < Notes: 1. Please allowed 1-3mm differences due to manual measurement, thank you for your understanding! 2. Due to the difference between different monitors, please understand that the picture may not reflect the actual color of ...\n\n[10]\nTitle: Amazon Basics Chenille Loop Bath Mat - Pack of 2, Small, Grey\nStore: Amazon Basics\nFeatures: 100% Polyester Imported Thick loop chenille mat for use outside of your shower, bath, sink, vanity and more Highly absorbant and velvety soft Anti-slip bottom that will prevent mat from slipping Creates a polished, stylish look in your bathroom Machine washable Measures 17 x 24 inches\nDescription: Product Description Amazon Basics Chenille Loop Bath Mat - Pack of 2, Small, Grey From the Manufacturer Amazon Basics\n\n[11]\nTitle: Dr. Prepare Sensor for Projection Clock OUT003\nStore: DR.PREPARE\nFeatures: Applicable to Dr. Prepare the following ASIN: B07XPW2D63, B089QJVBFQ\nDescription: Projection Alarm Clock Wireless Remote Sensor Only for Dr. Prepare OUT003 Projection Clock. Applicable to Dr. Prepare the following ASIN: B07XPW2D63, B089QJVBFQ\n\n[12]\nTitle: Farmhouse Two Tiered Stand, Round Rustic Wood Two Tiered Tray, Wooden Cake Stand Kitchen Tiered Tray, Decor Serving Tray for Coffee Bar, Kitchen Counter, Dining Room Table (White)\nStore: Carah & Cossh\nFeatures: The size of this two tiered tray is pecfect. The bottom tray’s diameter is 15.7x11.8 inches. The top tray’s diameter is 11 inches. The space between both trays is 7.9 inches. It gives lots of room to show off taller decor items. Two-Tier stand is made of high quality light-weight solid wood with rustic wood finish, pecfect for farmhouse style. ...\nDescription: Farmhouse Two Tiered Stand, Round Rustic Wood Two Tiered Tray, Wooden Cake Stand Kitchen Tiered Tray, Decor Serving Tray for Coffee Bar, Kitchen Counter, Dining Room Table\n\n[13]\nTitle: HOMCOM Rolling Kitchen Cart with Stainless Steel Countertop, 1 Bottom Shelf, 1 Slotted Middle Shelf and 4 Castor Wheels, Grey\nStore: HOMCOM\nFeatures: Ample Storage: This microwave cart features two shelves to store kitchen utensils and dishware. Each side is armed with metal handle for easy movement and towel storage Stainless Steel Top: The stainless steel tabletop of this kitchen island cart is easy to clean and spacious enough to prepare meals on. Slotted Shelf: The middle slotted storage shelf helps display kitchen ...\n\n[14]\nTitle: Michael Zohar Candles Gift Candles |Gift Box Pillar Candle Hand Poured , for Meditation, Spa, Yoga, Romantic Decorations | Long Burning, Smokeless, Dripless Premium Wax Candle Set of 6, 3x4 3\" x 4\"\nStore: Michael Zohar Candles\nFeatures: NO SMOKE AND NO SMELL, HASSLE FREE: This high-end 6 pack candle set is made from the best natural waxes and materials. They’re unscented, smokeless, and have a long lasting burn time. The romantic candles are hand poured and are dipped to ensure no dripping. THERE ARE NEARLY ENDLESS PRACTICAL USES: Our non-toxic candles have tons of uses from parties ...\nDescription: Are you searching for Pillar candles for a special event or party or simply like the ambiance that they create? Wouldn’t it be great to buy in bulk and not have to worry about a big mess or to have candles go missing on you? If any of those questions lights you up, then you’re going to love Michael Zohar ...\n\n[15]\nTitle: 4 Pcs Closet Rod Holder Support, U Shaped Rod Socket Flange Set, for Closet Shower Curtain Rod, Heavy Duty Closet Pole, 2 Sizes\nStore: Ruthe\nFeatures: Closet Rod Sockets made of high quality stainless steel, rust resistant, thicker and stronger, make it more durable to use. Comes with 2 pairs open-lip sockets, which have 2 sizes: 27mm and 33mm (1\" and 1-1/3\"); 12 mounting screws, 12 hollow wall anchors and 2 adjustable screws, so that the sockets hold tightly onto the wood closet surface. Each bracket ...\nDescription: How to Use -Just drill guide holes, put in the dry wall anchors, and then screw the mounts into the anchors; -The mount has a screw on the side to tighten against the rod so that the rod doesn't slide around. Specification: Color: silver Material: stainless steel Size: detailed dimension reference as pictures shown Applicable closet rod size (Max.): 1 ...\n\n[16]\nTitle: Qiuhome Large Condiment Squeeze Bottle,Ketchup Squeeze Bottle,Plastic Squeeze Bottle, 21 oz (Brown)\nStore: Qiuhome\nFeatures: Quality: Food Safe, Commercial-Grade Plastic, BPA Free Useful: Use in your kitchen for Sauces, Oils or Condiments, or use in the craft room for paints, solvents, glue or glitter Perfect for all seasonings: honey, barbecue sauce, olive oil, ketchup, mustard, hot sauce, maple syrup, salad dressing, etc Refillable: Top unscrews for easy refilling. Available in regular neck for liquids, or ...\nDescription: Qiuhome is dedicated to bringing you home products that are of premium quality.Need a proper dispenser for your condiments and sauces in the kitchen? Easy-to-Squeeze Design Made of durable yet flexible plastic, this bottle is easy to squeeze and allows for fast application of condiments. This bottle is great for serving a variety of condiments, including ketchup and hot sauce,or ...\n\n[17]\nTitle: LAKA Electric Can Opener for Kitchen & Restaurant, Smooth Edge Automatic Electric Can Opener,Hands Free One Touch Can Openers\nStore: LAKA\nFeatures: *【HANDLING ALL SIZE OF CANS】You can easily open all size of cans in your kitchen, including little cans, large cans, heavy cans and light cans, all with same quick ease. *【ONE TOUCH DESIGN】Easy to use, effortlessly open cans of any size by pressing of the white button and stop by pressing once more. *【BATTERY OPERATED】Easily add the batteries when you ...\nDescription: This Electric Can Opener automatically opens your cans in seconds. The small but mighty Electric Can Opener opens any size can's lid whether small, medium or large--and it cuts from the side so it doesn't leave any sharp edges. Specifications: ☛ Automatically opens cans in seconds ☛ One touch start and stop feature for hands-free opening ☛ Works on any ...\n\n[18]\nTitle: ZEAYEA 3 Pack Glass Growler Jug, 64 oz Amber Half Gallon Jug Set with Lids and Handle Great for Beer, Home Brewing, Kombucha, Distilled Water\nStore: ZEAYEA\nFeatures: You will get 3 pack jugs, great for doing different brewing. Size: 11\" tall x 4.7\" diameter, mouth opening 1.1\". Capacity: 64 ounces for each jug. Phenolic Lids Included: Phenolic lids provide the tight seal necessary for home brewing and keep your beverages fresh and delicious. With Handle Design: The amber glass growlers jug has integrated handle, it is more ...\n\n[19]\nTitle: Wooden Kitchen Cooking Utensil Set,Wooden Soup Ladle,Walnut Wooden Spoons Spatula for Cooking 7pcs\nStore: TZFDC\nFeatures: WOODEN KITCHEN UTENSIL SET-Cooking utensil set includes spatula, wooden turner, wooden ladle, skimmer slotted spoon, rice spoon, small soup spoon, seasoning spoon. BLACK WALNUT WOODEN SPOONS FOR COOKING - Cooking spoons and spatulas are made of 100% natural black walnut. the wood is made of natural materials and the texture is elegant and unique. this is the preciousness of this ...\nDescription: TZFDC Wooden Kitchen Cooking Utensil Set,Wooden Soup Ladle,Black Walnut Wooden Spoons Spatula for Cooking 7pcs Walnut's tree grain is generally straight, sometimes with wavy or curly tree grain, forming a pleasing decorative pattern. The appearance of the walnut cookware produced is very beautiful and very textured. Each set of kitchenware has a unique pattern. Black walnut cooking utensils have strong ...\n\n[20]\nTitle: Wemarry 6 Pack Aromatherapy Candles Gifts Set, Natural Soy Wax Scented Candles, Candles for Home Scented, Romantic Candles Gifts for Women, Ideal for Birthday, Christmas, Thanksgiving, Mother's Day\nStore: wemarry\nFeatures: 【6 Pack Scented Candles】Scented candls set gifts have 6 kinds of scents: spring, vanilla, Jasmine, fig, lemon, lavender. Provide aromatherapy, creating mood enhancing atmospheres, Stress Relief, and relaxation for you. 【Candles for Home Scented】Made of natural soy wax, small scented candles is 2.5oz per jar can. Size: 2.5\" ×1.5\" each tin candles. Perfectly sized take with you wherever you go. ...\n\n[21]\nTitle: HOMCOM Rolling Kitchen Island Cart, Portable Serving Trolley Table with Drawer, Adjustable Shelf and 2 Towel Racks, Grey\nStore: HOMCOM\nFeatures: Space Saving Storage: Do you have too many utensils and too much silverware to fit in your drawers? This microwave cart has a drawer, an enclosed cabinet, and two metal towel racks that provide a multifunctional storage solution. Adjustable Shelf: Want flexibility in storage? Well, the adjustable shelf is designed for them. You can easily adjust the height to suit ...\nDescription: Description: If you're struggling with limited space but need extra kitchen storage, this kitchen serving cart from HOMCOM is what you need for your home. It has a drawer for utensils, a cabinet with an adjustable shelf for pots, pans, plastic containers, and two towel racks. The concealed wheels allow you to move it anywhere in the kitchen or dining ...\n\n[22]\nTitle: OXO Good Grips Silicone Baking Cups, Pack of 12, Reusable, BPA-Free, Dishwasher Safe, Non-Stick, Food Grade, Cupcake Cups, Muffin Cups, Cupcake Liners, Muffin Liners\nStore: OXO\nFeatures: Easier to Use - Convenient tabs let you remove baked goods quickly and easily Better Measuring - Batter fill line ensures you have evenly sized cupcakes and muffins No-mess - Non-stick interior releases foods smoothly Quick clean - Heat-resistant silicone flips inside out for thorough cleaning More than Cupcakes - Safe to use with baking sheets, muffin tins, air fryers ...\nDescription: You can bake evenly sized cupcakes and remove them easily when you use the OXO Good Grips Silicone Baking Cups. They’re designed with a handy batter fill line so your treats are consistent. The BPA-free silicone is safe to use on baking sheets and in muffin tins, air fryers and electric multicookers. Our Baking Cups have convenient tabs that help ...\n\n[23]\nTitle: Emile Henry Lasagna Dish, Citron, 2.5-Qt.\nStore: Emile Henry\nFeatures: Made in Marcigny France since 1850 from High fired Burgundy clay Can go from the freezer directly to the broiler, oven and table Retains and transfers heat efficiently and evenly Perfect for everyday use, pieces will not scratch and are highly resistant to chipping Strong durable, easy to clean and dishwasher safe\nDescription: Marcigny, a small town nestling between the hills of Southern Burgundy, has been home to Emile Henry for the past 150 years. Faithful to its origins, the entire production is carried out here. Thanks to its clay, rich in refractory properties, Burgundy has remained a fertile area for potters, passing on their savoir-faire from generation to generation. Clay, a natural ...\n\n[24]\nTitle: Ramekins 6 Oz Oven Safe, WUYIAZHI Creme Brulee Ramekins & Soufflé Dishes, Small Porcelain Baking Bowls\nStore: WUYIAZHI\nFeatures: VERSATILE RAMEKINS: This Set of 5 multicolored ramekins are great for making small souffles, baked eggs, soup, mac n cheese, breakfast casserole, bread puddings, dipping sauces, fried apples, and any other small side dish you can think of! You can even use them as condiment cups and prep bowls. PERFECT PORTION SIZE: Small ceramic ramekins with the capacity of 6 ...\nDescription: Are you looking for some well made functional RAMEKINS which are Ideal For Single Serving Crème Brulée, Soufflés, Pudding,Custards,Pot Pies,Also For Dips And Spreads, Salt & Pepper, Pickles, Olives ,Ice Cream,Snacks.etc.? Congratulations! Your search is done. Our ceramic dessert bowls are very handy for portion control and they have good size for individual servings. You can make sweet potato casserole ...\n\n[25]\nTitle: BlowTie Diaphragm Spunding Valve Complete Kit for Home Brewing\nStore: KegLand\nFeatures: With this complete kit you'll be ready to use the BlowTie Spunding Valve right out of the box. Release excess pressure on a pressurized fermenter or from a receiving keg during pressure transfers Much more accurate than the spring and poppet style, and works much better at lower pressures. Kit Includes: BlowTie, Pressure Gauge, Ball Lock Disconnect, Duotight Tee & ...\nDescription: Pressure Fermentation Pressure fermentation is becoming more and more popular at the homebrew level, but in order to do it safely and accurately, you need a way to release excess pressure. You'll pressurize your vessel to your desired psi, but once fermentation begins and those hungry, active yeast start creating CO2, the pressure inside the vessel will increase. Attach a ...\n\n[26]\nTitle: Nutri-Lock Vacuum Sealer Bags. 100 Quart Bags 8x12 Inch. Commercial Grade Food Sealer Bags\nStore: Nutri-Lock\nFeatures: GREAT VALUE - Over 3x Longer Bags! Just a Few Cents per Vacuum Sealer Bag! 100x Food Sealer Bags; 8\"x12'. FITS ALL CLAMP STYLE VACUUM SEALERS- compatible with almost all clamp-style vacuum sealers. KEEPS FOOD FRESH AND RICH IN NUTRIENTS FOR LONGER - Incredibly Flexible, Providing an Air-Tight Fit and Keeping Food Fresh for Longer. Perfect for Sous Vide Cooking ...\nDescription: NUTRI-LOCK Vacuum Sealer bagsKeeps AIR OutLocks NUTRIENTS InBIG BRAND PRODUCT TECHNOLOGY AT LOW, LOW PRICES 100% MORE BAGS than the leading brand. 100 x Pre-cut, Presealed Bags... That's just a few cents per bag. No time-consuming 'Cutting and Sealing' as with sealer rolls; Bags are NO FUSS & CONVENIENT! The durable 4Mil-layer material is air and watertight! Defends against FREEZER ...\n\n[27]\nTitle: Defiance Tools Travel French Press Mug, Portable Coffee Maker, Double Insulated Coffee and Tea Press, Makes 2 Cups, Stainless Steel\nStore: Defiance Tools\nFeatures: FRENCH PRESS TRAVEL MUG - This is the perfect beverage tool for coffee aficionados who enjoy a custom cup of joe but have a job that takes them on the road. Perfect for the tradesman, realtor, traveling salesperson, student, or anyone on the go. No coffee brewer needed, just hot water and ground coffee, wait for 4 minutes, press down ...\nDescription: A French press makes a great concentrated cup of coffee, but they are usually designed of glass and not an easy device to travel with. We discovered the On-The-Go Insulated Coffee Press and now we can imagine a world where we could make a French press coffee anywhere in the world. Not only does it press the coffee, it serves ...\n\n[28]\nTitle: Simple Roots Classic Wine Opener - Best Sellers Classic Corkscrew for Wine Bottles, Manual Durable Bottle Opener for Servers, Bartenders, Cork Screws & More!\nStore: Generic\nFeatures: Durable and easy to use corkscrew makes opening a bottle of wine quick and effortless - Simple Roots Classic Wine Opener is the perfect wine key for servers, bartenders, or home use. Fits all types of wines bottle with ease - this Simple Roots corkscrew wine opener is designed to fit any type or size, making it one of the ...\n\n[29]\nTitle: KXLIFE Small Spring Tension Curtain Rod, Round Spring Tension Rod 16 to 28 inches (Black-6 Pack)\nStore: KXLIFE\nFeatures: Built-in plastic connector: make curtain grommets easier to pass through and slide more smoothly Adjust from 16 to 28 inches (6 pack) Rod diameter is 1/2\", caps diameter is 3/4\" (20mm) Heavy duty construction, flexible end caps, thicker material, made from .4mm rust resistant iron. Max loaded up to 9 lbs (4kg) Versatlie: can be used as curtain rod, wardrobe ...\nDescription: ABOUT US KXLife is a professional window treatment hardware supplier. We have capabilities in Design and Development, our aim is to continuously bring INNOVATIVE FUNCTIONAL QUALITY home products to our customers. Basic Information: 🔅Extension:17-28 inch( recommended the length for optimal performance is 17'' to 27\") 🔅Color: Black 🔅Package includes: 6 Pcs Tension Rods 🔅Diameter: Exterior rod-1/2inch(13mm). Interior rod-3/8inch(10mm). Caps-3/4inch(20mm) 🔅Material: ...\n\n[30]\nTitle: Silicone Trivet Mat, 6 Pack Thick Heat Resistant Pot Holders, 7\" Non-Slip Round Hot Mats, Kitchen Hot Pads Potholders for Hot Pots and Hot Pans\nStore: KITLAB\nFeatures: Premium Safe Silicone - KITLAB silicone trivets are made with heat-resistant food-grade silicone, BPA-Free. Non-slip, soft and flexible to comfortably grab a hot dish or pan. Long last for repeatedly using High Heat Resistant and Non-Slip - Silicone trivets withstand extreme temperatures from -20°F to +480°F, and can be used in cold or hot containers on any occasion. Slip-resistant silicone ...\n\n[31]\nTitle: Excalibur 3900B Electric Food with with Adjustable Thermostat Accurate Temperature Control Faster and Efficient Drying Includes Guide to Dehydration Made in USA 9-Tray Black (Renewed)\nStore: Amazon Renewed\nFeatures: TEN-YEAR: Limited Warranty DRYING SPACE: 9-trays totaling 15 square feet of drying space offers plenty of room for your favorite snacks PATENTED: Hyperwave Technology and Horizontal Parallex drying removes water from food with a continuous circulation of thermostatically-controlled warm air DIAL IN: adjustable thermostat 105-degree Fahrenheit to 165-degree Fahrenheit featuring accurate temperature control and built in on/off switch EASY TO ...\nDescription: This pre-owned or refurbished product has been professionally inspected and tested to work and look like new. How a product becomes part of Amazon Renewed, your destination for pre-owned, refurbished products: A customer buys a new product and returns it or trades it in for a newer or different model. That product is inspected and tested to work and look ...\n\n[32]\nTitle: Multifunctional 2 in 1 Egg Slicer with Stainless Steel Wires\nStore: GOLDEN COOK\nFeatures: ❇️ 2 SLICING OPTIONS – Double slicing design enables you to cut eggs into crosswire slices or into 6 even wedges; Keep rotating egg to dice smaller. ❇️ EASY TO USE - Manual egg cutter is quick and easy to operate. Simply place egg on surface, pull down handle and enjoy precision slices. ❇️ MULTI-USE: Can be used to slice ...\n\n[33]\nTitle: Kingrol 12 Pk. Plastic Squeeze Bottles, 16 oz Squirt Condiment Bottle with Measurements - for Food, Crafts, Art\nStore: Kingrol\nFeatures: Made of food-grade plastic, BPA free, stiff but flexible. Clear body allows quick identification of contents. Top fits tightly to prevent leaks, but is easy to remove for cleaning, greatly avoid messing up your kitchen. Features a screw-on cap, 1-3/4” wide mouth opening for fast and easy refill your favorite sauces. Bottles feature convenient measurement markings in cups, oz and ...\n\n[34]\nTitle: Libbey 16.5-Ounce Preston Goblet Glass, Clear, 4-Piece\nStore: Libbey\nFeatures: Four 16.5-ounce goblet glasses in clear Made of glass Part of the popular libbey midtown series of glassware Dishwasher safe Made in USA\nDescription: This set includes four 16.5-ounce clear goblet glasses which match perfectly with the preston collection by libbey. They make a great housewarming, bachelor, wedding or host gift. The glasses are dishwasher safe and made in the USA.\n\n[35]\nTitle: Wilton Cake Decorating Kit, 5-Piece Set - Dessert Decorator and Gel-Based Food Coloring\nStore: Wilton\nFeatures: A value cake decorating set perfect for a beginning decorator or seasoned pro The Dessert Decorator Plus includes four decorating tips, a fill tip plus two couplers and can be used with most standard Wilton tips Hand wash Dessert Decorator Plus and tips; rinse and dry thoroughly Gel-based food colors won't change the consistency of your cake batter or icing, ...\nDescription: Wilton, Dessert Decorator Plus, cake decorating tool, decorating tips, filling tip, Bismarck tip, standard coupler, cake decorating kit, dessert decorator, cake decorating supplies, icing designs, gel food color, coloring icing or frosting, icing color, icing colors\n\n[36]\nTitle: Great Northern Popcorn Northern Electric White Crusher and Snow Cone Machine | Stainless Steel for Shaved Ice, Slushies and Frozen Drinks\nStore: Great Northern Popcorn Company\nFeatures: Professional grade- The heavy-duty motor shaves ice as fine as you desire at 1400 RPM, shaving over 2 pounds of ice per minute, producing more snow cones, slushies and crushed ice drinks like margaritas for any occasion. Easy to use- Designed for anyone to use, just power on the machine, drop ice in the stainless-steel hopper, push the handle and ...\nDescription: Heavy-duty and portable, just a couple uncommon qualities of the Great Northern Electric White Ice Crusher and Snow Cone Machine. Standing 11 inches tall, you can travel with this ice shaver to some neighbors, the office or on vacation, yet the commercial quality motor can crush ice at 1400 rpm, allowing you to make snow cones or mix frozen drinks ...\n\n[37]\nTitle: AIHEAL Electric Citrus Juicer Squeezer, Oranges Juicer with Rubber Handle and Two Size Cones, 160W Silent Motor Juice Squeezer for Orange, Lemon and Grapefruit\nStore: Aiheal\nFeatures: 【Citrus Juicer with Rubber Handle】The AIHEAL citrus juicer can easily squeeze orange, lemon and grapefruit juice. Designed with a rubber handle, it is more comfortable and labor-saving to use, allowing you to enjoy the squeezing process. 【Anti-Drip Spout & Container】Anti-drip spout prevents juice from dripping. And the juice container in the middle can hold a lot of juice. After squeezing ...\n\n[38]\nTitle: Cat Window Cling - Removable Decal Sticker, Easy to Apply\nStore: The Paragon\nFeatures: LIVEN UP YOUR HOME - Make family and friends laugh with this hilariously cute Cat window decal. FUNNY AND LIGHTHEARTED - Who can resist these cute feline creatures? EASY TO STICK - Vinyl sticker easily adheres and peels off your window without leaving residue. A FUN GIFT - Get one for the prankster or any nature lover with a sense ...\nDescription: LIVEN UP YOUR HOME - Make family and friends laugh with this hilariously cute Cat window decal. FUNNY AND LIGHTHEARTED - Who can resist these cute feline creatures? EASY TO STICK - Vinyl sticker easily adheres and peels off your window without leaving residue. A FUN GIFT - Get one for the prankster or any nature lover with a sense ...\n\n[39]\nTitle: NYMB Spring Flower Shower Curtain, Aestheticism Wild Flower and Green Grass, American Country Farmhouse Bathroom Polyester Fabric Waterproof Floral Shower Curtain Set with Hooks, 69X70in\nStore: NYMB\nFeatures: Fabric Shower Curtain- High quality polyester shower curtain,No liner needed, Includes free strong plastic \"C\" shower curtains hooks. 3D Printing Shower Curtain - Vibrant colors, Clear image, No fading, No dyes harming health of your family Colorful Shower Curtain - Keeps water in the shower.Water glides off and the curtain dries quickly.Vibrant colors, Clear image, No fading.Give your bathroom a ...\nDescription: Use and care: Makeover your bathroom with fun and decorative shower curtains.These unique designs match well with various color palettes of rugs,bathroom mats and any other bathroom accessories. The faric shower curtain is quick drying,nice and durable. Product content: A perfect decor for your parents,relatives and friends with all colors and various designs or pictures like fields,forests,animals, plants and all ...\n\n[40]\nTitle: Peugeot Paris u'Select Salt Mill, 11.82in, Passion Red\nStore: Peugeot\nFeatures: Peugeot Paris U-Select mill in traditional styling; available in various heights Smoothly turned beechwood in choice of finish U-Select feature offers 6 precision-grind settings, from extra-coarse to powdery Brass nut on top unscrews for refilling; comes partially filled Made in France; 2-year warranty; lifetime warranty on grinding mechanism\nDescription: Product Description Advantage of Freshly Ground Spices There are many benefits to freshly grinding pepper, salt, herbs and spices for cooking and seasoning. A quality mill with a specifically designed grinding mechanism will release the aromas and essential oils of that spice. Freshly ground pepper and spices have more aroma and better flavor than pre- ground. Another advantage of using ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

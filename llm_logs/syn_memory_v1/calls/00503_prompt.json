@@ -1,0 +1,643 @@
+{
+ "call_id": "00503",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T04:11:55+0000",
+ "local": {
+  "batch_id": "b0503",
+  "item_ids": [
+   "I40234",
+   "I40590",
+   "I40789",
+   "I40963",
+   "I41138",
+   "I41265",
+   "I41601",
+   "I41989",
+   "I42019",
+   "I42109",
+   "I42241",
+   "I42255",
+   "I42289",
+   "I42531",
+   "I42538",
+   "I42579",
+   "I42861",
+   "I42903",
+   "I43268",
+   "I43315",
+   "I43423",
+   "I43620",
+   "I43627",
+   "I43853",
+   "I44117",
+   "I44152",
+   "I44237",
+   "I44606",
+   "I44656",
+   "I44683",
+   "I44724",
+   "I44727",
+   "I44738",
+   "I44863",
+   "I45023",
+   "I45188",
+   "I45252",
+   "I45306",
+   "I45370",
+   "I45481"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: MOCREO ST5 WiFi Thermometer Freezer Alarm, Email Alert, App Notification, Data Logging Export, No Subscription Fee, Remote Wireless Temperature Sensor for Refrigerator, Freezer, Hot Tub (2 Pack)\nStore: MOCREO\nFeatures: ✅ 24/7 REAL TIME MONITORING - The wifi remote thermometer will 24/7 keep an eye on your freezer and alert you when the temperature rises/drops beyond the max and min threshold. So you can act quickly before it's too late and save a lot of food waste, expensive equipment repairs, medication loss, etc. Note: 5Ghz WiFi is not supported. ✅ ...\n\n[2]\nTitle: Oneida 8-1/2 Ss Sauce Ladle\nStore: Oneida\nFeatures: ladle Looped end for hanging Dishwasher safe Stainless steel 8-3/4\" Carded\nDescription: Sauce ladleLooped end for easy hangingDishwasher safeStainless steel8-3/4\"Carded\n\n[3]\nTitle: Adeco Metal Nesting [] Classic, Set of 2,Golden\nStore: Adeco\nFeatures: Lifestyle: Adeco side table features modern classic design made from metal and tempered glass top. The geometric aesthetic styling is further complemented with bold solid color finish Functional: Adeco side table is perfect addition to your living space. Side table for patio, garden, living room,bedroom and entryway. Material: Premium metal and glass constructing a robust design, beautiful and sturdy design ...\n\n[4]\nTitle: ANOTION Mason Jar with lids and Straws 16OZ\nStore: ANOTION\nFeatures: 🍹【Package Include】Mason jar lids set include 6 regular mason jar\n\n[5]\nTitle: Lemax Village Collection Switching Mode Power Adaptor With 1 Output Jacks 4.5v White # 74254\nStore: Lemax\nFeatures: Lemax # 74254 Dimensions: 2.48 x 73.03 x 1.65 inches Materials: Plastic\nDescription: 4.5V 1-Outpit Adapter, White, with Fixed US plug Lemax, Accessory Lemax # 74254 Dimensions: 2.48 x 73.03 x 1.65 inches Materials: Plastic\n\n[6]\nTitle: NutriChef Food Dehydrator Machine - Professional Electric Multi-Tier Food Preserver, Meat or Beef Jerky Maker, Fruit & Vegetable Dryer with 5 Stackable Trays, High-Heat Circulation - PKFD06 (Renewed)\nStore: Amazon Renewed\nFeatures: ELECTRIC DEHYDRATOR: A multi-tier electric food dehydrator that can preserve varieties of food. Produces nutritious food with very simple preparation. No food will spoil and go to waste with this food preserver. EASY ACCESS AND OPERATION: Built with easy to use one operational button. Choose to dehydrate with just a click. It has a temperature control system with a maximum ...\nDescription: This pre-owned or refurbished product has been professionally inspected and tested to work and look like new. How a product becomes part of Amazon Renewed, your destination for pre-owned, refurbished products: A customer buys a new product and returns it or trades it in for a newer or different model. That product is inspected and tested to work and look ...\n\n[7]\nTitle: Mr. Coffee Replacement 12-Cup Glass Carafe, White -\nStore: Mr. Coffee\nFeatures: Replacement 12-cup glass coffee carafe Fits Mr. Coffee AMX, MV, CG, DW, SK, VB, EHX, SJX and JWX series coffee machines Dishwasher-safe\nDescription: When it comes time to replace your glass coffee carafe—whether it's broken, or stained, or you're just ready to make a change—the Mr. Coffee Replacement 12-Cup Glass Carafe is your go-to. It's designed to keep your freshly brewed coffee hot, and when you're ready for a cup, its large handle and angled spout ensures a steady, mess-free pour.\n\n[8]\nTitle: LG LMH2235ST 2.2 Cubic Feet Over-The-Range Microwave Oven, Stainless Steel\nStore: LG\nFeatures: 1,000 Cooking Watts 400 CFM Venting System Sensor Cooking EasyClean ExtendaVent 2.0\nDescription: Luxurious ExtendaVent™ 2.0 EasyClean® 2.2 Cu.ft Oven Capacity SmoothTouch Glass Touch Deep yet brilliantly appealing, LG Black Stainless Steel Series brings an undeniable luster to kitchens. It elevates the traditional stainless steel look that's become the standard in today's homes with a satin-smooth, warm and sophisticated finish—a timeless expression that pairs beautifully with any style or color. *Consumer Reports does ...\n\n[9]\nTitle: Brew Hauler - 5168 FE338 Nylon carboy carrier\nStore: Eagle\nFeatures: Made to safely lift and transport glass Carboys Made of heavy, black, strong, nylon webbing Carboy not included Made in USA\nDescription: The Brew Hauler Carboy Carrier allows you to safely lift and transport glass carboys. Made of heavy, black, strong, nylon webbing that is stitched to support the carboy when lifting. Fits 5, 6, and 6.5 gallon glass carboys. Straps are rated to lift 60 lbs.\n\n[10]\nTitle: Flamingo P Room Darkening Moroccan Tile Quatrefoil Blackout Top Grommet Unlined Thermal Insulated Window Curtains, Set of Two Panels, Each 84 by 52, Aqua\nStore: Flamingo P\nFeatures: Made By 100% Polyester Imported DESIGN STRUCTURE: 2 panels per package. Each Blackout Curtain measures 52 W x 84 L inch with 8 grommets top. Inner diameter of grommet is 1.6\", fit well with standard or decorative curtain rods NATURAL BLACKOUT: These magic curtain panels can blocks out 95% sun light and prevent 100% UV ray, authoritative lab test shows ...\nDescription: Key Product Features: Flamingo P Curtains are so much more than just bits and pieces of fabric that are sewn together to prevent sunlight from entering your home, they go beyond that simple function and provide additional benefits that will leave you surprised for live. These Super soft Thermal Insulated Blackout Draperies will bring an expensive look to your homes. ...\n\n[11]\nTitle: 8 Cup Glass Whistling Kettle for Gas & Electric Stoves Budget Priced\nStore: Dependable\nFeatures: 8-cup whistling kettle, Retro Design Includes metal heat diffuser for safe use on electric range coils, Make Sure To Use Or the Kettle Will Crack Removable lid; heat-resistant handle; drip-free spout 1.7QT/1.6L Budget Priced Glass Kettle Can be used on gas or electric stovetops; dishwasher-safe\n\n[12]\nTitle: Breville Duo 1500-Watt Nonstick Panini Press, Silver\nStore: Breville\nFeatures: 1500 watt panini press with nonstick, scratch resistant Quantanium cooking surface Flat bottom plate for fast, thorough cooking; ribbed top plate creates grill marks Floating hinge; 4 height settings; on/ready lights; nonslip feet; locking storage clip Cord wrap; brushed stainless steel housing; user manual with recipes included Measures 13 by 11 3/4 by 5 1/4 inches; 1 year limited warranty\nDescription: In keeping with its heritage of creating the world's first domestic version of a professional sandwich press, Breville introduces the Panini Duo . With a 1500 watt heating element that heats up quickly, the Panini Duo's top plate delivers beautiful grill marks on any kind of bread, while its bottom plate delivers even and quicker heat on the flat to ...\n\n[13]\nTitle: Ouddy 8\"+10\"+12\" Stainless Steel Kitchen Whisks Set Wire Wisks for Cooking, Blending, Beating, Stirring with Silicone Spatula & Brush, 3 Size, Silver\nStore: Ouddy\nFeatures: High Quality: This whisk is made of high quality 304 stainless steel, including 7 wires, which has one more wire than ordinary eggbeater, more durable. Rust Resistant and Non-stick: Our wire whisks also use the highly-polished processing method to bring the dual rust resistance protection of stainless steel, rust resistant and non-stick, very easy to clean. 3 Differrent Size Whisks: ...\nDescription: Ouddy 3 Pack Stainless Steel Kitchen Whisks 8\"+10\"+12\", Whisk Set Wire Wisks for Cooking, Blending, Whisking, Beating, Stirring with Silicone Spatula & Silicone BrushProduct Description:- Whisks are made of durable stainless steel, Non-stick and Light Weight.- Spatula and brush arer made of premium food-grade silicone, with stainless steel inside the handle, soft but strength.- Using the largest whisk one for ...\n\n[14]\nTitle: WHOLE HOUSEWARES | Modern Toilet Brush Set | Toilet Bowl Brush and Holder | Bathroom Accessory Set | Toilet Brushes for Bathroom | Freestanding Mosaic Toilet Bowl Cleaner (Gold)\nStore: WHOLE HOUSEWARES\nFeatures: Elegant And Modern Design - This Classic Mosaic Bathroom Accessories Set Is Perfect For Adding A Touch Of Class To Any Bathroom Décor. Show Your Unique Style. Durable & Effective Brush - The Beautiful And Fancy Toilet Brush Hand-made Glass Mosaic Pattern Is Sure To Brighten Up Any Space. Elevate Your Whole Housewares Bathroom To The Next Level With All ...\n\n[15]\nTitle: Toilet Tattoos, Toilet Seat Cover Decal, Silver Stone, Size Elongated\nStore: Toilet Tattoos\nFeatures: Electrostatic Vinyl Film Made in USA Wipes clean vinyl, hygienic No adhesive, clings with static electricity, so won't harm your toilet lid Removable and Reusable Installs in seconds Made in the USA\nDescription: From the Manufacturer Toilet Tattoos is a removable, reusable, decorative applique for the toilet lid. The modern way to enhance your commode. In seconds, transform the look of your lid, simply peel from backer card, place and smooth. Made in the USA from electrostatic vinyl film, it will not harm your lid and wipes clean; No adhesives means you can ...\n\n[16]\nTitle: Gorilla Grip Memory Foam Toilet Lid Seat Cover, Stays In Place Elastic Edges, Soft Velvet Bathroom Covers, Universal Fit for Standard Oblong Round Elongated Bath Room Bowl Lids, Washable, Eggplant\nStore: Gorilla Grip\nFeatures: Memory Foam STAYS IN PLACE: hundreds of PVC dots on the underside help cover stay in place and reduce shifting during daily use ELASTIC EDGING: strong elastic edges help cover to adjust to the shape of your toilet lid for a secure fit; elastic edges allow for easy install SOFT AND COMFORTABLE VELVET: plush velvet topside is extremely soft and ...\n\n[17]\nTitle: Rada Cutlery Anthem Series Tomato Slicing Knife Stainless Steel Blade with Ergonomic Black Resin Handle, 9 Inches\nStore: RADA\nFeatures: INTRODUCING ANTHEM WAVE SERIES – This tomato slicing knife has a large, comfort-grip handle and stunning matte finish on the surgical-grade, high carbon stainless steel blade. The dual-serrated blade makes a clean, smooth cut every time. SLICE TOMATOES AND VEGGIES – You won’t find a better knife to cut through tomatoes, vegetables, and fruits effortlessly. Thick or thin, you will ...\nDescription: The Rada Cutlery Anthem Wave Series Tomato Slicing Knife is designed to slice tomatoes, fruits, and vegetables with precision and ease. The dual-serrated blade allows professional and amateur cooks to make a perfect, clean cut through tomatoes every time without squashing. It’s similar to the original, world-famous Rada Tomato Slicer, but with a couple of upgrades that you’ll love. This ...\n\n[18]\nTitle: MyBambino Personalized Child's Blush Floral Rocking Chair\nStore: My Bambino\nFeatures: 🤍 A GIFT THAT ROCKS! Create photo memories from when they can first sit and used as a place of comfort and play through childhood. Decorative & Functional. Sized just right for children age 1-6. 🤍 EASY ASSEMBLY – Assembles in minutes with no tools. Can be brokend down for storage or travel. Measures 23\"h x 15\"w 13 1/2\"d. 🤍 ...\n\n[19]\nTitle: Topfurny Homfio Shoe Rack Bench with High Boots Storage, Industrial Shoe Storage Organizer, Boots Rack Multi-Function Shoe Rack for Hallway, Bathroom, Living Room, Bedroom Shoe Organizer Shelf\nStore: Topfurny\nFeatures: Upgraded Design with high boots storage. Special design meets all your needs.With High boot storage, Our 3-tier shoe rack is suitable for storing regular sneakers, high heels or flats, and you can aslo put high boots and high heels Large Storage Space& Sturdy & Durable Construction. Spacious 3-tier shoe rack, maximize your small storage space and free from shoes hanging ...\n\n[20]\nTitle: Toilet Tattoos, Toilet Seat Cover Decal, Black and White Zebra, Size Elongated\nStore: Toilet Tattoos\nFeatures: Wipes clean vinyl, hygienic No adhesive, clings with static electricity, so won't harm your toilet lid Removable and Reusable Installs in seconds Made in the USA\nDescription: Product Description Toilet Tattoos is a removable, reusable, decorative appliqué for the toilet lid. The modern way to enhance your commode. In seconds, transform the look of your lid, simply peel from backer card, place and smooth. Made in the USA from electrostatic vinyl film, it will not harm your lid and wipes clean. No adhesives means you can use ...\n\n[21]\nTitle: Toilet Tattoos, Toilet Seat Cover Decal, Coral Reef, Size Elongated\nStore: Toilet Tattoos\nFeatures: Removable-no adhesive Reusable- electrostatic vinyl Wipes clean easy-to-apply Made in the USA\nDescription: Product Description Toilet Tattoos is a removable, reusable, decorative applique for the toilet lid. The modern way to enhance your commode. In seconds, transform the look of your lid, simply peel from backer card, place and smooth. Made in the USA from electrostatic vinyl film, it will not harm your lid and wipes clean; No adhesives means you can use ...\n\n[22]\nTitle: Fox Outdoor Products GI Can Opener\nStore: Fox Outdoor\nFeatures: Rust Resistant Made in the USA P-51 design can opener\nDescription: The gi can opener from fox is made in the USA and is constructed of Rust Resistant. P-51 style is one of the most popular can openers.\n\n[23]\nTitle: SMIRLY Bamboo Bathtub Tray Expandable: Bamboo Bath Tray for Tub with Book Stand, Bamboo Bathtub Caddy Tray for Luxury Bath, Bamboo Bath Caddy Tray for Tub, Bath Tub Table Caddy, Bath Tub Tray for Bath\nStore: SMIRLY\nFeatures: ✅Bathe in Complete Relaxation and Comfort - A warm bath can reduce stress and anxiety, and elevate your mood. Enhance the experience with our bathtub table tray. You'll love soaking in a sudsy tub with your favorite book, beverage, beauty products, candles, and more. Our premium bamboo bathtub tray arrives in a secure box for the complete protection of our ...\n\n[24]\nTitle: AMOAMI-Dish Drying Mat-Super Absorbent Drying Mat for Kitchen Counter Fast Drying Dish drying Pad Dish Drainer Mats (GREY-DARK, 12\"x16\")\nStore: AMOAMI\nFeatures: INNOVATIVE & STRONG ABSORPTION：Can’t stand a sopping wet dish drying mat? Get one of our new-tech dish drying mat. Up to 90% porosity surface can absorb water 2-4 times its own weight quickly. Help your crockery and cutlery dry faster, more hygienically, and keep your countertop completely dry too RAPID AIR DRYING: Numerous tiny pores with the drying mat allows ...\n\n[25]\nTitle: Kleine Wolke Glamour Chic Porcelain Tumbler 4.06\" t X 2.44\" w (Gold)\nStore: Kleine Wolke\nFeatures: Porcelain Not dishwasher safe You can find matching Glamour soap dispensers, soap dishes, comb holders and toilet brush holders from the same seller Easy to clean\nDescription: Kleine Wolke products are characterized by their excellent quality. Each article addresses the challenges of everyday use for an extended life span. Our products are also increasingly meeting the highest standards of respect for the environment. Environmentally safe processes and recycled materials play an important role in the production. To ensure long-lasting use of your household linen and bath accessories, ...\n\n[26]\nTitle: Price and Kensington Price & Kensington Teapot | Stoneware, Ceramic, Mint, 2 Cup\nStore: Price & Kensington\nFeatures: Made from fine stoneware High gloss, glaze finish Classic shape for a full flavour Dishwasher and microwave safe Capacity 450ml / 16 fl oz\nDescription: Made from fine stoneware which is perfect for retaining heat from boiling water. The classic bulbous shape allows the tea leaves or bags to move freely around the pot releasing the flavours and creating the perfect brew. As one of the traditional Stoke-on-Trent pottery brands, Price and Kensington is a world renowned ceramic tableware company with a history and heritage ...\n\n[27]\nTitle: ClickDecor Lydia Matte Black Wireframe Coffee Table, Modern Farmhouse Round Living Room Accent Furniture Distressed Wood Finish Tabletop, Fully Assembled, Brown 23.6D x 23.6W x 19.7H in\nStore: ClickDecor\nFeatures: Modern wireframe coffee table makes a statement in your living room Organic farmhouse charm to give your room the wow factor it deserves Distressed wood table top is sturdy and durable Round metal base fits a variety of interiors Easy assembly required\nDescription: This large round coffee table has a modern farmhouse charm that will add warmth and charm to your living room. This table has a distressed wood tabletop that is supported by a sturdy round metal base for a unique design that is as eye catching as it is functional. The round shape allows this coffee table to fit smaller spaces ...\n\n[28]\nTitle: THE FRENCH CASTLE Emoji Smiley Face Pancake Pan, Nonstick Pancake Griddle with 7 Unique Funny Flapjack Faces Grill Pan Crepe Pancake Mold Mini Pancake Maker With Spatula\nStore: THE FRENCH CASTLE\nFeatures: 10” Pancake Pan with 7 Molds 7 Fun and Unique Emoji Faces Aluminum Alloy Craftsmanship Non-Stick Surface for Easy Flipping Offers Smooth, Even Heat Distribution\nDescription: 10” Pancake Pan with 7 Cute, Fun and Unique Emoji Molds Ergonomic Design Aluminum Alloy Craftsmanship Offers Smooth and Even Heat Distribution Non-Stick Surface for Easy Flipping and Cleaning Slip and Heat-Resistant Silicone Handle and Spatula Batter Mixer is the fastest, easiest way to make smooth batters for pancakes, waffles, crepes, and more\n\n[29]\nTitle: Lakco HSGRATE Heat Stream Cooking Grate\nStore: Lakco\nFeatures: Great for ice fishing or open water Durable and reilable Made in the U. S. A. Made Of High Quality Materials\nDescription: If you favor fishing the frozen waters, we make quality products you're sure to love. Whether you're looking for necessary ice fishing equipment or those hard to find items, Lakco/Croxton Ice has everything from tackle and tackle boxes, tip-ups, rods and rod bags, skimmers, chisels, darkhouse spearing equipment, and more! Always innovative, we continue to produce new and exciting products ...\n\n[30]\nTitle: Eagle Claw 03050-002 Knife, Wood Handle Fillet, 6\" Blade\nStore: Eagle Claw\nFeatures: Stainless steel blade Comes with a sheath Great for cleaning fish\nDescription: Eagle Claw 6\" Wood handle fillet knife with sheath and stainless steel blade classic-style wood handle fillet knife featuring an ultra sharp 6\" Stainless steel blade for a Trophy value! Complete with sheath for safe storage and longer edge life. Features: - stainless steel blade - comes with a sheath - great for cleaning fish Specifications: - size: 6\" - ...\n\n[31]\nTitle: VIVOHOME 33 FT Chimney Sweep Cleaning Brush Tool Kit Rotary with 10 Reinforced Nylon Flexible Rods Snap Locking 45 Degree Angle Driven by Drill for Fireplace Flue Home Use\nStore: VIVOHOME\nFeatures: EASY TO USE & EFFECTIVE IN CLEANING - A powerful sweep with a professional drill will soon give your chimney a new look; Snap-spring design connection makes it easy to install and disassemble, and the connection will not be broken when rotated left or right HIGH QUALITY & DURABLE - The 0.47-inch diameter rods are made of reinforced nylon material, ...\n\n[32]\nTitle: Audmore Kitchen Utensil Rack Wall Mounted, 15.6 Inch Pots and Pans Hanging Rack, 304 Stainless Steel Lid Cooking Utensil Hanger, 7 Sliding Hooks for Spatula Spoon, Measuring Cups, Coffee Mug, 1 Pack\nStore: Audmore\nFeatures: 【Simple & Practical Design】Nested design, the sliding hooks are 360 degrees rotatable and fully moveable, won't fall, can be moved around for optimum placement. Declutter your kitchen with this streamlined appearance and practical rack, helping organize and keep cooking utensils handy. 【Space Saving】Wall mounted the racks within reach in your kitchen stove, so you can clear access to the cooking ...\n\n[33]\nTitle: Wilson Decorative Birch Poles 4ft (4 Poles 1 1/2\"-2 1/2\" Dia.)\nStore: Wilson\nFeatures: 4 poles per order- Easy decorating or use for various projects. Approximately 4 feet long x 1 1/2 - 2 1/2 inches diameter Kiln dried to sterilize, wick away moisture, and preserve the integrity of the natural bark. Each product is unique and carries its own natural characteristics as this is a natural product and may not match the picture ...\n\n[34]\nTitle: FINPAC Luggage Cup Holder, Travel Free Hand Drink Caddy w/Adjustable Divider for Bottles Coffee Mugs, Roll-on/Carry on Suitcase Handle (Pink)\nStore: FINPAC\nFeatures: 【Travel Luggage Cup Holder】It’s a terrible experience trying to hold your coffee gingerly while dragging your carry-on through a crowded airport. This luggage cup holder will help you free your hands. It is convenient for holding water bottles/Coffee Mugs, and Carry-on items. 【Foldable & w/Storage Bag】Comes with a drawstring bag that can store the Travel Drink Bag Cup Holder after ...\n\n[35]\nTitle: Spidfee Magnetic Shower Curtain Weights, 12 Pieces Rubber Wrapped Heavy Duty Curtain Liner Weights Added Weight Stop Curtain Liner from Blowing Works for Bathroom Liner Outdoor Curtain Flag - 6 Pairs\nStore: Spidfee\nFeatures: Upgraded with full rubber-coated for all-around proof of water and rust. Won't stain your shower curtain and flags nor damage your tub and floors. Strong magnetic force keeps it from slipping off. Note that the side where the traces of the magnet can be seen through the rubber is stronger. 6 Pairs of 12 Pieces weighted more than 12oz, keep ...\n\n[36]\nTitle: RYB HOME Window Topper Curtains - Linen Sheer Curtains Window Toppers Swag Curtains Simitransparent Sheer Valances for Bedroom Cabinet Kitchen, Natural, 36 x 36 inch Long, 2 Panels\nStore: RYB HOME\nFeatures: PACKAGE INCLUDES - 2 panels per package and each panel measures 36 inches width ( total width 72 inches ). Dual Rod Pockets Design fits most of the curtain rods. LINEN TEXTURED - Soild curtains with subtle linen design are more intersting looking then plain sheers. Unlike ordinary sheers,the line weave makes curtains more draped and aesthetic, which let light ...\n\n[37]\nTitle: FOCUSLINE 4 Pack Glass Kitchen Canister Set, High Borosilicate Glass Food Storage Jars with Airtight Bamboo Lid For Flour, Sugar, Candy, Cookie\nStore: FOCUSLINE\nFeatures: 【FUNCTIONAL STORAGE JARS】The bamboo wooden lid and translucent glass offer a minimalist and modern design that blends in perfectly with your kitchen decor. Glass storage jars perfect for storing and preserving a variety of ingredients including pasta, sugar, flour, coffee, Snack, and other kitchen staples 【SAFETY & HIGH QUALITY】The airtight glass jar set is made of food-grade high borosilicate glass, ...\n\n[38]\nTitle: SHANGPEIXUAN Turning Pizza Peel with 9\" Aluminum Handle Metal Round Perforation Pizza Peel\nStore: SHANGPEIXUAN\nFeatures: EXTENDED SERVICE LIFE:The round shape long-handle pizza shovel is made from hard commercial grade aluminum,durable hard anodized aluminum are lighter than the comparable peels yet offers incredible strength and durability. Not only resistant to high temperatures but also wear resistant.Plus, this pizza peel is bound to last 5 to 8 times longer than regular pizza peel. ENSURE STABILITY: This grilling ...\n\n[39]\nTitle: 2 Tier Lazy Susan Large Shelf for Kitchen 13 inch,Tall Height Adjustable Turntable Spice Rack Spinner Cabinet Organizers and Storage,Rotating Under Sink Organizer,with PP Plastic Sheet (2 Tier)\nStore: Joddge\nFeatures: Height Adjustable：Designed for under cabinets between length and width of 13.5 inches and height between 13.5-25 inches, the upper tray can be adjusted to the height of the items received to suit cabinets of different heights, and can be divided into two layers in one space, in order to accommodate more items Rotating Storage Carousel for Easy Access: Turntable two ...\n\n[40]\nTitle: Looch Reusable Mesh Produce Bags - Natural Organic Cotton Produce Bags with Drawstring, Eco-Friendly - Washable Zero Waste Shopping Bags for Grocery Vegetables | 12 Bags (4M, 5L, 3XL)\nStore: LOOCH\nFeatures: FEEL THE DIFFERENCE OF NATURAL COTTON - Looch Cotton Produce Bags are made from natural eco-friendly organic cotton, which is non-toxic, eco-friendly, 100% sustainable. It's the best storage bags to collect your food safely. Reusable fruit and veg bags are better for the planet and for yours. Start a zero-waste lifestyle. SAFETY & ENVIRONMENTAL PROTECTION - Our natural cotton mesh ...\nDescription: WHY CHOOSE US 1. Our bags are washable, durable, foldable and reusable for grocery and storage. 2. Work great for grocery shopping, toy storage, hobby supplies, travel, garden harvest and beach trips, office supplies, camping trips, road trips, snacks, crafts, picnics. 3. Our Reusable Produce Bags are made of durable 100% BCI cotton mesh biodegradable material and are free of ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

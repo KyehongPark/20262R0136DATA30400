@@ -1,0 +1,643 @@
+{
+ "call_id": "00268",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T03:42:06+0000",
+ "local": {
+  "batch_id": "b0268",
+  "item_ids": [
+   "I08214",
+   "I08226",
+   "I08228",
+   "I08237",
+   "I08293",
+   "I08411",
+   "I08863",
+   "I08972",
+   "I09057",
+   "I09145",
+   "I09287",
+   "I09351",
+   "I09407",
+   "I09771",
+   "I09779",
+   "I09964",
+   "I09988",
+   "I10357",
+   "I10942",
+   "I10948",
+   "I10968",
+   "I11163",
+   "I11536",
+   "I11561",
+   "I12541",
+   "I12680",
+   "I12844",
+   "I13090",
+   "I13110",
+   "I13132",
+   "I13273",
+   "I14119",
+   "I14169",
+   "I14294",
+   "I14877",
+   "I15203",
+   "I15421",
+   "I15554",
+   "I15768",
+   "I16325"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: Pilgtro Kids Wall Clock Telling Time Teaching Clock Kids Room Decor Playroom Wall Decor Analog Clock Learning Clocks for Kids to Tell Time Homeschool Supplies School Classroom\nStore: Pilgtro\nFeatures: Your Kids Learn The Time with our specially designed colorful childrens wall clock that lets them watch what time it is using colored numbers. Telling time on our cute rotary table is easy and fun. It's suitable for children & students age 5 and above, and provides the simplest system available to help them to learn how to tell the ...\nDescription: kids wall clock\n\n[2]\nTitle: Aklaus Metal Bar Stools Set of 4,24 inch Barstools Counter Height Bar Stools with Backs Farmhouse Bar Stools with Larger seat High Back Kitchen Dining Chairs Modern Bar Chairs 24\" Silver Stool\nStore: Aklaus\nFeatures: 【 Chic Bar Chairs 】--NOTE: Please Measure Your Space Size Again to Confirm The Required Correct Chairs Size Before Ordering! -- AKLAUS 24 inch high back metal bar stools with LARGE WOOD SEAT, bar chairs for kitchen, introduces a stylish industrial feeling to your home, perfect for kitchen island, restaurant 【 Easily Assemble & Stackable 】-- These farmhouse stools are ...\n\n[3]\nTitle: GrandMesser Chef Knife, 8 inch Professional Kitchen Knife, German High Carbon Stainless Steel Ultra Sharp Cooking Knife, with Ergonomic Wooden Handle and Gift Box.\nStore: GrandMesser\nFeatures: PROFESSIONAL CHEF KNIFE: This chef knife is use high quality German high carbon stainless steel precision stamped and forged, which have great performance of toughness, ductility, anti-corrosion. SUPER SHARP KITCHEN KNIFE: Professional, satin finished blade boasts Precision cutting and is finely honed for long lasting sharpness. UNIQUE DESIGN KITCHEN COOKING KNIFE: Fully forged construction offers durability and a seamless transition ...\n\n[4]\nTitle: Goujxcy Child's Rocking Chair, Kids Wooden Indoor and Outdoor Rocking Chair for Boys and Girls\nStore: Goujxcy\nFeatures: Whether your child is sitting back to enjoy their favorite book or lounging in their playroom, they’ll always feel comfy and cozy in their rocking chair Perfect addition to any play space including bedroom, living room, playroom, classroom and more Crafted of sturdy hardwood and built to last, this rocking chair was designed with safety and stability in mind; rocker ...\nDescription: Description: The beautiful wooden kid's rocker will be the perfect addition to your living room, sunroom or deck. This graceful rocking chair features a contoured seat and chair backrest for extra comfort. The smooth rocking motion and sturdy durable construction ensure that you'll be able to relax for years to come. Specifications: 1. Product Dimension: 18.9\" x 14.2\" x 22.44\"H ...\n\n[5]\nTitle: Ceramic Pure Color Sugar Bowl Spice Jar Storage Pot with Wooden Lid\nStore: Mozacona\nFeatures: Material:High fired ceramic/Wood(Food safe) Capacity:8.5oz Its bamboo material is best used for dry spices.As a gift or decoration,all it can be. Quantity:1pcs\nDescription: Ceramic Pure Color Sugar Bowl Spice Jar Storage Pot with Wooden Lid\n\n[6]\nTitle: Sip Easy Reusable Metal Straws - 10-Pack of Premium Stainless Steel Reusable Straws Drinking, Metal Drinking Straws Reusable, BPA-Free and Eco-Friendly (5 straight, 5 bent, 2 cleaning brushes)\nStore: Startline Athletics\nFeatures: THE GOLD STANDARD IN METAL STRAWS - We set the bar in reusable straws by using polished stainless steel (not aluminum like others) and excellent craftsmanship. LONG AND STRONG - Sip Easy reusable straws for drinking are LONG and fit most cups, tumblers, bottles, coffee shop cups, and glasses. Durable construction and high-grade stainless steel ensure Sip Easy lasts a ...\n\n[7]\nTitle: Dinil - Spell Candles for Rituals, Birthdays, Spells, Premium Chime Candles (100, White)\nStore: Dinil\nFeatures: A NEW EXPERIENCE: A Candle Box with 100 White Candle Sticks, Try out something new with our witch candle set! Practical, colorful, fun, and long-lasting, this spiritual candle assortment pack is a must-have in every home. MULTIPURPOSE ACCESSORIES: Our chime candles can be used as chime holders, for wicca supplies, witchcraft candles, pagan altar candles, magic, spells, ceremony, parties, home ...\nDescription: When it comes to our customer’s happiness and pleasure, there’s no room for compromise. That’s why we work only with top quality materials and verified suppliers, which are guaranteed to deliver to our high expectations. If for some reason you’re not entirely pleased with your purchase, our customer care department has got you covered! Why is this product for you? ...\n\n[8]\nTitle: AmeriHome CCMAKER Cotton Candy Maker\nStore: Amerihome\nFeatures: Spin your cotton candy at home Easy to use, just add your own hard candy and sugar Great activity for kids during summer breaks and snow days Makes spun sugar candy in 5 minutes Suction cup feet attach securely to table\nDescription: Make your own cotton candy at home using the AmeriHome Cotton Candy Maker. Use the electric Cotton Candy Maker to entertain the kids during school breaks and snow days using only hard candy, table sugar and a straw. In about 5 minutes you will have cotton candy like spun sugar in any flavor you like. Instructions on how to use ...\n\n[9]\nTitle: Comfty Reclining mesh Fabric Gaming Chair with Hinged Armrests, Black/Red\nStore: Comfty\nFeatures: LUXURIOUS MESH FABRIC UPHOLSTERY: Sit for hours in total comfort with this COMFTY gaming computer chair. Made of mesh fabric, this best gaming chair combines durability, functionality and style. ADJUST SEAT & RECLINE: Situate your new gaming chair’s height just the way you like it (46.46” x 50.39”) so you can play for hours and hours. Recline at a comfortable ...\n\n[10]\nTitle: PaperChef 781147283005 Cupcake Liners/Baking Cups, Off-White, Cream\nStore: PaperChef\nFeatures: The Package length of the product is 6. 299999993574 inches The Package width of the product is 3. 99999999592 inches The Package Height of the product is 2. 899999997042 inches The Package weight of the product is 0. 20062065842 pounds\nDescription: (2 Pack) Standard Paper Cupcake Liners / Baking Cups, 60-ct / Box\n\n[11]\nTitle: 4 Pieces Christmas Holly Leaves Silicone Mold Leaf Shaped Fondant Mold Chocolate Dessert Molds for Baking Chocolate Candy Sugar Cake Decorations\nStore: Patelai\nFeatures: Symbolic meaning: holly leaf means hope and life in essence, it wish one always keep young and alive, so these holly leaves shape silicone molds are very suitable for you to make a Christmas gift for your mother, wife, lover and friends Wide applications: our silicone baking molds can be applied to make fondant, gum-paste, chocolate, marzipan, bread dough, candy, ...\n\n[12]\nTitle: NatraProw Bento Box for Adult, 1200 ML Lunch Containers for Adults, LeakProof Lunch Box with Utensils, BPA Free, 3 Compartment Bento Box Microwave Safe, Khaki\nStore: NatraProw\nFeatures: 【Portion Control/Food Separation】NatraProw bento lunch box has 3 compartments to keep different types of food in the whole container, keeping the nutrition balance and original taste, So your prep bento is healthier and tastier than fast food, you can save money on your lunch box in one week. 【Humanized Design Lunch Containers】Adult lunch boxes are made of food-grade safety materials, ...\n\n[13]\nTitle: Sleep Revolution 12 Inch Memory Foam Mattress, Queen\nStore: Zinus\nFeatures: Conforming and comfortable: 2\" Memory Foam, 1\" Pressure Relieving Comfort Foam Two layers of 4.5\" high-density Base Support Airflow Foam provide long lasting durability and stability Foam is CertiPUR-US Certified for durability, performance and content Our patented technology allows our mattresses to be efficiently compressed rolled and shipped in a box conveniently to your door 10 year worry free limited ...\nDescription: This 12 Inch Memory Foam Mattress by Zinus features conforming memory foam that's comfortable and stable with durable support. A patterned poly-jacquard cover adds a touch of luxury to this mattress. The latest evolution of memory foam, Biofoam replaces some of the traditional petroleum with natural plant oil, and includes natural green tea extract and all natural active charcoal to ...\n\n[14]\nTitle: Wooden Spurtles Set, JOYHILL Non-Stick Utensils Tools Durable Natural Teak Heat Resistant Slotted Stirring Spatula Kitchen Cookware for cooking and Stirring, Mixing, Serving（5Pcs）\nStore: JOYHILL\nFeatures: 【High quality Material】Joyhill Kitchen spurtles are crafted of 100% natural teak – stronger than most other woods, with a finer grain & more even color., perfectly sanded, smooth, lightweight, strong. 【Premium Spurtle Set】These wooden kitchen utensils is have great durability,retro, lightweight, easy to grip, heat-resistant.It will not melt like silicon or rubber while stirring in a hot pot or soup, ...\n\n[15]\nTitle: 12 Pieces 5 Inch Oval Tart Rings Carbon Fiber Heat-Resistant Perforated Cake Mousse Ring Non Stick Bakeware Tart Mini Cake Mold Cake Rings for Baking Pies Quiche Cheese Cakes Desserts\nStore: Patelai\nFeatures: Sufficient quantity: you will receive 12 pieces of oval tart rings, practical choice for the party preparation and home baking, convenient to use and easy to clean, you can enjoy the baking time together with your family and friends Reliable material: the oval tart ring is made of carbon fiber, with nice performance of non-stick, thermal conductivity, temperature-resistant from minus ...\nDescription: Features:Function and feature:The cake rings adopt a venting hole design, and the venting holes are evenly distributed and ventilated without leaking, which make it easier to bake the food. They are also easy to demold, which can effectively preventing the food from cracking and keep the beautiful shapes.Wide usage:The oval cake molds can help you make buttery pumpkin pie, pinefruit ...\n\n[16]\nTitle: Nantucket White Kitchen Island by Home Styles\nStore: Home Styles\nFeatures: Made of hardwood solids and engineered woods in a sanded, distressed white finish Also includes storage drawer, storage cabinet containing adjustable shelves and antique brushed nickel hardware Features include black granite 3/4-inch inlay top, convenient drop leaf and two adjustable shelves on each side Assembly required Island extends to 48-inch width by 37-inch depth by 36-1/4-inch height with breakfast bar ...\nDescription: Bring a fresh sea breeze into your kitchen every morning with this Homestyles Nantucket Kitchen Island. With a variety of storage options and an expandable drop leaf, you’ve got everything a kitchen needs in a compact space. The sanded off-white finish and black granite inset create a classic look that never goes out of style.\n\n[17]\nTitle: Amco 8-Inch Two-in-One Citrus Squeezer\nStore: Amco\nFeatures: GET EVERY DROP OF JUICE: This Amco citrus press is proven to get more juice, you'll also have NO SEEDS or PULP in your juice; works perfectly with large and small Meyer lemons, Key limes, limequats and more UNIQUE DESIGN: Designed with a patented dual-sided center push plate that automatically adjusts for different citrus fruits; effortlessly squeeze the juice without ...\nDescription: Effortlessly squeeze every, last drop of juice from both large and small lemons or limes with the Amco 2-in-1 Citrus Juicer. This innovative lemon and lime squeezer features a built-in strainer that removes pulp and seeds for smooth, refreshing juice in seconds. Easily make delicious orange juice, lemonade, margaritas, mojitos, and more. This versatile citrus squeezer is also great for ...\n\n[18]\nTitle: YANPHCE Double structured egg steamer Electric Egg Boiler Cooker Hard Boiled Egg Cooker (White)\nStore: YANPHCE\nFeatures: keep your Hands safe with the cool-touch handles, allowing you to open and close the lid without burning yourself. Double‑layer egg boiler, can steam 14 eggs at a time, to add high‑quality protein to you. Equipped with stainless steel heating plate, can quickly heat up eggs and bring you a nutritious breakfast. With heat‑insulating handle, prevent hands from being burned, ...\nDescription: Specification: Condition: 100% Brand New Item Type: Egg Boiler Material: ABS+PP+Stainless Steel Voltage: 110V Power: 350W Weight: Approx. 555g / 19.6oz Product Diameter: Approx. 15cm / 5.9in Height of Each Layer: Approx. 6-7cm / 2.36-2.76in Product Size: Approx. 15x15x15cm Package List: 1 x Base 2 x Egg Rack 1 x Middle Layer Ring 1 x Cover 1 x Measuring Cup ...\n\n[19]\nTitle: YCWIN Toilet Bowl Brush and Holder, 2 Pack Toilet Brushes for Bathroom Cleaning, Toilet Brush Set with Lid for Splash-Proof and Odor-Free, Leakproof Inner Cup, Non-Slip Base, Brushed Bronze Finish\nStore: YCWIN\nFeatures: Anti-Rust & Anti-Odor: The canister and cover of the toilet brush are made of 304 stainless steel, no worry about rust, corrosion and any cleaner or liquid left in holder. The round cover prevents stains from splashing your hands when cleaning the toilet. The suspended design keeps the brush heads dry, while the sealed toilet brush and holder prevents odors ...\n\n[20]\nTitle: Panacea Products 15946 Fireplace Log Bin, Black\nStore: Panacea Products\nFeatures: Black, fireplace log Bin, powder coated Steel, keeps wood neatly organized near the hearth, compact & foldable for easy storage, designed to match #15951 screen Adds a great value to your garden Manufactured in China\nDescription: Panacea Products Fireplace Log Bin\n\n[21]\nTitle: Fiesta Skull & Vine Oven Mitt & Pot Holder, Multi, 2 Piece\nStore: Fiesta\nFeatures: Cotton HEAT RESISTANT COTTON – Made of 100 percent durable, heat-resistant cotton, these potholders will help shield your hands from heat up-to 500 degrees Fahrenheit. DECORATE YOUR KITCHEN - Oven mitts and pot holders are must-have kitchen accessories - instantly refresh your style and décor with this fun and festive set. SET OF TWO – Protect both hands while handling ...\nDescription: Add a pop of fun to your kitchen decor with the Fiesta Skull & Vine Oven Mitt and Pot Holder Set. The festive set includes one oven mitt and one round pot holder, made of 100 percent cotton featuring a weaving vine motif encircling a whimsical skull adorned with colorful flowers. The well-crafted quilted oven mitt measures 6.5 inches wide ...\n\n[22]\nTitle: Round Paper Baking Cake Pan, Disposable Brown Baking Mold 12ct, Personal Serving Size, All Natural Recyclable, Microwave Oven & Perfect for Muffins Bread or Mini Snacks. (8” x 2-3/7)\nStore: PaperMi\nFeatures: BEAUTIFUL LOOK: PaperMi presents a high-quality cake pan that has a brown background with a gold-floret print overlay which cooks both sweet and savory foods evenly without burning & PET laminated gives them an easy release. Dimensions for Baking pan are 8” x 2-3/7” having capacity to bake 24 oz batter in it. STRONG AND HIGH QUALITY: Despite being lightweight, ...\n\n[23]\nTitle: 5 Pieces Alphabet Cake Stamp Tools Alphabet and Numbers Fondant Cake Mold Cake Cookie Stamp Mold Set with Transparent Back Plate Easy to Clean\nStore: Zonon\nFeatures: What you get: you will receive 5 pieces of alphabet cake stamps and 1 piece back plate, enough quantity and styles for you to apply in different DIY baking work, or share them with close people in your life Easy to use: you can apply some colors on each letter according to your own needs, which is very easy to ...\nDescription: Features:Durable and flexible:The alphabet cake stamp tools are made of quality material, safe and durable material, just wash with water and soap then applying them again, making them flexible to use and not easy to deform or break, suitable to use for fondants, cakes, cookies, and other pastries.Joyful DIY process:You can apply many food coloring ink on each letter that ...\n\n[24]\nTitle: Premium Golf Party Bags, Sports Party Favor Bags, New, Treat Bags, Gift Bags, Goody Bags, Party Favors, Party Supplies, Decorations, 12 Pack\nStore: LARZN - Celebrate With an Impression\nFeatures: Professionally designed Party favor treat bags, ideal for any kids celebration! Perfect for any occasion such as kids parties, arts & craft activities, baby showers and more! These bright and lively colorful goody bags create great fun in kids parties! Bag measures 8.5” tall, 5.5” wide. Each package includes 12 bags. Sturdy & lightweight. Good size to hold all your ...\nDescription: Premium Golf Party Bags, Sports Party Favor Bags, New, Treat Bags, Gift Bags, Goody Bags, Party Favors, Party Supplies, Decorations, 12 Pack\n\n[25]\nTitle: Easy To Use One-handed Flour Sifter, Fine Mesh Screen, Stainless Steel Flour Sieve, Icing and Sugar Sifter\nStore: Our Home to Yours, LLC\nFeatures: EASY ONE-HANDED SIFTING: Uses a simple squeeze activated handle to sift your powder baking ingredients, leaving one hand completely free. The simple squeeze action easily breaks up clumps and aerates ingredients, without the aggressive cranking and shaking that most sifters need FINE MESH SCREEN: Loosen clumped ingredients for light and fluffy baked goods. Flour, powdered sugar, baking soda, baking powder, ...\nDescription: Whether you’re baking cookies, a pie, or any other delightful treat for your home and family, all cooking jobs require the right tools. That’s never been truer than when sifting flour and other powder ingredients. This easy use one-handed flour sifter is the perfect addition to any kitchen, big or small, modern or traditional. With a 2.5 cup container, this ...\n\n[26]\nTitle: Sunnydaze Premium Reversible Teak Wooden Cutting Board with Juice Groove and Inset Hand Grips - Meat, Poultry, Vegetable and Fruit Cutting, Chopping or Carving Block Tray - 16-Inch\nStore: Sunnydaze\nFeatures: Large surface for favorite foods: 16 inches long x 12 inches wide x 1 inch tall; Weighs: 5.8 pounds; Inset handle: 3.5 inches long x 0.5 inch tall x 1 inch deep; Groove is set in 0.5 inch from the edge and is 0.5 inch wide x approximately 0.375 (3/8) inch deep Premium food-grade construction: Features edge-grain style cut sustainably ...\n\n[27]\nTitle: CDN DOT2 ProAccurate Oven Thermometer, The Best Oven Thermometer for Instant Read in Food Cooking. Stainless Steel For Monitoring Oven Temperatures. Large Dial. NSF Certified.\nStore: CDN\nFeatures: ✔ ACCURACY: CDN’s ProAccurate Oven Thermometer (DOT2) is specially designed to measure oven temperatures with precise accuracy, ensuring best culinary results. NSF Certified. Measurement Range: 150 to 550°F/70 to 280°C. Easy-to-read dial and display ✔ THE BEST: For best results with your oven, use the DOT2 to monitor the exact oven temperature. Temperature can be sampled from different parts of ...\nDescription: Ensure your food is cooking at the proper temperature with this Large Dial Oven Thermometer. Ensure your food is cooking at the proper temperature with this Large Dial Oven Thermometer. A large dial makes this wireless oven thermometer easy to read. A large dial makes this wireless oven thermometer easy to read. The oven temperature gauge also features a glass ...\n\n[28]\nTitle: LENTIA 4-Tier Baker's Rack, Adjustable Microwave Stand, Kitchen Storage Rack with 4 Shelves,4 Hooks 4 Wheel Casters＆ Adjustable Leg Plug (Silver)\nStore: LENTIA\nFeatures: 【DEMENSION】22.83\"L X 13.78\"D X 48.03\"H. Bakers rack can hold up to 180 lbs (each shelf is up to 60 lbs), holding all types of stuff with ease, perfect for your kitchen room. 【JUSTABLE DURABLE SHELVES】Bakers rack includes 4 Tier metal construction with 3 bottom and 1 top shelf to create extra storage. 3 bottom shelves to provide roomy space to ...\n\n[29]\nTitle: Chef'n Ambidextrous apple corer, Berry\nStore: Chef'n\nFeatures: EASILY CORE APPLES: The Chef’n Apple Corer makes coring apples easier than ever. Simply grip the corer, twist while pushing into your apple, pull, and release the core. It’s that easy! QUICK AND FOR EFFICIENT: With a serrated edge that easily pierces and cuts through apples, a two-part coring blade, and a spring design that quickly releases apple cores, this ...\nDescription: The Twist'n Core Apple Corer makes quick work of prepping apples. With a comfortable grip for easy coring, simply push, pull, and release. You'll be baking apple tarts, pies, crisps, and more in no time. Here's to living appely ever after! Chef’n designs fun and innovative gadgets to encourage exploration in the kitchen, and make pesky cooking tasks more enjoyable. ...\n\n[30]\nTitle: Greenleaf Reed Diffuser Oil Apple Spice and Cinnamon\nStore: Greenleaf\nFeatures: Nullify Made in US 8.5 Oz / 250 Ml\nDescription: Add fragrance to any room with Greenleaf Reed Diffuser Oil. Our reed diffuser oil will infuse the air and provide a lasting, constant and beautiful scent. Experience months of continuous flame free fragrance. 8.5 oz / 250 ml Traditional apple is transformed when combined with cinnamon, spice, and everything nice.\n\n[31]\nTitle: Dream Solutions USA Highlight Luxury Firm Queen Size (60\"x80\"x14\") Mattress & Box Spring Set - Fully Assembled - Spinal Back Support, Innerspring Coils, Premium Edge Guards, Longlasting Comfort\nStore: Dream Solutions USA\nFeatures: Orthopedic - Great for youEnhanced Comfort – Each Queen Size Mattress (60W x80L x 14H) features a firm comfort level and offers longer-lasting, sleep support for years to come. Back - Longlasting for many years - Luxury Firm - Double Sided (Flippable) Top Quality - 490 innerspring coil unit, with 13 gauge unit and 6 gauge border - 2 1/2\" ...\nDescription: Are you ready for the most luxurious sleep of your life? The Highlight Luxury Firm Queen Size Mattress and Box Spring set by Dream Solutions USA , is uniquely designed to give you the perfect blend of unwavering comfort, orthopedic support, and enhanced beauty. It is scientifically proven to target the right pressure points on you back and ultimately achieve ...\n\n[32]\nTitle: Electric Meat Grinder,Multifunction Meat Mincer & Sausage Stuffer,With 3 Grinding Plates,Sausage & Kubbe Kit for Home Kitchen heavy duty\nStore: BBday\nFeatures: 【Efficient meat grinding】BBday electric meat grinder with a durable and noise-reduction all-cooper engine whose power up to 250W (1000W Max). ☆2 pounds of minced meat can be produced per minute ☆. An ideal choice as a meat processor (deer meat, chicken, pork etc.). 【ETL certified & Advanced material】Guarantee safety and durability meat Slicer owns ETL safety certification. The parts touched ...\n\n[33]\nTitle: LunchBots Silicone Bento Cups Set - Accessories Designed to Fit in Medium and Large Bento Lunch Boxes - 7 Pieces - Blue/Aqua\nStore: LunchBots\nFeatures: PERFECT FIT: Custom sized to fit in the sections of our medium and large bento boxes. CRISP LUNCHES: Keeps liquids from seeping into other sections so your crackers stay crisp. SAFETY & QUALITY: Made from the highest-quality, food-grade silicone. EASY CLEAN: Dishwasher safe for an easy clean up.\nDescription: Our Dip Jars are the perfect containers for condiments small snacks or dressings they fit nicely inside of our lunchbags and certain sizes of our bento boxes. Recommended Age: 3+\n\n[34]\nTitle: LotFancy Vacuum Bags Fit Hoover WindTunnel Uprights Type Y and Z, 4 Pack for Hoover Part # 4010100Y\nStore: LotFancy\nFeatures: Premium Filtration - Micro media filter vacuum cleaner dust bag is capable of capturing particles, down to 1 micron. Effectively removing dust, pet dander. Vacuum Bags - The replacement vacuum bags capture 99% of micros, including dust, dander, pollen while blocking them from re-entering the air while you clean These bags even have a dust window so you can see ...\n\n[35]\nTitle: Rustic Coffee Station Organizer for Counter, Wood Coffee Mug Holder Stand with 8 Mug Hooks, Coffee Mug Tree Rack with Drawer and Storage Shelf, Coffee Bar Accessories Organizer Kitchen Storage Racks\nStore: Modesign\nFeatures: ☕【Large Capacity Double Sided Holder】This height-adjustable coffee mug holder is designed with double sided hooks, which can hold 8 cups. The hooks are removable, you can arrange the position of the hooks according to your mugs. Bottom drawer fit for store tea bags, coffee capsule, k cups, sugar, sweeteners, k cups, stirrers and more. The countertop baffle is designed to ...\n\n[36]\nTitle: AOZITA 6 Pack Qtip Holder Dispenser for Cotton Ball, Cotton Swab, Cotton Round Pads, Floss - 10 oz Clear Plastic Apothecary Jar Set for Bathroom Canister Storage Organization, Vanity Makeup Organizer\nStore: AOZITA\nFeatures: ★Item Includes 18 Pcs - 6 pack 10oz clear qtip holder dispenser with lids [ 2.7\" Wide, 4.1\" Height ] + 6 clear labels with black pre-printed words (Cotton Balls, Cotton Swabs, Cotton Pads, Floss Picks, Bath Salt, Hair Accessory) + 6 white labels ★Ideal Size Storage Containers - These 10oz canisters are perfect organizer for small objects, quite easy ...\n\n[37]\nTitle: SameTech Easy Kitchen Tool 4-in-1 Fruit Mango Peeler Splitter Pitter Remover Apple Pear Corer Cutter Tomato slicer\nStore: SameTech\nFeatures: 4 in 1 Multi fruit cutter Slicer: Apple corer slicer + tomato slicer + mango slicer+ fixed base, perfect combination; Suitable for many different round fruits: such as apple, orange, pear, peach, mango, tomato, dragon fruit, Kiwifruit etc. Sharper Edge: With these stainless steel fruit cutters, you can slice different fruits without any effort. Saw or smooth blade cutter can ...\n\n[38]\nTitle: PRESTIGE PRDA3 Prestige 3L Alpha Deluxe Induction Base Stainless Steel Pressure Cooker, 3.0-Liter\nStore: Prestige\nFeatures: Capacity: 3.0 Liter. Unique Alpha Base; Unique Pressure Indicator Place the lid on the body of the cooker with the arrow mark on the lid in line with the arrow mark on the body handle, press down the lid slightly with one hand, and turn the lid handle (clockwise) to bring it exactly above the body handle. Note: If the ...\nDescription: Prestige Alpha Deluxe Stainless Steel Pressure Cooker. Unique Alpha Base. Unique Pressure Indicator. Comfortable Handles. Thoughtfully designed New Model. Controlled gasket-release system.\n\n[39]\nTitle: @4 Pack Butterfly Silicone Molds, Mini Butterfly Fondant Molds Chocolate Mold Polymer Clay Molds for Cupcake Cake Topper Decoration\nStore: Pimoys\nFeatures: ✅【Food Grade Material】Our butterfly fondant molds is made of high-quality silicone, non-toxic, safe and durable to use. give you a wonderful DIY experience.1 ✅【Product Size】 Package Include 4 silicone butterfly mold. The internal thickness of the mold for 3 butterfly mold sizes is 2mm/0.07inch, the size of the small butterfly is 0.71*0.39*0.39inch, the size of the medium butterfly is 0.90*0.63*0.59inch, ...\n\n[40]\nTitle: Yokgrass Meat Tenderizer Tool, with 48 Stainless Steel Sharp Needle Blade and Cleaning Brush, Heavy Duty Cooking machine for Tenderizing Beef, Turkey, Chicken, Steak, Veal, Pork, Fish\nStore: Yokgrass\nFeatures: 【Marinade Infusing Meat Tenderizer】Yokgrass meat tenderizer creates tiny heat channels within the meat and breaks down the connective tissues which make reducing cooking time by up to 40% and increasing absorption by up to 600%, resulting in much juicier and flavorful meat. So marinades can be absorbed deeper into the meat easily. 【48 Stainless Steel Blade】48 stainless steel blades with ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

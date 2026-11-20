@@ -1,0 +1,643 @@
+{
+ "call_id": "00089",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T03:20:18+0000",
+ "local": {
+  "batch_id": "b0089",
+  "item_ids": [
+   "I43842",
+   "I44415",
+   "I45095",
+   "I46305",
+   "I04624",
+   "I04717",
+   "I05720",
+   "I06096",
+   "I07354",
+   "I07411",
+   "I07932",
+   "I08349",
+   "I08667",
+   "I09394",
+   "I11224",
+   "I13498",
+   "I13902",
+   "I15000",
+   "I15046",
+   "I16375",
+   "I17176",
+   "I17204",
+   "I17259",
+   "I21721",
+   "I21834",
+   "I22399",
+   "I23090",
+   "I24459",
+   "I26066",
+   "I26872",
+   "I28718",
+   "I30514",
+   "I31914",
+   "I33901",
+   "I34008",
+   "I34201",
+   "I35427",
+   "I36099",
+   "I36791",
+   "I38116"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: 4-Sided Cheese Grater Stainless Steel with Strong Grip and Sharp Blades Professional Box Design with Perfect Slicer, Shredder & Zester For Fruits, Vegetables, Cheeses, Carrot Etc.\nStore: Bstep\nFeatures: 4-IN-1 FOOD GRADER ▶ This multifunctional four sided cheese grater makes grating anything, from cheese to fruit to vegetables easier & smoother. The four sides allow for fine grating, coarse grating and slicing. It is ideal for grating cheeses, vegetables, lemon, nutmeg, ginger, garlic & endless other uses RUSTLESS PREMIUM QUALITY ▶ Our cheese grater is made with premium quality ...\nDescription: 4-sided stainless-steel box cheese grater features the ultra sharp blades and comfortable design with super strong grip Our versatile four blade box cheese grater does the work of 4 separate handheld cheese graters, with fine grating, coarse grating, shredder and zester. It has the ribbon blade along with the popular slicer blade in one easy to use kitchen tool! Best ...\n\n[2]\nTitle: Top Down Bottom Up Blackout Cellular Shades Cordless Boolegon Color Match Honeycomb Blinds for Windows Custom Size, Beige, 20\" W x 36\" H\nStore: Boolegon\nFeatures: 【Why Choosing \"Boolegon\" Branded Blinds & Shades】With 26 years history, high quality cordless cellular shades, providing service guarantee. Boolegon robust constant force spring-loaded mechanism has passed 10000 times usual lifting or top down bottom up tests. We provide free replacement service if the product has quality problems within 12 Months. If the page do not have the size you want ...\n\n[3]\nTitle: ThermoPro TP18 Ultra Fast Thermocouple Digital Instant Read Meat Thermometer for Grilling BBQ Smoker Kitchen Food Cooking Thermometer for Oil Deep Fry Candy Thermometer\nStore: ThermoPro\nFeatures: Ultra-fast and accurate: Kitchen thermometer features advanced thermocouple technology that provides 2-3 seconds response time; 4 inches food grade probe thermometer guarantees an accurate temp reading to ±0.9°F with a wide temp range of 14°F - 572°F Lock Function: Digital meat thermometer for grilling can lock the current temp when the probe is removed from food and keep the temp ...\n\n[4]\nTitle: Deco 79 Marble Tree Jewelry Stand with Marble Base, 9\" x 3\" x 13\", Silver\nStore: CosmoLiving by Cosmopolitan\nFeatures: MODERN THEME: Inspired by sleek elegance and clean lines, a minimalistic design offers effortless luxury with monochromatic tones and bold, angular structures MADE OF MARBLE: Features a tree-shaped aluminum stand with multiple curved branches SILVER AND WHITE POLISHED FINISH: Textural, metallic silver finish with flat white and light gray marble base to hold rings FEATURES ABSTRACT JEWELRY STAND: Textural, metallic ...\nDescription: A great storage unit to display your decor and memorabilia in a compact friendly setting. Keep your belonging protected and secure in this beautifully designed jewelry stand. A captivating piece to store and display your valuables and trinkets, place it on your dresser, nightstand or mantel for an eye catching appeal. Designed with felt or rubber stoppers at the base ...\n\n[5]\nTitle: COOKLOVER Nonstick Saute Pan 100% PFOA Free Cookware Induction Skillet Stir Fry Pan with lid 11 inch - Black\nStore: COOKLOVER\nFeatures: 🍳NON-STICK 3 LAYER’S COATING: Interior & exterior is coated by high performance non-stick marble coating makes the wok pan easy to cook and clean. Safe temperature up to 260℃. 🍳SMOKELESS, GREEN & HEALTHY: Cooking with little oil for healthy diet, very durable surface, great non-stick effect, Environmental friendly and high temperature resistant.100% PFOA free Durable and non-burnt cookware. 🍳STURDY REINFORCED ...\n\n[6]\nTitle: smtyle DIY 9 Gold Candle Holders Candelabra Floor 42 inch Tall Centerpiece for Wedding Decor Using Tealight Set Large with Iron\nStore: smtyle\nFeatures: PRODUCT: Smtyle gold iron floor candle holders for tea light has a black matte finish,holds 9 candles MEASUREMENTS/MATERIAL: 15.3-inch L*10.6-inch W* 42-inch Highest, platform is 1.9-inch Dia. USES: They will be used for fireplace/ bedroom / living room / wedding decoration on floor , pretty and warm. BENEFITS: Sturdy base, Layered rows of varying heights.Very stylish. TIPS:Candles not included, You ...\n\n[7]\nTitle: Disney Animators' Collection Fleece Throw\nStore: Disney\nFeatures: Fleece Genuine, Original, Authentic Disney Store Allover Disney Animators' Collection art Characters include Moana, Ariel, Aurora, Belle, Cinderella and Rapunzel Plush microfleece blanket Includes ribbon with self-stick fabric closure for easy storage\nDescription: Keep your little character cozy under this Disney Animators' Collection fleece throw. Moana, Ariel, Aurora, Belle, Cinderella, and Rapunzel are featured in the allover print artwork.\n\n[8]\nTitle: Serving Utensils Set 10 Pieces - Large Serving Slotted Spoons, Spoons, Forks, Tongs Soup Ladle, Pie Server Stainless Steel Buffet Catering Dishwasher Safe (Gold)\nStore: BONYCUST\nFeatures: 1.10 Serving Utensils Set: Serving spoons, serving slotted spoons, serving forks, serving tongs, soup ladle and pie server. 2.Stainless Steel Material: Polished surface - durable and reusable. The durability and sturdiness of our serving utensils offer you to use them multiple times. 3.Dishwasher Safe & Easy to Clean: Our serving serving utensils set is suitable for serving, cooking, distributing solid, ...\nDescription: Serving Utensils Set 10 Pieces\n\n[9]\nTitle: The Cooking Guild Dynasty Series Professional Slicer - 12\" Slicing Knife - San Mai Steel Japanese Knife with Hammered Finish-Rust-Resistant, Full Tang Sharp-Durable and Expertly Crafted Cutting Knives\nStore: The Cooking Guild\nFeatures: Rubber sole Devastatingly Sharp, Delicately Slices: Our Dynasty Collection will redefine what you’ve come to expect from the common kitchen knife. Our carving knife features a 12-inch razor sharp San Mai stainless steel blade that is forged using the same traditional Japanese blade-making technique as samurai swords. Carves Through Roasts Like Butter: Our meat-slicing knife boasts a formidably sharp, rust-resistant, ...\nDescription: We Are In Love With the Craft of Knife-Making The Cooking Guild was created out of a passion for the art of knife-making and a love of cooking. We truly believe that a high-quality knife changes the cooking experience. Our blacksmiths have 20 years of experience in hand-forging bespoke kitchen knives. We have gone the extra mile with every handcrafted ...\n\n[10]\nTitle: Fry pan with Lid, Non-stick German Weilburger Greblon Ceramic, 8-Inches (20cm)\nStore: Weilburger / Healthy Legend\nFeatures: Coated with the best German Weilburger Greblon Ceramic nonstick finish. This coating is the best of best and 10 times more durable than Teflon and even better than ceramic-titanium. Non-toxic coating, 100% PTFE and PFOA free, Safeguard for health !!! Complied with Food Grade Standards of FDA, LFGB, DGCCRF, ROHS, and REACH Non-metallic cooking pure ceramic cooking surface reduce the ...\nDescription: Healthy Legend Professional Ceramic Coating cookware features clean, elegant lines for a most unique cookware design. It comes with the best ceramic non-stick coating from the German Weiburger Greblon. Scanpan Professional is made from a core of solid squeeze-cast aluminum, forged into shape with 250 tons of pressure. The optimum thickness of the pan base prevents warping and keeps the ...\n\n[11]\nTitle: Bonera Vogue Nonstick Frying Pan, Granite Coating Scracht Resistant Sauce Skillet, Bakalite Handle (11 inches)\nStore: Bonera\nFeatures: It is made of aluminum alloy. Granite coating surface is resistant to scratches. Does not contain PFOA, LEAD and CADMIUM. 4 mm. thick body make, provides optimum cooking by distributing the heat quickly and bottom to the whole surface. Its specially produced base is suitable for all cooking methods. It consists of 4 layers. It does not damage glass and ...\nDescription: ✔ It is made of aluminum alloy. Granite coating surface is resistant to scratches. Does not contain PFOA, LEAD and CADMIUM. ✔ 4 mm. thick body make, provides optimum cooking by distributing the heat quickly and bottom to the whole surface. ✔ Its specially produced base is suitable for all cooking methods. It consists of 4 layers. It does not ...\n\n[12]\nTitle: Luckindom Space Saving Clothes Hangers, Magic Metal Closet Hanger Organizers, 4 Pack Steel Wardrobe Clothing Cascading Hangers for Easy Storage of Pants, Shirts, Coats (Double Rows)\nStore: Luckindom\nDescription: Our Space Saving Hangers are made of strong and durable stainless chrome with eco-friendly chrome-plated, keep away from dust, anti-scratch, 10 Years Rust-Free Guarantee under indoor use。\n\n[13]\nTitle: WERTIOO Round Cake Pan 6 inch 4 Pack, Aluminum Non-Stick Small Round Cake Pans with 50pcs Parchment Paper for Baking Cake Pizza Quiche\nStore: WERTIOO\nFeatures: Multipurpose Cake Pan Set:These 6 inch 4 pcs small cake pans are an essential addition to any baker's or family’s kitchen Perfect for making various cakes, dessert or quiches, such as on birthday, wedding, Christmas. High Quality Cake Pans:Anodizing is not a coating. It is an environment-friendly process without chemical additives, which creates a safer pan. 50pcs Parchment Paper: 6 ...\n\n[14]\nTitle: GOLDSUN Comfortable Kids Moon Chair for Indoor and Outdoor Use-Spotty Dog Design Chair for Kids\nStore: GOLDSUN\nFeatures: This child moon chair is easy to open and close,with cushioned seat Sturdy metal tubular construction,No assembly required. The seat with pretty cartoon design Open size:19.6 x 19.6 x 18.8 3+ years\nDescription: Your child will be \"sitting pretty\" with this delightful child moon chair with cushioned seat and sturdy metal frame.Pretty 3D cartoon design ,great for indoors or outdoors. Folds for easy storage & comes No assembly required.\n\n[15]\nTitle: AmazonBasics 5-Cup Coffeemaker with Glass Carafe (Renewed)\nStore: Amazon Renewed\nFeatures: Space-saving 5-cup coffeemaker brews up to 5 cups at a time (27 ounces or 700 ml) Pour a cup mid-brew, then keep coffee warm while you finish your drink Removable filter basket and reusable filter (no need for paper filters) Carafe is hand wash only (not dishwasher safe) Backed by an AmazonBasics limited one-year warranty\nDescription: This pre-owned or refurbished product has been professionally inspected and tested to work and look like new. How a product becomes part of Amazon Renewed, your destination for pre-owned, refurbished products: A customer buys a new product and returns it or trades it in for a newer or different model. That product is inspected and tested to work and look ...\n\n[16]\nTitle: Christmas Candles Scented Candles Tea Lights Candles - Christmas Candle Set of 16 Tealight with 4 FragraScented Tealights Candle Set 64 pcs - Holiday Joy, Peppermint, Gingerbread, Balsam & Cedar\nStore: Exquizite Inspired\nFeatures: 💥 SCENTED CANDLES: 'Tis the season to be jolly whenever you light these christmas scented candles. This bulk candles pack comes in 4 different fragrances - Holiday Joy, Peppermint, Gingerbread, Balsam and Cedar. Indulge your senses with a festive blend that will surely reduce your stress and release an inviting and comforting fragrance that will uplift anyone's mood. Relax, soothe ...\n\n[17]\nTitle: VantaKool B00FNK6P6U, Black\nStore: KitchenAid\nFeatures: Heavy, sturdy tool for cutting pizza, fudge, lasagne, and other foods 18/8, mirror-finish stainless steel, with stylish, black enamel-like handle Large, thick, 4-inch stainless-steel blade beveled to sharp edge Safe to use in dishwasher Comes with a lifetime warranty against defects\nDescription: Product Description VantaKoolVantaKoolVantaKool Amazon.com With a thick stainless-steel blade beveled to a sharp edge, this sturdy wheel-type cutter rolls through pizza, fudge, lasagna, and other foods, dividing them into neat serving portions. The cutter has a finger guard and a stylish, black enamel-like handle. It's made of 18/8 stainless steel polished to a mirror finish and is dishwasher-safe. The wheel ...\n\n[18]\nTitle: HONEY JOY Kids Desk Chair, Height Adjustable Children Study Chair, Swivel Mesh Task Student Chair, Sit-Brake Casters, Child Computer Desk Chair for Boys Girls Age 3-10 (Purple)\nStore: HONEY JOY\nFeatures: 【Height Adjustable Kids Desk Chair】With high quality gas lift and up-down adjustment lever, the seat height of this desk chair can be adjusted between 16” and 21.5”. Therefore, this children study chair is ideal for 3-10 years old kids of different height. Kids can freely choose the most suitable position. 【Ergonomic Desk Chair for Kids】Y-shaped support, ergonomic backrest and armrests ...\nDescription: Description: Are you looking for a suitable kid’s desk chair? Our height-adjustable desk chair can meet your needs. Our kids desk chair is designed with high quality gas lift and up-down adjustment lever, allowing you to adjust the seat from 16” to 21.5” in height. Y-shaped support, ergonomic backrest and armrests help kids to correctly sit up. Besides, the cushion ...\n\n[19]\nTitle: Ergonomic Office Chair, Reclining High Back Mesh Chair, Computer Desk Chair, Swivel Rolling Home Task Chair with Lumbar Support Pillow, Adjustable Headrest, Retractable Footrest and Padded Armrests\nStore: edx\nFeatures: [Lockable Reclining Function] By pushing the lever up/down, it locks/unlocks the tilting of the back. The chair feels amazing by tilting and locking the backrest to any place you want, and 90-135 degree is great and comfy enough for you to work or rest in this high back mesh chair for long hours. [Ergonomic Lumbar Support] The mesh backrest, made ...\n\n[20]\nTitle: #1 Best Quality Cheese Grater for Kitchen - Easily Grates All Types of Cheese, Parmesan, Mozzarella, Gouda, Cheddar - Fits Comfortably in Your Hands | Comes in Random Assorted Colors\nStore: TidyKitchen\nFeatures: TOP QUALITY 9\" CHEESE GRATER is so much fun to have in the kitchen! Now you can enjoy all your favorite cheeses in delicious dishes the whole family with appreciate. This is the must-have kitchen accessory every cook needs. DURABLE CONSTRUCTION WILL LAST FOR YEARS! Our Cheese Grater features a super sharp 4 inch grating paddle that is crafted from ...\nDescription: WOW! THIS ATTRACTIVE VERY HIGH QUALITY 9 INCH CHEESE GRATER MAKES COOKING SO MUCH MORE FUN . This is just the right size to easily fit in your kitchen drawer, but big enough to grate even large, hard cheeses with ease. VERY SHARP 4 INCH METAL GRATING PADDLE slides over cheeses and other foods, catching just the right amount, then ...\n\n[21]\nTitle: Jay Franco Disney Junior Minnie Mouse Neck Pillow & Travel Blanket Set\nStore: Jay Franco\nFeatures: Minnie Mouse Travel Blanket and Pillow Set\nDescription: Minnie Mouse fans are sure to smile when they receive this super soft plush gift set. This coordinating home or travel set offers a 40” x 50” comfy throw, 11” x 12 “ embroidered and Minnie Mouse applique neck pillow. For children of all ages, this exclusive collection makes traveling by car, plane or train the perfect adventure. Throw blanket ...\n\n[22]\nTitle: ZENG 8 inch Chef Knife Kitchen Knife Ultra Sharp Japanese Knife Multifunctional German HC Stainless Steel Ergonomic Pakkawood Handle for Home and Restaurant\nStore: ZENG\nFeatures: Material: Made of German high carbon stainless steel, that resists rust, corrosion, and discoloration. lightweight and easy to clean. Ergonomic Handle: Ergonomic, traditional triple-rivet handle gives balance and comfort Food doesn't stick: The black hammered pattern on the 8-inch blade helps keep food from sticking to the blade as you chop, slice, and dice. High quality: The chef knife's edge ...\n\n[23]\nTitle: Electric Wine Opener Battery Operated Automatic Wine Bottle Opener with Wine Stopper & Foil Cutter for Wine Bottles, One-click Button Wine Corkscrew for Kitchen Bar Wine Lovers House Warming Gifts\nStore: Timilon\nFeatures: OPEN WINE BOTTLES EASILY - Our electric wine bottle opener quickly removes the cork in just 3 steps and in 6 seconds. Easy to use and fast, it makes opening the bottle effortless. POWERFUL BOTTLE OPENER - With a one-touch button, the cork is automatically removed by pressing the button. Comes with a removable foil cutter and wine stopper, fits ...\n\n[24]\nTitle: Nespresso Citiz D120-Us-Si-Ne1 Silver Chrome with Milk\nStore: Nespresso\nFeatures: Automatic flow stop,power save mode,thermoblock heating element,programmable buttons for espresso and lungo Folding cup support,used capsule container,integrated milk frothing device for cappuccino or latte Water tank capacity 33.8-ounce/1-Liter\nDescription: Nespresso citiz and milk d120automatic and programmable coffee quantity (espresso and lungo) silver chrome\n\n[25]\nTitle: 20 PCS Reusable Vacuum Sealer Bags for Food & Snack Storage, Meal Prep & Sous Vide, BPA Free Vacuum Zipper Bags, Freezer & Microwave Safe, 2 Sizes, 8\" x 8\" x 10, 10\" x 11\" x 10, Clear\nStore: ROOZADE\nFeatures: COMPATIBLE WITH COMMON HANDHELD VUCUUM MCHINES! No matter what is hand pump sealer or electronic pump machine, our bags work with it perfectly! (Not Suitable for Vacuum Machine with Hose ) NON-TOXIC, SAFE TO USE! Food grade PE/PA material -BPA free- Upgrade thickness technology suitable for freezer & Microwave ovens used. FOOD SAVERS & FRESHNESS LOCKER! Airtight storage extends 5x ...\n\n[26]\nTitle: INNFINEST Fireplace Log Grate 27 inch 6 Bar Fire Grates Heavy Duty 3/4” Wide Solid Steel Indoor Chimney Hearth Outdoor Fire Place Kindling Tool Pit Wrought Iron Wood Stove Firewood Burning Rack Holder\nStore: InnFinest\nFeatures: 🔥SUPERIOR CIRCULATION, WARM LONGER: This 27 inch wrought iron firewood log burning grates is crafted from thick and solid 3/4 inch square bar steel. Superior metal wood rack allows the air to circulate around the logs, allow you to light your fireplace easily at bottom of wood. No more burning your hands or using fire starters. Overall Dimension: 27\"L*15\"W*8.5\"H 🔥THICK ...\n\n[27]\nTitle: Cuisinart 633-30HP1 Chef's Classic 5.5-Quart Saute Pan Nonstick-Hard-Anodized, Black\nStore: Cuisinart\nFeatures: EXCEPTIONAL DESIGN: Enjoy professional performance with Hard Anodized Exterior, Unsurpassed Heat Distribution and Quantanium Non-Stick for Professional Results PREMIUM COOKING: measurement markings for ease of use, drip free pouring, and flavor lock lid. Oven Safe up to 500-degrees F EXCEPTIONAL HANDLING: cool grip handles are solid stainless steel riveted handles that stay cool on the stove top and provide a ...\nDescription: Product Description No other classic cooking method lets you so perfectly prepare as wide a variety of foods as the simple sauté. The name evokes memories of perfect repasts in elegant little bistros, but the sauté talents extend far beyond the elegant. It is a versatile cooking tool, ideal for lightly frying a variety of meats, poultry or fish. Tightly ...\n\n[28]\nTitle: Sziqiqi Gold Candlestick Holders Set of 2 Taper Candle Holders Deluxe Ornate Candle Holders for Shabbat Taper Candles, Candle Centerpiece, Wedding Candles, Christmas Candle 7.4inch\nStore: Sziqiqi\nFeatures: ELEGANTLY DESIGN: These sterling silver plated candle sticks feature flowers, swirls, and textured designs carved with discerning detail. The top opening and base piece are shaped like flowers. Plain candles will appear elegant in these ornate holders. STABLE & DURABLE: Our taper candle holders is very durable, with a low center of gravity and a nice wide base, so it ...\nDescription: Are you looking for a intricate engravings candlestick for you special events? Our gold plated candlesticks Holders suits the color scheme of nearly any setting. They are perfect for the Shabbat or holiday table when you do not want to use your ornate antiques. Material: metal Color: gold Size: Height: Small: 10cm/3.9” Large: 18.8cm/7.4” Base wide: 7.6cm/3” Package List: 2 ...\n\n[29]\nTitle: Kalorik MAXX® Complete Digital 26-Quart 10-in-1 Countertop Air Fryer Oven, 15 Deluxe Accessories & 60-Recipe Hardcover Cookbook, 21 Presets, 1700W, Stainless Steel, AFO 50253 OW\nStore: Kalorik\nFeatures: ALL-IN-ONE VERSATILITY — This meal-making powerhouse is an air fryer, toaster, oven, broiler, rotisserie, dehydrator, roaster, pizza oven, and warmer in one, giving you everything you need in a single appliance. EXPLORE INFINITE MENU POSSIBILITIES — This “complete” edition of the MAXX comes with 15 deluxe accessories, giving you more cooking options than any other countertop oven. Includes: baking tray, ...\n\n[30]\nTitle: CALDDO Elite Series Chef Knife 8 inch– High Carbon German Quality Cooking Knife – Ergonomic Handle – Ideal for Home and Restaurant Use – Professional Chopping – Extra Sharp Edge\nStore: Calddo\nFeatures: THE EXPERIENCE: The feeling of a good kitchen knife isn’t something that can be replicated. Once you experience it, nothing else will satisfy and whether you are cooking for your family on a Tuesday night or preparing a 5-star delight for foreign dignitaries, once you work with our knife, you will never go back to anything else. THE MATERIAL: The ...\nDescription: When it comes to our customers’ satisfaction, we have one rule: settle for nothing but the best. That’s why we work only with premium quality products and manufacturers, that are guaranteed to deliver to our high expectations. Why should you order this product? Kitchen is all about the perfect tools and cooking accessories, and this premium quality chopping knife will ...\n\n[31]\nTitle: Noryika Vanity Tray, Marble Tray Decor, Plant Tray, Resin Bathtub Tray, Toilet Tank Storage Tray Bathroom Tray Vanity Countertop Organizer for Candles Soap Towel Perfume, Large Size, White Marble\nStore: Noryika\nFeatures: 🎈【SAVE SPACE】 The tray can help you neatly organize and easy access your jewelry like earrings, rings, bracelets, necklaces, hair jewelries etc., or cosmetics like lipstick, perfume, pressed powder, emulsion, and other vanity essentials. Holds your items without taking up too much space on your dresser. NOTE: Clean with a damp cloth or water(0-104℉). 🎈【Quality material】 Made of premium resin ...\n\n[32]\nTitle: Skamroff Premium Stainless Steel French Coffee Press – Double Wall, Keep Warm and Safe for Making Perfect Coffee or Tea – Size: 1L, 34oz, 8 Cups\nStore: Skamroff\nFeatures: Premium quality. Our French press is made of high-quality Stainless Steel to make the best tea and coffee. Volume: 1L, 34oz, 8 Cups – enough for the whole family or a group of friends. Double Wall. This French press coffee maker has a double wall. This detail lets the outer wall stay cool all the time and the drink inside ...\nDescription: A cup of aromatic coffee or tea in the morning takes only a few minutes. In the morning, when you use the stainless steel French press you can easily brew the tastiest drink for yourself or the whole family. Skamroff Premium Stainless Steel French Coffee Press volume 1L – is nearly 8 Cups and it’ll become a real helper in ...\n\n[33]\nTitle: GAINSCOME Super Sharp Kitchen Food Carving Knife Main Knife Molybdenum Vanadium Steel Professional Chef Fruit Platter Carving Knives Gift Box\nStore: GAINSCOME\nFeatures: Steel: 5Cr15Mov molybdenum vanadium steel-high-speed steel, high-speed front steel, sharp, high hardness, strong flexibility and durability Cutting edge: double-sided oblique grinding and cutting edge! The cutting edge is sharp.Amazing blade for carving! Perfect angles on each side to create a great sharp and even cut! Handle: natural beef bone, durable, high-grade, with collection value Exquisite processing technology: Exquisite and strict ...\n\n[34]\nTitle: Luvide 6 Pieces Nonstick Steel Bakeware Set - Golden\nStore: Luvide\nFeatures: 6 PCS SET - Include 13-by-9-inch cake pan, 9-by-5-inch loaf pan,15-by-10-inch cookie sheet, 12-cup muffin pan and 2 pieces 8 inch round cake pans STRONG - Heavy-gauge steel core won't warp and heats evenly without hot spots COMFORTABLE - Wide handles provide comfortable grasp, even with bulky oven mitts LONG-LASTING - Whitford nonstick coating inside and outside, makes cleanup quick ...\nDescription: long-lasting and high-performance! Summary Luvide nonstick bakeware makes it easy to bake all your favorite cakes and cookies with confidence. Heavy-gauge steel core won't warp and heats evenly without hot spots, and Whitford nonstick coating finish is beautiful and long lasting,makes cleanup quick and easy. The lighter color makes it easier to prevent overbrowning. This 6-piece bakeware set are well ...\n\n[35]\nTitle: Kyocera Electric Salt & Pepper Mill, Ceramic Burr Grinder, Fast and Quiet- Black\nStore: Kyocera\nFeatures: One hand touch activated button, operates only when button is pressed Adjustable grind dial for fine to coarse results Frosted window displays contents The advanced ceramic burrs are non-reactive, will never rust or absorb flavors Operates on four AA alkaline batteries (not included)\nDescription: Just press the button on the top and let the mill do the work. The stylish one handed touch, electric adjustable mill allows for fine to coarse grinds, while keeping salt, pepper, and other spices dry in humid conditions. The super quiet burr grinding mechanism is made from an advanced ceramic close in hardness to diamond that will never rust, ...\n\n[36]\nTitle: Emerilware by Wusthof 3-Inch Paring Knife\nStore: Wüsthof\nFeatures: Laser Cut German high carbon nostain steel 3 inch flexible blade Riveted handle Laser tested edge for uniform cutting and long-lasting sharp edge. Made in Solingen Germany\nDescription: Designed in conjuction with Chef Emeril Lagasse, This 3 Inch parer is perfect for all your slicing and garnishing needs. The blade has a flat edge that is used for straight precision cuts. The high carbon German no stain steel is sharp and stays sharp with minor maintence. The blades are produced from a single piece of German steel that ...\n\n[37]\nTitle: Focus Foodservice French Bread Pan, 6 Count, Silver\nStore: FOCUS FOODSERVICE\nFeatures: Heavy duty commercial Bakeware; makes 6-26 inch long baguettes Perforated 3003 aluminum allows for excellent air flow for golden brown, crunchy crusts Silicone Coated pan for easy release of baked goods Mold dimensions: 2-13/32 by 26-Inch; overall pan size: 18 by 26 by 1-inch; 1. 2 mm Thickness Wipe to clean; if needed, wash with cold water, mild soap and ...\nDescription: Focus Foodservice LLC is committed to providing the foodservice industry with products and services that provide exceptional value and create operational efficiency. Our team of foodservice professionals works to provide solutions in the foodservice industry. Our Focus Foodservice commercial Bakeware pans are manufactured to meet the exacting standards of the toughest commercial bakeries and foodservice establishments. Each baguette/ French bread ...\n\n[38]\nTitle: Bekith 30 Pack Small Plastic Squeeze Condiment Bottles with Red Tip Cap, 4 Ounce Squirt Bottle For Ketchup, BBQ, Sauces, Syrup, Condiments, Dressings, Arts and Crafts\nStore: Bekith\nFeatures: MULTIPLE FUNCTIONS - Bekith 30 pack of 4oz (120ml) squeezable squirting bottles perfect for any liquid that comes to mind. From ketchup, mustard, soy, chili sauce, condiments, sushi sauce, to oil, maple syrup, chocolate, peanut butter, salad dressings, glue, paint and more. CONVENIENCE & REUSABILITY - They are natural translucent in color, which allows you to check on their contents ...\n\n[39]\nTitle: Lekue 18-Cavity Pop Cake Mold, Model # , Magenta\nStore: Lekue\nFeatures: Magenta silicone construction 18 cavities Dishwasher safe\nDescription: Whip up a fun and delicious batch of cake pops with this pop cake mold from Lekue. Simply prepare the dough, fit the top to the bottom mold, cook for a few minutes in the oven, insert sticks and cool your pops in the freezer. By making cake pops so easy, this mold allows you to get right to the ...\n\n[40]\nTitle: HOMCOM Bar Cart Rolling Kitchen Island on Wheels with 9-Bottle Wine Rack, Small Kitchen Cart with Wide Drawer, Kitchen Storage Cabinets, Wooden Countertop, White\nStore: HOMCOM\nFeatures: Organize Your Kitchen: Two storage cabinets and a drawer in this butcher block island give you plenty of room for holding kitchen accessories. There are 3 rows of wine bottle racks on the bottom, providing ample storage for up to 9 of your best. Additional Chopping Board: Need more elbow room or counter space for food preparation? This microwave cart ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

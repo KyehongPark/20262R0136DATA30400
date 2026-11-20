@@ -1,0 +1,643 @@
+{
+ "call_id": "00261",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T03:41:15+0000",
+ "local": {
+  "batch_id": "b0261",
+  "item_ids": [
+   "I08472",
+   "I08745",
+   "I08927",
+   "I08952",
+   "I09094",
+   "I09652",
+   "I09723",
+   "I09820",
+   "I10465",
+   "I10614",
+   "I10891",
+   "I10930",
+   "I10934",
+   "I11143",
+   "I11244",
+   "I11741",
+   "I12128",
+   "I12143",
+   "I12195",
+   "I12290",
+   "I12379",
+   "I12634",
+   "I13044",
+   "I13745",
+   "I14070",
+   "I14148",
+   "I14158",
+   "I14172",
+   "I14221",
+   "I14609",
+   "I14701",
+   "I14838",
+   "I15169",
+   "I16024",
+   "I16139",
+   "I16367",
+   "I16538",
+   "I16607",
+   "I16628",
+   "I16711"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: PU Leather Square Roll Paper Tissue Box , Napkin Tissue Holder, Pumping Paper Case, Facial Tissue Holder for Home,Office,Hotel,Bar and Car Etc(White Grid)\nStore: Arniche\nFeatures: 【Multifunctional decorative box:】 This tissue holder is very suitable for family (dining room, bedroom or bathroom), office and car. 【Fashionable design:】A stylish and practical way to store your tissues and keep your hands close to make your table more tidy and orderly. 【High-end materials: 】 The surface is made of high-quality PU leather, with MDF and flannel inside. The structure ...\nDescription: Description : - Elegant Design: Provides dedicated place for one-handed access to tissue, easy to fill and clean. - Nice style, especially that it flaps open easily from the bottom, and the tissue box fits easily - Take the tissue out of the original box and place it carefully into the container worked like a charm. This will be more ...\n\n[2]\nTitle: Sourcing Solutions Kids Bow-Leg Table, Blue\nStore: Sourcing Solutions\nFeatures: Perfect play table Table features stylish white bowed legs and a blue tabletop Easily fits four matching chairs or stools around it (chairs and stools sold separately) Bow Leg chairs and stools Can be mixed and matched in different colors for a custom grouping Assembled size: 23.62-inch L by 23.62-inch W by 19.29-inch H\nDescription: Sourcing Solutions' Kids Bow-Leg Table is the perfect play table! Available with white legs and either a blue or hot pink tabletop, the wooden table easily fits four matching chairs or stools around it (chairs and stools sold separately). Chairs and stools can be mixed and matched in different colors for a custom grouping. Assembled size: 23.62-inch L by 23.62-inch ...\n\n[3]\nTitle: Sistema Lunch Collection Small Bento Box, 5.3 Cup (Colors May Vary)\nStore: Sistema\nFeatures: Reusable bento cube lunch box helps you pack a perfectly portioned meal Three compartments, two removable trays, and 5-ounce/150-milliliter yogurt pot Lid with easy-locking clips and flexible extended seal helps keep contents fresh 100% virgin plastic; phthalate- and BPA-free Top-rack dishwasher-safe; fridge- and freezer-safe; microwave-safe without lids Color received may vary\nDescription: Taking along a full lunch doesn't have to mean carrying multiple food storage containers when you have the Sistema Lunch Collection bento cube. An innovative design with multiple compartments, removable trays, and a screw-top yogurt pot means this plastic lunch box can keep your food separate until you are ready to Eat. A lid with easy-locking clips and an extended ...\n\n[4]\nTitle: BINO Suction Silver Shower Caddy, Basket\nStore: BINO\nFeatures: Quick and easy suction system works great on non-porous surfaces like glass and tile Simply wet the suction cup and press into place To re-shape a bent or deformed cup, clean and place in hot water for 5 minutes Made out of durable, powder coated steel Measures 10\" x 4.5\" x 4\"\nDescription: Suction Shower Caddy by BINO BINO's suction shower caddy's are a great solution for your bath storage needs. Simply wet the suction cups and press them into position, avoiding any grout lines. Self-draining design prevents water from pooling in the organizerAccessories not included.\n\n[5]\nTitle: Pretty Valley Home Gypsum Cactus Fragrance Diffuser-Ocean Breeze\nStore: Pretty Valley Home\nFeatures: beautiful scent for your home perfect as a gift refreshing adds beauty to any part of your home\nDescription: The aroma of the ocean breeze refreshing your home will keep your home smelling fresh and new. This scent is soft but powerful and you will love it 100ML\n\n[6]\nTitle: ETEPARTY Birthday Candles Colorful Flame Cake Candles for Birthday Party/Weding Cupcake Candle with Holders Included (24)\nStore: ETEPARTY\nFeatures: 6 different colors: Red,Pink,Yellow,Blue,Green,Purple.For best color flame effects, please use the candles in a dimly lit or darkened room or turn off the light. Made of Non-toxic material and won't give off harmful smoke or combustion gases. Pack of 24 candles. Candle holders included.Each candle includes plastic holder that collect the wax so it doesn't end up on the cake. ...\nDescription: BirthdayCandles Colorful and fun Candles that burn withcolored light when they are lit Colorful Fun Candles It can burn for 8 minutes, enough to play a happy birthday song ，Add fun tothe party birthday Packing list:24 x colorful flamecandlesbirthday candles，1 x Happy birthday wishes card Warm Note:do not let children or pets touchthe flames birthday candles or lean over them. ...\n\n[7]\nTitle: YCJ OSMIO (2 Pack) Hanger for Tactical Vest Heavy Duty Attachments (Black)\nStore: YCJ\nFeatures: Tough and Durable Materials: impact resistant resin will not bend and rust Strong and thick Hanger for making organizing and carrying easier Large Load Capacity: Supports up to 200 LB With Lifetime Warranty Suitable for Heavy Duty Gears\nDescription: Suitable for Gears like: Scuba Gear, Motorcycle Jacket, Dive Gear, Military Gear, Hunting Stuff and Back Pack, Buoyancy Compensator, Law Enforcement Costume, Fully Loaded Tactical Vest and more\n\n[8]\nTitle: Magnetic Top Thermometer Wood Stove Thermometer Stove Chimney Flue Pipe Thermometer Stove Temperature Meter for Avoiding Overheat (2 Pieces)\nStore: Frienda\nFeatures: What you receive: you will get 2 pieces magnetic top thermometers, which can help you make a good control of stove temperature, enough for you to use or you can as a backup for unexpected needs Easy to use and install: the wood stove thermometer is easy for you to install and magnetic design can let the thermometer place on ...\n\n[9]\nTitle: Portable Bento Boxes - Plastic Pink Lunch Box Daycare for Kids, Bento Snack Box for Toddlers Silicone Bento Box Travel Snack Containers for School, 4 Compartments Meal Prep Food Container kids (Pink)\nStore: FOOYOO\nFeatures: Childlike Design : Portable Bunny Lunch Containers Bento Boxes is designed with a high quality silicone leak-proof layer cover, which is both leak-proof and very durable, helping the food keep its freshness. Both colors can meet the needs of families with boys & girls.Bento box suitable for children aged 0-12 years old. Versatile : Food can be stored in the ...\n\n[10]\nTitle: Fire-Breathing Dragon Steam Diverter, Steam Release Accessory, Kitchen Cupboards/Cabinets Savior, Universal Pressure Valve for Instant Pot or Pressure Cooker\nStore: TOAOT\nFeatures: with hot water or hot air dreyer for 10-20seconds,please instal the product on the pressure cooker upon soften. This steam release diverter accessory is compatible with Instant Pot Pressure Cooker, Size of Duo, Ultra, Smart Models. Please know it is NOT compatible with Lux models Specifically designed to safely divert steam to the side instead of up into your cabinets, ...\nDescription: Cabinet/Cupboard Saver: cabinet’s savior.It protects your walls, cupboards, cabinets or other obstacles from steam. No mess anymore when finished venting.Keep your kitchen dry and clean\n\n[11]\nTitle: DUS Ceramic 13×9 Inches Baking Dish Pan with Rack for Oven Cooked Bacon Roasts Lasagna,Daily Use at Home,Red\nStore: DUS\nFeatures: The Measurement of pan:13.15x9.25x2.04in.Bottom11.5×7.5in,Good use for oven cooked bacon roasts or lasagna Safe and Health: The baking dish is made of durable and high quality ceramic material, 304 stainless steel baking rack with roll edges and no sharp angles, that can protect your safe during using. Cook Evenly: The baking rack fits totally inside the rectangular bakeware , the food ...\n\n[12]\nTitle: [ 8 Pack ] Swing Top Glass Bottles - 8.5 oz Flip Top Beer Brewing Bottles for 2nd Fermentation, Kombucha, Kefir, Vanilla Extract, Coquito, Liquor, Juice, Tea - Airtight Cap Lids, Bonus 2 Bottle Pourer\nStore: AOZITA\nFeatures: ★Product Includes - 8 pack 8.5oz / 250ml swing top glass bottles with airtight cap lids, 8 * replacement silicone seal caps- BPA free, 8 * black water-proof label - mark the name, 2 * food-grade silicone funnel - fill liquid easily, 2 * bottle pourer - help pour out liquid easily, 1 * white pen ★Thick Glass & Dishwasher ...\n\n[13]\nTitle: Jessy Home Unicorn Bedding Boys Girls Duvet Cover Full Size Kids Cute Printed Quilt Cover Girls Bed Set Cartoon Bedding Children Animal Unicorn Duvet Cover+2 Pillowcases Castle Unicorn Pink\nStore: Jessy Home\nFeatures: ❤ Cute Bedding Girls Bed Set Unicorn Duvet Cover set Full Size includes 1 duvet cover 80\"*90\"+2 standard pillow cases 20\"*26\"(without any insert and comforter) Kids Printed Bedding Unicorn bed Set Girls Cute Duvet Cover,Unicorn Bedding patterns are clear and the colors are bright, perfectly decorates your room ❤ Kids Duvet Cover Bedding uses 100% Polyester. It is soft and ...\n\n[14]\nTitle: Sharp R1874TY 30 Inch Over the Range Microwave Oven with 1.1 cu. ft. Capacity, in Stainless Steel\nStore: Sharp Products\nDescription: Sharp Convection Microwave Over the Range ovens are the most advanced design on the market! These easy-fitting designs provide added room and installation is simple, offering flexibility for new homes or remodeling projects.\n\n[15]\nTitle: Summer BBQ Meat Marinade Injector Kit. 28 Page Recipe Book FREE!\nStore: Primo Chef\nFeatures: Create The Perfect Christmas. Succulent, Tender Turkey Made Easy With Your Special Flavor Touch! Quality Stainless Steel Design. Unlike Cheap Plastic Models, Will Last For Years - Guaranteed! Large 2-Ounce Barrel Reduces Refilling Time. 2 Quality Stainless Steel Needles For Added Convenience Simple To Use & Easy To Clean. Full Instructions Provided. Includes Storage Box For Added Protection BONUS RECIPE ...\n\n[16]\nTitle: ASHOP Laundry Hangers Wall Mount Clothes Hanger Rack Laundry Room Clothes Hanger Wall Mounted Clothes Rack Stainless Steel Clothes Hooks with Swing Arm Laundry Hanger Dryer Rack Folding Hanger 2 Pack\nStore: ASHOP\nFeatures: RUSTPROOF：Wall mount clothing Made from SUS-201 premium-grade stainless steel, protect against corrosion & rust. even if clothes are wet, these Wall mount clothes hanger are sturdy without bending. Don’t be fooled by its small size, it’s durable, efficient and perfect for cloth wall mount. DOUBLE UP SPACE：Closet Storage Organizer can hang whatever you want and double your hanging space. For ...\n\n[17]\nTitle: JOYIN 5 Pieces Christmas Theme Bathroom Decoration Set w/Toilet Seat Cover, Rugs, Tank Cover, Toilet Paper Box Cover and Santa Towel for Xmas Indoor Décor, Party Favors (Gnome)\nStore: JOYIN\nFeatures: 95% Polyester 10% Fur SUPER VALUE PACK. Our Christmas Theme Bathroom Decoration Set includes Toilet Seat Cover, Rug, Tank Cover, Tissue Box Cover and Hand Towel. One Size Fits All. UNIQUE DESIGN. Our Christmas Theme Bathroom Decoration Set includes Santa, deer, snowman designs. Made of soft and high-quality craftsmanship material ensures this toilet cover set for bathroom can be used ...\n\n[18]\nTitle: Tenby Living Scarf, Tie Hanger, Organizer, Rack\nStore: Tenby Living\nFeatures: Holds securely scarves, ties etc: space-saving and tidying up your closet Clips prevent slipping, hold scarves firmly in place 360 degree rotating hanger hook for easy access Made of sturdy ABS plastic Wood color\nDescription: Holds securely scarves, ties etc: space-saving and tidying up your closet Clips prevent slipping, hold scarves firmly in place 360 degree rotating hanger hook for easy access Made of sturdy ABS plastic Wood color\n\n[19]\nTitle: Ergo Lemon Zester, Green\nStore: ARG Manufacturing\nFeatures: Dishwasher Safe Ergonomic Handle Stylish designs Limited Lifetime Warranty Durable Plastic Handle\nDescription: ARG removes the middleman allowing customers to purchase products at factory direct pricing. Producing the highest quality tools to suit any kitchen. ARG creates products from silicon, plastics, resin rubber, stainless steels, aluminum and other metal alloys in style designs. Join the modern revolution with these stylish designs and colors from the Ergo line.\n\n[20]\nTitle: Tanors Manual Ceramic Burr Coffee Grinder Mill\nStore: Tanors\nFeatures: Compact Coffee Grinder, easy to transport and convenient to store Easily Adjustable Grind Sizes. Course, Medium Course, Medium, Medium-Fine, Fine and Turkish grain ability Cleaning takes seconds with included brush Highest quality engineered burr at an affordable price point Glass Storage Container with Cap and Non Slip Base\nDescription: Is your morning cup of coffee an art form as much as it is a necessity? Perhaps you are the type who desires the freshest possible cup by grinding your beans before the brewing. If so, we would like to introduce the manual burr ceramic coffee mill by Tanors. With a rich and deep history originating in the Deutschland, this ...\n\n[21]\nTitle: Tangkula TV Stand up to 60 Inches TVs, Modern Entertainment Center Stand with 2 Side Door Cabinets, Ample Storage Space, Multi-Functional Stand for Living Room Home Office Decor, TV Console (Brown)\nStore: Tangkula\nFeatures: 【Rational Open & Concealed Storage】This TV stand features a large open countertop which will fit up to a 60” flat screen TV effortlessly; 2 open layers and bottom shelf allow you to place various sized organizer boxes that reduce cluttering. Moreover, 2 additional concealed side cabinets offer close protection for your precious CDs or game cards. 【Well Constructed for Ultra ...\n\n[22]\nTitle: Asvert Mini Butter Melting Pot, Butter Coffee Milk Warmer with Spout 18/8 Tri-Ply Stainless Steel 27OZ(800ml)\nStore: Asvert\nFeatures: High Quality 18/10-stainless-steel interior; magnetic stainless-steel exterior ( The use of electromagnetic oven requires magnetic ); one layer of pure aluminum core sandwiched between two stainless steel layers. 3-Ply construction ensures optimal heat distribution and storage. Perfect for preparing Turkish coffee, warming gravy, melting butter or chocolate, heating up sauces and more. Suitable for 1-2 people to use. IND ITS ...\nDescription: The Asvert 18/10 Stainless Steel Turkish Coffee Milk Warmer Pot with lifetime warranty！Buy with Confidence! High Quality Stainless Steel: Made of high quality stainless steel construction means they will last for years or lifetime. Specifications: - Material: 18/10 stainless steel - Bottom Diameter: 4.92inch/12.5cm; Height: 3.35inch/8.5cm; Handle Length: 4.33inch/11cm - Weight: 27oz/300g. Package List:: - 1 x Pot\n\n[23]\nTitle: POKONBOY Stuffed Animal Storage Bean Bag Chair Cover for Kids, Zipper Storage Bean Bag for Organizing Stuffed Animals 100% Cotton Canvas (No Beans) (Blue)\nStore: POKONBOY\nFeatures: Storage Your Stuffed Animal: This bean bag chair cover could hold more than 60 toys to become a lounger with back. Kids will enjoy laying on it to read books, play games and sleep. Cover only, beans are NOT included. Perfect Size: The stuffed animal bean bag storage chair will hold even the most enormous stuffed animal collections and if ...\n\n[24]\nTitle: VINGLI Buffet Cabinet with Hutch Kitchen Pantry Storage Cabinet White Sideboard for Kitchen Storage Microwave Cabinet with Storage, 4 Doors, 2 Adjustable Shelves & 2 Drawers\nStore: VINGLI\nFeatures: Elegant Kitchen Pantry - This white pantry cabinet is designed in classic appearance with clean lines and smooth surface that will easily fit in any décor of your home. Large Storage - Featured with 2 cabinet with doors and adjustable shelves, it can meet your different storage needs. There is an open shelf in the middle for home appliences like ...\n\n[25]\nTitle: OFFICE FACTOR Kid’s Chair- Adjustable Height Office School Children Desk Chair- Revolving Chair with Wheels- Breathable Back Chair for Kids, Holds up to 175 Lbs – Color Pink\nStore: OFFICE FACTOR\nFeatures: Stylish Kids Chair: Bring some style into your child’s room with this revolving kids’ chair from Office Factor. Designed with the same features an functions as the executive chairs, it will delight the heart of any kid with its 360 degree swivel. Polypropylene Breathable Back: The open mesh design of the back ensures proper air circulation around the back so ...\n\n[26]\nTitle: Stainless Steel Micro-Perforated Colander Kitchen Strainer Sieve with Handle - Large 5 Quart Bowl - Pasta, Rice, Fruit, & Vegetable Drainer\nStore: GRAN\nFeatures: MICRO PERFORATED HOLES: Small and Closely Spaced Holes Allows for Quick Draining and Cooking FOOD DRAINER: STRAIN Spaghetti, Noodle, Rice, Grain, Bean - RINSE Tomato, Berries - DRAIN Tuna, Meat COMMERCIAL HEAVY DUTY STAINLESS STEEL: Durable Metal for a Colander that will Last a Lifetime STURDY BASE with Feet & HANDLE: Standing Legs Won't Tip Over when Draining EASY TO ...\nDescription: GRAN Stainless Steel 5-Quart Colander\n\n[27]\nTitle: 3PC Dumpling Tool Set by Apexchef | Stainless Steel Home Kitchen Manual Dumpling and Ravioli Molds with Dough Cutter (Small+Large+Cutter)\nStore: Apexchef\nFeatures: ★ 【3 PIECE SET】The Apexchef Dumpling Tool Set includes one large mold (15 x 9.5 CM), one small mold (13 x 7.5 CM) and a dumpling dough cutter (16 x 8 CM ). ★ 【QUALITY DESIGN】Made from hygienic 304 stainless steel this dumpling set is the last you’ll ever need to buy. Safe, durable and solid, it can make thousands ...\nDescription: Dumplings, picture perfect little pouches erupting with flavor that captivate the young and old alike. But who wants to spend hours in the kitchen winding up with dumplings that are… well… disappointing?This is why everybody needs an Apexchef 3 Piece Dumpling Tool Set! This set conveniently helps you make your very own dumplings from the comfort of your own home. ...\n\n[28]\nTitle: 10\" inch Disposable Plastic Cake Containers + Cake Boards - Set of 4 | Cake Carrier for transport, 2-3 Layer Cake Holder Display Containers, Durable & Strong By Chefible\nStore: Chefible\nFeatures: PERFECT FIT FOR YOUR CAKES: Our plastic containers and boards are big enough to accommodate all cakes up to 9\" diameter. Featuring a tall dome lid, our holders can showcase impressive 2-3 layered cakes. PACK YOUR FOOD SAFELY: Chefible bakery containers are made of non-toxic, BPA-free materials and are certified suitable for contact with food. You can feel great and ...\nDescription: Cake Display containers (10 Inch Cake Container With Boards - Set of 4)\n\n[29]\nTitle: Newhai Heavy Duty Meat Grinder Commercial Meat Grinding Machine Electric Meat Chopper Mincer with 4/6/8mm Grinding Plates & Stuffing Tubes Stainless Steel 110V US\nStore: Newhai\nFeatures: TECHNICAL PARAMETERS---Power:450W; Size:365X160X240mm (14.3''X6.3''X9.4''); Weight:13kg/28.6lb; Material:304 stainless steel; Hole size available: 4/6/8mm STAINLESS STEEL MATERIAL---This meat grinder is crafted with high-quality stainless steel, making it a durable, long-lasting, and easy-to-clean appliance. Its compact size and 28lb weight make it easy to store and use, while the food-grade stainless steel blades ensure safe and precise meat grinding. When it comes to ...\n\n[30]\nTitle: TeamFar Roasting Pan, Stainless Steel Large Turkey Roaster Pan with V Rack & Cooling Rack, Beer Can Chicken Holder & Meat Claws for Shredding & Silicone Brush, Healthy & Dishwasher Safe - 7 Pcs\nStore: TeamFar\nFeatures: NO COATING PEELING OFF - TeamFar roaster pan and v roasting rack and cooling rack are constructed with well made stainless steel, No worries about coating flaking off, A great substitution of stainless steel for nonstick roasting pan, Healthier for baking use LARGE & DEEP SIDE - Turkey pan outer measured - 16 × 11½ × 4 - inch, Large ...\n\n[31]\nTitle: Nordic Ware Ruffled Medallion Dessert Mold\nStore: Nordic Ware\nFeatures: Cast aluminum provides superior baking performance Holds 3 cups of batter Measures 1.5\" L x 11.86\"W x 7.50\"H Limited Lifetime Warranty Made in the USA\nDescription: The simple symmetry of these mini-cakes make them a delight to behold. Wow effect guaranteed! PFOA-free nonstick coating.\n\n[32]\nTitle: Water Filter Holder Assembly for Keurig 2.0 Coffee Maker,40662\nStore: New\nDescription: Great taste starts with great water! This simple filtration kit fits right inside your 2.0 brewer water reservoir. Replacement filter cartridges sold separately.\n\n[33]\nTitle: Pressure Cooker Dust Cover for 6 Quart with Pocket,Instant Pot Dust Cover with Wipeable Foil Lining,Grey (Fit for 6 QT Instant Pot)\nStore: Juraute\nFeatures: & HIGH QUALITY FABRIC: Pressure Cooker Dust Cover Made of water-resistant nylon and easy-to-clean aluminum foil liner,fine workmanship neat stitches will effectively extend the service life of this instant pot cover,machine washable.(DUST COVER ONLY) & SIMPLE AND GENEROUS DESIGN: Two outer pockets to keep cookbook and other utensils like spoon and spatula for keeping cooking utensils. One convenient handle on ...\n\n[34]\nTitle: Polder Digital In-Oven Thermometer/Timer, Graphite color With Replacement Probe\nStore: Polder\nDescription: [Polder Digital In Oven Thermometer/Timer w/ Replacement Probe]\n\n[35]\nTitle: Collections Etc Inspirational Live Laugh Love Coastal Seashell Wall Art, Beige\nStore: Collections Etc\nFeatures: Whether you live on the beach or just wish you did, this inspirational wall art is a great addition to your dcor The unique wall art features three sculpted seashells and the words, \"Live, Love and Laugh\" The beautifully sculpted shells have a pearlized finish Resin| 14 1/2\"L x 6 1/2\"H\nDescription: Collections Etc Inspirational Live Laugh Love Coastal Seashell Wall Art, BeigeDescriptionWhether you live on the beach or just wish you did, this inspirational wall art is a great addition to your dcor. The unique wall art features three sculpted seashells and the words, \"Live, Love and Laugh\". The beautifully sculpted shells have a pearlized finish. Resin. 14 1/2\"L x 6 ...\n\n[36]\nTitle: Premium Black Velvet Hangers 50 Pack, IEOKE Thin Suit Clothes Hanger Space Saving, Non Slip Coat Hangers for Closet,Heavy Duty Felt Hangers with 360°Swivel Hook for Suits, Overcoats Sweater Dresses\nStore: IEOKE\nFeatures: Great Choice for Your Closet--IEOKE velvet hangers are sturdy and durable enough to hold 11 lbs. Individual hangers measure 17.5\" x 9\" x 0.24\",which can hold all manner of full-size clothing with ease. Pack of 50 lightweight IEOKE velvet hangers add a touch of luxury to your closet. Premium Velvet Hangers --The non-slip velvet coupled with built in grooves allows ...\n\n[37]\nTitle: Vantage Point AXWG02S 2-Shelf Audio/Video Wall Shelves - Silver\nStore: Vantage Point\nFeatures: Designed with a hidden-wire management system to complement your home's appearance Built with attractive glass shelves Neatly organize your audio/video components Shelves are fully adjustable for height and spacing Supports up to 100 pounds\nDescription: Product Description The Two shelf audio system neatly organizes your audio/video component sytem. Capable of supporting up to 100lbs, the tempered glass shelves are fully adjustable to accommodate different size components. Wire management is contained in the vertical mounting tubes. Available in black or silver. From the Manufacturer The Vantage Point AXWG02S 2-Shelf Audio/Video Wall Shelves neatly organizes your audio/video ...\n\n[38]\nTitle: Tiger Chef 2-Oz. Blue Easy Grip Left & Right Ergonomic Squeeze Handle Ice Cream Scooper, All-purpose Stainless Steel Dishers For Ice Cream, Cookie Dough, Meat Balls, Rice, etc. NSF Certified\nStore: Tiger Chef\nFeatures: INNOVATIVE HANDLE: Our universal disher features a long, light and easy-grip handle, which works perfect as either a left handed scoop or right handed scoop PERFECT SERVINGS: Its no spring – no trigger driver reduces pressure on hands and wrists so you can manage portion control more quickly and efficiently GREAT FOR SERVING: Ice Cream, Ices, Gelatos, Sherbets and even ...\n\n[39]\nTitle: Magnetic Knife Holder for Wall with Extra Strong Magnet - 16 Inch - Knife Magnetic Strip in Bamboo for Knives, Utensils and Tools - by LARHN\nStore: LARHN\nFeatures: ✔ POWERFUL MAGNETIC STRENGTH. After extensive testing, LARHN determined the perfect strength for the majority of knives. Too much or too little for yours? No problem; return it for a full refund. ✔ HOLDS MORE THAN OTHER KNIFE STRIPS. Constructed with a full-length magnetic core, attach as much as you want, in any arrangement you want. Keep your counters, cabinets ...\n\n[40]\nTitle: NEOUZA Coffee 51mm Bottomless Portafilter Compatible with DeLonghi Dedica EC680/EC685/EC785/EC820/EC850/EC860 SMEG Coffee Machine, Stainless Steel,Rosewood.Free with Basket, Spoon, tamper mat\nStore: NEOUZA\nFeatures: High-Quality Material——Made of thick and food-grade 304 stainless steel, the 51mm bottomless portafillter is safe, hygienic and anti-corrosion. The handle is very comfortable to hold because of being made of high-quality natural Rosewood, each of which has a unique color and grain. Bottomless Portafilter Compatible with DeLonghi Dedica EC680/EC685/EC785/EC820/EC850/EC860 SMEG ECF01 Coffee Machine Adaptive Models——The bottomless portafillter is compatible with ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

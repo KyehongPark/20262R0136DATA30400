@@ -1,0 +1,643 @@
+{
+ "call_id": "00021",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T03:10:54+0000",
+ "local": {
+  "batch_id": "b0021",
+  "item_ids": [
+   "I08245",
+   "I26784",
+   "I30183",
+   "I47468",
+   "I42092",
+   "I40810",
+   "I44941",
+   "I22764",
+   "I38691",
+   "I03372",
+   "I35665",
+   "I34145",
+   "I08304",
+   "I12434",
+   "I40611",
+   "I10696",
+   "I12337",
+   "I25300",
+   "I23488",
+   "I30115",
+   "I33038",
+   "I31879",
+   "I21298",
+   "I42079",
+   "I08351",
+   "I43005",
+   "I25017",
+   "I44933",
+   "I31172",
+   "I39434",
+   "I43458",
+   "I01264",
+   "I30925",
+   "I10675",
+   "I46861",
+   "I22619",
+   "I30533",
+   "I01507",
+   "I37535",
+   "I06190"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: CangLong Stools Swivel Adjustable Barstool, Counter Height Chairs w/Backrest and Footrest for Bar, Kitchen, Dining, Living Room and Bistro Pubx, Set of 2, Retro Brown\nStore: CangLong\nFeatures: Multifunctional Counter Height Chairs-Not only are our multifunctional chairs suitable for household use, but also ideal for restaurant or bistro pub use. Other than that, this retro stool with simple design fits all decor style of your dining room, living room, restaurant, bar, coffee house, or anywhere else. ADJUSTABLE HEIGHT - By raising the lever under the seat to adjust ...\nDescription: The lifting mechanisms works perfectly, you can adjust it to different heights and keep stable. The seat height ranges from 23. 6\" to 32. 2\"( see picture 6 for the specific dimension)\n\n[2]\nTitle: Kusind Insulated Lunch Bags ​Stranger School Things Lunch Box for Work with Adjustable Shoulder Strap One Size (Red starry sky)\nStore: Kusind\nFeatures: Capacity：Dimension is 11.02*16.54*15.75 inches; Weight:0.56 lb. Material: made of 300D polyester. ECO-FRIENDLY INSULATION MATERIAL: waterproof aluminum foil, with excellent thermal insulation performance, durable, strong and easy to clean. It could keep your food cool or warm. It can make your food fresh and delicious. Freezing with ice packs will be better and fresher. FASHIONABLE AND CUTE PATTERNS: We provide a ...\n\n[3]\nTitle: TalentHover Goldblum Bath Shower Curtain Waterproof Fabric Shower Curtains 60 x 72 Inch;×•×™×œ×•×Ÿ א×ž×‘×˜×™×” ש×œ TalentHover Jeff Goldblum ×•×™×œ×•×Ÿ ×žק×œ×—ת ×‘×“ ע×ž×™×“ ×œ×ž×™ם 60 72 ס\"×ž\nStore: TalentHover\nFeatures: 100% Ployester Soft and Comfortable Handing Feeling Made Of Waterproof Polyester Fabric With Stylish Designed Pictures. Package Includes: 1 Fabric Shower Curtain and a Set of 12 White Hooks. Sizes: approximately 60 (W) x 72 (H) Inches\nDescription: Size: 60 x 72 inches Include: 12 enhanced hooks About Products -We use advanced digital printing technology to produce high quality shower curtains with clear patterns,bright color,durable and non-fading. -We use 100% polyester material to make it waterproof resistant,safe and environmentally friendly. About personality -New items,designed by exclusive designers,are available every day in store. Our shower curtains not only decorate ...\n\n[4]\nTitle: Crinkle Cutter Stainless Steel Potato Carrot Chip Vegetable Crinkle Wavy Chopper Cutter French Fry Slicer\nStore: Tellshun\nFeatures: 【Anti-Rust Material】: Made of 430 stainless steel and ABS, not easy to rust, strong, and not easy to deform 【Dimensions】: Length 4.25 inch, width 3.7 inches. The standard size can cut potatoes of any size, even two cucumbers at the same time. 【Sharp Crinkle Knife】: Sharpen the sharp edge, you can cut vegetables easily and quickly. Vegetables have a uniform ...\n\n[5]\nTitle: Blissful Nights 10\" Gel Infused Medium Firm Memory Foam Mattress with e2 Adjustable Bed Frame Combo Set Head and Foot Incline Wired Remote (Queen)\nStore: Blissful Nights\nFeatures: This Queen Adjustable Bed Frame Set Includes the adjustable bed bases and our 10\" Gel Infused Medium Firm Memory Foam Mattress Our Multi Layer Construction Offers You A Sleeping Surface That Isn't Too Plush or Too Firm and Offers Pressure Relief Where You Need It. Sleep in Comfort and Adjust the Way You Sleep. No Tools Required For Assembly, Just ...\n\n[6]\nTitle: Culina Bamboo Tongs - Set of 3\nStore: Culina\nFeatures: Earth-friendly Bamboo wood, not just a trendy design look, it's a sustainable material in a world battling severe deforestation. Beautiful and sturdy rustic feel Heat Resistant 12\" handle for comfortable stay cool grip. Top of handle boasts carved notches for strong clench. Easy hand wash with warm soapy water, simply rinse and air dry Kitchen and buffet must-have. Grab any ...\nDescription: Get this eco-friendly and trendy design Culina Bamboo Wooden Tongs and you'll brighten up your salad bowl and other buffet plates. They're light and easy to handle with just one hand while holding the plate in the other. Simply give it a squeeze, grab the food and enjoy, it's that easy!\n\n[7]\nTitle: Ytuomzi Professional Chefs Knife, 8 Inch Carbon Steel Knife for Kitchen, Sharp Kitchen Knife, Cuchillo De Cocina Gyutou Knife w/Ergonomic Handle for Home Cooking & Restaurant (8-inch Chef Knife)\nStore: Ytuomzi\nFeatures: [All-Purpose Chef Knife] - The Ytuomzi Chef's Knife with Hammered Finish is made to do just about everything from chopping and mincing meats, poultry, and fish to slicing fruits and vegetables. This versatile knife's hammered finish helps keep high moisture foods from sticking to the face of the blade [Razor Sharp] - Ready to use out of the box with ...\n\n[8]\nTitle: 12 Pieces Replacement Silicone Gasket Seals for Jars, Leakproof Airtight Silicone Gasket Sealing Rings, 3.75 x 3.75 Inches, for Glass Clip Top Jars 0.35/0.5/1/ 1.5/2 Liter Canning Jar (Translucent)\nStore: Boao\nFeatures: Package includes: come with 12 pieces translucent replacement silicone seals, fit for regular mouth canning jars, sufficient amount for you to use and replace Quality material: made of translucent silicone, soft and durable, not easy yellowing, use this replacement silicone airtight seal to replace your broken sealing rings since that rubber seal wear out after a long time use Proper ...\nDescription: 12 Pieces replacement silicone gasket seals for jars, translucent leakproof airtight silicone gasket sealing rings for glass clip top jars 0.35/ 0.5/ 1/ 1.5/ 2 liter canning jars Features: Made of translucent silicone, soft and durable, not easy yellowing Use with stainless steel clip system of clip top jars to keep your food fresher for longer Widely use: These rubber ...\n\n[9]\nTitle: Honbay Zinc Alloy Electric Metal Grinder Herb Tabacco Crusher Grinder Cracker\nStore: Honbay\nFeatures: 100% Brand new and high quality Powered by 3x AAA Batteries ( not included )；rechargeable batteries priority Material: zinc alloy Size:Approx.150x40mm(Height*Diameter) Fast metal sharp spin teeth；proper mount of stuff will work better\nDescription: 100% brand new and high quality. Refines tobacco for smooth smoking and easy rolling Quick and easy to use. Plastic Cap with Screw on ability Fast metal sharp spin teeth Powered by 3x AAA Batteries ( not included ) Material: zinc alloy,plastic Size:Approx.150x40mm(Height*Diameter) includes 1x Electric Metal Grinder If for any reason you are unhappy with any product by Gocomcom, ...\n\n[10]\nTitle: Utopia Kitchen - 7 Inch Cleaver Kitchen Knife Chopper Butcher Knife Stainless Steel for Home Kitchen and Restaurant (Black)\nStore: Utopia Kitchen\nFeatures: Heavy duty cleaver is made from 100 percent stainless steel cleaver knife cuts easily through large pieces of food and is perfect for bone cutting, chopping and cleaving ABS 430 handle allows for easy grip and hassle-free maneuvering and the superior quality stainless steel blade holds an ultra-sharp edge providing lasting and superior cutting performance Designed and built exclusively for ...\n\n[11]\nTitle: Westmark 97172260 Grinder for Almonds, Works for Nuts Chocolate and Cheese\nStore: Westmark\nFeatures: Made in china Manufactured by Westmark Product type: grinder\nDescription: The product is grinder for almonds also works for nuts Chocolate and cheese. The product is manufactured by Westmark and made in China.\n\n[12]\nTitle: Powdered Sugar Shaker With Lid 3Pack, Stainless Steel Mesh Powder Shaker Duster For Cinnamon Sugar Pepper Powder Cocoa Flour\nStore: Petutu\nFeatures: 3 Pack Powdered sugar shaker with mesh and plastic lid. Size: 3.4\"(H) x 2.3\"(W) about 7oz. Material: High quality stainless steel and plastic. Plastic lid to keep away air and moisture. Functions: Used to sprinkle evenly the coffee with coco powder, sugar powder or cinnamon powder to enhance flavor.\nDescription: powdered sugar shaker with plastic lid to keep away air and moisture and keep powder dry and fresh, Knob cover design is easy to screw on and off. Thin and dense fine-mesh，made powder evenly, Jar of moderate size also suitable for children, you can enjoy the fun of baking with them.\n\n[13]\nTitle: LaCozHomz Macrame Toilet Paper Storage Basket, Handmade Boho Hanging Toilet Roll Storage for Bathroom, Behind Door, Wall Hanging Baskets. 2 Macrame Coasters and Reusable Produce Bag\nStore: LACOZHOMZ\nFeatures: Material: Natural Cotton Rope. 100% Handmade woven macrame hanging Toilet Paper Roll Storage. High quality standard, strong and durable. Perfect addition to your boho decor. Measurements may differ slightly as every item is handmade. Design and functions: Boho decoration Hanging Toilet Paper Storage. Helps to store 3 toilet paper rolls neatly, easy to remove and refill. Design with wooden ring ...\n\n[14]\nTitle: White Enamel Soap Dish with Black Lettering\nStore: VIPSSCI\nFeatures: This soap dish is so unique. The black and white design blend perfectly in and style of decor. This is a chic way to display your soap functional and decoratively. Dimensions: 7.00 inches Width x 5.00 inches Height x 1.75 inches Length Material: 100% Metal Enamelware Color: White and Black\nDescription: Classic and clean, this white soap dish with black accent colors is suits any rustic, classic bathroom.\n\n[15]\nTitle: Elite Gourmet EC-120# Electric Coffee Percolator with Keep Warm, Clear Brew Progress Knob Cool-Touch Handle Cord-less Serve, 12-Cup, Stainless Steel\nStore: Elite Gourmet\nFeatures: Note: 1)Too coarse a grind, too little coffee, or insufficiently tamping the grounds before brewing can all lead to inadequate pressure for a proper brew. 2)It is important to note that the amount of espresso extracted will vary depending on the grind size and amount and reprogramming may be needed when the size and amount are adjusted BREW UP TO ...\nDescription: Brewing hot beverages the old fashioned way has never been easier with the Elite Platinum 12 Cup Automatic Tea & Coffee Percolator. This lightweight, portable unit brews up to 12 delicious cups of your favorite coffee or tea. It features an easy to wash removable stainless steel filter, power and ready indicator lights which let you know when your beverage ...\n\n[16]\nTitle: Farberware Professional Glass Top Digital Kitchen Scale, Black\nStore: Farberware\nFeatures: PRECISE MEASUREMENT: Accurate, easy-to-use digital kitchen scale weighs up to 12 pounds (5.4 kilograms) in precise graduations of 0.05 ounce SUPER-SLIM DESIGN: The large, tempered glass measuring platform is hygienic, easy to clean, and resists staining; measuring directly on the platform, on a plate or in a bowl MULTI-FUNCTION: Features a large, easy-to-read, back-lit LCD display and an automatic Unit ...\nDescription: This Farberware Professional Electronic Kitchen Scale features a super thin profile and is perfect for every home or lifestyle. The best companion for a health-conscious cook, this scale features precise sensor technology to ensure accuracy and immediate responses. It features a large, square glass weighing platform that can accommodate larger bowls and food item. With a glass platform, this call ...\n\n[17]\nTitle: Voaesdk Mini Manual Food Chopper,Hand Held Garlic Chopper and Dicers,Cordless Garlic Press Mincer Kitchen Tool for Chopping Meat,Vegetables,Fruits,Garlics,Onions,Nuts,Pepper,Ginger,Salad (Green 230ML)\nStore: Voaesdk\nFeatures: 【FOOD GRADE MATERIAL】The mini manual food processor is made of high quality food grade ABS and PC plastic. Rustproof and corrosion resistant 304 double stainless steel sharp blades with removable design for thoroughly wash,which is harmless to your family and children, so please don't worry about using it. 【UNIQUE DESIGN】Compared to the other pulling the rope type,our hand food cutter ...\nDescription: Voaesdk mini manual food chopper is with a reinforced double blade which make chopping the food more convenient,it will not only help you chop garlic,ginger,peppers,onions,vegetables,fruits,nuts,but also can be a mincer and shredder to cut the boneless meat.As a perfect kitchen gadgets,It will make you and your friends to create delicious food. Specifications: Material:ABS plastic+304 stainless steel. Net Weight:239g. Chopper Size: ...\n\n[18]\nTitle: PAW Patrol Ruff Ruff Rescue Microfiber Comforter, Full\nStore: Nickelodeon\nFeatures: 100% Polyester Imported This Paw Patrol Full Comforter is 76\"x86\" This comforter is made of soft 100% polyester microfiber Machine wash cold with like colors before use; Use Non-chlorine bleach if needed; Tumble dry low, remove promptly; Do not iron\nDescription: This 76\"x86\" Nick Jr Full Comforter features large images of the puppies and reverses to a gray ground with bones and random blue paw prints. Made of 100% polyester microfiber.\n\n[19]\nTitle: Licotom Eternity Picture Frame Silver Metal with Ivory Enamel and Crystals 5 x 7 Inch Photo Frame\nStore: Licotom\nFeatures: Holds a 5x7 inch picture, can sit either horizontally or vertically, high definition glass front. Eternity designs finished with ivory white enamel and brilliant crystals. Made from die-cast zinc alloy with high quality silver plated. Complete with black velour strut back, stailnless steel scews and turnbuttons, open easily. Great choice for cherished memories of wedding, Mother's day, anniversaries or birthday, ...\nDescription: An eternity picture frame, ideal for cherished photographs of wedding, Mother's day , anniversaries or birthday. The frame made from zinc alloy, shiny silver plated, enamelled and decorated with brilliant cystals, the heavy, solid build and excellent quality finish will provide a focus wherever it is placed. It’s a nice gift to grandma, mom, women friends, bridesmaids, daughter and sisters.\n\n[20]\nTitle: Maiheimoon Metal Candelabra Retro Candlestick Holder for Candlelight Dinner and Table Decor (A-Copper)\nStore: Maiheimoon\nFeatures: Made of alloy and surface plating Easy to assemble and you can experience the fun of assembly Please pay attention to the size of the candlestick and aperture before buying Perfect for the anywhere occasion, as home decoration, candlelight dinner, wedding event, party candelabra\n\n[21]\nTitle: Lierpit Moon Shower Curtains Full Moon Over Sea Ocean Clouds Shower Curtain Nautical Beach Bath Curtains Decor Set Polyester 69 X 70 Inches\nStore: Lierpit\nFeatures: Imported shower curtain: 100% polyester, 69\" X70\" inches Features: odorless, tasteless, lightly foldable, machine washable Fun and personalized style: different graphic designs create a relaxing spa environment. You can find unique fun anywhere. Function: Increase the hem to help keep it in place and prevent splashing of bath water. Save the temperature of the bathroom or bathroom. Equipped with 12 ...\nDescription: shower curtain\n\n[22]\nTitle: Closet Pro CD-0024-30/48WT Heavy Duty Adjustable Rod, 30 by 48-Inch, White\nStore: Knape & Vogt\nFeatures: Perfect for applications in home, office, storage and businesses Can be installed directly to a wall using the included snap-in flanges and screws Warm white finish Built to last Ideal for any closet design or size\nDescription: Closet-Pro adjustable closet rods can be used for wall-mount or shelf and rod bracket installations. They can be installed directly to a wall using the included snap-in flanges. For added strength, a support hook is included with rods of 48 inches or longer. These versatile closet rods are ideal for any closet design or size.\n\n[23]\nTitle: Inupiat Birch Alaska Cutlery ulu Knife Plain Handle\nStore: The ULU Factory\nFeatures: alaska ulu knife Made in Alaska 6\" Blade Stainless Steel Lifetime Warranty\nDescription: These larger handle ULUs with the open blade are very popular with the avid ULU user. The golden Alaska Birch is laser etched with Alaskan scenes to look great in any kitchen. Each knife comes with a convenient Birch storage stand and a history/instruction booklet.\n\n[24]\nTitle: Kawaii Water Bottle with Straw and Sticker 23.6oz No Leak Large Cute Kawaii Bear Water Bottles Sport Plastic Portable Square Drinking Bottle for Kids Girls School Supplies\nStore: YFGBCX\nFeatures: 💧【SAFE MATERIAL】 Our kawaii water bottles are made of high quality food grade PC and silicone, non-toxic, odorless and durable. 💧【LARGE CAPACITY】 700ml/23.6oz. Bottle size: 7*23.5 cm/ 2.7*9.25inch. Come with 1pcs kawaii sticker for each water bottle. 💧【ANTI-LEAK】 Come with lid and straw. You can easily hide the straw and keep the lid tight. 360° seal leak-proof. 💧【HEAT RESISTANCE】 -10°C~ ...\n\n[25]\nTitle: Crosley Furniture Alexandria Cuisine Kitchen Island with Natural Wood Top - Black\nStore: Crosley Furniture\nFeatures: The natural wood top is built to last for years to come Built-in towel bars keep your counter free of clutter Traditional raised panel doors with magnetic closure and genuine metal hardware adds style to your kitchen The spacious drawer and adjustable cabinet shelf are great for anything from utensils to storage containers Pairs well with traditional and farmhouse decor\nDescription: Save valuable space with the Alexandria Compact Kitchen Island. Featuring a large cabinet with an adjustable shelf, this island can easily store pots, pans, or small appliances. The large drawer will keep small items like utensils and dishtowels close at hand, while the towel bars on either side can be used for added hanging storage. With a beautiful granite countertop ...\n\n[26]\nTitle: Fiesta Small Pie Plate, 6-3/8-Inch, Lapis\nStore: Homer Laughlin\nFeatures: Made in the USA Vitrified Ceramic body Lead-Free glaze Dishwasher, Microwave and Oven safe 5-year chip resistance warranty\nDescription: Fiesta Small Pie Plate manufactured by The Homer Laughlin China Company. America's largest domestic producer of dinnerware and the sole manufacturer of all Fiesta dinnerware. All Fiesta pieces are Microwave safe, Oven-proof, Dishwasher safe, Freezer proof, Lead-Free and Made in America with the implementation of many green practices. The very durable glaze is great for everyday use. Fiesta as a ...\n\n[27]\nTitle: Disney Mickey Mouse Kids Wood Desk and Chair Set by Delta Children\nStore: Delta Children\nFeatures: WHAT’S INCLUDED: Set includes one desk and one coordinating chair with built-in storage WHAT’S INCLUDED: Set includes one desk and one coordinating chair with built-in storage FOR THE MICKEY MOUSE FAN: This kids desk and chair set features colorful graphics of Mickey Mouse and friends QUALITY CRAFTSMANSHIP AND DESIGN: Made of engineered wood and fabric, built to last for years ...\nDescription: Add a dash of animated fun to playtime, mealtime or study time—with the Mickey Mouse Kids Desk and Chair Set by Delta Children! Perfectly sized for your little Mouseketeer, your child will love sitting down at this coordinating, desk and chair set, featuring vibrant graphics of their favorite mouse, Mickey and his fun-loving pals, Goofy and Donald Duck. Bold colors ...\n\n[28]\nTitle: TRIPAR Black Metal Ornament Display Tree and Jewelry Organizer – 16 Inch Wire Ornament Stand and Necklace Holder Décor with 11 Arms\nStore: TRIPAR\nFeatures: SHOWCASE YOUR KEEPSAKES and special jewelry pieces with this distinctive ornament tree display stand. Sturdy metal branches on the jewelry stand support ornaments, necklaces and bracelets without bending or sagging PERFECTLY SIZED to display your baubles atop a dresser, desk or counter, the Tripar Ornament Tree Stand measures 16”H when fully assembled and 10”W. Spread holiday cheer all throughout your ...\n\n[29]\nTitle: 0.6 Liter | OktoberfestHaus German Schloss (Castle) Drinking Stein Cobalt Blue Hand Painted Engraved Mug Beer Steins, Ceramic Steins, Beer Lover Gifts, German Beer Mug\nStore: Essence of Europe Gifts E.H.G\nFeatures: THE DESIGN: This unique and classic German-Themed hand painted ceramic beer stein features a German Castle. This cobalt blue beer mug also features the traditional edelweiss flowers. VOLUME: .6 liter GREAT GIFT IDEA: Perfect for any beer stein collector or beer lover. POPULAR IN GERMANY AS Beer Mugs for Men, Tankard, and Dad Beer Mug Other words customers used to ...\nDescription: \" - German Castle Scene Ceramic Stein without metal lid. This decorative cobalt blue engraved beer stein makes for a great classic gift or decorative accent to your collection! Volume: 0.6 Liter - Approximate Dimensions (Length x Width x Height): 6.25x5.25x4.25\"\" \"\n\n[30]\nTitle: Air Conditioner Cover for Home HVAC System [Grey] - 34 Inches (Length) x 34 inches (Width) x 30 inches (Height)\nStore: SHWD\nFeatures: PREMIUM OUTDOOR COVER: Guaranteed to fit square air conditioners 34\" long x 34\" deep x 30\" high* DURABLE COVER WITH: Reinforced padded handles make removal easy while air vents keep weather out providing maximum ventilation and minimum condensation. Air conditioner cover is not to be used when air conditioner unit is in use QUALITY: All of our products are made ...\nDescription: HomeFlav Air Conditioning Cover: - This AC unit cover is waterproof and durable, offering great protection from the weather. - It’s easy to install, and easy to remove. - It looks sleek and modern. This is a high quality product that is guaranteed to have a long service life.\n\n[31]\nTitle: Magic Flight Finishing Grinder (Walnut)\nStore: Magic Flight\nFeatures: Made from Sustainable woods Choice of Maple, Walnut or Cherry colors. Ideal for use in the Launch Box device. Uses maceration method.\nDescription: The Magic Flight Finishing Grinder is made from the same beautiful sustainable woods that are used in the other hand-made Magic Flight products. The grinder comes in your choice of Maple, Walnut or Cherry woods. This new grinder creates the type of micro-fine grind ideal for use in the Launch Box device. It's intuitive design allows it to perch on ...\n\n[32]\nTitle: Malibu Mid Back Office Chair in Black Leatherette\nStore: Passion Decor\nFeatures: Retro-style office chair Supportive chrome steel tube frame; ribbed leatherette seat with cast aluminum arms for comfort Adjustable height locking tilt mechanism for seat heights from 18 to 20-1/2 inches; with 5 capped chrome wheels for mobility Wipe leatherette seat clean with a damp cloth; available in variety of colors and modified styles Measures 20 inches wide by 25 inches ...\nDescription: Chrome plated steel frame w/rolling base, washable leatherette seat & back, w/adjustable height & locking tilt\n\n[33]\nTitle: Rolling Pin Holder Display Rack Wrought Iron Amish Made\nStore: Garden at Home\nDescription: Our hand wrought iron pieces are made for us in the Lancaster County PA. Amish Community. With classic style and functional design these versatile pieces blend into most decorating schemes. This is solid iron--not wire. These pieces are finished in satin black. Each wrought iron rolling pin holder is sold separately. Make the rack as long as you like by ...\n\n[34]\nTitle: Service Ideas ECAL30S Eco-Air Airpot with Lever lid, 3.0 L Glass Lined\nStore: Service Ideas\nFeatures: NSF listed for safe use in commercial foodservice applications Dent-resistant stainless shell 6–8 hours of temperature retention Lever lid\nDescription: Our Eco-Air® Smooth Body Airpot features a thick, dent-resistant outer shell--just give it a big squeeze to feel the quality. The glass vacuum insulation keeps contents warm for 6-8 hours and is great for holding coffee for a long period of time. Easy-to-use lever lid takes little effort to dispense coffee. Suction pipe made of polypropylene\n\n[35]\nTitle: Set of 3, Mexican Tote Grocery/Beach Bags, 23 Inches High by 25.5 Inches Wide. Assorted Colors\nStore: Laredo Import\nFeatures: Imported Hand Wash Only Set of 3, Mexican Tote Grocery/Beach Bags Set Consists of Assorted Colors, Sturdy Handles 23 Inches High by 25.5 Inches Wide Great for Groceries or a Day at the Beach Made In Mexico, Reusable\nDescription: Set of 3, Mexican Tote Grocery/Beach Bags, 23 Inches High by 25.5 Inches Wide. Assorted Colors. Measurement is of the bag part only without the handles. Made in Mexico. Randomly shaped patterns and assorted colors will be sent. Photos shows possible colors and patterns.\n\n[36]\nTitle: JarBox Canning Jar, Quart, Semi-Clear\nStore: JarBox\nFeatures: Two shells nested together add about one inch in height Great for crafts, too Protects jars Easily storable Transportable\nDescription: The Quart Size JarBox securely holds 12 quart jars for storage or transport. Set includes a top and a bottom shell which are interchangeable. Perfect for storing wide mouth or regular mouth jars, decorative jars, jam jars, etc.\n\n[37]\nTitle: ban.do What's For Lunch? Bento Boxes, Stackable Lunch Container Set of 2, Microwave and Dishwasher Safe, Plastic Lunch Containers with Fork, Knife, and Spoon, Magic Garden Mint\nStore: ban.do\nFeatures: Set includes 2 stacking bento boxes, a divider, utensils, and an elastic band to keep them secured The cute bento box in floral comes with a divider tray to keep the fork, spoon, and knife separate from your food. The bottom green lunch box has one open compartment for storing larger foods Lunch containers are dishwasher and microwave safe for ...\nDescription: Move over, paper bags. This stackable lunch box set includes two stacking boxes, a divider, utensils, and an elastic band closure. The details - 7 in. x 4 in. x 4 in. Plastic Two stacking boxes with divider and lid Utensils (fork, knife, spoon) Elastic band closure\n\n[38]\nTitle: OK Lighting Aqua Blue Glass Candleholder\nStore: OK Lighting\nFeatures: Elegant luxury glass candle holder set Strong luxurious glass High Quality and stylish OK Lighting brand Measures (lxhxw) 6 x 6 x 6\nDescription: OK Lighting home decor combine elegant designs and functionality. Our products will give an additional accent to your home. Each home decor is crafted to give that special touch to your decor piece. Every piece is made of high quality material, easily cleaned, and maintained.\n\n[39]\nTitle: Woodlore Professional-Style Cedar Shoe Valet\nStore: Woodlore\nFeatures: 100% Cedar Made of cedar,No assembly required. Sliding top with bullet catch and built-in shoe support Light sanding rejuvenates the aromatic cedar smell The footrest is used not only for foot placement but it is also used as a handle to slide lid open the box. Overall dimensions: 11L x 8W x 6H inches\nDescription: Founded in 1922, Allen-Edmonds Shoe Corporation manufactures premium men's footwear, accessories, and cedar products using the philosophy of quality, service and integrity. Taking shoemaking to the level of an art form, each pair of Allen-Edmonds shoes are carefully crafted by hand in a process that includes 212 separate production steps. No detail is too small, because supreme quality is the ...\n\n[40]\nTitle: Premium Apple Corer - Durable Apple Corer Tool, Easy to Use Stainless Steel Kitchen Gadgets, Apple Core Remover for Pears, Bell Peppers, Fuji, Honeycrisp, Gala, and Pink Lady Apples. (1)\nStore: Sunshin\nFeatures: 【SAWTOOTH DOUBLE BLADES】Our apple corer is made of high-quality stainless steel with double serrated blades. The sharp blades ensure safe, precise, and easy core removal. 【COMFORTABLE HANDLE】Our well-designed non-slip handles, provide you with maximum comfort and stability during use. It can help you perfectly remove the core with a simple action, the elderly and children can also comfortably hold and ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

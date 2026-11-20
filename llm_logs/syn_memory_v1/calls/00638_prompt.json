@@ -1,0 +1,643 @@
+{
+ "call_id": "00638",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T04:27:27+0000",
+ "local": {
+  "batch_id": "b0638",
+  "item_ids": [
+   "I28576",
+   "I28898",
+   "I29083",
+   "I29279",
+   "I29281",
+   "I29664",
+   "I29753",
+   "I30090",
+   "I30119",
+   "I30242",
+   "I30359",
+   "I30455",
+   "I30691",
+   "I30808",
+   "I30830",
+   "I30899",
+   "I30963",
+   "I31133",
+   "I31241",
+   "I31346",
+   "I31446",
+   "I31468",
+   "I31584",
+   "I31870",
+   "I32398",
+   "I32669",
+   "I32780",
+   "I32904",
+   "I32906",
+   "I32959",
+   "I32961",
+   "I32995",
+   "I33033",
+   "I33087",
+   "I33134",
+   "I33243",
+   "I33515",
+   "I33680",
+   "I34049",
+   "I34182"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: Kicko Luau Hawaiian Grass Table Skirt Decoration - 9 Feet X 29 Inches - Real Hawaiian Island Party Feel - Party Decoration, Events, Birthdays, Celebration\nStore: Kicko\nFeatures: WHAT YOU GET: One 9ft x 29in grass table skirt with tropical flowers on top. USE IT FOR: A fantastic finishing touch for the traditional Hawaiian luau feast. This artificial grass table skirt provides a festive party decoration for your next major bash. Each piece comes in a polybag with printed header. TROPICAL PARTY: Give your party that tropical look ...\n\n[2]\nTitle: Pearl Mantels ARYB48525 Furniture for Your Fireplace, Premium Grade A MDF Mantel Surround, Crisp White Paint, Interior Opening 48\" W x 42\" H\nStore: Pearl Mantels\nFeatures: Easy assembly + easy installation. Attach the legs to the header and mount on the mitered hanger rail (included). Please consult a professional before painting or staining your new mantel. Finish the look with 3pc scribe molding set, included. 1 1/2-inch projection behind the mantel allows for easy installation over your non-combustible material (i.e. marble, slate...), secure the scribes around ...\nDescription: There's nothing as warm and welcoming as a crackling fire in an open fireplace. The dancing flames can lift your spirits and melt away the most stressful day in a matter of minutes. But to truly be part of the home, a fireplace must warm our hearts even when there is no fire in the grate. Pearl does not treat ...\n\n[3]\nTitle: Mizu - Collapsible Shot Glass | 2 oz. Stainless Steel | Bpa Free (W02AMZASGNS)\nStore: Mizu\nFeatures: 18/8 FOOD GRADE STAINLESS STEEL: Mizu products are made of food grade 18/8 stainless steel that is safe, durable, and won’t transfer flavor. 100% BPA Free, Reusable & Recyclable. PREMIUM DESIGN: Fully Collapsible + BPA Free + 100% Recyclable WHY MIZU?: Founded on the simple principle of an unwavering passion and respect for the outdoor environment, our products are crafted ...\nDescription: Break down this collapsible shot glass and stick it in your back pocket for a shot wherever you take it. This handy accessory is carefully crafted to stay sturdy while open for no spills.\n\n[4]\nTitle: Almagic Cute Silicone straw covers cap - 12 Pack,straw covers for reusable straws,With transparent storage box, convenient storage,for 6-10 mm Straw\nStore: Almagic\nFeatures: PREMIUM SILICONE MATERIAL:The silicone straw cover is made of bpa free, Food-grade silica gel, no smell, non-toxic,durable, reusable!these were designed specifically for both safety and durability, suitable for long use. EASY TO USE: Straw tips covers can be directly fixed on the straw, also can be removed directly when not needed, and can be hung on the straw firmly, they ...\n\n[5]\nTitle: Splatter Screen For Cooking by Bornetti - Mesh Screen To Avoid Grease, Ultimate Cooking Protection , Silicone Handle, 13” Splash Guard With Resting Feet, Stainless Steel, For Frying Pans\nStore: Bornetti\nFeatures: NO MORE SPLASHES AND GREASE ALL OVER YOUR KITCHEN: You can now cook with safety with Bornetti’s splatter screen, and be sure that no oils, water or food will paint your kitchen walls. Everything will stay neatly inside their container, and your kitchen will remain as clean as before you started cooking! SILICONE HANDLE TO PROTECT YOUR HANDS: We enhanced ...\nDescription: Do You Spend More Time Cleaning The Tiles Of Your Kitchen Walls Than The Counter Because Of All That Stuck Grease? Well, now we found a way to relieve you of all that extra cleaning, with our amazing splatter screens! The Bornetti Splatter Screen is perfect for all pots and pans, you simply place it on top and be sure ...\n\n[6]\nTitle: Multipurpose Herb Grinder - Eco Friendly Material - 2 Layer grinder\nStore: Generic\nFeatures: SOLID TEETH - Our grinder consists of multiple large solid teeth making it easy to grind your favorite herb SIDE RIDGES - The ridges on the side of the grinder allows you to have a firm grip when using our product 2.0 INCHES WIDE - Wide enough to maximize the amount of herb to grind & small enough to be ...\nDescription: Our multipurpose herb grinder can be used to grind your favorite herb with ease.\n\n[7]\nTitle: VIVOHOME Electric Dual Blades Commercial Ice Crusher Shaver 440lbs/hr Stainless Steel Snow Cone Maker Machine with Acrylic Box\nStore: VIVOHOME\nFeatures: DURABLE MATERIAL - Built with food-grade stainless steel dual blades and ice barrel with acrylic icebox; Built for long-term use DUAL BLADES - With dual blades which provide the snow cone machine double shaving speed, it processes ice fast and easily; It runs at 1400 rpm, which will finish 440 lbs. of ice per hour QUICK HEAT RADIATION - This ...\nDescription: Make snow-cones, cool cocktails, and icy drinks for your children, friends and guests with the VIVOHOME commercial snow cone machine. Simply plug in and turn on the switch, add ice cubes, and pull the handle for hassle-free shaved ice. Designed with an acrylic storage box to prevent ice from splashing everywhere, keeping shavings cool and ready for adding to your ...\n\n[8]\nTitle: Lemax Village Collection The Christmas Cubby #85387\nStore: Lemax Village Collection\nDescription: The Christmas Cubby is an essential stop during the holiday season! You can find more than just decorations and trimmings here, they even carry trinkets and potential gifts for your relatives and loved ones. The traditional Victorian-era cityscape of Caddington Village harkens back to the Christmases of yesteryear. From snow-covered inns to antique cottages, this village collection is full of ...\n\n[9]\nTitle: Amazingware Royal Teapot, Porcelain Tea Pot with Stainless Steel Infuser, with a Filter for Loose Tea, Pumpkin Fluted Shape - 28oz, Purple\nStore: Amazingware\nFeatures: CERAMICS CAN MAINTAIN THE FLAVOR OF TEA WELL! - The teapot is made of fine ceramics and has a good insulation effect so that the tea can exert the best taste. HIGH QUALITY PORCELAIN - The teapot is safe food, durable, and suitable for everyday use. Ceramics have the safety of microwave ovens and dishwashers. ENJOY TEA TIME WITH FAMILY ...\n\n[10]\nTitle: KitchenAid KSB465OB 4-Speed Countertop Blender with 48-Ounce Polycarbonate Jar, Onyx Black\nStore: KitchenAid\nFeatures: Countertop blender with 4 speed settings, plus chop-ice and pulse modes Intelli-Speed electronic sensor adjusts the power to maintain a consistent speed Solid die-cast metal base with steel-reinforced coupler and 1-piece stainless-steel blade Seamless Clean Touch control pad; dishwasher-safe 48-ounce polycarbonate pitcher Measures approximately 8-3/4 by 5-4/5 by 14-2/5 inches; 1-year warranty\nDescription: Equipped with a powerful motor, this countertop blender works great for everything from pureed soup, salsa, and hummus to protein shakes, smoothies, or margaritas with friends on a Friday night. Choose from four speed settings, plus chop-ice mode and pulse at any speed for an extra burst of power. The unit's Intelli-Speed electronic sensor automatically adjusts the power to maintain ...\n\n[11]\nTitle: Nordic Ware Bundt Charms, 1.2 Cup, Gold\nStore: Nordic Ware\nFeatures: Genuine Bundt pans are made of durable cast aluminum to achieve the most crisp, intricate cake detail possible Cast aluminum’s superior heat conductivity ensures controlled, even browning of cakes and treats Premium silicone nonstick is free of PFAS and PTFE for healthy baking and ensures effortless release and cleanup Proudly American Made since 1946, our heirloom-quality pieces are made to ...\nDescription: Perfect two-bite sized portions for brownies, cakes, chocolate and more. New plaque includes six Bundt shapes: Square, Jubilee, Chiffon, Crown, Heritage and Original. NOTE : All our gold cast pans, the inside of the pans are coated in SILVER NONSTICK FINISH; it is not raw aluminum.\n\n[12]\nTitle: HARMONIZE Carnelian Pyramid Healing - Certified Orgonite Healing Crystal Energy Generator Home Office Accessories\nStore: HARMONIZE\nFeatures: Useful For Positive Energy Generator, Healing, Meditation, Peace Of Mind, Balancing & Concentration Sale For 1 Piece | Stone - Carnelian Approx Size: Size( In MM) : Height:50 mm to 65 mm\" , Base: 60 mm to 75 mm\" Get A Free Velvet Gift Pouch With Harmonize Brand Logo.\n\n[13]\nTitle: Millie Offset Cake Icing Spatula Set, Professional Stainless Steel Cake Decorating Spatulas.Angled Cake Frosting Spatula with 6\", 8\", 10\" Blade (3Pcs Black)\nStore: Millie\nFeatures: 1. PROFESSIONAL CAKE DECORATING SPATULAS:U-Taste offset spatula set contains 3 different sizes (6\", 8\", 10\" Blade) which are designed to meet the demanding requirements of bakers (For frosting pastry, cookies, pies & cupcakes). The width of every blade is 1.22\". 2. NON-SLIP HANDLES:The plastic handle with rounded edge has a light texture which improves the grip and makes it easy ...\n\n[14]\nTitle: LEMONSODA Premium Highball Glass Set - Elegant Tom Collins Glasses Set of 6-12oz Tall Drinking Water Glasses - Bar Glassware for Mojito, Whiskey, Cocktail\nStore: LEMONSODA\nFeatures: PREMIUM COCKTAIL GLASSES WILL IMPRESS EVERYONE: Dazzle your party guests with the YoungLA superior-quality drinking glasses, which are made from lead-free glass and designed to help you serve all your drinks in unparalleled style. Made in Thailand. ULTRA-VERSATILE 12OZ HIGHBALL GLASSES: Our refined and sturdy bar glasses can be used as mojito glasses, gin and tonic glasses, rum and coke ...\n\n[15]\nTitle: Bakeware by Culina Premium 8\" Dual-Layer Nonstick Square Bake Pan\nStore: Culina\nFeatures: Made of durable reliable and long-lasting metal. Pan doesn’t warp easily and remains sturdy over time. Rolled sides designed for comfort and non-slip oven mitt grip Double layered brown coating provides a reliable nonstick quality which paired with slightly round corners makes for an easy release of the baked good Compact size: fits in most convection ovens. Super space saver, ...\nDescription: This gorgeous Culina Premium Nonstick 1117 Cookie Pan 0.6 mm has the finest details and highest quality you will find anywhere! Culina Premium Nonstick 1117 Cookie Pan 0.6 mm is truly remarkable. Product Details: •Condition: Brand New •Item SKU: SS-CUL-20301•Dimensions: H: 19 x W: 19 x D: 19 ()\n\n[16]\nTitle: Seward Trunk Barracks Footlocker, Black, One Size\nStore: Seward Trunk\nFeatures: Ideal storage for small space living Doubles as nightstand or coffee table Engineered wood construction Easy-to-clean vinyl exterior Black hardware and binding One front handle Dimensions: 15.75\"D x 30\"W x 12.25\"H\n\n[17]\nTitle: IronBuddy 3Pcs Drawstring Bag 16\"x12\" Cotton Money Dollor Sign Bag Bank Robber Bag Drawstring Gift Bag for Christmas, Birthday, Wedding, Party Favors\nStore: IronBuddy\nFeatures: ✬Lightweight and Durable: The drawstring bag made of cotton material, lightweight and durable, can serve you for a long time, not easy to be ripped or broken. ✬Drawstring Closure: Bag comes equipped with a secure knit drawstring closure for portability and prevent your things from losing. ✬Dollar Sign Design: Balck \"$\" Money sign design on both sides of bag. Perfect ...\n\n[18]\nTitle: YANGSHUO Coffee Mug Rack Wall Mounted: 17-Inch Wall Coffee Mug Holder with 7 Mug Hooks - Black Coffee Cup Hanger Mug Display Holder\nStore: YANGSHUO\nFeatures: Wall Mounted Coffee Mug Holder: The mug rack measures 17\"L * 1.6\" W * 6’’H with a maximum bearing weight of 40lbs. Made from solid iron, strong and durable. The protective black baking finish can prevent rust and paint peeling. Adjustable Hooks: The detachable long and short hooks design makes reasonable use of the wall space and displays the orderly ...\n\n[19]\nTitle: German Beer Mug Munich Hofbräuhaus München HB mug 1 liter King Werk KI 1000074\nStore: HB Hofbräuhaus München\nFeatures: Origin: Made in Germany Warranty: 2 years product warranty\nDescription: German Beer Mug Munich Hofbräuhaus München HB mug 1 liter King Werk KI 1000074 This beerstein is handmade in the Kannenbaeckerland, the German pottery and beerstein center. Made in Germany.\n\n[20]\nTitle: Romance Helpers Romance-in-a-Box Romantic Gift Box Romantic Decorations for Special Night | Romantic Basket with Candles and Rose Petals\nStore: Romance Helpers\nFeatures: SURPRISE HER with more than a date night box --> exquisite romantic decorations for special night are perfect for a bedroom or a bathroom and include a beautiful secret gift box ROMANTIC GIFT BOX INCLUDES --> ♥ 3 eternal preserved red roses in a detachable heart-shaped box ♥ 3D Pop-up LOVE greeting card ♥ Bag of 200 deodorized loose silk ...\n\n[21]\nTitle: Cyimi Cake Leveler slicer Adjustable Cake Leveler Ring 7-Layer Cake Cutter Slicer Stainless Steel Slicing 6-8 Inch Accessories Tool\nStore: Cyimi\nFeatures: Excellent Material: Stainless Steel cake leveler slicer use the most advanced food grade stainless steel, BPA-free, strong, non-deformed, durable, non-sticky and odorless. Cake cutter leveler can be used for any food, so that your cooking is always safe and healthy, has a long service life, and always accompanies the life of your family Adjustable DESIGN: Cake ring adjustable has two ...\nDescription: Our stainless steel cake leveler slicer make from the food grade stainless steel, BPA-free, strong, non-deformed, durable, non-sticky, and odorless.Protect the health of you and your family,The cake cutter slicer has 7 circles, and you can cut the cake into 7 layers. Cake layer slicer leveler is very suitable for making multi-layer cakes, breads, biscuits, biscuits, chocolates, etc.For cleaning cake ...\n\n[22]\nTitle: Mighty Refrigerator Magnets--Set of 30\nStore: Mightymags\nFeatures: Extra Strong Round button magnets-- hold up to 20 pages each. Assorted Colors -- Magento -- Light Blue -- Mint Green -- Yellow -- Dark Blue These handy magnets work well on file cabinets,Whiteboards and Refrigerator Magnet Diameter -- 12.7mm (.50 inch) Perfect for Home, School and Office use\nDescription: This 30 Pack of multicolor powerfull magnets will blow your socks away with its Amazing hold. If you're looking to keep something secured onto your fridge, these little nuggets are what you need. Guaranteed to be the most powerful magnet for its size You will need to pull with slight force to get these off your fridge (Don't worry an ...\n\n[23]\nTitle: Flexzion Commercial Electric Ice Shaver Maker Sno Snow Cone Machine 440 lbs 200W Stainless Steel Blade Icee Shaved Crusher Slice Fruit Vegetable For Party Restaurant & Home\nStore: Flexzion\nFeatures: All Stainless Steel construction: This commercial grade Ice Shaver constructed with stable base, casing and hopper, shaving blade, holding bowl On/Off switch has been shielded with a waterproof cover to guarantee safe operation Its smooth design is eye-catching, completely different from those in common machine designs Simple & Convenient Operation: Just drop the ice in the hopper, push the handle, ...\nDescription: This Commercial Use 200W Ice Shaver Machine features sturdy all stainless steel construction. Highly efficient and energy-saving motor can produce 440 lbs of shaved ice per hour; dual stainless steel blades help shave ice completely and easily. It is ideal for crushing or shaving fruits, vegetables, making slushies and frozen drinks for your business, restaurant, school, organizations, festival and for ...\n\n[24]\nTitle: Bormioli Rocco, Clear Glass, Swing 17 Ounce (1 Bottle), 17oz\nStore: Bormioli Rocco\nFeatures: Capacity 17-ounce Dishwasher safe and shock resistant Bpa free, made in italy\nDescription: The fine tradition of the Bormioli Rocco Group coincides with the very history of glass: the first glassworks was established in Parma in 1825. The company has always demonstrated a great drive to pioneer innovation: in machinery, materials and design. Over the years it has developed a special talent, that of combining time-honoured craftsmanship and the passion of master glassmakers ...\n\n[25]\nTitle: Antallcky 3 Pack Grease Splatter Screen for Frying Pan with Fold Flat Knob-Grease Splatter Guard Shield-No Cooking Oil Mess–No Burns–Ultra Fine Mesh Lids-Rust Free Stainless Steel- 9.8,11.5,13 Inch\nStore: Antallcky\nFeatures: Overview-Set of 3 Spatter Screens for Frying Pans in sizes 9.8\",11.5\"and 13” to fit your most non stick Frying Pans Skillet Saute Pans and Wok to prevent greasy Oil Splatter,Sauce Mess and hurting you. Multifunction-These Splash Guards can also be used as a Pot Strainer or Fat Drainer for pan. Bring more convenience to your cooking.Moreover,you can use them to ...\n\n[26]\nTitle: KEEPOW 8 Pack HEPA Filter Replacement Compatible for MOOSOO K17 Cordless Vacuum(8 HEPA Filter + 8 Strainer Screen)\nStore: KEEPOW\nFeatures: 🍃Design for MOOSOO K17 cordless vacuum only(Please be sure to check the model of MOOSOO vacuum cleaner before buying!) 🍃The HEPA filters can filter out 99.5% of dust, dirt and pet fur in the air, thus ensuring the hygiene and safety of the room 🍃Easy to use: Disassemble the dust cup, rotate and take out HEPA filter. 🍃Package:8 HEPA filters ...\n\n[27]\nTitle: Fall / Autumn Themed Wedding Cake and Knife Set\nStore: Cassiani\nFeatures: Wedding Accessories, Cake and Knife servers, Bridal Accessories, Fall themed collections.\nDescription: Everyone enjoys the special moment of watching the bride and groom cutting their wedding cake. We have the perfect accessory for that wonderful tradition that you are sure to fall in love with. From Cassiani collections exclusive Splendid Autumn collection an elegant resin Fall themed cake and knife server set. Each of these sturdy stainless steel cake and knife servers ...\n\n[28]\nTitle: Ikee Design Black Metal Wire Cupholder Tree with 8 Hooks and Wire Basket\nStore: Ikee Design\nFeatures: Type: Tool Caddy Material: Metal Color: Black\nDescription: Save space in your kitchen while adding a decorative look with this wire cupholder and wire basket. Hang up to eight cups and store kitchen staples in the basket for better organization.Type: Tool CaddyMaterial: MetalColor: BlackDimensions: 12 inches wide x 7 inches deep x 15 inches high\n\n[29]\nTitle: Lemax Village Collection Classic Victorian Fence Set of 7 # 24534\nStore: Lemax Village\nFeatures: From the wonderful world of Lemax these figurines and accessories make your holiday village tabletop town spring to life You and your guests will be able to truly visualize the hustle and bustle of your tabletop town in your mind's eye Add this accessory and other accessories to your Lemax Spookytown Villages to delight and amaze your friends and relatives ...\nDescription: From the wonderful world of Lemax. Houses, buildings, and facades form the foundation for your Lemax villages. Figurines and accessories make your Lemax Holiday villages spring to life; You and your guests can visualize the hustle and bustle in your mind's eye. Add this accessory and other accessories as well to your Lemax Holiday villages to delight and amaze your ...\n\n[30]\nTitle: Salad Spinner Large, Lettuce Spinner BPA Free Salad Spinner, Lettuce Washer and Spinner Dryer for Salad Greens, Lettuce, Fruits and Vegetables/5L 4.5qt\nStore: Kotamaki\nFeatures: Effortless Handle - Easy-to-turn spin handle of the salad spinner allows to clean and dry greens in a matter of seconds effortlessly. Plus, the wide non-slip rubber base keeps the bowl stable on countertop during use. Go Easy with the large salad spinner - Just pouring water in the lettuce spinner containing fresh salad greens, lettuce, spinach, arugula and rotating ...\n\n[31]\nTitle: CATJUMPS Garlic Press Stainless Steel, Premium Garlic Grinder Garlic Presses Presser, Professional Minced Garlic Mincer with Silicone Garlic Peeler and Cleaning Brush Storage Bag Masher Kitchen Tool\nStore: CATJUMPS\nFeatures: 【PRODUCT USAGE】The garlic presses set includes a rust-proof garlic mincer. Garlic roller peeler made of food-safe silicone helps you remove the peel from the garlic! Little brush can clean garlic presser, with a free storage bag.. 【WELL-CONSTRUCTED GARLIC PRESS STAINLESS STEEL】The garlic grinder is made of strong stainless steel + high-grade zinc alloy, very durable. The garlic masher hopper is ...\nDescription: You can get your daily garlic clove on your piece of buttered bread without peeling and chopping by hand. Peeling and choppering can be tedious and messy work. Not to mention the strong odor of garlic left lingering on your hands. If you are looking for tools that will last a lifetime, you've found them. Professional Garlic press stainless steel ...\n\n[32]\nTitle: UniFlame, S-1029, Single Panel Black Wrought Iron Mission Screen\nStore: Uniflame\nFeatures: BLACK WROUGHT IRON FINISH: A sturdy iron frame in with natural texture for a hand-crafted touch. PROTECTIVE MESH: Tightly woven steel mesh provides an easy-cleaning surface and a see-through barrier to trap sparks and embers. CRAFTSMAN DESIGN: The arched frame with inset detailing brings a traditional, yet classic elegance. SIMPLE ASSEMBLY: Piece together in under 5 minutes. OVERALL DIMENSIONS: 33 ...\nDescription: With its popular black wrought iron finish, and craftsman design motif, this UniFlame single-panel fireplace screen, by Blue Rhino, brings a traditional, yet classic elegance to the hearth. It’s single-panel design makes tending fires simple and easy. It's graceful arched curve adds to this screen's beauty.\n\n[33]\nTitle: MYFIREPLACEDIRECT 5 Pieces Fireplace Tool Set Strength Wrought Iron, Fire Place Toolset Indoor Outdoor Hearth Accessories Kit with Fireplace Brush, Fire Poker, Firewood Tong, Fireplace Shovel, Glove\nStore: MYFIREPLACEDIRECT\nFeatures: 【High quality material】 fireplace toolset made from sturdy and durable wrought iron with special anti rust coating. 【5 pc. toolset & 6 hooks】 fireplace toolset includes poker, shovel, tampico brush and heavy-duty stand and 6 hooks, two additional hooks that you can use to hang gloves or other fireplace tools. 【Fireplace toolset dimensions】 32.5 h x 12 l x 8.7 ...\n\n[34]\nTitle: Collapsible Colander, 2 Collapsible Set, Learja Food-Grade Silicone kitchen Strainer Space-Saver Folding Strainer Colander, Sizes 8 inches - 2 Quart, and 9.5 inches - 3 quart (purple)\nStore: Learja\nFeatures: 🍉【Includes Two Size Colanders】 - 8 and 9.5 inches in diameters, you can prepare two food products at the same time and use on different pot sizes. 🍇【Easy to Clean】 - The colander is BPA free and dishwasher security. Heat-Resistant up to 158° F/ 70°C. 🍓【Compact and Practical Design】 - Collapsible strainer By folding down to under 2 inches you ...\n\n[35]\nTitle: Lifecapido Wine Tumbler Cupcake Wine Socks Set, Ideas for Girlfriend Lover Women Girls, Not a Day Over Fabulous 12 Oz Stainless Steel Tumbler, Socks, Bottle Opener, Wine Stopper, Rose gold\nStore: Lifecapido\nFeatures: GOOD GIFT FOR WOMEN: The stainless steel wine tumbler with straw and lid is a cute, trendy and youthful birthday gift for women, your birthday Christmas gift choice for friends, BFF, sisters, girlfriend, wife, bride, bridesmaid,coworkers. WELL-MADE BIRTHDAY TUMBLER: Constructed of 18/8 food-grade stainless steel, the birthday gift wine tumbler for women is sturdy and built to last. BPA free ...\n\n[36]\nTitle: Small Ceramics Urn, Keepsake Urns for Human Ashes, Mini Cremation Urns - Fits a Small Amount of Cremated Remains - Display Burial at Home or Office Decor ( Sapphire Blue\nStore: M MEILINXU\nFeatures: UNIQUE STYLE: – The Small Sapphire blue Mini Keepsake urn has a design in blue with Hand-kiln glaze Decorative pattern. Beautiful & Durable - Handmade and designed to represent your everlasting love. That Will Warm Your Heart - This urn for ashes is a perfect memory of the life and love you shared. DURABLE QUALITY: – Sturdy and solid design ...\n\n[37]\nTitle: Kitchen Food Scale, Used to Measure Food Ounces and Grams, Powder, Jewelry, Coffee Cooking, Baking, with 2 Trays and LCD Display, 0.001oz/0.1g High-Accuracy Digital Scale (Silver)…\nStore: OQOJW\nFeatures: 【High Quality Food Scale】 This digital food scale is composed of high quality 304 stainless steel platform and ABS plastic frame, and is equipped with two trays of different sizes. This scale is light and easy to store and clean 【9 Units Conversion】 The food scale has 9 units, and the smart unit button can immediately convert between 9 units ...\nDescription: Tips 1.Before using the food scale, please put it on a flat surface. 2. Don't put sharp objects directly on the food scale to avoid scratching the surface. 3. Please clean with cloth and avoid washing with water. Package include 1*User Manual 1*Digital Kitchen Scale 2*Trays 2*AAA Batterieses\n\n[38]\nTitle: COAMANUG Bathtub Stopper, Tub Drain Stoppers for Bathtub and Bathroom Drains, Black and Gray Silicone Plug 2 Pack\nStore: coamanug\nFeatures: COAMANUG Bathtub Stopper fits all kinds of drain types. Not matter shower bathtub drains or bathroom sink drains, one COAMANUG Drain Stopper works with all. Made from quality and durable silicone and stainless steel, COAMANUG Tub Stopper always can last for long time. A shining appearance also make COAMANUG Bathtub Plug a decoration to your bathtub or sink. COAMANUG Bath ...\n\n[39]\nTitle: Briyar Cardboard Photo Folder Frame for 4x6 inch Pictures, Marble Gray (25 Pack)\nStore: CUBBYCAM\nDescription: 25 pieces of 4x6 light gray photo folder frames\n\n[40]\nTitle: LADDERU Lunch Bag Women Insulated Lunch Bag Reusable Tote Bag for Office Work Picnic Beach Travel (Normal-Black)\nStore: LADDERU\nFeatures: Introducing our leak-proof insulated womens lunch bag, perfect for keeping food and drinks cool or warm for 4-7 hours. The lunch bag is lined with food-grade, leak-proof PEVA for easy cleaning - just wipe the interior with a damp cloth. Made of high-quality 300D durable oxford fabric and a customized, heavy-duty metal zipper, this lunch bag women is built to ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

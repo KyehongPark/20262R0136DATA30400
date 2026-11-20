@@ -1,0 +1,643 @@
+{
+ "call_id": "00063",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T03:16:26+0000",
+ "local": {
+  "batch_id": "b0063",
+  "item_ids": [
+   "I02553",
+   "I06650",
+   "I17113",
+   "I21744",
+   "I24706",
+   "I27950",
+   "I34047",
+   "I38332",
+   "I38575",
+   "I41312",
+   "I42798",
+   "I42878",
+   "I45149",
+   "I47000",
+   "I47727",
+   "I01107",
+   "I02542",
+   "I02701",
+   "I02998",
+   "I05708",
+   "I13507",
+   "I23667",
+   "I24091",
+   "I24241",
+   "I27201",
+   "I28083",
+   "I29050",
+   "I29278",
+   "I31307",
+   "I35280",
+   "I36985",
+   "I39729",
+   "I42951",
+   "I45211",
+   "I45267",
+   "I00235",
+   "I03219",
+   "I03416",
+   "I03833",
+   "I05114"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: NewRuleFX SMASHProps Breakaway Standard Beer or Soda Bottle\nStore: NewRuleFX\nFeatures: Universal design; looks just like the real thing! Ordering extra will help insure that in the event of damage during shipping or handling in production you, have the number you need. Extras breakaways make great cast-party giveaways! Breakaways are susceptible to temperature shock. They should be kept at room temperature, and not exposed to extremes in temperature. If you are ...\nDescription: #1 selling breakaway prop, the standard beer or soda bottle is a universal size and shape, perfect for many applications. The workhorse of the breakaway bottle business, you can use this bottle for everything from a bar room brawl scene to a comedic domestic dispute on stage. Because of it's smaller size, it is a bit stronger than some of ...\n\n[2]\nTitle: Hamilton Beach 12 Cup Programmable Front-Fill Drip Coffee Maker with Thermal Carafe, Auto Shutoff, 3 Brew Options, Black and Stainless Steel (46391)\nStore: Hamilton Beach\nFeatures: KEEPS COFFEE HOT & FRESH LONGER. The vacuum-sealed thermal carafe keeps coffee hot and fresh longer. Simply rinse the carafe with hot water right before brewing, which warms up the stainless steel to help coffee hold its temperature. FRONT-FILL DESIGN. Makes it easier to fill the water reservoir and helps reduce messy drips on your counter. EXTRA-LARGE 12 CUP THERMAL ...\nDescription: If you want your Coffee to stay hot and fresh-tasting for a long time, A coffee maker with a thermal carafe is your best choice. Not only does it offer extra-large capacity, The Hamilton Beach programmable front-fill 12 cup Coffee maker with thermal carafe keeps Coffee hot for up to 4 hours in its vacuum-sealed thermal carafe. The convenient front-fill ...\n\n[3]\nTitle: Ninja XSKGRINDER Foodi Coffee and Spice Grinder, Pulverize Through Tough Spices, 12-Tbsp. Capacity, Stainless Steel and Black\nStore: Ninja\nFeatures: Place Holder Compatible with: SS100, SS101, SS101TGT, SS300, SS351, SS351TGT\nDescription: 12 tbsp. capacity Grinder is fully equipped to pulverize tough spices, tiny seeds, and hard coffee beans. Makes dry grinding easy so anyone can be inspired to try fun, new things at home.\n\n[4]\nTitle: Loaf Silicone Cake Pan, Baking Mold Cake Pan Biscuit Chocolate Mold for Cake Decoration, Ice Cube Tray\nStore: Joy House\nFeatures: 🍰.Food Grade Silicone material: Made of pure, professional silicone material and certificates by LFGB and BPA free. Our item can contacted with food perfectly and easy to removed. 🍰.Whole mold size10.24\" x 3.94\" x 2.76\". Weight: 0.35 lb. 🍰.Non-stick Characteristic: Silicone has excellent heat regulation properties, So when you follow the recipes accordingly non stick baking is assured. 🍰.Easy to ...\nDescription: Using our professional silicone mold to start your perfect baking plan! This high quality silicone mold can be used to homemade chocolate, sweet jelly, snacks, cookies and cake decoration. Making it so quickly and easily for beginners. Non-sticking, harmless, and odorless features with Ingenious, professional and elegant designs. Our silicone mold handled the temperature range between -40℃~260℃ are safe to ...\n\n[5]\nTitle: Misen Kitchen Knife Set - 5 Piece Professional Chef Knife Set with Serrated Knife, Paring Knife, Santoku Knife and Utility Knife, Blue\nStore: Misen\nFeatures: The Only Knives You'll Ever Need: You don’t need a bulky 15-piece knife block set. With just a few high-quality kitchen knives, you can tackle almost any cooking task your heart desires AND save some counter space. Premium Steel: The stainless steel knife set is crafted from AICHI steel which offers a superior balance between long lasting sharpness and durability ...\n\n[6]\nTitle: YCYH XYUT Entertaining with Caspari 10-Inch Taper Dripless, Smokeless, Unscented Candles, Aubergine, Set of 2\nStore: YCYH\nFeatures: Set of 2 purple dripless taper candles. Hand dipped with quality wax to maintain color throughout burning. Fits into any standard taper candlestick holder.\n\n[7]\nTitle: Round Coffee Table Industrial Coffee Table Living Room Table Wood Circle Coffee Table with Storage 2-Tier Central Table for Living Room, Coffee Bar, Patio Easy Assembly, Rustic\nStore: armocity\nFeatures: Round Shape Coffee Table: Didn't want a typical square or rectangular table? Didn't want a table that had sharp corners? Armocity round shape design coffee table can improve safety for your kid or child when they are running or playing, you are not have to worry about injure. 2-Tier Storage Space: The round coffee table has 2-tier open shelves, it ...\n\n[8]\nTitle: Goodful Digital Instant Read Handheld Thermometer for Food, Backlit Screen, Accurate Read, Folding Probe and Magnet Back for Easy Storage, Fahrenheit or Celsius, One AAA Battery Included, Red\nStore: Goodful\nFeatures: INSTANTLY READ TEMPERATURES: Instant read handheld thermometer with backlight allows you to quickly and easily get accurate temperature readings while cooking, grilling and more. ACCURATE READOUT: This thermometer has a temperature range of -58 degrees Fahrenheit to 572 degrees Fahrenheit. This thermometer can also be switched to read temperatures in Celsius with a press of a button. SMART STORAGE: This ...\nDescription: Things are really heating up! This easy to use digital thermometer is the perfect way to determine the temperature of your next meal. This handy digital thermometer is perfect for quickly reading temperatures on meats and more in seconds. Reading temperatures in Fahrenheit and Celsius, this handheld thermometer has a crisp display with a backlight for easy read-outs when outside ...\n\n[9]\nTitle: Erosebridal Halloween Bedding Sheet Set Twin,Cartoon Rainbow Spooky Bats Bed Sheet Set,Neon Bats Stars Bed Sheets for Kids Boys Girls Teens Soft Luxury Fitted Sheet + Flat Sheet + 2 Pillow Cases\nStore: Erosebridal\nFeatures: ✿ SIZE:Queen Size:1x Fitted Sheet 60*80*16\" + 1x Flat Sheet 102*90\"+ 2 x Pillowcases 20x30\" ✿ FABRIC: Our fabrics are made of microfiber hotel luxury high-quality material,and weaved by complicated post-grinding process,ultra soft,breathable and comfortable,which is more thick and soft than other ordinary microfiber. ✿ Morden Design&Great Gift:This luxury Aesthetic Sheet Set not only perfect for your own bedroom, guestroom,livingroom,camping,RV,sofa ...\nDescription: Welcome to Our Store! We have been listening to the opinions of our customers from the reviews,so we developed a new bed sheet set and added flat/Top sheets to meet the needs of more people. Our bedroom decor Sheet look with the Vivid Stylis and Elegant Print Bedding Set. Specifications: Size: Queen Set Includes: 1pc Decorative Pillowcase (20” x 30”) ...\n\n[10]\nTitle: Bruntmor Pre Seasoned Cast Iron 6 Piece Pots And Pans set, Double Dutch Oven Crockpot, Cooking Set, Cast Iron Skillets & Square Grill Pan |Outdoor Camping Cookware| Pioneer Woman Kitchen Accessories\nStore: Bruntmor\nFeatures: 6 Piece Pre-Seasoned Kitchen Cookware Sets : The 6-pc collection is a great starter for all the essential cast iron cookware pots and pans set for your kitchen . Multi-Function Set: The cooking utensils are suitable as a soup pot, pie ,vegetable pot, pasta pot; Unparalleled heat retention and even heating is best for frying egg , grill and stewing. ...\n\n[11]\nTitle: OXO SteeL Dishwasher Safe Meat Tenderizer,Silver\nStore: OXO\nFeatures: Soft, comfortable grip Solid aluminum construction For pounding and tenderizing Non-stick coated for easy clean-up Dishwasher safe\nDescription: 56191 Features: -Material: Stainless steel. -Dishwasher safe. Product Type: -Meat Tenderizers. Color: -Gray. Dimensions: Overall Height - Top to Bottom: -12.25\". Overall Width - Side to Side: -3\". Overall Depth - Front to Back: -2\". Overall Product Weight: -0.85 lbs.\n\n[12]\nTitle: Happy Sales 8-Inch Stainless Steel Cake Pan Set of 2\nStore: Happy Sales\nFeatures: Each pan is 5\"/12.5 cm diameter x 1.25\"/3 cm deep Stainless steel surface for easy release and cleaning Uniquely designed wide lip edge is ideal for ease in handling Hand washing recommended square shape\nDescription: Bake mini pies, cakes, quiches, and more! Great for baking and storing personal serving and perfect for parties!\n\n[13]\nTitle: Birthday Gifts for Women Friends Gifts You are Braver Thinking of You Gift Under 10 Dollars for Women Sister Daughter Inspirational Relaxing Gifts Personalized Unique Gifts for Women Lovely\nStore: HONZEE\nFeatures: 🎁 Reads: Always Remember, you are braver than you believe, stronger than you think. More beautiful than you imagine. loved more than you know.! 🎁 Perfect Birthday Gifts for Women: A great inspiration positive gifts for women(Sister/Wife/Daughter/Mum/Women Friends).Make sentimental birthday gifts for her, a pretty impressive and heart-warming presents for anniversary. 🎁 Heart design and touching words.Home Decorative wooden Plaques.Decorate ...\n\n[14]\nTitle: Longzang Baby Shower Fondant Silicone Candy Molds Cake Decorating Tools, Small, Pink\nStore: Longzang\nFeatures: Materials: food-grade silicone Small size, color Pink Use and clean easy Work great with under 200 Degree No release agent needed\nDescription: Silicone mold for fondant and gum paste cake decorating, materials: food-grade silicone, work great with under 200 Degree, use and clean easy.\n\n[15]\nTitle: HOOMIC King Size Bed Frame with Headboard, Fabric Upholstered Platform Bed, Strong Wood Slats Support Panel Bed Mattress Foundation, No Box Spring Needed, Navy Blue\nStore: HOOMIC\nFeatures: Simple Durable Design: With interior steel design with upholstered fabric linen finish and clean lines, this full size bed frame creates a contemporary feel for your Sturdy For Quiet Sleep: Thanks to the integrated design and extra strong support legs, you will enjoy every silently second for a good night sleep with this platfom No Box Spring Needed: Sturdy wooden ...\n\n[16]\nTitle: VinTread Mat Vinyl Wet Area Floor Matting for Swimming Pool Shower Sauna SPA Bath Tub Bath Splash Matting Water Drain Wet Flooring Anti-Slip Indoor/Outdoor by VinTek (3' x 2', Gray)\nStore: VINTEK\nFeatures: VinTread - wet area mat that drains water away by VinTek 1-inch wide treads with 3/4-inch gaps between them for maximum comfort and good drainage Designed to be used in pool area, shower, locker room, around hot tubs, large bathrooms Product weight 0.90 pounds per square foot but it easily rolls up if the runner needs to me moved or ...\n\n[17]\nTitle: Patisse Carat Square Deep Springform Cake Pan with Heavy Duty Double Non-Stick Coating, Dark Grey Metallic\nStore: patisse\nFeatures: NEW CARAT series ALUMINIZED STEEL Heavy Duty extra deep, square baking spring form measuring 7-1/2\" x 7-1/2\", with a double non-stick Whitford QuanTanium coating Excellent for baking high square cakes, layered cakes or quiches, as it comes with a heavy duty steel quick-release clip Durable restaurant-grade quality product: abrasion resistant, corrosion resistant, stain resistant and scratch resistant Gently clean with ...\nDescription: European design bakeware. New CARAT series Heavy Duty extra deep Square baking spring form measuring 7-1/2\"x 7-1/2\" x 4\" deep with a leak-proof base. Constructed of aluminized steel, 0.80 mm steel gauge, allowing for even heat distribution up to 500 DegreeF. Lifetime factory guarantee. Restaurant-grade quality spring form has a double-coated non-stick Whitford QuanTanium coating. ECO friendly PTFE and PFOE ...\n\n[18]\nTitle: Fuji Cutlery - Narihira - 210 mm (8.27 Inch) Double Edged, Molybdenum Steel Chef's Knife (Japan Import)\nStore: NARIHIRA\nFeatures: japanese pro knife\nDescription: japanese pro knife\n\n[19]\nTitle: 20 Pack Golden Crown Drawstring Party Bag Viaky Kids Birthday Party Supplies Favor Bag Cute Princess Party Favors Bags Candy Chocolate Gift Bags\nStore: Viaky\nFeatures: 【Package Include】Come with 20 lovely drawstring bags, each bag measures appx 13.8 *10.8 inches (L*W).Beautiful, creative and cute. 【Cute & Practical】The golden crown print and fashion colors of our crown party bags can be part of your party decoration.They are pretty girls party favor bags.These crown party bags designed with an adjustable drawstring which makes you conviencely store and take ...\nDescription: Viaky drawstring party bag has cute crown patterns printing that kids loved. Made of Non-woven fabric, sturdy and lightweight,features a drawstring closure can be used as a backpack lightweight for ease of carrying, roomy enough to hold lots of party favors, can be also used for teens to store shoes, clothes, water bottle, keys, snacks, toys, small accessories and so ...\n\n[20]\nTitle: Star Wars Grinder, Darth Vader Spice Grinder, Perfect Size 2\" 3-Pieces With Gift Box\nStore: Rekkles Grinders\nFeatures: The for is strong with this one: You can find tons of spice grinders! But a unique and powerful Darth Vader one is truly unique and original! Grind your spice in your new Star Wars themed grinder! Easy to use: All you got to do is grind your spices, collect the final product. Durable, compact & powerful: Our grinder features ...\nDescription: The Finest Grinder Kit Has Been Released! And It’s A Darth Vader One! If you are tired of poorly-constructed grinders that break easily and spoil your cooking experience, then we’ve got just the thing for you! Inspired right from the Star Wars universe, our 3-piece crusher is specially created for precisely cutting your spices at home or on the go! ...\n\n[21]\nTitle: Vacuum Sealer Bags Roll 8''x16' (Set Of 6) 12 Mil Thick, Super Heavy Duty, 3x Stronger Than Competitors! These BPA Free Food Saver Bags Works On Any Vacuum Sealer Machine. Best for Sous Vide Cooking\nStore: Save It Fresh\nFeatures: ? LOVE THESE VACUUM STORAGE BAGS OR WE'LL SEND YOUR MONEY RIGHT BACK --> Think of the money and time you'll save with these. The thickest, strongest bags that are both microwave & dishwasher safe and freezable & boilable! Hurry, supply is limited. ? THESE VACUUM SEALER ROLLS FIT ON ANY VACUUM SEALER MACHINE & CAN BE BOILED OR FROZEN! ...\n\n[22]\nTitle: True Fabrications 1/2 gal Clear Glass Beer Growler, Reusable with Poly Seal Cap, 64 oz. (Pack of 4)\nStore: FastRack\nFeatures: Made of durable glass Uv protection Item Product Dimension: 14.0\" L x 12.0\" W x 14.0\" H Item Package Weight: 12.0 lb\nDescription: 4 - 64oz Clear Jugs Wit Polyseal Caps\n\n[23]\nTitle: Kirsch Spring Tension Rods (11 - 16 inches) 2 per Pack\nStore: Kirsch\nFeatures: Versatile use: Spring extension rod can be used as window curtain rod, closet rods shower curtain rod and any other place like cabinet, closet, refrigerator where the rod is needed to adjust the length to the desired state Firm gripping plastic ends hold rod securely in place without damaging mounting surface Adjustable from 11 in. - 16 in. Neutral white ...\nDescription: Kirsch Spring Tension Rods (11 - 16 inches) 2 per Pack It's back to the basics with this Graber or Spring Window oval spring tension curtain rod. Temporary or permanent, this rod will simply and durably dress up your windows. This spring tension rod uses a unique twist tight tool free system and is perfect for hanging draperies between two ...\n\n[24]\nTitle: J-Jati Electric Coffee Grinder Mill with Large Grinding Capacity and HD Motor/Spices, Herbs, Nuts, Grains and More and More (Coffee Grinder)\nStore: J-JATI\nFeatures: ☕ CONSISTENT GRINDS EVERY TIME – Unlike many others on the market, the J-Jati Electric Coffee Grinder gives you perfect consistency & precision control over the coarseness of your Pour Over, Beans or Spices grind EVERY TIME! ☕ COMPACT & STYLISH – Takes up minimum counter space and can be easily stored in cupboards and drawers but with its great ...\nDescription: The J-Jati Electric Coffee Grinder lets you freshly grind your coffee beans and various spices without losing flavor. Grind whole coffee beans quickly and efficiently with our powerful coffee grinder. Instead of buying pre-ground coffee, try brewing your coffee with freshly ground beans. It will provide a rich aroma and full-bodied flavor for better-tasting coffee. In addition to coffee beans, ...\n\n[25]\nTitle: TinyGeeks Kids Table and Chairs Set Safe for Children - New 2023 - Activity Table for Kids - Ideal for Drawing and Painting - Durable Toddler Table and Chair Set - Mesa para niños - Purple & Pink\nStore: TinyGeeks\nFeatures: ✅ SAFE FOR KIDS + EASY TO CLEAN: You want to set your kids up so that they can enjoy the moment with all the peace they can find, but you want your peace of mind as well. That's why we only use BPA-free and child-safe materials when designing and manufacturing TinyGeeks products. It's also effortless to clean, just use ...\n\n[26]\nTitle: OUROLA Countertop Wine Rack Wine Glass Rack Tabletop Wooden Wine Bottle Holder, Hold 4 Wine Bottles and 8 Glasses, Perfect for Home & Kitchen Storage Rack Walnut\nStore: OUROLA\nFeatures: MULTIFUNCTIONAL RACK - This freestanding wine rack can hold not only wine bottles & stemware, but also place stuffs like wine corks, corkscrews or bottle opener on the bottom tray. You will love the Table Countertop for its functional effectiveness STYLISH & ELEGANT - This tabletop wine rack has a well-built, well-designed structure. Can be put on any table or ...\nDescription: This Freestanding wine rack has a unique style, which is both fashionable and with Multi-purpose. This wine bottle rack can hold 4 bottles and 8 glasses at the same time.This tabletop wine rack with glass holder is different from the common countertop wine rack from its shape, two X-shaped brackets form a unique design. It's very pleasant to have such ...\n\n[27]\nTitle: WILLOW WEAVE 24\" Fireplace Grate Wood Stove Grate Rack Fireplace Tools Rack Heavy Duty Solid Steel 10-Bars Log in Holder Easy Assembly Fire Grate for Indoor Hearth Outdoor Firepit Matt Black\nStore: WILLOW WEAVE\nFeatures: ***PATENTED*** HEAVY DUTY FLAT STEEL: The fireplace grate is made of heavy wrought iron, flat bars are 1 inch wide, 5/16 inch thick. Flat bars hold logs in place better. The fireplace screen/grate has a good weight of 15.20 lbs, it’s durable, thick and well-constructed, easy to clean, just sweep it clean. MEASUREMENTS: 24\" W x 10\" D x 2\" ...\n\n[28]\nTitle: Fox Run Chopper/Scraper with Apple Corer, Stainless Steel 1.25 x 6 x 4.75 inches\nStore: Fox Run\nFeatures: 1.25 x 6 x 4.75 inch Constructed of sturdy, sleek stainless steel Multi-functional tool, use to chop herbs, fruits, veggies, nuts, etc. Scrape cuttings and pastry from boards and counters, and cut pasta, pastries and dessert bars Features convenient apple corer as handle\nDescription: Chop, scrape, core! Experience the many uses of this simple tool. Made of sturdy stainless steel, this handy Chopper/Scraper is sure to become a staple item in your kitchen. Use to safely chop herbs, fruits, veggies, and nuts, divide dough for rolls and loaves, cut pasta and pastry dough, or slice through dessert bars. To easily clean up messes, use ...\n\n[29]\nTitle: Pourcare Portable Electric Burr Coffee Grinder, 4 Cups Small Automatic Conical Burr Grinder Coffee Bean Grinder with Multi Grind Setting Rechargeable for Espresso Drip Pour Over French Press (Brown)\nStore: Pourcare\nFeatures: 【More Precise Than Blade Grinder】 Pourcare Portable Cordless Electric Burr Coffee Grinder makes the coarseness more consistent and generate less heat than blade grinder does. Conical stainless steel burr retains the original flavor and the scent of coffee beans.With a simple press, you can enjoy a maximum freshness coffee anywhere. 【Adjustable Coarseness】Twist the knob on the bottom of bean chamber, ...\n\n[30]\nTitle: Rekidool 3 Pieces Candy and Chocolate Silicone Molds Set Non-stick Including Heart, Round, Square Baking Mold for Hard Candy, Gummy, Hot Caramel, Ice, Cake, Jello, Ganache (Pink)\nStore: REKIDOOL\nFeatures: Safety Raw Materials : Edible grade silica gel have a nice thermostability and stable properties (temperature safe from -60℃ to 260℃). Perfect for candy, chocolate, caramel, ganache, ice cube, gummy, ice cream, cake, cake decorating and more Small Size Design Reduce Food Waste : the total size is roughly an adult palm size,convenient and handy,even kids can easily operate.Fun 3Pcs ...\n\n[31]\nTitle: PARTY BARGAINS Tea Lights Candles - (100 Count) White Unscented Candles, Burns 4.5 Hours - Smokeless, Dripless Tea Candles - Ideal for Home, Weddings, Bridal Showers, Birthdays, Church Luminaries\nStore: PARTY BARGAINS\nFeatures: ✅ HIGH QUALITY TEA LIGHTS: Made of high-quality, long-lasting candles that will burn for 4.5 hours. Burn cleaner and for a longer time than any other tea light. ✅ DECORATIVE & FUNCTIONAL: Votive candleholders, Himalayan salt holders, and Japanese teapot warmers are all excellent choices. Useful for burners, floating centerpieces, luminaries, and emergency situations. ✅ GREAT VALUE FOR YOUR MONEY: ...\nDescription: PARTY BARGAINS Tea Lights Candles - (100 Count) White Unscented Candles, Burns 4.5 Hours Are you looking for a high-quality, long-lasting tea light candle? Look no further! Introducing the Party Bargains Tea Lights Unscented Candles, made of high-quality candles thick and last for 4.5 hours. Convenient and dependable, 100% cotton wick that is simple to light, ideal for restaurants, cafes, ...\n\n[32]\nTitle: Emousport 20 Holes Silicone Non-stick Cake Pop Kit Silicone Lollipop Mold Cake Mold Baking Chocolate Ice Lattice Bakeware Mould +20 Sticks\nStore: Emousport\nFeatures: 【High-quality material】The cake pop mold is made of food-grade silicone, which has food-grade, heat-resistant, cold-resistant, smooth surface and super toughness, but is strong and durable, easy to peel off, and no deformation. Silicone cake pop kit are more convenient to use than traditional molds, and the food won't break easily when you take it out of the cake pop mold. ...\n\n[33]\nTitle: Gourmia GMC680 11 in 1 Multi Cooker + Sous Vide - LCD Pedestal Display - Multiple Cooking Options - Bonus Accessories - Free Recipe Book - 6.5 Qt - 1500W - Stainless Steel\nStore: Gourmia\nFeatures: 11 in 1: LCD pedestal display features a huge host of functions; sous vide, sauté, bake, steam, stew, roast, rice maker, slow cooker, yogurt and keep Warm! manual mode allows for adjusting presets, or setting your own of up to 425°f and 12 hours 6.5 quart: durable Stainless Steel housing with easy-lift handles, tempered glass lid for effortless monitoring, and ...\nDescription: Turn up the heat this GMC680 11 in 1 Multi cooker is going to blow your mind. It packs the power of an entire kitchen of appliances into just one, sleek, versatile Multi-Cooker! just add your ingredients, and hit one of a whopping 11 functions for mindlessly precise cooking magic. Choose from sous vide, sauté, steam, stew, roast, rice maker, ...\n\n[34]\nTitle: KEET Fancy Kid's Chair, Brown\nStore: Keet\nFeatures: Upholstered with microsuede fabric Strong wood frame covered with high density foam Matching Sofa available Ages 2-5 years old Easy to clean fabric Wooden Legs, for a real furniture look\nDescription: Product Description The Fancy is a unique and elegant design that will enhance the beauty of any room. It is handmade just like an adult piece of furniture. Has a strong wood frame, covered with high density foam to maximize comfort and upholstered with high quality microsuede, to make it durable and easy to clean. Please look for the matching ...\n\n[35]\nTitle: Nutriblade 13-Piece Knife Set by Granitestone High-Grade Stainless Steel Blade Chef Kitchen Knives Set with Acrylic Block Includes 6-piece Kitchen Knife plus 6-piece Fully Serrated Steak Knife (Blue)\nStore: Granitestone\nFeatures: SUPER NONSTICK GRANITESTONE COATING – Nutriblade Knife Set is coated with mineral based and infused with diamonds and ensures the knives remain clean, free from rust and stains for years to come. It is non-stick so it can prevent food from sticking on the knife while slicing or chopping. RAZOR SHARP BLADES – Make slicing, chopping, dicing faster and safer ...\n\n[36]\nTitle: PRAMOO Silicone Egg Bites Mold and Egg Steamer Rack Trivet with Sling, Compatible with Instant Pot, 3 pcs/set for 5, 6 & 8qt Pressure Cooker Accessories (Green)\nStore: PRAMOO\nFeatures: Pressure Cooker Accessories Set - Including egg bites mold × 2, silicone lid × 2, pressure cooker egg rack × 1, Colorful Plastic Sticks × 7, Paper Recipe × 1 Silicone Egg Bites Molds - 8.25'' diameter. Not only for Starbucks-Style egg bites, but for poached egg, baby food, home-made pancakes, brownies and muffins, popsicle. The functions of the PRAMOO ...\nDescription: What You Get Egg Bites Molds × 2, Silicone Lid × 2, Egg Rack for Instant Pot with Sling × 1, Paper Recipe × 1. PRESSURE COOKER SILICONE EGG BITE MOLDS - 100% food-grade silicone, BPA free. - Size: 8¼* 8¼*2 inch, Weight: 250 g. - Fits perfectly in 5/6 qt or 8 qt pot. Features ➤ Easy to Use ...\n\n[37]\nTitle: Bonsenkitchen 12 Cup Programmable Stainless Steel Drip Coffee Maker Machines Built in Hot Preservation Board Coffee Pot with Glass Carafe Permanent Filter Basket 60 Oz-(Light Model)-NEW CM8903\nStore: Bonsenkitchen\nFeatures: ☕Keep Your Coffee Hot: Hotter brewing design ensure your coffee hot when brewing. Also The Hot Preservation function keep your coffee hot all the day for coffee lover. You can enjoy a hot cup of coffee whenever you want. The adjustable hot plate(temperature option) allow your coffee keep a temperature you like. ☕Fully automatic with 24-hour Programmability: You set up ...\n\n[38]\nTitle: Browne (746080) 7\" Non-Stick Smooth-Sided Spring Form Cake Pan\nStore: Browne Foodservice\nFeatures: Nonstick polish finished eliminates the need to grease the pan before pouring batter in it. Constructed from tin, this highly durable cake pan is ready to see you through countless cakes Measures 2-1/2-inch height by 7-inch diameter\nDescription: This tin spring form cake pan has been designed with smooth sides that can be removed to reveal a perfectly molded cake.\n\n[39]\nTitle: Zest Candle 12-Piece Floating Candles, 3-Inch, Hot Pink\nStore: Zest Candle\nFeatures: Prices are per box of 12 candles Size: 3\" Diameter x 1.5\" H Burn Time: 5 - 6 Hours Traditional Style 100% Handpoured\nDescription: Large hot pink floaters are a must for events such as housewarmings and weddings. Illuminate these floaters on waters to maximize the atmosphere. These unscented floating candle discs burn exceptionally long and have solid color all the way through. PLEASE NOTE: Actual color may differ from the color shown in the image(s) due to monitor displays.\n\n[40]\nTitle: Mocoosy 24 Pack Dinosaur Party Favor Bags - Kids Goodie Bags for Dinosaur Birthday Party, Dino Candy Treat Paper Bags Dinosaur Gift Bags for Boys Girls Dinosaur Birthday Baby Shower Party Supplies\nStore: Mocoosy\nFeatures: Kraft Paper Kids Party Favor Supplies: 24 count dinosaur party bags in 6 different designs. Plus, it comes with 3 types of stickers to seal the favor gift bags. The dinosaur print design is so cute and can go with so many different kids' party themes. Pretty strong to hold toys, candies, and any other gifts as party favor bags. ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

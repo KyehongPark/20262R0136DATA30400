@@ -1,0 +1,643 @@
+{
+ "call_id": "00793",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T04:43:43+0000",
+ "local": {
+  "batch_id": "b0793",
+  "item_ids": [
+   "I33749",
+   "I34271",
+   "I34874",
+   "I34895",
+   "I34936",
+   "I36691",
+   "I37308",
+   "I40037",
+   "I41870",
+   "I42728",
+   "I44381",
+   "I46990",
+   "I47053",
+   "I00253",
+   "I00687",
+   "I01367",
+   "I05182",
+   "I06771",
+   "I08461",
+   "I10542",
+   "I11445",
+   "I12250",
+   "I12891",
+   "I13459",
+   "I14989",
+   "I15473",
+   "I16454",
+   "I16520",
+   "I19179",
+   "I21094",
+   "I21924",
+   "I22095",
+   "I22352",
+   "I23670",
+   "I25175",
+   "I25507",
+   "I27231",
+   "I27976",
+   "I29872",
+   "I29979"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: ProTeam Wheel, Rear 2 Pack\nStore: ProTeam\nFeatures: This is an O.e.m. Authorized part Fits various ProTeam models OEM part Number 104306 This is a ProTeam replacement part Part Number 104306 This is an O.E.M. part\nDescription: This is an O.E.M. Authorized part, fits various pro-team models, OEM part number 104306. This product is manufactured in United States.\n\n[2]\nTitle: Spring Mainstays 5\" Easy Assembly Smart Box (Twin)\nStore: Spring LoKii\nFeatures: home home home home home\nDescription: home\n\n[3]\nTitle: BESTOYARD Halloween Spider Web Lace Door Window Valance Curtain for Spooky Halloween Holiday Party Decoration(Black)\nStore: BESTOYARD\nFeatures: Lace\n\n[4]\nTitle: Ubrand Fish Scaler, Fish Scaler Remover, Scaler for fish- Stainless Steel\nStore: Ubrand\nDescription: Fish scaler remover is a good kitchen helper, good tool in kitchen. Fish scaler brushe is made of High-quality food safe 304 stainless steel, it is sturdy, lightweight, anti-rust, long lifetime use and won't break or bend, most efficient and comfortable fish scaler for your family. The handle provides you with firm grip which ensures accuracy upon using. It also ...\n\n[5]\nTitle: Wilton W4181006 Coupler, Large, 1-Pack, White\nStore: Wilton\nFeatures: White plastic coupler specifically for use with large decorating and filling tips This package contains one coupler base and one ring Imported large coupler\nDescription: Wilton-Large coupler. White plastic coupler specifically for use with large decorating and filling tips. This package contains one coupler base and one ring. Imported.\n\n[6]\nTitle: Skinnygirl Personal Extraction Blender Set (Red)\nStore: Skinnygirl\nDescription: Skinnygirl Personal Extraction Blender Set (Red)\n\n[7]\nTitle: Medicine Wheel Offering Mix Sage, Cedar and Sweetgrass Loose\nStore: Inspired By Nature\nFeatures: Bury or burn mix as an offering of gratitude, smudging or sending healing prayers to the Winds of The South, The West, The North, The East, Earth Mother and The Heavens. Contains: Sage, Tobacco, Cedar and Sweetgrass\nDescription: Bury or burn mix as an offering of gratitude, smudging or sending healing prayers to the Winds of The South, The West, The North, The East, Earth Mother and The Heavens. Contains: Sage, Tobacco, Cedar and Sweetgrass. Now in larger 2 oz bag!\n\n[8]\nTitle: COLE & MASON Kingsley Herb and Spice Mill Gift Set, Clear\nStore: Cole & Mason\nFeatures: Herb and spice mill set for creating custom spices and seasonings Glass herb mill with attractive stainless steel lid Carbon steel mechanism with adjustable grind settings Includes 2 glass storage jars to use when creating custom spices Dishwasher safe glass spice jars\nDescription: The Kingsley Herb and Spice Mill Set makes the perfect gift for the beginner or experienced chef. The glass and stainless steel spice mill is a stylish, easy to hold manual spice mill with an adjustable grind, designed for cooks who relish the taste of freshly ground ingredients and like to blend their own spicy creations. The carbon steel mechanism ...\n\n[9]\nTitle: CREMA PRO Barista Micro Cloth 4 Pack - Make The Perfect Coffee or Espresso - Coffee Accessories - Easy & Quick Clean Up\nStore: CREMA PRO\nFeatures: ABSORBENT MATERIAL | If you’ve ever used a micro cloth before then you know just how absorbent and handy these cloths are. Plus, these ones have the official Crema Pro logo on them! PERFECT FOR SPILLS | The Barista Microfibre Cloth Pack is ideal for cleaning up spills, milk and coffee residue. You’ll be surprised at just how efficient these ...\n\n[10]\nTitle: Waffle Weave Half Window Tier Curtains: 54 Inch Length for Small Window in Kitchen & Bathroom, Waterproof and Washable - White, W36 inch x L54 for Each Panel, Set of 2\nStore: Barossa Design\nFeatures: Ready Made: 2 panel tiers per package. Panel measures W36 x H54; Set measures W72 x H54. These tailored short curtains are simple and elegant, water repellent, dust proof and wrinkle proof, good use for decoration Rod Pocket Header: Rod pockets design for easy hanging. 2 inch high slot is large enough for ball end curtain rods which add class ...\n\n[11]\nTitle: TABASCO 5 oz. Chrome-plated filigree Holder\nStore: TABASCO\nFeatures: chrome filigree\nDescription: What better way to display the well-known TABASCO Pepper Sauce than with its very own holder. Bottle not included.\n\n[12]\nTitle: KIBS group Hard Cheese Mold with Follower 1KG Camembert Cheese Mold - Cheese Making Machine Cheese Press Mold Strainer - Large Dutch Kadova Cheese Mold Swiss Hacer Queso\nStore: KIBS group\nDescription: ✅ GREAT VALUE 🌼 Set of 3 best Ricotta Cheese Mold Making Kit. Blue Cheese Making Kit for cheese making for pressing a variety of hard cheeses. Goat Cheese Mold has the brand - KIBS group.\n\n[13]\nTitle: 6x7 Inches Cooling Plate for Collection - Food Grade Working Surface Made of 6061 Aluminum with a Fabric Bag\nStore: DABPRESS\nFeatures: Made of 6061 aluminum offering good-grade contact surface 6x7 Inch - The size of the plate well suited to collect the products. FABRIC BAG COVERED - The chilling pad includes a fabric bag for conveniently placing in Freezer or Refrigerator INSULATING WOODEN FEETS - The plate includes 4 wooden legs for keeping cool COLLECTION TOOL - It works well when ...\n\n[14]\nTitle: Knock Box Basic Black for Barista -Coffee Knock Box food grade silicone knock bar removable for easy cleaning dishwasher safe [JoeFrex] (Black)\nStore: [JOEFREX]\nDescription: Knockbox Basic Our heavy-duty Knockbox Basic is designed to make handling and cleanup quick, efficient, and enjoyable. The Knock Bar is made of heavy aluminum with a food grade silicone tube and can be easily removed from the fashionable duroplastic casing, which is of course dishwasher safe as well as food grade. The ring silicone base gives it exceptional stability ...\n\n[15]\nTitle: Rada Cutlery Bagel Knife Stainless Steel Blade With Aluminum Made in the USA, 10-1/8 Inches, Silver Handle\nStore: RADA\nFeatures: BAKED GOODS KNIFE – You will use this bagel knife to cut a variety of baked goods such as bagels, muffins, scones, cakes, croissants and much more! The blade measures 6 inches and has an overall length of 10-1/8 inches. STAINLESS STEEL BLADE – The blade on the bagel knife is made from surgical grade, T420 high carbon stainless steel. ...\nDescription: The Rada Cutlery R118 Bagel Knife has a wide, double-sided serrated edge which makes it the perfect choice for cutting breads and baked goods. This will be your go-to kitchen knife for cutting bagels, muffins, scones, cakes, croissants and much more! The blade measures 6 inches and has an overall length of 10-1/8 inches. The blade on the bagel knife ...\n\n[16]\nTitle: Flower Rosette Iron Waffle Molds: Creative Cake Printing Cookie Pastry Mold with Handle for Dessert Biscuit Waffle Baking Gadget\nStore: Cabilock\nFeatures: 🥨How to Use: Simply dip the baking mold in the flour, next deeply fry it in a pan or deep fat fryer for a while, remove from the mold and sprinkle with sugar and cinnamon to produce delicious rosette cookies. 🥨Reliable Material: - Flower rosette iron waffle molds is made of high-grade aluminum alloy and wood material, safe and durable, ...\nDescription: Description Made of high-grade aluminum alloy and wood materials, this fried snack mold is mainly used to make fried snacks such as shrimp cakes and shredded carrot cakes. Suitable for homes, restaurants, hotels, snack bars, breakfast shops and other places. you deserve to have. Features -Material: Aluminum alloy, wood.-Size: About 27.00X13.50X7.50cm/10.61X5.31X2.95inch.-It is made of high-grade aluminum alloy and wood material, ...\n\n[17]\nTitle: Generic Framed Kitchen Rules Blackboard - Primitive Country Rustic Reminders Wall Decor\nStore: BCD\nFeatures: Kitchen Rules Blackboard. Kitchen Reminders. 12\" H x 8-1/2\" W. Please scroll down for complete product listing.\nDescription: The Kitchen Rules Blackboard is a must have for every kitchen or dining room. \"If you empty it - fill it, If you dirty it - clean it, If you open it - close it, If you spill it - wipe it up, If you cook it - share it\" stenciled on a distressed blackboard slate with a grungy stained ...\n\n[18]\nTitle: Portmeirion Sophie Conran White Toast or Letter Rack\nStore: Portmeirion\nFeatures: Available in White Toast or Letter Rack is 8.5\" in length and 4.0\" wide Made of Fine Porcelain Dishwasher Safe Part of the Sophie Conran Collection of Dinnerware, Serveware, Accessories and Cookware\nDescription: Sophie Conran is an English interior designer, cook and author and part of the renowned Conran Family of lifestyle experts. She created her fabulous dinnerware collection exclusively for Portmeirion. Every item is as durable and functional as it is beautiful. With its simplistic and organic nature, it is perfect for every style and taste. Every item is made of the ...\n\n[19]\nTitle: MONTAUR Dog Bark Collar - no Shock Vibration and Sound Stop Barking Collar for Dogs - 7 Level Sensitivities Anti Bark Collar\nStore: MONTAUR\nFeatures: High quality incense sticks Box of 120 Sticks. Prayer on the box\nDescription: Darshan Incense, high quality incense sticks from India brings joy to the heart and the pleasantness of exotic springs for your earnest counsel, soothes the mind & soul & display a spellbinding scene. Incense Sticks ( or agarbathis as known in India ) have always been a part of te rituals and traditions from ancient times. It signifies not only ...\n\n[20]\nTitle: Dawn Professional Pot and Pan Detergent Regular Scent 1 Gallon\nStore: Dawn\nFeatures: Comes in a 1-gallon professional size that lasts a long time 1 gallon makes over 640 gallons of dish solution Cuts through grease with the fast-acting power you expect from Dawn\nDescription: Dawn Manual Pot and Pan Detergent is a highly concentrated liquid detergent specially formulated to help remove greasy food soils from pots, pans and utensils. Dawn can also be diluted to make a versatile, all-purpose cleaning solution\n\n[21]\nTitle: 4x4 Inch Square Picture Frame - Clear Acrylic Magnetic Frame - Double Sided Photo Magnet Frame - Instagram Frame\nStore: MAGGIFT\nFeatures: Cervical Neck Pillow – A smart way to enjoy deep tissue or trigger point massage of your neck, back, and shoulders, this massager neck pillow helps reduce pain and soreness, relieve stiffness, and stimulate natural circulation for better focus. Reduce Pain and Headaches – Gently stretching the neck, massaging the muscles, and decompressing the spinal cord can help alleviate tension ...\nDescription: Relieve chronic neck pain, reduce tension headaches, and stimulate natural circulation in your neck, back, and shoulders with a Maruko neck pillow. When you’re struggling with a never-ending headache or you’ve got neck pain from sitting at a computer too long, it can really impact your focus, clarity, and even mood; especially if you’re dealing with stiffness, arthritis, or compressed ...\n\n[22]\nTitle: QHTY Wok Ring, Steel Wok Rack Wok Stand is Suitable for Kitchen Wok, 7.8Inch and 9Inch Reversible Size\nStore: QHTY\nFeatures: 【WIDESPREAD USE】Our Wok ring is a vital piece of cookware for any Asian food eating establishment, It's a very help tool for round bottom wok to use. 【SIZE】Wok pan stand Top Outside Diameter: 7.8 Inches, Bottom Outside Diameter: 9 Inches, Height: 1.2 Inches. 【SPECIAL DESIGN】Wok pan rack has a innovative design, wok ring has a durable construction with an open ...\n\n[23]\nTitle: Barley Seeds - All Natural 5 Pounds Whole Barley Seed for Juicing, Malt Brewing, Beer Making\nStore: PowerGrow Systems\nFeatures: All Natural Barley Seeds - USA Grown Bulk 5 pound bag of Barley Seed Whole Barley - hulls intact Perfect for growing barley grass for juicing Barley can also be used for Malt Brewing and Beer Making\nDescription: Barley Seeds for Sprouting Barley Grass, Juicing, Beer Making, Malt Brewing supplies. All natural Barley grown locally in the USA - hulls intact. Contains 5 pounds.\n\n[24]\nTitle: DADA Daily Baby Won't You Light My Fingers? Hand Decorative Wax Candle\nStore: DADA Daily\nDescription: About DADA Daily DADA is about breaking the rules. Challenging .WHAT a snack brand should be. WHERE a snack should be eaten. WHY snacks should elevate the ordinary. We are about bringing DECADENCE to the table; transporting you from the DESK to the DINNER PARTY. Decadence that is GUILT-FREE, MINDFULLY CRAFTED, and truly GOOD FOR YOU. Inspired by the DADA ...\n\n[25]\nTitle: Acme 0 Queen Bunkie Board\nStore: Acme Furniture\nFeatures: Queen size Bunkie Board Made of plywood without face veneer Provides support so that you can use a regular mattress on a full day Support eliminates the Need for a link spring Measures 60-inch width by 80-inch length\nDescription: This queen size bunkie board support eliminates the need for a link spring. It provides support so that you can use a regular mattress on a full day bed rather than having to use a specific day bed mattress. This lays below the mattress on the bed frame. Made of plywood without face veneer. Measures 60-inch width by 80-inch length. ...\n\n[26]\nTitle: Permotary 30 Pairs Crystal Collagen Under Eye Mask, Gold Gel Collagen Eye Pad for Moisturizing, Reducing Dark Circles & Puffy Eyes, Gold\nStore: Permotary\nFeatures: The Permotary collagen eye masks provide necessary proteins to the skin, restores elasticity and firmness and maintains long-lasting hydration to the under eye area. The material, size and shape and retention were carefully chosen and calculated. The shape and size of our eye pads were designed to include the C Zone in order to reduce wrinkles and dark circles. Our ...\nDescription: Are you looking for a safe and effective way to rejuvenate your under eye skin for a smoother younger and hydrated look? This gold collagen eye mask is a perfect solution to refine your dark circles & eye bags and provides essential material for your skin. BENEFITS: Hydrates & Moisturizes Under Eye Area Reduces Dark Circles & Puffiness Smoothes Fine ...\n\n[27]\nTitle: GO! Die Care Pick-\nStore: AccuQuilt\nFeatures: 55105 6.99196E+11 Brand New Item / Unopened Product AccuQuilt\n\n[28]\nTitle: BTS - BE (Essential Edition) Album+On Pack Poster+Extra Hologram Photocards Set\nStore: BIGHIT ENT.\nFeatures: 🎈Ships from Korea, Republic of 📆Release Date : 2021.02.19 🎵1 CD + 140p Photobook + 7 Photocard + 1 Photocard (Random 1 out of 8) + 1 On Pack poster + Double-Side Extra Photocards Set (KPOP MARKET Store Gift) 📌100% Original Brand New Item. Sales volume is reflected in the HANTEO and GAON Charts.\n\n[29]\nTitle: ECR4Kids 12\" Bentwood School Chair, Natural (2-Pack)\nStore: ECR4Kids\nFeatures: LIGHTWEIGHT CHAIR SET: This 2-piece kids’ desk chair set includes 2 bentwood stacking chairs constructed of multi-ply birch with a contoured 1-piece design that encourages healthy posture at school, daycare, homeschool or playrooms MODERN DESIGN: This modern and minimalist toddler chair set supports your child’s posture. The chairs have angled rear legs that help prevent tipping, along with reinforced leg ...\nDescription: These chairs are perfect for class time or playtime! The ECR4Kids Bentwood stacking chairs are made of multi-ply birch and contoured for healthy posture. Featuring smooth, rounded edges, they also have non-scuff boots to reduce noise and protect flooring. The chairs stack 4 high to save space when not in use. Check for loose or worn parts periodically and tighten ...\n\n[30]\nTitle: Food Color - 16 Color Vibrant Cake Food Coloring Set for Baking, Decorating, Fondant and Cooking - Upgraded Liquid Concentrated Icing Food Color Dye for Slime Making, DIY Crafts .\nStore: JIUPIN\nFeatures: Food Grade liquid Pigment ,16 Colors to choose. Reliable & multi used, our colors will not separate or weep, fade proof and won't harden, great for freezes goods. Widely Used - Perfect for using on baking, cake decoration, buttercream, frosting, easter eggs, fondant, icing, airbrush, as well as DIY slime, play dough, bath bomb and DIY crafts. Safe & edible ...\n\n[31]\nTitle: 20oz Brass Pineapple Mug, Pineapple Cocktail Mug with Straw by Om Creation\nStore: ZyyZ Ware\nFeatures: 20 oz. Capacity for Moscow Mules or any other Cocktails. 100% Brass: Handmade with care - texture, color, and shape may vary. Drink from the straw or take the top off to enjoy! A unique and high end gift idea: For those who enjoy cocktails and high quality brassware! Not for use in dishwasher or microwave.\nDescription: Handcrafted Brass Pineapple Mug!\n\n[32]\nTitle: Window Groove Cleaning Brush,2Pcs Creative Groove Gap Window Cleaning Brush,Detachable Window Track Cleaning Brushes for Sliding Door/Air Conditioning Shutter (Gray)\nStore: Korty\nFeatures: Material: The handle made of PP material,the cleaning brush is made of thick scouring pad material,powerful in cleaning Creative Crevice Design:2 Pieces of fabric are clipped together,makes it easier to clean any gaps, corners, narrow space or cracks in the room Size:Groove cleaning brush is 13.5cm x 9cm x 3cm/5.31\" x 3.54\" x 1.18\",compact and easy to grip,perfect size good ...\nDescription: Introduction: Size: 14x8.5x4.5cm Material: Plastic Color:Gray Package include: 2ps window groove cleaning brush Features: 1. A good helper for cleaning gaps in windows. 2. Scrubbing head of the scouring pad, deep in the seam, easier to clean. 3. Suitable for windows and sinks\n\n[33]\nTitle: Mini Keto Cheat Sheets Magnets - 228 Keto Food Keto Book for Beginners Keto Food List - Keto for Beginners Keto Diet Plan- Keto Diet Fridge Guide Plus Extra List of 488 Foods E-Book Easy to Carry Size\nStore: KYONANO\nFeatures: 🍋Mini Size but High Quantity - Size: 4.33in*3.94in Unlike other Keto Cheat Sheet, KYONANO Mini Keto Magnets will effectively save your space but cover a more extensive range of foods. The MAXIMUM in the market. 228 common items are covered to help you stay on the correct path on the Keto diet. Stick it on the refrigerator or put it ...\n\n[34]\nTitle: Enlarged Hanging Shower Caddy Tote Bags, Water Resistant Easy Dry Fabric Pvc Mesh Toiletry Bags for Men Women Travel Gym College\nStore: REGER\nFeatures: Durable and Heavy duty The shower bag is made of Premium quality Oxford fabric material which is best material for hanging shower bags ,with excellent lining stitching keeps the bags durable.The previous size 8.7’L x 8.3’’H X 5.7’’W was enlarged to 8.7’L x 11’’H X 5.7’’W,It offers large capacity for Showering necessaries. Self-standing and collapsible The shower tote is collapsible ...\n\n[35]\nTitle: Carstens Muddy Girl Camo 4 Piece Sheet Set, Queen\nStore: Carstens\nFeatures: 100% Polyester Imported Queen bed set includes flat sheet, fitted sheet and 2 pillow cases Purple sheets with Muddy Girl border detail Matching comforter set and accessories also available Machine wash warm, tumble dry low\nDescription: This sheet set is part of a complete Muddy Girl Camo bedroom set. If you're scouting for style, look no further than Muddy Girl Camo-a bold, feminine statement for the rough-and-tough camo buff! Disruptively patterned branches stand out in sharp relief against a dark purple background, creating a wild and outdoorsy look. Combine with Muddy Girl comforter set, matching drapes, ...\n\n[36]\nTitle: NCAA Oklahoma State Cowboys Melamine Chip and Dip Tray\nStore: BSI\nFeatures: Officially licensed NCAA Collegiate product. 12 inches by 17 inches Dishwasher safe top rack Made from durable melamine Exciting team graphics\nDescription: Show everyone that you are a die-hard fan when you use your favorite college chip and dip tray from B.S.I Products. This officially licensed chip and dip holder is made of durable melamine. This high-quality chip and dip set is decorated in the team colors and proudly displays the official team logo in the center.\n\n[37]\nTitle: 131763202 Washer Door Latch Replacement for Frigidaire Washing Machines - Compatible with Part Number AP6285657, 131763202, 131763255, 1312694, 131269400, 131763200, 131763245, 3626240, PA66-GF25\nStore: UpStart Components\nFeatures: UpStart Components Replacement 131763202 Washer Door Latch Ultra durable, high quality material resists wear and tear over time. Easy at-home installation. An affordable way to extend the life of your machine. Compatible 131763202 Door Lock Switch for Part Number 131763256, AP6285657, 131763202, 131763255, 1312694, 131269400, 131763200, 131763245, 3626240, PA66-GF25\nDescription: UpStart Components Replacement 131763202 Washer Door Latch Replacement for Frigidaire Washing Machines Compatible with:Part Number AP6285657Part Number 131763202Part Number 131763255Part Number 1312694Part Number 131269400Part Number 131763200Part Number 131763245Part Number 3626240Part Number PA66-GF25Frigidaire 131763256Frigidaire FFFW5000QW0Frigidaire FAFW3801LW3Frigidaire FTF530FS1Frigidaire GLTF2940FS1Frigidaire ATF6000FS1Frigidaire ATF6700FS1Frigidaire LTF2140FS1Frigidaire LTF2140FS2Frigidaire ATF8000FS1Frigidaire GLTF2940ES3Frigidaire FAFS4272LW0Frigidaire FFFS5115PW0Frigidaire GLTF1670AS0Frigidaire FTF530ES1Frigidaire GLTF1240AS0Frigidaire GLEH1642DS1Frigidaire FWT445GES2Frigidaire FAFW3801LW5Frigidaire FAFW4011LW0Frigidaire FRFW3700LW0Frigidaire FTF2140FS1Frigidaire FTF2140FS2Frigidaire FTF530FS3Frigidaire GLEH1642FS1Frigidaire GLTF2940FS2Frigidaire LTF2940FE1Frigidaire ATF6000ES1Frigidaire ...\n\n[38]\nTitle: StangH Thick Velvet Curtain Panels - Sunlight Blocking Large Window Drapes with Twist Tab Design for Bedroom/Party/Hotel Hall, Orange Gold, W52 x L96 inches, 2 Panels\nStore: StangH\nFeatures: READY MADE: Sold as 2 panels. Each Panel Measures 52\"W by 96\"L (from top edge of curtains to bottom). With the tabs knotted, the width will be shortened to 45\"-47\" each panel. UNIQUE DESIGN: The luxurious velvet curtains are designed with DIY twisted tab top, which creates beautiful rich folds and simple drapability, prefect to dress your window. LUXURY LOOK: ...\n\n[39]\nTitle: TAP 10MM-1.0 3PC SET\nStore: IRWIN\nFeatures: TAP 10MM-1.0 3PC SET TAP 10MM-1.0 3PC SET TAP 10MM-1.0 3PC SET TAP 10MM-1.0 3PC SET TAP 10MM-1.0 3PC SET\nDescription: Product Description IRWIN 2738 TAP 10MM-1.0 3PC SET From the Manufacturer The Irwin Tools 2738- 3 Pc. Set - 10.0 mm - 1.00 mm provides you with three taps of varying chamfer styles for various applications. These Taps are High Carbon Steel Taps for hand tapping. This kit is ideal for the end user who routinely uses the same size ...\n\n[40]\nTitle: EatingBiting Beans Peanut Coffee Roaster Drum For BBQ Rotisserie Ovenware Capacity18X12cm Baking Nuts Coffee Beans Peanut Outdoor Grill BBQ\nStore: EatingBiting\nFeatures: *Please believe that you will get what you pay for Please don't Compare this Great Item with Other *Cheap one Our Items are high quality , if you are not satisfied with the item, we accept return and refund *Material: Stainless Steel *Features: Drum Oven *Colour: Silver *900g/2lb,Model :Φ12cm*18cm\nDescription: The drum is a stainless manufactured by gas welding. You can also roast fries, peanuts, melon seeds. The drum with activities door very easy to open and close. This can fit your orginal rotisserie rod you use in your Roaster Rotisserie oven . NOTE:You should measure your oven inside capacity and oven shaft size before bidding Feature: 100% Brand New ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

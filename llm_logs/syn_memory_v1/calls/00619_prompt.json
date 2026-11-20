@@ -1,0 +1,643 @@
+{
+ "call_id": "00619",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T04:25:22+0000",
+ "local": {
+  "batch_id": "b0619",
+  "item_ids": [
+   "I30398",
+   "I30534",
+   "I30631",
+   "I30968",
+   "I31171",
+   "I31282",
+   "I31368",
+   "I31501",
+   "I31787",
+   "I31798",
+   "I31838",
+   "I31960",
+   "I32115",
+   "I32251",
+   "I32310",
+   "I32555",
+   "I32633",
+   "I32749",
+   "I32945",
+   "I32977",
+   "I33151",
+   "I33526",
+   "I33561",
+   "I33718",
+   "I34065",
+   "I34159",
+   "I34268",
+   "I34335",
+   "I34390",
+   "I34719",
+   "I35004",
+   "I35073",
+   "I35370",
+   "I35399",
+   "I35424",
+   "I35454",
+   "I35455",
+   "I35471",
+   "I35538",
+   "I35541"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: Aero Coffee Table in Classic Black\nStore: Bush Furniture\nFeatures: Durable gray-tinted glass top Attractive quarter-turned legs Spacious bottom adds extra storage options Family-friendly rounded corners Adaptable, contemporary style\nDescription: Modern and sleek with a contemporary flair and finish. Sold in pairs, the Bush Furniture Aero End Tables in Classic Black are both fashionable and functional. Two 19 inch wide surfaces offer extra room and a handy place between sofas or as stand-alone tables for books, food and beverages, glasses or phones. Durable gray-tinted glass top shelf and solid bottom ...\n\n[2]\nTitle: LIVIKEY Pots and Pans Organizer, Wall Mounted Pot Rack with 10 S Hooks, 23.7-inch, Detachable Pan Lid Utensils Hanger for Kitchen Organization,Black\nStore: LIVIKEY\nFeatures: High Quality Material - Constructed of heavy duty iron and coated with environment-friendly matt paint to avoid rusting.Attractive and durable. Multifunctional wall rack - Hang your kitchen accessories, measuring cups, silicone spatulas, cookware set, coffee mugs and more to the hooks that easily slide. Keep your utensils where you can easily reach. Space Saving - The hanging cookware storage rod ...\n\n[3]\nTitle: DOWAN Ramekins 6 oz Oven Safe, Porcelain Souffle Ramekins for Creme Brulee Pudding Custard, White Ramekins Dishes for Baking Small Ramekins Dessert Bowls, Durable & Versatile, Set of 6\nStore: DOWAN\nFeatures: Ideal Size Versatile Ramekins: Maximum capacity: 6 oz, top diameter: 4.1in, height: 1.9in. These ramekins oven safe are perfect for preparing and serving individual portions of a variety of dishes, including creme brulee, souffle, custard, pudding, cake, cheese, dipping sauce, dessert, ice cream, quiches, baked eggs, chocolate mousse and more. Modern & Irregular Edge Design: The irregular edge design makes ...\n\n[4]\nTitle: Minecraft Lunch Set (Kiona)\nStore: Zak Designs\nDescription: Minecraft themed 25oz reusable water bottle with locking leak-proof lid and flip up carry handle. The Bottle is an officially licensed Minecraft merchandise manufactured by Zak! Designs. The Minecraft Kiona water bottle holds 25 fluid ounces of your favorite beverage and will not leak or accidentally open when the lock is engaged. The Minecraft water bottle is Dishwasher Safe and ...\n\n[5]\nTitle: Flyseago Chocolate Fountain Machine 4 Tiers Cheese Fountain Perfect for Nacho Cheese, Chocolate Sauce, Wedding, Party\nStore: Flyseago\nFeatures: 1. Dipping&Partying: Not only for chocolate sauces, but also for Chamoy, ranch dressing, nacho cheese sauces, BBQ sauces, liqueurs, and more. Also the best choice for birthday parties, weddings, graduations, family gatherings, baby showers, Christmas and other festival parties! Create a happy atmosphere! Tips: This chocolate fountain can't melt chocolate! If you want to make chocolate sauce flow successfully, you'd ...\n\n[6]\nTitle: Canning Supplies Starter Kit, 11pcs Canning Kit Home Canning Tools Set for Canning Pot Manson Jars - Jar Lifter, Lid Lifter, Jar Wrench, Funnel, Can Tong, Jar Brush, 4 Set Canning Lids and Rings\nStore: Alemard\nFeatures: ✔️【All-In-One Canning Kits】Alemard canning supplies includes 11PCs essential home canning tools like canning funnel, jar wrench, jar lifter, magnetic lid lifter, canning tongs, canning brush, 4pcs canning lid and 4pcs canning ring(70mm). Perfect canning kit for beginner ! ✔️【Safe & Anti-scalding】A vinyl-coated jar lifter with a soft grip allows you to safely remove any size canning jar from boiling water ...\n\n[7]\nTitle: Disney Princess Silk Touch Throw - 46\" x 60\"\nStore: Northwest\nFeatures: Polyester 100% Polyester Measures approximately 46-Inch-by-60-Inch Machine washable Made of 100% polyester\nDescription: Cuddle up with your favorite character with the brand new Entertainment style, Silk Touch by The Northwest. This colorful and fun throw is made out of a brand new material that feels like silk to the touch. Decorated with a lively design featuring your favorite entertainment character, this amazingly soft and warm throw will instantly become your favorite throw to ...\n\n[8]\nTitle: Rada Cutlery Serrated Pie Server Stainless Steel With Aluminum Made in the USA, 9-1/4 Inches, Silver Handle\nStore: RADA\nFeatures: CUT AND SERVE DESSERTS – Home cooks and professionals agree; Rada’s pie server is one of a kind. Use this serrated pie server to cut and serve your delectable desserts to your guests. No knife is needed! STAINLESS STEEL DESIGN – This pie server is made from 300 series high nickel grade stainless steel and is designed with a wide, ...\nDescription: The Rada Cutlery R120 Serrated Pie Server is the premier kitchen utensil for serving your favorite desserts. This pie server truly stands out from the rest. Use it to cut and serve a variety of dishes to your guests, no knife is needed. This pie server is made from 300 series high nickel grade stainless steel and is designed with ...\n\n[9]\nTitle: Fantes Collapsible Pasta and Noodle Drying Rack, Made in Italy, Natural Beechwood, 13.375 x 11.5-Inches, The Italian Market Original since 1906\nStore: Calder\nFeatures: Fantes Cousin Emily’s Pasta Drying Rack offers space on demand for drying all types of long noodles and homemade pastas Made in Italy from natural beechwood; measures 13.375 x 11.5-inches; sturdy and durable; folds downs to less than 1-inch tall for easy compact storage Built-in dowels are spaced perfectly so strands of pasta won’t stick together while they dry until ...\nDescription: Fantes Cousin Emily’s Pasta Drying Rack offers space on demand for drying all types of long noodles and homemade pastas. Nothing tastes better than homemade pasta. By drying fresh pasta, it can be made ahead of time and stored for future use. Made in Italy, Cousin Emily’s Pasta Drying Rack features built-in dowels that are spaced perfectly so pasta strands ...\n\n[10]\nTitle: Fette Filter - Vacuum Filters Compatible with Bissell Powerlifter Pet Rewind Vacuum 1792. Compare to Part 1603437 & 1604130, 160-3437 & 160-4130. 2-Pack Combo Pack\nStore: Fette Filter\nFeatures: Vacuum Filter Kit Compatible with Powerlifter Pet Rewind Vacuum 1792 Contains 2 Foam Filters & 2 Hepa Filter Compatible with Bissell Powerlifter Pet Rewind Vacuum 1792 & 1792R Compare to Part # 1603437 & 1604130, 160-3437 & 160-4130 Premium Quality Fette Filter Band Product\nDescription: Vacuum Filter Kit Compatible with Powerlifter Pet Rewind Vacuum 1792. Contains 2 Foam Filters & 2 Hepa Filter. Compatible with the following Bissell models: Powerlifter Pet Rewind Vacuum 1792 & 1792R Compare to Part Compare to #1603437 & 1604130, 160-3437 & 160-4130 Packaging may vary. This is not a Bissell OEM product. The Bissell brand names and logos are the ...\n\n[11]\nTitle: Barbuzzo Chemist Approved Stemless Wine Glass, 21 Ounces - Bring Out Your Inner Nerd, Geek or Chemist - Great Gift for Bio & Chem Grads, Nurses, Doctors and all those in the Medical & Research Fields\nStore: Barbuzzo\nFeatures: BRING OUT YOUR INNER NERD: Celebrate your love of science with this unique stemless wine glass featuring the molecular structure of ethanol. ALCOHOL TRIVIA: The molecular structure of Ethanol is the principal type of alcohol found in alcoholic beverages, which you can now enjoy 21 ounces of in this awesome stemless wine glass PERFECT GIFT FOR YOUR FAVORITE GEEK: This ...\nDescription: About barbuzzothe Barbuzzo brand centers around fun and cheerful gifts and barware for the home. Our design Strategy and influences are inspired by combining function and humor to create innovative lifestyle products that make gift-giving fun. Our philosophy is simple: “life’s too short to be serious! ”about this itemthis wine glass makes drinking wine easy and fun! Great chemistry design ...\n\n[12]\nTitle: Easily Life Electric Wine Opener, Battery Powered Automatic Corkscrew Wine Bottle Opener Stainless Steel with Foil Cutter, Wine Pourer, Vacuum Stopper, Storage Base\nStore: Alitamei FVLFIL\nFeatures: ?【ADVANCED THERMOBLOCK FAST HEATING 】- Advanced 1350W big power Thermoblock Fast Heating System can continue to make espresso or froth milk. You can enjoy making a good kind of coffee in 45 seconds. ?【20 BAR PRESSURE SYSTEM】- 20 Bar high-pressure pump can provide fast and stable extraction，makes espresso more fragrant and rich in crema. ?【ADJUSTABLE ESPRESSO AMOUNT】- There are three ...\nDescription: 5-in-1 Wine Lover's Set Providing you with all the necessary accessories to enjoy your wine We offers a complete set of electric wine opening equipment for wine lovers: 1*Automatic Corkscrew Wine Bottle Opener 1*Foil Cutter 1*Aerating Pourer 2*Wine Vacuum Stoppers 1*Base ·How To Install The Batteries? Hold the wine opener tightly, and switch the battery cover to open. Insert 4 ...\n\n[13]\nTitle: Acrylic 24 Oz Deluxe Heavy Base Iced Tea Glass\nStore: HomeAndWine.com\nFeatures: 24 Ounce Capacity Heavy Base in Glass Made of Clear Acrylic\nDescription: Deluxe ice and tea glass capacity 24 ounce and heavy base\n\n[14]\nTitle: Esschert Design USA LS002 Round Slate Sundial\nStore: Esschert Design\nFeatures: A Wonderful Garden Accent Piece With Etched Roman Numerals To Keep Time Made Of Gray European Slate Sundial Measures 9.8\" In Diameter No Assembly Required\n\n[15]\nTitle: EMMA + OLIVER Ergonomic Kneeling Office Chair with Black Saddle Seat\nStore: EMMA + OLIVER\nFeatures: Kneeling chairs offer an excellent alternative to traditional office chairs and this mobile posture task chair is no exception. Get optimal comfort while still supporting your posture with this ergonomically designed knee chair. Comfort Features: Saddle seat, vinyl padded knee rest, knee rest pad: 19.25\"W x 10.5\"D x 2.25\" thick, CAL 117 fire retardant foam, height adjustable frame Effortless Mobility: ...\nDescription: Reduce the pressure from long term sitting and choose an ergonomic kneeling chair that is both comfortable and healthy for your body. Kneeling chairs sit you in a position to allow your diaphragm to move efficiently and promote better breathing and blood circulation. The triangular saddle seat lowers the thighs, opens up the hips and positions the spine into a ...\n\n[16]\nTitle: Disposable Ice Popsicle Bags,Stackable Easy Release Plastic Ice Bags, Self-Seal Freezing Maker,Cold Ice Pack Cooler Bag for Cocktail Food Wine, 240 Bags(Transparent, with 1 funnels)\nStore: ABSOK\nFeatures: Material:Food Grade BPA-Free PE Material, safe to use.Making your ice cube 100% Pure and Healthy Large content: this package includes 240 pieces ice popsicle bags and 1 piece silicone funnel in total, abundant quantity can support your long-term using, the funnel can help to pour juice or water into the bags, considerate combination for you to choose Enjoy the diy ...\nDescription: Specification: Material: PE Size: 30 * 5cm Color: Transparent Package includes: 240x Ice Making Bag(Popsicle Bag) 1 x Silicone funnels Tips: After the ice pack is filled with water, you need to tie a knot at the seal to avoid water leakage\n\n[17]\nTitle: Voice-Activated LED Luminous Face_Mask - Imitates Lips Speaking - Animation Commands -Halloween and Christmas Talking Face_Mask, multicolor\nStore: yuxou\nFeatures: Luminous Face_Mask Voice Activated Animations : New LED_Mask that is voice activated to display animation displays based on the animation command words. Voice Activated Animations will display when you to speak the correct words. Animations Words: Hello, Bye, Good Morning, Good Night and etc. Light Up LED Face_Mask Soft Material : Soft breathable -cotton inner layer with adjustable elastic for ...\nDescription: Features: ?Capability: 16 Voice Activated Animations will display when you to speak the correct words. ?Material: Soft breathable -cotton inner layer with adjustable elastic for comfortable fit ?Battery: Rechargeable lithium battery fully charges in 3-4 hrs and last for 8- 10 hrs ?Animations Words: Hello Bye Good Morning Good Night Happy Halloween Happy New Hey Man Merry Christmas No Yes ...\n\n[18]\nTitle: Convenience Concepts Wyoming Entryway Table, Black Antiqued Finish\nStore: Convenience Concepts\nFeatures: Black Antiqued Finish Powder Coated Metal Frame Detailed Scroll Work Easy Assembly Tools Provided Will Provide Years of Enjoyment\nDescription: The Wyoming Entryway Table is a perfect way to greet your guests, or welcome you home. Featuring detailed antique metal scroll work all over it's outer structure. The half moon shape table top offers an ample size surface for your decorative items. This stylishly designed entryway table blends well with any home decor theme.\n\n[19]\nTitle: Royal Arepa Maker Smart Electric Non Stick Surface 6 Portion\nStore: Unique Imports\nFeatures: Royal Arepa maker with 6-portion plates. Perfect for entertaining your family and friends Features non stick surfaces for easy Cooking & Clean up Smart toast control dial, lock-tight lid is Spill Proof Dimensions are 14L x 12W x 5H inches for space saving smart cooking Royal Arepa is Made by Unique Imports TM With 3 Year Warranty\n\n[20]\nTitle: ICEE Slushie Machine. Genuine ICEE Home Countertop Slushie Maker & ICEE Syrup 4-Pack Bundle.\nStore: Fizz Creations\nFeatures: New for 2023. Bring the legendary ICEE machine into your home! This classic ICEE machine replica has been specially designed to look like the real thing. Simply add the included ICEE syrup or similar, turn the machine on, then pour out your ice-cold slushies to achieve the famous blue tongue look! You must follow the included instructions exactly for the ...\n\n[21]\nTitle: Mr. Coffee Basket-Style Gold Tone Permanent Filter -\nStore: Mr. Coffee\nFeatures: The Mr. Coffee 12 Cup Reusable Gold Tone Coffee Filter is designed for better filtration. A Reusable Gold Tone Coffee Filter saves you money so you don't have to buy paper filters Gold tone reusable filters can provide a more robust, fuller taste for your coffee\nDescription: When it comes time to replace your coffee maker's permanent filter—whether it's broken, or stained, or you're just ready to make a change—the Mr. Coffee Basket-Style Gold Tone Permanent Filter is your go-to. It's compatible with all Mr. Coffee 10-12 cup coffee machines.\n\n[22]\nTitle: Senbird Handcrafted Kyusu Teapot - Ceramic Tea Pot With Stargazing Blue Glossy Glaze - Traditional Japanese Mino Ware Yokode Kyusu With Mesh Net - From Gifu Japan (8oz/1cup)\nStore: Senbird\nFeatures: AUTHENTIC JAPANESE KYUSU TEAPOT - Inspired by its deep blue hues, this beautiful mino ware kyusu teapot is named after the night sky. The colors especially glimmer on the glossy and smooth glass-like finish on this glazed ceramic kyusu teapot. FROM GIFU JAPAN - Handcrafted Premium Japanese Yokode Kyusu Teapot; This Kyusu is a traditional piece of mino ware pottery ...\n\n[23]\nTitle: Harper&Bright Designs Kids Recliner with Cup Holder PU Leather Sofa Chair for Child (Black)\nStore: Harper & Bright Designs\nFeatures: New release! Child Sized Recliner. Comes with Cup Holder Plush Padding for Extra Comfort Solid Hardwood Frame, Raised Black Plastic Feet Dimension: 24.8(L)*25.2(W)*27.95 (H)inches Weight capacity:150lbs\nDescription: Recliner Chair with 2 Cup Holders, Manual Ergonomic Recliner, Camel or BrownWhy Choos this Recliner Chair?(1) High-resiliency foam cushions in supple polyester and filled with high-density sponge which is soft and odor-free(2) Solid metal frame offering stability are strength. Durable steel construction ensures 25000 times use.(3) Each arm has a cup holder. There are two cup holders to rest your ...\n\n[24]\nTitle: Shower Curtain for Christmas - Lovely Vintage Santa Claus with Gifts X-mas Decorations - Fashion Personalized Bathroom Curtains Waterproof Polyester Fabric 66(w) x72(h) Rings Included\nStore: FUNNY KIDS' HOME\nFeatures: Polyester Imported Machine Wash Want more Size? You can search from \"Funny Kids' Home\" Storefront. 100% polyester Imported. Fitted with C-shaped curtain hooks Has 12 holes to which rings attach Measures approximately 66w x 72h Prevent water from splashing out of the shower stall\n\n[25]\nTitle: DHP 6\" Microfiber Futon Mattress, Full, Gray\nStore: DHP\nFeatures: Cover wipes clean with a damp cloth Tufted to keep its shape Fits full size futon frames, available in multiple colours GREENGUARD Certified products are certified to GREENGUARD standards for low chemical emissions into indoor air during product usage\nDescription: Pretty microfiber fabric cover, full-sized futon mattress is perfect for dorm rooms, guest rooms, futon replacement, kids rooms or any living room can enjoy hours of comfortable sleep with the DHP 6\" Full-Size Futon Mattress. Featuring a sturdy microfiber cover, this mattress is built to hold up to everyday wear and tear. The tufted design ensures that the mattress will ...\n\n[26]\nTitle: TEEMAN Personalized Volleyball Blanket for Teen Girls, Volleyball Gifts for Teen Girls, Senior Night Volleyball Gifts, Custom Volleyball Fleece Blanket with Name, Volleyball Gift\nStore: TEEMAN\nFeatures: HOW TO CUSTOMIZED ： 1）Click \"Customize Now\". 2）Choose The Size You Want. 3）Follow The Process And Input Your Text. 4) Add To The Shopping Cart To Purchase. CUSTOM NAME: TEEMAN Personalized Volleyball Blanket With Name, You Can Custom Text Or Name Or Number What You Want To Write, It Will Become A Unique Volleyball Blanket Just For You THOUGHFUL GIFTS: ...\nDescription: ✔ If you're seeking for a unique personal gift for your loved one, this is it. It is suitable for four seasons, a great addition to your bedding collection - sofa, couch, bedroom, living room, guest room, kids room, RV, vacation house, also can be a pets bed for dogs and cats. It is also perfect use for family outdoors ...\n\n[27]\nTitle: Miele Vacuum Cleaner Active HEPA Filter 315606 SF-HA30 MIE1003 [MIE1003]\nStore: Miele\nFeatures: Genuine AirClean Miele Hepa SF HA 30\nDescription: Fits S2000, S300-S700, S2000, C1 canisters and S7000 uprights\n\n[28]\nTitle: Seda France Travel Tin - Hyacinth\nStore: Seda France\nFeatures: Gardenia, Candle, Travel Tin\nDescription: Gardenia Scented Candle in travel tin\n\n[29]\nTitle: Krups Replacement Coffee Carafe, Black\nStore: KRUPS\nFeatures: Replacement carafe Fits model 985 Duomo\nDescription: From the Manufacturer Replacement carafe for model numbers 985 Duomo.\n\n[30]\nTitle: Fette Filter - Brush Roll Compatible with Bissell 1868 and 1866 Vacuum Filter. Compatible with Part # 1608683,160-8683, 1608684. Compatible with Bissell Crosswave. (Combo Pack)\nStore: Fette Filter\nFeatures: Includes 2(two) Multi-Surface Brush Roll & 2(two) Multi-Surface Cleaner Vacuum Filter for Select BISSELL Crosswave Wet Dry Vacs Compatible with BISSELL CrossWave Model Number 2305 2305K 23059 2306A 2306 23062 23068 23063 2304P 23064 2306P 2306N 2306L 2328 2551 2551W 25519 1785A 17852 17858 17859 1785P 1785R 1785T 1785V 1785W 2210V 2211W 1785N 1785 17853 17854 17855 17856 1785Q 32389 ...\nDescription: Fette Filter - Brush Roll Compatible with Bissell 1868 and 1866 Vacuum Filter. Contains 2 Brush Rolls and 2 Vacuum Filter. Fette Filter Brand Compatible with Bissell Crosswave Compatible with the following Models: All-in-One Multi-Surface Wet Dry Vac Exclusive 1785G, Deluxe All-in-One Multi-Surface Wet Dry Vac 1785B, Upgrade All-in-One Multi-Surface Wet Dry Vac 1785F, Pet Multi-Surface Wet Dry Vac 2328, ...\n\n[31]\nTitle: Ihomex 100 PCS Cocktail Picks, 4.72\" Fancy Cocktail Toothpicks for Appetizers, Bamboo Cocktail Skewers, Disposible Gold Pearl Food Picks for Wedding, Birthday and Parties (Gold, 4.72 Inch)\nStore: IHOMEX\nFeatures: 【DURABLE MATERIAL】Ihomex brings you their elegant 4.72\" handmade cocktail picks with pearl (0.46\" wide) that are finely made from 100% natural bamboo wood which is eco-friendly & has a smooth surface without any splinters, giving you a comfortable touch while use. The bamboo cocktail skewers for appetizers are firm than the plastic bead toothpicks. 【EXQUISITE FOOD DECOR】Coming with a sharp ...\n\n[32]\nTitle: VECELO Reusable Storage Bags, Leakproof Storage Bag for Food, Travel, Home Organization (10Pack-2Green 2Blue 4Orange 2Yellow)\nStore: VECELO\nFeatures: ♻️【PERFECT FOOD CONTAINER】Reusable snack bags is perfect food container for vegetables, fruit, snacks, lunch cosmetics, jewelry, make-up, stationery, travel and more. Since the dishwasher will damage the zipper of the bags, we recommend hand wash. It is easy to clean with the bottle brush and put the bags on the top of a mug or cup to air dry. ♻️【LEAK ...\n\n[33]\nTitle: COSCO SmartFold All-Steel Folding Chair, 4-Pack, Black\nStore: CoscoProducts\nFeatures: SmartFold is a new design of classic COSCO chair. Same size when open, but 3.5\" less height when folded. Designed for improved storage Multipurpose 4-pack of steel chairs are an indoor seating solution for banquets, gatherings, and dining Full-sized 15.7\" square steel seat and contoured backrest provide extra comfort during activities. Open dimensions are 18.1\" W x 17.9\" D x ...\nDescription: COSCO has been a trusted solution for folding chairs and tables for over 80 years. COSCO’s SmartFold™ chairs were designed to maintain the classic size, quality, and comfort with the added benefit of a more compact fold. By reducing the folded height by 3.5 inches, the chair is easier to store, transport, and carry. Use the COSCO All-Steel Folding Chair ...\n\n[34]\nTitle: 2pcs Canning Jar Lifter Tongs, Quality Stainless Steel Jar Lifter with Grip Handle, Canning Tongs Wide-mouth and Regular Jars Clip, Universal Canning Tools for Home Canning Supplies Kits Red\nStore: Snople\nFeatures: 【STRONG AND SAFE】Our red jar lifters are made of stainless steel and vinyl coated material, durable and sturdy, comfort-grip handles and smooth hinge, non-slip to use and effortless to control, protect you from getting burns. The black handle of this canning jar lifter can be used for right and left hand. 【EASY TO USE】Our stainless steel canning tongs lifter are ...\nDescription: Snople 2 Pack Canning Jar Lifter Tongs Stainless Steel Jar Lifter with Grip Handle for Safe and Secure Grip Features: High Quality Material: Our canning jar lifters are made of high quality stainless steel and vinyl coated material, durable and sturdy, comfort-grip handles and smooth hinge, non-slip to use and effortless to control. Safe and convenient:Designed to safely remove any ...\n\n[35]\nTitle: 3 PCS USA Arizona State Map Keychain Silicone Mold with Hole for DIY Luggage Tag Earrings Pudding Pendant Gum Paste Fondant Mold Desserts Jelly Shots Crystal Candy Cake Decoration Trinket\nStore: Janbons\nFeatures: Size: 2.4 * 1.8 inches, as shown in the second picture. These silicone molds are made of 100% Food-grade silicone. Safe use in microwave, oven, refrigerator, freezer and dishwasher. Non-stick, spotless and odor resistant feature ensures the silicone cupcake liners are very easy to clean. Great for cooking eggs, baking muffins, cupcakes, and you also can use it as a ...\nDescription: Shiny Arizona state Silicone Molds DIY epoxy resin table Easy to de-mold Crafting keychains Moulds\n\n[36]\nTitle: Silicone Straw Cover for Stanley Cup, Reusable simple modern straw covers, Dust-Proof Drinking Cap Tips for Stanley 30&40 oz Tumbler Lids, Straw Topper Protectors for Stanley Cups- 8PCS\nStore: YAHAZORR\nFeatures: Cute & Fun STRAW COVERS: Our Straw Lid features summer daisy and cloud straw cover designs, adding a touch of personality to your drink. It's suitable for both kids and adults. 10mm STRAW COVERS: These straw cover caps are compatible with Stanley tumbler 10mm straws and make for a cute and highly decorative gift for friends and family. They provide ...\n\n[37]\nTitle: BARIANTTE Rose Gold Cocktail Jigger for Bartending | Jigger with Measurements Inside, Double Jigger 2 oz 1 oz | Japanese Jigger Cocktail Measuring Cup | Bar Jigger Shot Measure Jigger Liquor Measurer\nStore: B BARIANTTE\nFeatures: EASY TO READ: measurements of this liquor measuring jigger are absolutely accurate and easy to read. Lines are engraved ALL AROUND the bar measuring jigger, making it easily readable even in darker bar. Cocktail measurement has never been easier. ELEGANT: this is not usual jigger mainly because it looks stylish & exquisite. It can make any dull-looking countertop or bar ...\n\n[38]\nTitle: Cast Iron Pink Flamingo Trivets for Hot Dishes\nStore: Servette Home\nFeatures: Cast iron metal trivet for hot pots and pans. It is the perfect trivet to display on your kitchen counter. The flamingo shape will go well with pink kitchen décor or flamingo decor. Size is 8 inches by 7 inches. Silicone grips at the bottom protect the counter. Perfect gift for a loved one, or friend, or use it in ...\n\n[39]\nTitle: Amajiji 8.27\"(21cm) Chinese Vintage Retro Style Hand Held Folding Fans or Girls Women (GB)\nStore: Amajiji\nFeatures: 8.5 x 15 inches; Folds to compact size Beautiful hand-crafted Chinese hand held folding fan with first-class bamboo spins Accessorized with elegant tassel and hand made silk pouches Hand-crafted fan fits nicely into a purse to ward off flashes or heat in hot summer days Note: Each fan is handmade and thus may look slightly different from photo\nDescription: Amajiji 8.27\"(21cm) Chinese Vintage Retro Style Hand Held Folding Fans or Girls Women\n\n[40]\nTitle: TableCraft Products 2924P Magnetic Holder, Plastic, 24\"\nStore: Tablecraft\nFeatures: Package Dimensions: 25 L x 0.88 H x 1.6 W (inches) Package Weight : 1.7 pounds Country of Origin : China Part number: 2924P\nDescription: FOOD_SERVICE_SUPPLY"
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

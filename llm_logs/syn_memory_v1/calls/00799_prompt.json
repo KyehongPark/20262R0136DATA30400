@@ -1,0 +1,643 @@
+{
+ "call_id": "00799",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T04:44:13+0000",
+ "local": {
+  "batch_id": "b0799",
+  "item_ids": [
+   "I44567",
+   "I48855",
+   "I49157",
+   "I01288",
+   "I08018",
+   "I10973",
+   "I11933",
+   "I14484",
+   "I16617",
+   "I17429",
+   "I24165",
+   "I25785",
+   "I27208",
+   "I28948",
+   "I33533",
+   "I37279",
+   "I48265",
+   "I05305",
+   "I05360",
+   "I05799",
+   "I12339",
+   "I18679",
+   "I21444",
+   "I24233",
+   "I24593",
+   "I26557",
+   "I31919",
+   "I36191",
+   "I37067",
+   "I38166",
+   "I43938",
+   "I45024",
+   "I45616",
+   "I48653",
+   "I48770",
+   "I00982",
+   "I05345",
+   "I08014",
+   "I18328",
+   "I18774"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: SHARDOR Removable Stainless Steel Bowls for Electric Coffee and Spice Grinder, 70g, Silver\nStore: SHARDOR\nFeatures: The cups are only compatible with CG618B, CG628B, CG715S and CG725S.\nDescription: UUC Microfiber Cleaning Cloth, Pack of 14, 13\"x13\", Lint Streak Free Cleaning Rags with 7 Color Assorted\n\n[2]\nTitle: REGER Shower Caddy Portable-Shower Bag,Portable Shower Caddy Bag,College Dorm Room Essentials for Girls Boys Student,Travel,Gym,Quick Dry,Large Capacity\nStore: REGER\nFeatures: Durable and Heavy duty The shower bag is made of Premium quality Oxford fabric material which is best material for hanging shower bags ,with excellent lining stitching keeps the bags durable. The previous size 8.7’L x 8.3’’H X 5.7’’W was enlarged to 8.7’L x 11’’H X 5.7’’W,It offers large capacity for Showering necessaries. Self-standing and collapsible The shower tote is ...\n\n[3]\nTitle: Elite Gourmet Elite Platinum 5.5 Quart Electric Digital Breakfast Center, 3-in-1, Blue\nStore: Elite Gourmet\nFeatures: Toaster oven has a 15-minute timer Coffee maker has 4-cup capacity with swing out filter compartment Pause 'N Serve function 6-inch diameter frying griddle Griddle uses energy and heat from toaster oven Perfect for frying eggs and other breakfast foods\nDescription: Start your morning right with the 3-in-1 Deluxe Breakfast Station. Enjoy freshly brewed coffee, toast and eggs all while saving you countertop space and energy. This compact unit features a 4-Slice Toaster Oven with a 60-minute timer control and indicator light, a 4-cup capacity coffee maker with glass carafe and a 9. 5-inch diameter frying griddle perfect for frying eggs ...\n\n[4]\nTitle: 50 & 65 qt Cooler Basket Compatible with YETII Tundra, Stainless Steel Inside Dry-Goods Basket Compatible with Cabela's 60QT, Igloo 52QT, Ozark Trail 52QT, Pelican Elite (45 & 70）, Wire Cooler Rack\nStore: Wadoy\nFeatures: ❅【Before Order】-- This is not a YETII Tundra OEM product. NOTE: NOT FIT the rtic 65 qt, Before Order the Basket, please check your model or size for an exact fit. ❅【Fit for】-- Cooler Basket Replacement Compatible with YETII Tundra (50 & 65) Cooler, Compatible With Cabela's 60QT, IGLOO 52QT, Ozark Trail 52QT,Pelican Elite (45 & 70) etc. ❅ 【Keep ...\nDescription: Size: The distance between the lips is 12.5 inches. The distance between the sides, without the lips is 11.75 inches. The product is not sponsored or endorsed by ,or affiliated with the brands it fit ,including YETI.\n\n[5]\nTitle: CGull C-Gull Tool Kit, 9 by 5.5 by 1.5-Inch, Pink\nStore: CGull\nFeatures: This tool kit is designed to be used with electronic die-cutting machines Contains one pink leatherette case and tools Caution: knife and scissors are extremely sharp\nDescription: C-Gull-Tool kit. This tool kit is designed to be used with electronic die-cutting machines and contains one pink leatherette case (9x5-1/2x1-1/2 folded), one bone folder, one small scraper, one larger scraper, one Exacto knife, two extra Exacto blades, one pair of small scissors, one pair of stainless steel tweezers, one hook tool, one scoop hook tool, one narrow blade spatula, ...\n\n[6]\nTitle: Classic Gumball Machine (White)\nStore: Gumball Machine Factory\nFeatures: Gumball Machine Specifications:Height:15\" Width:7\" Depth:7\" Gumball capacity:375 one-inch gumballs, Coin capacity:$150 in quarters Metal lid, metal base, all metal coin mechanism. Accepts 1 US quarter or 1 Canadian quarter. Shatter-resistant polycarbonate globe. Guaranteed Original Authentic LYPC Brand Gumbll Machine\nDescription: The LYPC Classic Gumball Machine is a commercial quality vendor with all the features of more expensive models. It's reliability and dependability is second to none. The classic styling is perfect for any location. The gumball machine can dispense most 1 Inch gumballs, 1 Inch round capsules & 27mm bouncy balls. Cash box is included for easy collections. It comes ...\n\n[7]\nTitle: Communion Cup Filler - No Drip Dispenser - One Handed Button Release - Stainless Steel Stem - 8 oz\nStore: GSM Brands\nFeatures: TIMELY TASK MADE EASY - How often have you struggled to fill your church's or religious organization's communion cups before the service or worship? Rest assured that by filling those cups quickly, we are able to save your organization money by preventing spills and over-fills. This is a great solution for any size congregation, and can aid in cutting down ...\n\n[8]\nTitle: Spreader Bar with Cuffs\nStore: Frisky\nFeatures: Rigid Bar Comfortable Strong velcro\nDescription: Here's a simple way for your partner to obey your \"\"Spread 'Em\"\" command. The cuffs are made of heavy-duty, quality nylon able to withstand your partner's movements, but also has soft neoprene on the inside to keep them comfortable. The spreader bar is firm, so they can't try to place their legs together. You secure the cuffs using Velcro.\n\n[9]\nTitle: Punch Bunch Small Punch, Texas\nStore: Punch Bunch\nFeatures: Punch bunch small punches produce shapes the size of a dime (approx. 5/8 inch or 16mm) Perfect for scrapbooking, card making and other paper craft projects Heavy duty construction and precision-cut blades provide years of continued use Blade can be sharpened by punching through aluminum foil or lubricated by punching through waxed paper Punch can be stood upright or laid ...\nDescription: Punch Bunch craft punches are backed by 18 years of manufacturing expertise. Heavy duty and built to last, these punches will provide years of continued use. And with hundreds of designs spanning 7 different sizes, we have the perfect shape and size for your project.\n\n[10]\nTitle: Gaggia Base Cafe, Black\nStore: Gaggia\nFeatures: Durable. Hard plastic Easy to clear No-staining\nDescription: Elegant base for coffee maker and coffee grinder enabling you to create your own small \"private\" coffee bar.\n\n[11]\nTitle: Air Purifiers for Home, Premium Desktop Air Purifier with True H13 HEPA filter for Bedroom, 3-Stage Filtration Remove 99.97% Tiny Objects, Perfect for Home Large Room, Bedroom, Living Room, Kitchen and Office\nStore: NEIYIDAREN\nFeatures: 🍃3-Stage Filtration System-HEPA Air purifier utilizes a True HEPA H13 features an structured filtration system and activated carbon filter 🍃Make the Air Clean-Leaves you a clean and healthy environment. eliminate 99.97% tiny objects in an indoor environment of 215sq.ft (20mﾂｳ) 🍃Ultra Quiet Operation-In sleep mode,the HEPA air purifiers for home can operate at a decibel as low as 22db when ...\n\n[12]\nTitle: 2 Pieces Clear Bagel Slicer Acrylic Bagel Holder Bagel Slicer for Large Bagels Stand Bagels Cutter for Breakfast Kitchen Supplies\nStore: Chunful\nFeatures: What You Can Get: you will receive 2 pieces of acrylic bagel slicer holders, they're convenient for cutting up your bagels, and you can use them to store bagels; You can use them for your daily use or share with your friends Reliable Material: the bagel cutter holder is made of quality acrylic, reliable and sturdy, not easy to break, ...\nDescription: Features: Wide range of applications: These bagel holder slicers are made of quality materials and practical that can be applied in the kitchen, bakery, cafe, hotel, and workplace. You can also use them as gifts for friends, family, and coworkers. Easy to carry and use: The bagel kit measures around 11 x 11 x 4.5 cm/ 4.3 x 4.3 x ...\n\n[13]\nTitle: Lalhaveli Decorative Red Pooja Chowki Stool for Home Decorations Altar Table Meditation Table Puja Room Patala Table Diwali Gifts (Set of 3 Pcs)\nStore: Lalhaveli\nFeatures: Diwali poojan table, Navratri Pooja Special, Christmas decor Nice choice for any occasion giftings , Hand painted & full color. Diwali Pooja Chowki Patta. Speciality of Rajasthaani Handicrafts.Color May Slightly Vary Due To Computer Screen settings. Size : Large :- 20 X 15 X 4 (1 Piece) , Small :- 11 X 8 X 2 Inches ( 2 Pcs ) ...\nDescription: A set of 3 low height tables. Multi purpose useful household item. An apt gift for Christmas, Anniversary, Birthday, Mothers Day, Fathers Day, house warming gift, New Year celebration. You can use this as meditation table, altar table, idol stand for temples, home worship essential, pata chowki for pooja.\n\n[14]\nTitle: ROMYtendency Shower Caddy Tote Bag - Toiletry Mesh Storage with Shower ball set\nStore: ROMYtendency\nFeatures: mesh Quick dry :The outer pocket is waterproof and can quickly remove water. and Breathable mesh allows the mesh shower caddy to dry easily, so it dries quickly. All you have to do is hang the shower bucket bag on the door, shower or hook and wait for it to dry. Covers your stuff : You can cover your personal ...\nDescription: Multi shower caddy Package Included 1 mesh shower tote bag 1 shower sponge ( color will be selected randomly.) About Product Our shower tote has 6 outer compartments and a large compartment in the middle to easily store everything you need, including shampoo, conditioner, soap, comb, toothbrush, shaver, and Keep them tidy. Also It`s suitable for your outside activities because ...\n\n[15]\nTitle: Factory Direct Partners SoftScape 18\" Round Ottoman, Collaborative Flexible Seating for Kids, Teens, Adults Furniture for Classrooms, Libraries, Offices and In-Home Learning, Standard 16\" H - Red (10445-RD)\nStore: Factory Direct Partners\nFeatures: VERSATILE OTTOMANS — Comfortable high-resilience foam ottomans can be used as seats or surfaces in office spaces, classrooms, preschools, libraries, homes and more FLEXIBLE SEATING — Bright colors and fun shapes gives early learners a playful place to sit in play areas, activity centers or reading nooks MULTIPLE CONFIGURATIONS — Modular ottomans can be mixed and matched to arrange benches ...\nDescription: Easily create custom configurations with SoftScape Ottomans! Build fluid spaces that encourage collaboration in office spaces, classrooms, learning centers, classrooms and more! Take advantage of a variety of shapes available; arrange benches near workstations, circles for impromptu meetings and flexible work surfaces. All ottomans are built with high resilience foam and covered in a soft, colorful polyurethane material that is ...\n\n[16]\nTitle: HSYTEK Food Storage-90\nStore: HSYTEK\nFeatures: HSYTEK Food Storage-90 HSYTEK Food Storage-90 HSYTEK Food Storage-90 HSYTEK Food Storage-90 HSYTEK Food Storage-90\nDescription: HSYTEK Food Storage-90\n\n[17]\nTitle: Kwanzaa Pyramid Candleholder & Celebration Set - Handmade in Ghana\nStore: African Heritage Collection\nFeatures: All the key ingredients to celebrate Kwanzaa in style Set includes Candleholder, Cup, Set of 7 candles , mat and information sheet. Candles are 11\"H Set beautifully shrink-wrapped for your convenience.\nDescription: Handmade Kwanzaa candleholder. Imported from Ghana\n\n[18]\nTitle: WraptorSkinz Decal Style Vinyl Skin compatible for Keurig K10 / K15 Mini Plus Coffee Makers Solids Collection Yellow (COFFEE MAKER NOT INCLUDED)\nStore: WraptorSkinz\nDescription: Add a touch of color and design to your coffee maker. WraptorSkinz skins are superb photo quality designs and vibrant colors printed with special Eco-Friendly, fade resistant inks. Our skins are self-adhering flexible vinyl skins that helps prevent scratches. Made of composite, multi-layered commercial grade materials. The bottom layer is made with a special removable adhesive that is easily positioned ...\n\n[19]\nTitle: DULEES Shower Head with Powerful Shower , Multi-functions, Bathroom Accessories w/Hose Spray against Low Pressure Water Supply Pipeline\nStore: DULEES\nFeatures: EACH PACK INCLUDES: 87 premium quality sticks gathered in 3 impressive gift boxes; you can make 12 bracelets or 6 necklaces, 6 eyeglasses, 6 hairband, 3 Bunny ears, 6 flowers or 3 balls. The pack also includes 6 thick sticks. COLORS: Green, blue, yellow, pink, orange, aqua. An amazing show of colors glowing in the dark. LONG LASTING: premium sticks ...\nDescription: GLOW PARTY SET is your best choice for glow stick gifts and primary source for glow stick fun! You will receive 3 sets in 1 pack. Each set contains 29 sticks, connectors packaged as a great gift. Sticks will continue to glow until the end of party. Sticks are fresh from the factory and have a shelf life of 4 ...\n\n[20]\nTitle: Lay's Kettle Cooked Potato Chips, 13 Oz\nStore: Lay's\nFeatures: Includes 1 (13oz) Party Size bag of Lay's Kettle Cooked Potato Chips, Original flavor With only the best ingredients, our LAY'S Kettle Cooked Original chips are ready for your enjoyment. Serious crunch with no artificial preservatives, flavors, or MSG Happiness in every bite\nDescription: With only the best ingredients, our LAY'S® Kettle Cooked Original chips are ready for your enjoyment.\n\n[21]\nTitle: Potions Master Wizard Cauldron Black Vinyl Decal Set For Stand Mixer (Mixer Not Included)\nStore: DOOMSDAYDECALS\nFeatures: high quality vinyl comes with decals for both sides for your mixer\nDescription: if you love magic, this decal set is for you\n\n[22]\nTitle: 1095 Steel barstock for forging and knife making 1/8\" x 1-1/2\" x 12\" High Quality knife blade steel USA Made, 3 PAK\nStore: GRA PRODUCTS\nFeatures: USA MADE - 1095 forging steel is cold rolled & annealed with a bright finish which makes it perfect for forging, blades, tools & other parts. QUALITY STEEL - 1095 has a carbon content of .95% which makes makes this a hard steel that will reduce the amount of wear that a blade will experience over time. HOLDS AN EDGE ...\nDescription: 1095 forging steel is an ideal steel for knife making as well as many other metal smith type hobbies. 195 steel is a high carbon steel that is very easy to shape through a process called forging. This steel lacks some of the manganese of other steels and as such has a lower harden-ability. The added carbon creates a carbon ...\n\n[23]\nTitle: WoodWick White Teak Auto Reed Refills, 3-Pack, 3 Count\nStore: WoodWick\nFeatures: Contains two fragranced reed sticks High-quality materials — 100% bamboo reed sticks Sophisticated ingredients provide up to 30 days of fragrance Use only with WoodWick Auto Reeds holder\nDescription: Enjoy the complex fragrances and refined style of WoodWick® in your car. This WoodWick® Auto Reeds Refill includes two natural bamboo reeds that will diffuse your favorite sophisticated fragrance for up to 30 days. Use with the reed holder of a WoodWick® Auto Reeds Starter Kit, sold separately. Use product in accordance with state laws; consult state laws before hanging ...\n\n[24]\nTitle: Fair Trade Zulu Telephone Wire 3.5-inch Catch-All Caddy/Wine Bottle Coaster, Each One Unique, African Spirit\nStore: Bridge for Africa\nFeatures: Small, straight-sided basket, meticulously handwoven with sturdy telephone wire Random patterns in brilliant shades of blue, yellow, orange, red, purple, green, and black Approximately 3.5 x 1.6 inches (DxH); hand wash Use as a wine bottle coaster (up to 3-inch bottle) or as a desk caddy for paper clips, rubber bands, keys, etc. Each basket is unique, so yours will ...\nDescription: Combining a modern-day material with traditional weaving techniques, talented Zulu makers living in rural South Africa create these beautiful baskets by hand. This fusion of past and present enables more than 700 Zulu families to gain the dignity of work and self-sufficiency. Bridge for Africa, a 501(c)(3) non-profit organization, is a well-established and respected provider of fine contemporary crafts to ...\n\n[25]\nTitle: Ceramica Edgar Picas Traditional Portuguese Clay Terracotta Sausage Roaster (N. 2 Medium)\nStore: Ceramica Edgar Picas\nFeatures: Hand Painted Food Safe (Lead & Cadmium Free) Dishwasher Safe Made in Portugal To roast a sausage simply pour alcohol into the Sausage Roaster. The more alcohol in the roaster, the longer the flame will last. Traditionally, the sausage is left whole but with slices about one inch apart along the top. Ignite the alcohol using a match or lighter. ...\nDescription: The Portuguese Traditional Terracotta Clay Sausage Roaster is meant to roast Portuguese sausage (chourico). The Portuguese call the process of grilling sausage over an open flame Chourico a Bombeiro. Chourico a Bombeiro is typically eaten as an appetizer and will leave your guests with long lasting memories. In order to use the Portuguese Traditional Terracotta Clay Sausage Roaster it must ...\n\n[26]\nTitle: Fredsure Distressed Velvet Shower Curtain Set, 13 Pieces Navy Including 1 Piece 72\"x72\" Shower Curtain and 12 Pieces Silver Hooks\nStore: Fredsure\nFeatures: MATERIAL: The shower curtain is made of 100% polyester distressed velvet with ultra soft hand feel SIZE: 72\"x72\", 12 pieces of hooks are included MACHINE WASHABLE: Machine Wash Cold, Delicate Cycle, Do Not Bleach, For Best Results, Line Dry or Tumble Dry Low Heat, Remove Promptly. DESIGN&KEY POINT: Distressed velvet, luxurious, super soft\nDescription: Made of distressed velvet fabric, 12 pieces hooks are included.\n\n[27]\nTitle: Swadeshi Blessings HandMade Exclusive Range Unglazed Clay Handi/Earthen Kadai/Clay Pot For Cooking & Serving with Lid, 2.8Liters (With Natural White Firing Shade & Mirror Shine) + PALM LEAF STAND\nStore: SWADESHI BLESSINGS\nFeatures: Mirror Finished and Natural White Firing Shade- Earthened Pot is rubbed thoroughly with stone which imparts that Mirror finishing to the product. Also firing/baking of the product is done in a special way that results in white shading effect. FREE PALM LEAF STAND. 100% Organic & Natural- Zero use of chemicals and colors that imparts uniform reddish color to the ...\n\n[28]\nTitle: WraptorSkinz Decal Style Vinyl Skin compatible for Keurig K10 / K15 Mini Plus Coffee Makers Solids Collection Purple (COFFEE MAKER NOT INCLUDED)\nStore: WraptorSkinz\nFeatures: COFFEE MAKER NOT INCLUDED - Decal Skin Set Only Skin covers top, front and side surfaces as pictured. Professional grade vinyl coated with a high gloss laminate. Waterproof, easy to clean. Removable and easy to apply without air bubbles. Ships From and Made In USA by WraptorSkinz\nDescription: Add a touch of color and design to your coffee maker. WraptorSkinz skins are superb photo quality designs and vibrant colors printed with special Eco-Friendly, fade resistant inks. Our skins are self-adhering flexible vinyl skins that helps prevent scratches. Made of composite, multi-layered commercial grade materials. The bottom layer is made with a special removable adhesive that is easily positioned ...\n\n[29]\nTitle: Goyappin Cereal Dispenser Wall Mounted, 3 Triple Dry-Food Dispenser, Rice Dispenser, Cereal Containers Storage Dispenser for Oatmeal Candy Granola Nuts Beans, 4.5L\nStore: Goyappin\nFeatures: ⌛【Strong Wall Mounted Design】compared to others，our Wall mounted cereal dispensers comes with 2 sets Adhesive Screws Wall Mount Hanging Nails No-Trace No Drilling, strong viscosity, never worry dropping down. ⌛【 Triple Canister Cereal Dispenser】The whole size：17 x 12.5 x 6 inch. The whole capacity: 4.5L(1.2 Gallon，0.4 gallon each container). Transparent visual design, easy to distinguish what is in the container ...\n\n[30]\nTitle: Indygo Junction Crossback Reversible Apron Pattern, Multicolor\nStore: Indygo Junction\nFeatures: Sewing pattern instructions to create an adult or child sized apron Adult sizes: s/m, l/xl, 2xl/3xl child sizes: s (4/5), m (6/8), l (10) Apron is reversible & slips over the head Multiple sizes included in one pattern for both adults & children\nDescription: This reversible apron slips on over your head & is ideal for kitchen or garden work. Adult & child versions are included with multiple sizes for both. Patch pocket provided. The crossback straps make fitting a breeze. Adult sizes: S/M, L/XL, 2XL/3XL Child sizes: S (4/5), M (6/8), L (10).\n\n[31]\nTitle: VSILE Color Scissors 2-piece Meatball Maker, Stainless Steel Non Stick Simple Meatball Maker, With Rubber Handle\nStore: VSILE\nFeatures: High strength, anti-corrosion and high temperature resistance; And the stainless steel meatballs maker is smooth that food wont stick to it, easy to clean. The meat baller is made of 304 food grade stainless steel for durable use; Environmentally friendly and safe to use. Meatball maker is easy to put chopped meat on the scoop, then clip it, the redundant ...\nDescription: Features:Material: stainless steelColor: blue, redPackage includes: 2 meatball machinesSize: Both colors are 18cm in length x 7cm in width x 3.5cm in diameter.With comfortable ergonomic handle, it is easy to make salad, barbecue, appetizer, pastry, chocolate cake, cookie, cake, pasta, melon ball, etc.\n\n[32]\nTitle: COMASACH 6 Pcs Non-Slip Mattress-Gasket for Bed-Frame, Anti-Slip Metal Bed Stoppers, Mattress-Retainer-Bar Fit for Platform Bed, Ajustable Mattress Holder in Place Gripper, Black\nStore: COMASACH\nFeatures: 【Durable & Sturdy】 The bed gasket is made of thick iron, not easy to bend, effectively anti-slip. 【Mattress Slide Stopper】 There are 6 pcs Mattress Gaskets in total, 2 pcs per side, ensuring your sweet dreams. 【Adjustable & Wide Applicability】 The non-slip mattress grip can be adjusted between 0.4-1.36 inches to fit different widths of bed frame bars. 【Safe Design】 ...\nDescription: COMASACH Mattress Gaskets Mattress grip\n\n[33]\nTitle: Walnut Upgrade kit for LELIT Mara and MaraX Coffee Machines\nStore: LELIT\nFeatures: PRODUCT DESCRIPTION: The walnut wood upgrade kit for LELIT Mara and MaraX coffee machines is designed for all the lovers of wooden details PRODUCT FEATURES: Extremely pleasant to the touch and with a very fine aesthetic SELECTED MATERIALS: The walnut wood gives the machine extreme elegance while guaranteeing durability over the years PERFECT WITH: Kit to customize LELIT coffee machines ...\nDescription: The walnut wood upgrade LELIT PLA2200 is designed for all the lovers of wooden details. It is extremely pleasant to the touch and with a very fine aesthetic. To customize LELIT Mara PL62, PL62S, PL62T and MaraX PL62X coffee machines, but also designed as spare part for Mara PL62-W. It consists of two walnut knobs for steam and hot water ...\n\n[34]\nTitle: KEW HANDICRAFTS New Best Aluminum Chainmail Skirt 10 MM BUTTED Medieval Armour\nStore: KEW HANDICRAFTS\nFeatures: Aluminium(Silver) Chainmail Skirt Hot & Sexy Chainmail Skirt for Swimming and as Armor in War field ( LARP).\nDescription: Product Description You will receive the exact item as in the picture. Aluminium(Silver) Chainmail Skirt Hot & Sexy Chainmail Skirt for Swimming and as Armor in War field ( LARP). Please Note: - This listing is for 1 Chainmail Skirt only. Any other item is not with this listing. It could be use for SCA or Re-enactment or LARP · ...\n\n[35]\nTitle: Magical Butter machine 4Pack: 1 LoveGlove + 3 Purify Filters silicone glove and food strainer filter combo pack\nStore: MAGICAL BUTTER\nFeatures: 3 Purify filters (25, 73, and 220 micron pore sizes) plus 1 LoveGlove silicone cooking glove. Your ultra durable, complete straining accessory kit! The LoveGlove- Extremely durable, Heat Resistant 100% pure Silicone for cushioned comfort Five-Finger glove design and raised LoveGrip ensure non-slip grip no mitt can match. Premium-quality nylon and construction-built to last Filters of various pore sizes (25,73 ...\nDescription: Love Glove Keep your hand safe and sanitary Say goodbye to the old fashioned over mitt! The silicone LoveGlove uniquely combines durability, heat protection, comfortable fit, and precise, non-slip grip. By preventing hot liquids from contacting the hand holding the PurifyFilter, the LoveGlove provides for safe, sanitary straining! - Safely handle food in boiling water, hot oven or even BBQ ...\n\n[36]\nTitle: Guerrilla Painter 101.12H 9x12 Hinge Front Guerrilla Box\nStore: Guerrilla Painter\nFeatures: Front lip can be used as a maul stick or folded down for easy access to palette Holds 9x12 inch panel or canvas Can be used laptop, desktop, or on a tripod Weighs only 5 lb Comes with a Universal Tripod Mount installed\nDescription: Fold the front lip down for easier access to the palette and contents of the box. Keep the front lip folded up for use as a maul stick or to keep you sleeve out of the paint. This box holds up to 4 wet 9\"x12\" panels (⅛\" or 1/4\") or 1 wet stretched canvas completely enclosed. Featuring an adjustable lid ...\n\n[37]\nTitle: Replacement Canister for Summer Waves SFX1000 Filter Pumps\nStore: Summer Waves\nFeatures: Canister only without PUMP\nDescription: Summer Waves SFX1000 Skimmer Canister replacement only. No other parts included.\n\n[38]\nTitle: Bengay Ultra Strength Pain-Relieving Cream 4 oz., /2 pk. (8 Oz Total)\nStore: Bengay\nFeatures: Set of 2 Bengay pain relieving creams in 4 oz tubes. With 3 pain-relieving ingredients more than any other Bengay product, it is the strongest Bengay ever for minor arthritis, backache, muscle and joint pain. It's non-greasy formula provides deep penetrating pain relief. Active Ingredients: camphor 4%, menthol 10%, methyl salicylate 30%. Recommended to use for children 12 years of ...\nDescription: Ultra Strength Bengay Pain Relieving Cream is Bengay's strongest medicine that penetrates deep down. The non-greasy cream provides soothing relief from minor arthritis pain, sore, aching and strained muscles and joints, and backaches.\n\n[39]\nTitle: WraptorSkinz Decal Style Vinyl Skin compatible for Keurig K10 / K15 Mini Plus Coffee Makers Solids Collection Pink (COFFEE MAKER NOT INCLUDED)\nStore: WraptorSkinz\nDescription: Add a touch of color and design to your coffee maker. WraptorSkinz skins are superb photo quality designs and vibrant colors printed with special Eco-Friendly, fade resistant inks. Our skins are self-adhering flexible vinyl skins that helps prevent scratches. Made of composite, multi-layered commercial grade materials. The bottom layer is made with a special removable adhesive that is easily positioned ...\n\n[40]\nTitle: Sunbeam UGB-15PDQ Master No-Mess Parchment Grilling Bags for any Indoor Grill, White\nStore: Sunbeam\nFeatures: Sunbeam Grill Master No-Mess Parchment Grilling Bags for any Indoor Grill Sunbeam Grill Master No-Mess Parchment Grilling Bags for any Indoor Grill Sunbeam Grill Master No-Mess Parchment Grilling Bags for any Indoor Grill Sunbeam Grill Master No-Mess Parchment Grilling Bags for any Indoor Grill Sunbeam Grill Master No-Mess Parchment Grilling Bags for any Indoor Grill"
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

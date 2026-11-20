@@ -1,0 +1,643 @@
+{
+ "call_id": "00739",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T04:37:53+0000",
+ "local": {
+  "batch_id": "b0739",
+  "item_ids": [
+   "I15100",
+   "I15260",
+   "I15270",
+   "I15372",
+   "I15469",
+   "I15575",
+   "I15747",
+   "I16292",
+   "I16359",
+   "I16555",
+   "I16857",
+   "I16881",
+   "I17095",
+   "I17098",
+   "I17431",
+   "I17899",
+   "I17985",
+   "I18655",
+   "I19311",
+   "I19640",
+   "I19744",
+   "I20171",
+   "I20599",
+   "I20884",
+   "I20891",
+   "I21045",
+   "I21295",
+   "I22141",
+   "I22228",
+   "I22367",
+   "I22489",
+   "I22495",
+   "I22550",
+   "I22866",
+   "I22957",
+   "I23192",
+   "I24159",
+   "I25885",
+   "I25943",
+   "I26044"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: WHITEWRAP Cheesecloth Grade 90 18 Sq Ft 2 Pack | 100% Unbleached Cheesecloth | Cheese cloth for Straining, Cheesecloth for cooking, Organic Cheesecloth, Muslin Cloths for Straining Butter, Nut Milk\nStore: WHITEWRAP\nFeatures: ✅ 100% UNBLEACHED ORGANIC COTTON - Premium organic cheesecloth meets the highest kitchen standards. When using cheesecloth for straining you don’t have to worry about the left over chemicals leaching out of the cheese cloth and into your food, cooking or skin. ✅ GRADE 90 CHEESECLOTH - Grade 90 is the highest grade and great quality in cheese cloth. More ...\n\n[2]\nTitle: Luvitory Wall Mount Holder for Dyson Airwrap Styler Hair Curling Iron Barrels and Brushes,Metal Organizor Storage Rack,Curling Iron and Accessories Organizor Rack,Suitable for Home Bedroom Bathroom\nStore: Luvitory\nFeatures: 【Free choice of combination and after-sales】: You can buy a storage stand alone or freely combine a set of purchases, with a variety of combinations and multiple options, and you can freely choose the combination to buy according to the needs of the curling iron accessories you use. Contact us if you have any questions, we will reply you as ...\n\n[3]\nTitle: Mitpok Kids Boys Construction Curtains for Bedroom 42Wx63H Inch Rod Pocket Dream Factory Cartoon Colorful Cars Bulldozer Tractor Truck Airplane 2 Panels Window Treatment Set for Living Room Decor\nStore: Mitpok\nFeatures: 100% Polyester Kids boys construction Design: Kids boys construction curtain design not only can be your wonderful home decor for living room, bedroom,children's room, or any place you want to decorate, but it can be perfect gift for festive and birthday of your kids and friends,neighbors. Perimun Fabric:Polyester fiber is soft and smooth, safe and hurable, which is a denser ...\nDescription: Kids boys construction window curtains have perfect room decoration function,creating a cool and funny atmosphere. 100% Polyester Curtain. High quality silky satin,have a soft touch feeling. Size and weight: The panel of 2 curtains measures 84\"W x 63\"H，1.36 lb. Notice✦ Please allow 1 - 2cm (0.4\" - 0.8\") deviations due to manual measurement. Please do not wash it with other ...\n\n[4]\nTitle: Royal Brands Bamboo Shoe Rack and Storage Bench 2 Tier Organizing Rack Bench Seat Perfect for Closets Hallway or Bedroom (27.5\" x 11\" x 17.75\")\nStore: Royal Brands\nFeatures: Organize: Are your shoes are all over the hallway? Do you need a piece of furniture to better organize them? Is your old shoe rack is old, broken or smells bad? The solution is here! Our bamboo Eco friendly bamboo shoe shelf will satisfy all your needs! Premium Quality: Lightweight, strong and durable, this bamboo bench organizing rack is made ...\nDescription: A shoe rack should never be missing from any home and if you care about quality and the environment you should choose what the market is offering best. We are renowned for our taste in decorations and if you are a home decor enthusiast, you should know that this is a must-have in your home. This shoe rack comes with ...\n\n[5]\nTitle: ALIMOTA Thinker Statue Abstract Sculpture Statue Resin Thinker Figurines for Home Decor Modern Office Shelf Desktop(Right)\nStore: ALIMOTA\nFeatures: 【Size】: Approximately 8.811in x 5.5in. 【Eco-friendly materials】This thinker statue is a new and environmentally friendly sculpture made of high-quality resin with excellent materials. It is non-toxic, no odor, practical, safe and durable. 【UNIQUE DESIGN】This thinker sculpture has a simple and unique design, but it is very design and very fashionable. Statue is very suitable for collection and interior decoration, making ...\n\n[6]\nTitle: BetyBedy Cheesecloth, Grade 50 (5.5 Yards/49.5 Sq. Feet) Unbleached Cotton Fabric with 50 Feet Cooking Twine, Washable and Reusable Strainer for Cheesemaking, Food Filter/Strainer, Nut Milk Bag\nStore: BetyBedy\nFeatures: 1. 100% UNBLEACHED COTTON: Our grade 50 cheesecloth are made from the highest quality virgin cotton, so you don’t need to worry about recycled fibers or other impurities getting mixed into your food. This cheesecloth can be washed and reused which is better than the one-time use. 2. DURABLE and REUSABLE: When referred to our cheesecloth, one of the achievement ...\n\n[7]\nTitle: eZAKKA Table Number 1-20, Wooden Wedding Table Numbers with Holder Base for Wedding Party Home Decoration Vintage Birthday Event Banquet Anniversary Decor Catering Reception\nStore: eZAKKA\nFeatures: ORGANIZE AN EVENT IN STYLE - Are you organizing a wedding reception, a big party or a glamorous banquet? Do you maybe own a restaurant, café, bar or hotel and want to organize the dining area? These rustic wooden table numbers will help you number the tables in style! The pack includes table numbers from 1-20 to help your guests ...\n\n[8]\nTitle: Porcelain Mask Pierrot , White Color with Tear Drops, Size: 4.5\" (H) X 3.5\" (W) X 2.75\" (D) for Wall Display, Perfect for a Home Decoration\nStore: Joiner Co.\nFeatures: Imported Porcelain Mask 4.5 inches Height White Color with Tear Drops Perfect for a gift Perfect for a Home decoration Perfect for Christmas Gift\nDescription: This 4.5 inches height Porcelain Mask, White Color with Tear Drops, Perfect for a gift or for a Home decoration.\n\n[9]\nTitle: KOTPOP Linen Headboard, Upholstered Arched Headboard with Nailheads Trim Platform, Mid-Rise Breathable Fabric Headboard with Adjustable Height for Queen/King Bed, Grey\nStore: KOTPOP\nFeatures: Adjustable Headboard for Queen/King Bed: Features unique adjustable length design, KOTPOP headboard has 2 adjustable options to fits queen and king bed frame. You can change the headboard size to fits different bed frame easily. Pay One, Gets Two. Elegant Decoration for Your Bed Frame: The upholstered finish with nailheads and classic arched design of this headboard creates a modern ...\n\n[10]\nTitle: KFLOW Portable Coffee Maker Electric, Compatible with Ground Coffee, 12V Camping Espresso Maker, Mild Taste & Compact design, Perfect for Outdoors (no heating function)\nStore: KFLOW\nFeatures: Pros 1: Stable electricity power to give 15 bar extracting force, making espresso more mellow. Pros 2: Close to cost price, the most cost-effective espresso maker on the market. Pros 3: Extremly friendly returning policy and guarentee, just contacting us through amazon. Pros 4: Own Espresso, own all kind of coffee. And the battery is rechargeable. Cons: 1. Can Not ...\n\n[11]\nTitle: Rachael Ray Professional Stainless Steel Skillet, 10-Inch Frying Pan, Silver\nStore: Rachael Ray\nFeatures: SEAR AND SIZZLE: Durable stainless steel frying pan brings fast, even heat and a full range of stove-to-oven cooking techniques to meet your next inspiration RECIPES IN MOTION: Stainless steel skillet features sturdy handles to flip, toss, and sear with confidence CRAFTED FOR CONVENIENCE: Frying pan is dishwasher safe for convenient cleanup FULL RANGE COOKWARE: Versatile stainless steel frying pan ...\nDescription: Bring flexibility and convenience into the kitchen with a classic stainless steel frying pan from Rachael Ray. Sizzle, sear, and simmer and take the guesswork out of recipes with the right cookware on hand. Built with durability and performance in mind, this versatile skillet maximizes results in the kitchen while making mealtime magic that brings people together. This pro-grade frypan ...\n\n[12]\nTitle: Queen Size 60x84 Semi Waveless Waterbed Mattress w/ a 4oz Bottle of Premium Clear Bottle Conditioner & Fill Kit Adapters\nStore: Better Sleep\nFeatures: Vinyl Made in USA Very comfortable Mattress Manufacured By Classic with a 12 year warranty Mattress is made out of rich virgin vinyl with reinforced corners This is the original style semi wave water mattress with 8-10 seconds of movement For Wood frame Hardside Waterbed\n\n[13]\nTitle: Amscan 670455 Haunted Mansion Candelabra with Gauze, 16 1/4\" x 23\"\nStore: amscan\nFeatures: PACKAGE INCLUDES: 1 Paper Candelabra - 16 1/4\" x 23\"; 1 Gauze - 56\" x 23\" CLASSIC DESIGN: Ornate candelabra decoration features sinister skull cutouts, plus black gauze that drapes around for a cobweb effect. FOR ANY OCCASION: Perfect for Halloween, special events, or themed occasions. DURABLE: This is made of premium materials. REUSABLE: Store properly and reuse.\nDescription: Transform your home into a creepy haunted house with our 16 1/4\" x 23\" Haunted Mansion Candelabra with Gauze. Perfect for haunted house / mansion themed party.\n\n[14]\nTitle: Butterfly Designed Vintage Hairbrush Holder Antique Make up Brush Holder Makeup Vanity Organizer (Brass (Matt Gold), Medium)\nStore: imperial family Hairbrush Holder\nFeatures: Antique & Elegant look, Vintage Style Makeup Organizer Can Hold up 15-25 Make up brushes. Multiple Function Storage Organizer Can also be used as Pen Holder. Makeup Organizer Dimension: 3.8'' Dia. x 4.7'' H Hairbrush holders are very gorgeous gift for your friend or your family. Ideal Birthday Gift Christmas Gift Wedding Registry Gift. Each of hairbrush holder is handcrafted ...\nDescription: PREMIUM Metal – Brush Holder made of metal to guarantee sturdiness and long lasting durability. ELEGENT LOOK – Classic design brush holder with vintage metal lace will shine your dressing table, ideal Christmas gifts, birthday gifts, anniversary gifts for your wife, girl friends or who loves makeup Multiple Function – All kinds of makeup brushes and Hairbushes will fit in ...\n\n[15]\nTitle: Westminster WTM2363 Magnetic Sand Timer, One Size, Clear\nStore: Westminster\nFeatures: Create unique sculptures using this magnetic hour glass. Place it onto the copper coloured base stand and watch the iron filings fall from one end of the hour glass to the other. The base contains a magnet so that as the filings drop they become magnetised Addictive and a must for that crowded executive desk. Each hour glass is securely ...\nDescription: Create Timeless Works of Art with Our Magnetic Sand Timer Create awesome magnetic sculptures with this hourglass-shaped desk ornament filled with magnetic filings. At approximately 5\" tall, it doesn't function as an accurate egg-timer, but it will never fail to entertain you as each time you flip it a new unique design will be created before your very eyes. For ...\n\n[16]\nTitle: Japanese Style Seamless Mixing Glass Stirring Cocktail by Kotai (V1)\nStore: KOTAI\nFeatures: Seamless design allows for a much smoother mixing of your cocktails Seamless design provides a sturdier construction without any seams Classic Japanese style cocktail mixing glass with hand carved lines Dishwasher safe (top rack) Flat base for stability\nDescription: FALL 2016 NEW IMPROVED VERSION Japanese style Cocktail / Bartending Mixing Glass by Kotai. The Cocktail Mixing glass has a seamless design providing a sturdier construction and allows for smoother mixing. Also provides a more elevated look. The mixing glass is dishwasher safe (top rack), and has a flat base for stability while mixing. Fall 2016 New Improved Version Fall ...\n\n[17]\nTitle: 12 Pack Galvanized Metal Buckets with Handles for Party Decorations, Small Tin Pails (5 in)\nStore: Juvale\nFeatures: Rustic Home Decor: For decoration only; do not add water; achieve a charming, vintage look with these rustic metal buckets for party decor; its stylish construction makes it a beautiful piece to display in and outside your home The Perfect Gift: These small metal buckets are the perfect decorative gift or home decor item for just about any occasion, including ...\n\n[18]\nTitle: Mugzie - Ice Cream - Pint Sized - Deluxe Thick Neoprene Cozy Sleeve Cover Insulator - Dads Ice Cream\nStore: Mugzie\nDescription: Mugzie - Ice Cream - Pint Sized - Deluxe Thick Neoprene Cozy Sleeve Cover Insulator - Dads Ice Cream. Mugzie Deluxe coolie style pint sized ice cream insulator features 0.25” (6mm) thick closed-cell neoprene wet suit material. Closed-cell neoprene wetsuit material prevents condensation, keeps your hands warm and dry, and keeps your ice cream colder longer than cheap thin throw ...\n\n[19]\nTitle: Hovico Non Stick Brownie Pans with Dividers, High Carbon Steel 18-Lattice Brownie Baking Tray for for Oven Baking, Baking Pan with Built-In Slicer & RacK\nStore: Hovico\nFeatures: 【AFTER SALE SERVICE】:100% customer Satisfaction Guarantee:If for any reason you are not completely satisfied with your purchase, we will be happy to provide you with your choice of a replacement or refund.We stand by our products 100% and want our customers to love them as much as we do！ 【Design Feature】:Brownie Mold Pan with a removable divider to create 18 ...\nDescription: Product Description: Material : Carbon Steel+Non-stick coating Size : About 31*20*5.2cm Style: Real Bottom, False Bottom Features: Safe and environmentally friendly, use with confidence. Easy to clean, easy to mold. Exquisite curling, safety does not hurt the hand. Made of high quality carbon steel, Non-stick food-grade coating, high strength, acid and alkali resistance. Energy saving by radiation and heat absorption, ...\n\n[20]\nTitle: 100 Pieces Resealable Mylar Food Storage Bags/smell Proof Bag for Coffee Bean and Bulk Food Self Sealing Storage Supplies (4.72x7.87\" Pack of 100)\nStore: WEEKO\nFeatures: Two forms of sealing: you can manually repeatedly seal the zipper part several times, or you can heat seal for complete storage of food. The convenient zipper design is very easy to pack and store bulk items. The transparent window design provides a quick view of the contents and a gentle reminder to always keep the zipper closed tightly to ...\n\n[21]\nTitle: Kassatex SCS-115-WAF-W Waffle Shower Curtain, White\nStore: Kassatex\nFeatures: 100% Cotton Imported 100-percent cotton 2 colors to choose from Made in turkey Machine washable\nDescription: Kassatex hotel collection shower curtain is made of 100-percent cotton , a luxurious touch for your bathing experience. Shower curtain 72 by 72-inch .\n\n[22]\nTitle: Bevtender Airplane Cup Holder - Navy Blue/Electric Green\nStore: Bevtender\nFeatures: Light weight, collapsable, and compact so it will fit in your carry-on, purse or suit pocket Fits most coffee and drink retailer cup sizes Holds standard airline plastic drink cups as well Designed to fit most common airplane seat and tray designs, including new 737-800 pocket and tray tables Can be used on planes, trains, and automobile seats and provides ...\nDescription: The Bevtender cup holder is the first dual use airplane cup holder for use both on the seat back pocket and tray table. The Bevtender can be used in two ways and at many different points during your travels. The first is when you are boarding the plane with a coffee or other beverage cup. Simply place the cup in ...\n\n[23]\nTitle: Farberware Neat Nest Space Saving Stainless Steel Frying Pan Set / Fry Pan Set / Skillet Set /Dishwasher Safe, 8.25 Inch, 10 Inch, 11.5 Inch,\nStore: Farberware\nFeatures: Neat Nest technology stacks like items together for maximized storage with minimized scratching and denting for long-lasting, space-saving cookware High-performance Stacked and Intact stainless steel construction heats quickly and evenly to eliminate hot spots that can burn foods and is suitable for all stovetops, including induction Interiors boast a ProSear Technology embossed surface for superior searing, enhanced browning, and easy ...\nDescription: Upgrade your cooking to new levels of Stacked and Intact convenience with the Farberware Neat Nest Stainless Steel Skillet Triple Pack. Part of the Farberware line of innovative Neat Nest cookware, this triple pack of skillets in three essential sizes boasts high-performance, even-heating Stainless Steel construction, with the skillets conveniently nesting together to maximize storage space while minimizing the dents ...\n\n[24]\nTitle: 4oz (130ML) Silver Color Aluminum Foil Baking Cups with Dome Lids, 40/Pack\nStore: LWS\nFeatures: Tight sealing, no leaks. To place lid on cup, first ensure no two lids stick to each other. Use thumb. Simply place your palm on top of lid. Then use middle or top section of palm to press down that edge of lid that has not slided down the side of cup. Cup material is food grade aluminum, and therefore ...\nDescription: 4oz (130ml) Silver Color Aluminum Foil Baking Cups with Dome Lids, 40/Pack.\n\n[25]\nTitle: NewAir Portable Countertop Ice Maker - 50 lb. Daily - First Batch In Under 10 Minutes - Countertop Modern Design - Bullet Shaped Ice Black & White - AI-250W\nStore: NewAir\nFeatures: Note : Please check the dimension and item weight of the product and confirm it fits your space NEVER RUN OUT OF ICE AGAIN - This countertop ice maker fits neatly on your kitchen counter and makes 50 pounds of ice each day to keep you stocked for all your needs. That’s almost the same as purchasing 3 10lb bags ...\nDescription: Having ice for mixing drinks and serving guests is easy with NewAir’s AI-250W countertop ice maker. It’s the perfect accessory for a home bar or man cave so you don’t have to run back and forth to the kitchen during the big game. At less than 16 inches tall, it easily slides under cabinets for easy storage. Its small size ...\n\n[26]\nTitle: Lemax 34917 BRICK and PEBBLE ROADS Christmas Village Paths Road S O G New\nStore: Lemax\nFeatures: This 2-pack of Brick and Pebble Roads is part of the Christmas Village collection by Lemax. May be used with Carole Towne, Lemax Christmas Village or other brands. Use it to landscape your town or village with paths that have the look of offset brick and cobblestone. Each vinyl road strip is 2-1/2\" W x 18\" L. May be easily ...\nDescription: This 2-pack of Brick and Pebble Roads is part of the Christmas Village collection by Lemax.May be used with Carole Towne, Lemax Christmas Village or other brands. Use it to landscape your town or village with paths that have the look of offset brick and cobblestone. Each vinyl road strip is 2-1/2\" W x 18\" L. May be easily cut ...\n\n[27]\nTitle: A/C Safe AC-702 Window Air Conditioner Security and Stability Pack, Neutral\nStore: A/C Safe\nFeatures: 2 sliding window locks for window air conditioners Burglar deterrent for your peace of mind Made from strong, high-quality steel Quick and easy \"no tool\" installation and release Powder-coated finish for weather resistance\nDescription: The A/C Safe security and stability pack interlocks with your window air conditioner and window sill creating a single, stable and secure unit. Quick and easy to install without any tools, it prevents your air conditioner from being pushed in by burglaries. The A/C Safe security and stability pack is made from high quality steel providing you with the ultimate ...\n\n[28]\nTitle: Christmas Straw Toppers 18PCS Cute Cartoon Straw topper Christmas Spirit Santa Claus Straw Tips for Christmas Party PVC Straw Decoration(SUITABLE FOR3-6MM/0.11-0.23IN STRAW)\nStore: ZORFAN\nFeatures: ❄️【Package include】:Christmas Straw Toppers you will get 18 different Christmas styles straw toppers(NOT INCLUDING STRAW).including cute spirit santa and Claus Straw,beautiful clothes,snowflake,elk each one is exquisite and luminosity you can share with your family and your friends.(Suitable for 3-6mm/0.11in-0.23in Straw！！！) ❄️【Reliable material】：our Christmas straw toppers adopt pvc material,no peculiar smell,not deform and be reused.,adding this exquisite straw toppers to the ...\nDescription: Christmas Straw Toppers\n\n[29]\nTitle: Black Phantom Mask\nStore: Century Novelty\nDescription: Masquerade in Style! The black phantom mask is a great addition to any masquerade party. Add some extra fun for all your party guests with masquerade masks. Vertical half face mask. Elastic band for easy wear. One size fits most. Cloth covered plastic lays smooth on your face. 7\" tall and 4\" wide at widest point. Make sure your guests ...\n\n[30]\nTitle: Vollrath (67814) 14\" Wear-Ever® Aluminum PowerCoat Fry Pan\nStore: Vollrath\nFeatures: Handle has a unique ergonomic design that reduces stress and fatigue The vented handle design reduces heat transfer from pan to handle, maximizing operator comfort Constructed from heavy-duty impact resistant 3004 aluminum Available with silicone or chrome-plated steel handle Measures 2-3⁄4-inch height\nDescription: This 14-inch fry pans non-stick coating is 250-percent more durable than other fry pans. Constructed from heavy-duty impact resistant 3004 aluminum and fitted with the EverTite riveting system, the fry pan is more than capable of handling whatever you can dish out and if you have been burned literally by other fry pans, the handle of this pan is outfitted ...\n\n[31]\nTitle: LifeSong Milestones 40th Wedding Anniversary Wall Plaque Gifts for Couple, 40th for Her, Gifts for Him 12\" W X 15\" H Wall Plaque (Cherry Solid Wood)\nStore: LifeSong Milestones\nFeatures: Engraved 40 years of marriage days, weeks, months, years Made in USA Measures \" 12\" w x 15\" h x .5\" Can be displayed on tabletop or Wall Makes a special Gift for your special 40th wedding anniversary day Cherished 40th anniversary keepsake. Also available in walnut & black\nDescription: Honor the happy couple with a personalized 40th wedding anniversary cherry wall plaque. A treasured and lasting personal keepsake for wedding or anniversary. 40th Anniversary plaque can be displayed on tabletop or hung on wall\n\n[32]\nTitle: Serta Perfect Sleeper Stabl-Base Twin Low Profile Boxspring\nStore: Serta\nDescription: Serta content placeholder which will be updated once the items have been set up properly. Serta content placeholder which will be updated once the items have been set up properly.\n\n[33]\nTitle: Vintage Pyrex Flameware Double Boiler 6283\nStore: Pyrex\nFeatures: PYREX DOUBLE BOILER MODEL 6283 HIGH QUALITY PYREX SHATTER RESISTANT VERY HIGH HEAT TOLERANCE DISCONTINUED VINTAGE MODEL\nDescription: Vintage Pyrex Flameware Double Boiler 6283.\n\n[34]\nTitle: Premium Cherry Kiln-Dried Firewood 36-42 Lbs\nStore: I Got Firewood\nFeatures: Kiln Dried Premium Cherry Firewood 10 to 12 pieces of 16\" firewood per bundle. Average weight bundle = 36-42 lbs. Clean wood every time; no insects or mold. Safer choice for all your restaurant and residential cooking needs. Ready to burn the day you receive it; produces less smoke and ignites easily. Product of the USA\nDescription: Cherry firewood is the go to wood for BBQ smoking. You can use Cherry wood to smoke just about anything. Cherry wood offers the best savory flavor smoke. Many chefs like using cherry wood for poultry. Cherry wood also gives meats a darker color which enhances the presentation of food. Let us be your go-to-source for the best fires.\n\n[35]\nTitle: Metal Ginkgo Leaf Ornaments, Gold Ginkgo Leaf Desktop Decoration Sculpture, Modern Creative Home Décor Accents Statue for Office, Bedroom, Bookshelf\nStore: inheming\nFeatures: 【Beautifully Designed】The Tabletop Ornament is vivid ginkgo leaves shapes, match with fashion light luxury gold, like the golden leaves in autumn, simple and elegant, highlights temperament. 【Marble Base】The base of the ginkgo leaf ornaments is made of marble, heavy base, stable and not easy to slip or fall, can decorate your home and add a modern fashion feeling. 【Suitable Size】The ...\nDescription: Metal Ginkgo Leaf Home Decor Statue, Modern Creative Collectible Figurines Decorative for Coffee Table Desktop Shelf Centerpiece, Gold Ginkgo Leaf Art Sculpture for Dining Room, Office, Study, Studio Decor Ornaments Feature: Ginkgo means longevity, tenacity, composure and eternal love . Light luxury gold, simulated ginkgo leaves, beautiful in shape, like the golden leaves in autumn Marble base, heavy stable and ...\n\n[36]\nTitle: MULHUE Chinese Yixing Xishi Tea Pot Hand-painted peony Zisha Azure mud Clay Gongfu Teapot（160cc）\nStore: MULHUE\nFeatures: Xishi pots: yixing zisha genuine, Ball filter and sand is elegant natural. Size: 4.92*2.36 in; Capacity: 160cc Yixing pot is breathing, it can keep fresh tea leaves.It can also be used as a storage tea utensils, can make the tea very good fermentation. Natural Azure mud, High temperature burning production, safety and health; Exquisite workmanship and design.Password carefully, the surface ...\nDescription: Yixing teapots are meant for use with black and oolong teas, as well as aged pǔ'ěr tea. They can also be used for green or white tea, but the water must be allowed to cool to around 85 °C (185 °F) before pouring the water into the pot.\n\n[37]\nTitle: Vumdua Moss Ball, Natural Decorative Green Globes with Handmade, Hanging Balls Vase Bowl Filler for Home Party &Weddings Display Decor Props (2.1\"-Set of 12)\nStore: Vumdua\nFeatures: ❀HIGH QUALITY & NO TASTE: The moss balls are made of lightweight quality foam, soft fixed rope and natural dried moss. Natural dried, no additives, no irritating smell. The moss balls are the natural bowl filler decoration. ❀EVERGREEN & EASY TO CARE: The moss balls are processed moss balls. They are always green and don't need moisture, soil, fertilizer, and ...\n\n[38]\nTitle: His & Hers Masquerade Couples Venetian Design Masks - 2 Piece Silver Colored Set - Perfect Couple Mardi Gras Extravagant Butterfly Party Halloween Ball Prom\nStore: Unknown\nFeatures: Simply the most elegant and classic mask designed for anyone to wear to the most anticipated events! Wearing this gorgeous mask will give a stunning and lasting impression of a life time at any events you attend. Mask is carefully hand-made with the finest quality and eco-friendly materials. Excellent choice for Prom, Wedding, Fashion Shows, Mardi Gras, Costume, Dance Parties, ...\nDescription: BRAND NEW detailed-laser-cut eye mask is great for costume parties, masquerade parties, or any other occasions. This mask features beautiful construction for a comfort wear, finely strap tie, Unique Elegant Venetian Mardi Gras Masquerade Classic Mask Save now on this stylish new mask! It would be great to wear during a masquerade ball or with any costume. one size fit ...\n\n[39]\nTitle: Mabel Home Paella Pan Propane Gas Burners (20 cm/7.90 inc to 70cm/ 27.55 inch) (19.70 inch (50cm)\nStore: Mabel Home\nFeatures: Simple and Quick Handling , No Tools Required Low Weight , Little floor space required , Stepless gas regulation Powerful Heating , Perfect gas distribution. 3/8\" Female Connector will be fine to use, also Please use Low pressure Gas Hose. Healty Cooking, Low Gas Consumption Ideal for use home or outdoors , Efficient.\nDescription: 1 Regulating button of power 1 Ring High Quality butane or propena gas burner for large pans Independent heat controls, make this a perfect burner for all medium pans propene legislator included Material : Iron Power Rating : 5 Kw 30mbar Gas Consumption ( Approx ) : 0,36 kg / hr ( ) 7.90 Inch burner : 10.23 inch pan ...\n\n[40]\nTitle: Modway Sovereign Queen Diamond Tufted Performance Velvet Headboard, Pink\nStore: Modway\nFeatures: LUXURIOUS HEADBOARD - Vintage glamour style seamlessly blends with Sovereign’’s modern velvet upholstery and biscuit tufting details. This curved queen headboard will transform your resting space VELVET HEADBOARD - Soft and stain-resistant performance velvet covers this upholstered headboard providing sophistication, tactile luxury, and lasting comfort for an ideal repose and graceful design BUTTON TUFTING - Biscuit button tufting enhances visual ...\nDescription: Regal curves and a slightly curved silhouette blend with plush vintage glamour to create the Sovereign Performance Velvet Queen Headboard. A delightful focal point for any master suite or guest room, this upholstered velvet headboard for queen bed frames provides a soft, stain-resistant update for luxurious comfort while relaxing, reading, or conversing in bed. Solidly constructed from plywood and fiberboard ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

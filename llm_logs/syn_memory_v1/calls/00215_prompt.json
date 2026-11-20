@@ -1,0 +1,643 @@
+{
+ "call_id": "00215",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T03:36:22+0000",
+ "local": {
+  "batch_id": "b0215",
+  "item_ids": [
+   "I25579",
+   "I25797",
+   "I25880",
+   "I25886",
+   "I26059",
+   "I26294",
+   "I26418",
+   "I27022",
+   "I27107",
+   "I27820",
+   "I27829",
+   "I27964",
+   "I28444",
+   "I28480",
+   "I28509",
+   "I28542",
+   "I28654",
+   "I28934",
+   "I28983",
+   "I29548",
+   "I29697",
+   "I29910",
+   "I29970",
+   "I30049",
+   "I30097",
+   "I30192",
+   "I30643",
+   "I30872",
+   "I31498",
+   "I31772",
+   "I31893",
+   "I33032",
+   "I33180",
+   "I33357",
+   "I33457",
+   "I33522",
+   "I33569",
+   "I33734",
+   "I34162",
+   "I34244"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: Immersion Hand Blender, Aifeel 5-in-1 Stick Blenderice blade,with Ice Crusher 500ml Food Grinder/Chopper, 600ml Container,Milk Frother,Egg Whisk ,Puree Infant Food, Smoothies, Sauces and Soups(red)\nStore: AIFEEL\nFeatures: EASY TO CLEAN & SAFE. Detachable attachments are easier to clean, chemical free with ETL, dishwasher safe and BPA free. MILK FROTHER ATTACHMENT: Portable hand-held milk frother makes milk foam for your coffee. MORE POWERFUL. 300 Watt powerful hand blender with Freely adjustable speed + Turbo Mode for milk shakes, soups or baby food. Low noise and shake. HIGH-EFFICIENCY BLENDER. ...\n\n[2]\nTitle: 9Pc Bar Tool Accessory Set- With Cocktail Shaker, Perfect Kit for Bartending and Mixing Drinks, Shaker, Strainer, Stirring Spoon, Muddler, Jigger, Tongs, & Cutting Board Included-By: On The Rox\nStore: On The Rox\nFeatures: PROFESSIONAL DRINK MIXING SET: The On the Rox Bar Kit includes everything you need to be a professional bartender. From the 3-piece cocktail shaker with built-in strainer to the 2-ounce Jigger to the stainless steel ice tongs, you’ll be prepared for Mojitos, martinis, and any liquor in between. DRINK VERSATILITY: Whether you’re at home making drinks for a party or ...\nDescription: Nothing makes a party more fun and more delicious than a Stainless Steel Cocktail Shaker Set from On the Rox. When you’re looking for the best barware set on the market, look no further than the 9-Piece Stainless Steel Cocktail Shaker Set from On the Rox . Designed with all the tools you need to be the best martini, mojito ...\n\n[3]\nTitle: ANNICEE Condiment Squeeze Bottles 16 Oz 5 Pack with Flip Top Cap, Sauce Squirt Bottles For Oil,Ketchup,Water,BBQ-Condiment Set of 5 with 8 Labels and1 pen (16-oz-Bottles-5) BPA-free\nStore: ANNICEE\nFeatures: 【Material】Sauce squeeze bottle Made of food grade PP5 material, High Temperature Resistant, Use it with confidence. 【Package】5 pack of 16 oz bottle, 8 Labels and 1 pen(The written label is best used after 12 hours) 【Reputable】Our product is more exquisite and of better quality. 【Easy To Use】The wide mouth of the sauce bottle makes it easier and cleaner to pour ...\n\n[4]\nTitle: Worth Imports 1.5\" Seed, Set of 2 Candle Ring, 1.25\", Red\nStore: Worth Imports\nFeatures: Our red pip berry candle ring with leaves has many uses. It will look great surronding a taper candle, as a napkin ring or place it on the lamps of your chandelier A Cluster of red berry pips Use for candle ring, napkin ring or on a chandelier 1.5Inner diameter\nDescription: Our red Pip Berry candle ring with leaves has many uses. It will look great surrounding a taper candle, as a napkin ring or place it on the lamps of your Chandelier.\n\n[5]\nTitle: Restlrious Sous Vide Container 12 QT with Lid and Fixed Rack and Insulating Sleeve, Compatible with Most Sous Vide Models, Slow Cooker Clear Transparent PC Material Heat Resistant Sous Vide Pot Food Grade, 1 Pack\nStore: Restlrious\nFeatures: Unique Design: With the fixed rack on its lid, you don’t need to set up the food on a separated rack which makes it hassle-free in operation. Meanwhile, it heats up quickly than others through the thermal conductivity of stainless steel rack which saves both your time and effort Lock In Heat: Insulating rubber sleeve is a great helper to ...\n\n[6]\nTitle: World of Wonders Ancient Guardians Golden Elixir Dragon Wine Bottle Holder | Dragon Decor | Bar Decor | Wine Bar | Wine Kitchen Decor | Bar Decor and Accessories - 9\"\nStore: World of Wonders Gifts\nFeatures: 🐲OVERVIEW: World of Wonders has done it again with with the \"Golden Elixir\" Dragon Wine Holder. Dragon fans you are in for a treat drink the Elixr of the Gods with this awesome wine holder. 🐲QUALITY: Crafted by World of Wonders top designers created from ploy-resin and hand painted in-house. 🐲SIZING: The \"Golden Elixir\" Dragon Wine Holder measures in at ...\n\n[7]\nTitle: Enchanted Talavera Hand Painted Ceramic Spoon Rest Kitchen Counter top Utensil Holder For Spoons Spanish Mexican Decorations (Multi)\nStore: Enchanted Talavera\nFeatures: Enchanted Talavera hand-painted 10\" x 4.75\" ceramic spoon rest utensil holder KEEPS COUNTERS CLEAN: Glazed LEAD FREE ceramic is easy to clean and keeps wet utensils off of counters. HAND WASH: While very durable and high quality we recommend hand washing to keep the integrity of the bright hand painted design Each handmade spoon rest is painted one at a ...\nDescription: Enchanted Talavera pottery pieces are rare and truly one of a kind. These pieces are not mass produced in factories! Made of fine HIGH QUALITY lead free ceramic and hand painted in Mexico by skilled artisans one by one so that no two pieces are exactly alike. Due to the handmade nature, the item that you will receive may have ...\n\n[8]\nTitle: Christmas Holiday Napkin Rings Set of 6 for Spring Summer Easter Valentine's Day New Year's Even Party Gifts Favor Table Holders (Christmas Tree - Gold, 6)\nStore: LABJULY\nFeatures: 🎄 Christmas-themed napkin rings set of 2 4 6 8 12, variety of styles and package for your chooseing. 🎄 Decorate gold or silver table napkin decor settings and enhance holiday bouquets and centerpieces more brilliantly. 🎄 Our large variety of holiday easter napkin rings allows you to transform your table for any season or occasion. Perfect for birthday, spring, ...\nDescription: Even the tiniest of details can make a big impact on the look of your tables cape for a special get-together. Here are all kinds of delicate,wonderful Christmas Napkin Rings Set. They are adjustable to accommodate thicker or thinner napkins. They have such a lovely look and will add class and elegance to your table setting, either at special occasions ...\n\n[9]\nTitle: TXIN Love Heart Shape Springform Pan, Mini 4 Inches Non-Stick Carbon Steel Cake Pan Tin Mold Baking Cheese Bread Jelly Tray, Set of 2\nStore: TXIN\nFeatures: Material: Carbon Steel with Non-stick Coating; Size: 11x 11 x 5cm/4.33 x 4.33 x 1.97in Made of durable carbon steel and featuring a quick-release mechanism, this piece makes the perfect heart cake every time. Perfect for mini cakes, mini cheese cakes, tortes and frozen desserts. Dark finish to absorb rather than reflect heat, leak-proof tight seal prevents messy spills. Hand ...\n\n[10]\nTitle: Norpro 133 Grip-EZ My Favorite Handy Peeler, Black\nStore: Norpro\nFeatures: Ideal handy swivel peeler that fits comfortably in your hand for fast, precision peeling! Peel through potatoes, carrots, cucumbers, apples, pears in seconds! The soft, santoprene handle is designed for a strong, comfortable grip. Ergonomically designed to fit perfectly for right or left hand use. Stainless steel blade that stays sharp.\nDescription: Measures: 3\" x 2. 125\" x 1. 375\" / 7. 5cm x 5. 4cm x 3. 4cm. Ideal hy swivel peeler that fits comfortably in your h for fast, precision peeling! Peel through potatoes, carrots, cucumbers, apples, pears in seconds! The soft, santoprene hale is designed for a strong, comfortable grip. Ergonomically designed to fit perfectly for right or left ...\n\n[11]\nTitle: JoyJolt 3pc Slim Cocktail Shaker Set. 24 oz Margarita Martini Shaker Drink Mixer & Cocktail Strainer Lid, Double Jigger, Long Bar Spoon. Mixology Bartender Kit Shakers, Bar Tools for Home Bartending\nStore: JoyJolt\nFeatures: Hold It, And See: The first thing you’ll notice about the Slim JoyJolt Cocktail Set is the shape of our shakers! Because, not every hand can handle a wide bar shaker and not all drinks are alcoholic! So yes, you can use it like a non-alcoholic shaker bottle without people looking at you strange. What’s In This Unique Bar Set? ...\n\n[12]\nTitle: Kuhn Rikon DM Anniversary Cooker 3.5-L\nStore: KUHN RIKON\nFeatures: Blue Plastic Valve Cover With Cooking Times Convenient, smaller-sized limited edition Cooker has times for 20 popular dishes Cook times are printed on its blue steam diffuser Trivet for steaming\nDescription: The Kuhn Rikon Duromatic 3.5-Quart Pressure Cooker features an automated lid-locking system and safety release back-up system to give you ultimate peace of mind. Its spring-loaded valve eliminates guesswork. You see the exact pressure and know exactly when to start and stop cooking. So, there is no danger of overcooking and no noisy steam escapes. It's blissfully quiet. Cook healthy ...\n\n[13]\nTitle: KitchenAid Burr Coffee Grinder - KCG8433 - Black Matte\nStore: KitchenAid\nFeatures: Our grinder automatically produces the ideal amount and consistency of grounds for every drink selection with Smart Dosing Technology. Getting consistent grind size means delicious brewing every time. Achieve consistent grind sizes for all brew methods from French Press to Espresso with the KitchenAid Burr Coffee Grinder. Discover your perfect grind, for every kind of brew. With 70 precise settings ...\nDescription: Designed for your perfect grind, every time. This KitchenAid Burr Coffee Grinder achieves consistent grind sizes for all brew methods from French Press to Espresso and so much more, with 70 precise settings. The Automatic Smart Dosing Technology takes the guesswork out of dosing and automatically adjusts grind time to deliver the proper volume and consistency. And, its compact design ...\n\n[14]\nTitle: Palais Glassware Elegant Bougeoir Collection, Set of 3 Hurricane Candle Holders (Mercury Crackle Finish)\nStore: Palais Glassware\nFeatures: Features a glass top that accommodates 3\" pillar candles or sphere candles (not included). Set includes one each of the 12\" H, 14\" H and 16\" H. Made using glass with a long stem. Great for decorating or gifting to impress friends and family Perfect as a Dining Room Centerpiece. Hand Wash recommended.\nDescription: Palais Glassware Elegant Bougeoir Collection, Set of 3 Hurricane Candle holders add a bit of flair and bring subtle warmth to your living space. Elegant enough for special occasions, but you'll want to leave them out every day. Bring a touch of royalty into your home with this Set of spectacular tall hurricane candle holders. Made up of glass , ...\n\n[15]\nTitle: Bisetti Milano Adjustable Salt Mill Grinder, 6.9 Inch, Clear\nStore: Bisetti\nFeatures: Quality Salt Grinder– The mechanism of Bisetti’s salt mill is made of high resistant ceramic to preventing your mill from rusting. All the metal components of the salt mill is made of stainless steel to prevent rusting. Environmentally Friendly– The use of FCS wood ensures the protection of worldwide forest resources. Mill body is made of clear acrylic, wipe clean ...\n\n[16]\nTitle: LINFIDITE Wine Glass Rack Under Cabinet No Drilling Stemware Rack Hanger Wine Glass Holder Kitchen Hanging Glass Storage Rack Organizer,White\nStore: LINFIDITE\nFeatures: SPACE SAVING & EASY ACCESS:this under-cabinet wire glass hanging storage rack ensures you have more space inside the kitchen cabinet,partition board, wine cabinet,and it makes your wine glasses well displayed and easy access EASY INSTALLATION STEMWARE RACK:comes in a screw-free simply design for easy assemble,and thanks to its easy slide on/ off hanging arm,it's convenient to hold 3 or 4 ...\n\n[17]\nTitle: Libeder Over the Door Shoe Organizer,24 Pockets Door Shoe Organizer Hanging, Narrow Door Shoe Rack with 6 Hooks, Hanging Shoe Organizer for Dorm Closet Door, Space Saving Shoe Holder Back of Door,Grey\nStore: Libeder\nFeatures: Non-woven fabric 【6-layers large capacity over door shoe organizer】 This door shoe hanger size is: 16.54\" x 6.5\" x 62\", a total of 6 layers, 4 pockets per layer, and at least 12 pairs of shoes can be stored. There is a zipper in the middle, you can split it into 2 identical small door shoe rack for closet to ...\nDescription: This door shoe rack contains 6 hooks, with a zipper in the middle. You can split it into 2 small shoe racks for use according to your own needs. Foldable design. When not in use, it can be folded up, does not occupy extra space, and is light and convenient to carry. The door shoe storage is not only applicable ...\n\n[18]\nTitle: Hampton Forge 8\" Bread Knife / Clear Blade Guard\nStore: Hampton Forge\nFeatures: HOLLOW-GROUND FINE-EDGE BLADES – Factory ground to a precision edge for clean cuts; crafted from very high quality stainless steel that resists corrosion, rusting and pitting. TRANSITIONAL APPEAL – This simple yet stylish pattern is compatible with any table setting and is good for every occasion. BALANCED HANDLE – Our cutlery set has an ergonomically designed handle for easy gripping ...\nDescription: Sleek, sharp and effortlessly stylish, the Kobe Bread Knife by Hampton Forge is the ideal choice for your slicing needs, featuring a serrated blade for cutting without crushing or tearing. With the reliable quality of stainless steel, Kobe's Bread Knife feature exceptionally sharp, serrated edges and handles that are ergonomically designed to fit the hand. The result is a clean, ...\n\n[19]\nTitle: BQLZR 10ml Transparent Plastic Empty Squeezable Solvents Dropper Bottles Pack Of 50\nStore: BQLZR\nFeatures: 10ml Transparent Plastic Empty Squeezable Solvents Dropper Bottles Pack Of 50\nDescription: Package Quantity:1 | Style Name:clear 10ml Transparent Plastic Empty Squeezable Solvents Dropper Bottles Pack Of 50\n\n[20]\nTitle: OXO Good Grips Citrus Zester With Channel Knife,Black\nStore: OXO\nFeatures: 2-in-1 tool easily creates citrus zest and garnishes Sharp, stainless steel holes easily zest citrus fruits Channel knife makes strips or twists for garnishes and cocktails Durable, stainless steel head stays sharp and won’t rust Soft, comfortable, non-slip handle\nDescription: Add a burst of brightness to everyday meals and take homemade cocktails to the next level with a trusty citrus tool that does double duty. The OXO good grips citrus zester with channel knife features sharp Holes that effortlessly zest citrus fruits, plus a channel knife that creates strips and twists. The soft, non-slip handle nestles comfortably in your hand, ...\n\n[21]\nTitle: OXO SteeL Cocktail Strainer and Double Jigger\nStore: OXO\nFeatures: Two sided - flip for different measurements Soft, comfortable grip for pouring Soft, non-slip finger rest Raised lip prevents liquids from dripping\n\n[22]\nTitle: Sabatier Predictive Oven Probe Thermometer, Black\nStore: Sabatier\nFeatures: Predictive technology estimates doneness based on oven and internal temperature readings 4 active displays show current temp, oven temp, time, and estimated ready time 5 meat and taste settings Programmable temperature range from 32 to 500 degrees F or you can easily convert to Celsius Stainless steel probe\nDescription: This Sabatier Predictive Oven Probe Thermometer features technology that estimates doneness based on oven and internal temperature readings. 4 active displays show current temperature, oven temperature, time, and estimated ready time. Thermometer has a programmable temperature range from -20 to 500 degrees F and features 5 meat and taste settings. Probe is made of stainless steel.\n\n[23]\nTitle: Goneby Glass Teapot with Infuser,Tea Pot Stovetop Safe Blooming and Loose Leaf Tea Maker Set (600ML)\nStore: Goneby\nFeatures: Elegant Glass Tea Kettle – Our tea pots with infusers for loose tea and tea bags is made with lead-free borosilicate glass to give you a clear view of your boiling water on the stove. Removable strainer –Filtering the piece perfectly catches all those loose tea leaves or fruit slices and keeps them from going into your teacup or glass ...\nDescription: There’s nothing quite like starting the day with a fresh cup of breakfast tea, staying revitalized in the afternoon with energy- boosting green tea, or relaxing after a tough day with a nice cup of chamomile. That’s why we developed this Glass Tea Pot with removable strainer that makes it easier to brew loose leaf tea, so you can always ...\n\n[24]\nTitle: Amazon Basics 9inches Quad-Fold Box Spring, Mattress Foundation, Easy to Assemble, Full\nStore: Amazon Basics\nFeatures: Full-size box spring with a removable cover is adaptable for use on a bed frame or platform bed as a mattress foundation (includes box spring only) Quad-fold design allows for easier maneuvering through tight spaces, like staircases and doorways Durable black steel frame with a poly jacquard removable cover that zips into place Sets up easily in about 30 seconds ...\nDescription: Product Description Amazon Basics 9inches Quad-Fold Box Spring Mattress Foundation with Removable cover, Easy to Assemble, Full From the Manufacturer Amazon Basics\n\n[25]\nTitle: Spring Chef Professional Box Grater, Stainless Steel with 4 Sides, Best for Parmesan Cheese, Vegetables, Ginger, XL Size, Purple\nStore: Spring Chef\nFeatures: Fantastic Results Without The Fatigue - With minimal effort you can perfectly shred and slice cheese and vegetables. Get creative and make dinner exciting again by grating, slicing and making fresh zest to take your meals to another level. Best of all, it's dishwasher safe and backed by a Lifetime Warranty. Food Prep Done Fast With Our New Extra Wide ...\n\n[26]\nTitle: Olive Oil Dispenser Bottle - 17 Oz Glass Oil Bottle Cruets No Drip, Oil Container For Vegetable Olive Oil，Lead-Free Glass Oil Dispenser\nStore: SY-Athena\nFeatures: ❤HIGH QUALITY -Clear glass bottle,beautiful and practical, more safe and reassuring. Soft leather ring, good seal, unique anti drop oil leakage nozzle with the clear scale,accurte oil control ❤SIZE AND CAPACITY - Height - 9.5Inches,Width - 2.6 Inches,Volume 17 ounce(500)ml,and the large bottleneck make it easy to refill the oil without additional funnel and wash easily ❤CONVENIENT DUMPING AND CLEANING–The ...\nDescription: Specifications: Material:BPA free spout+Stainless steel cap+Borosilicate Glass Here are more reasons to love this glass cruet set: ❤Exclusive design horn mouth oil pot,Your great choice for olive oil dispenser .Nice shape and great handfeel that will increase your passion in cooking 。 ❤The ergonomic glass bottle design gives you full control to precisely pour the amount of olive oil you ...\n\n[27]\nTitle: NFL Kitchen Knives - Set of 5 Stainless Steel Kitchen Knives - Chef Knife, Bread Knife, Carving Knife, Utility Knife, Pairing Knife - Durable & Dishwasher Safe - Ideal Gift for Mother's Day - Best Gifts for Mom, Wife, Grandma, ...\nStore: sportsvault\nFeatures: COMPLETE SET: This kitchen knife set includes all the essentials for everyday food prep: chef knife, bread knife, carving knife, utility knife and paring knife COMPLETE SET: This kitchen knife set includes all the essentials for everyday food prep: chef knife, bread knife, carving knife, utility knife and paring knife OFFICIALLY LICENSED: Features team printed artwork which makes them great ...\nDescription: From carving a delcious Sunday roast to chopping up vegetables, this 5-Piece Kitchen Knife Set from The Sports Vault is great to have on hand in your kitchen for every day food prep. Each set includes a chef knife, bread knife, carving knife, utility knife and paring knife and all made from high quality 430 stainless steel. Features team printed ...\n\n[28]\nTitle: Orblue Black & Silver Slotted Spaghetti and Pasta Server\nStore: Orblue\nFeatures: Scoop measured portion of angel hair, linguini & other pasta onto your plate without it slipping off Server features deep, strainer basket that quickly drains excess water from pasta before serving Large, long-handled fork is heat-resistant so you can use it to stir pasta in boiling water safely Features evenly-spaced metal tines for twirling wet, slippery pasta with a quick ...\n\n[29]\nTitle: First Class Electric Spice and Coffee Grinder Stainless Steel Herb Grinder\nStore: Quizinary (TM)\nFeatures: MULTIPURPOSE DURABLE GRINDER – While this is ideally for grinding rock salt and peppercorns and other spices that needs grinding it can also be used as a coffee grinder which is why this proves to be a multipurpose product. Herbs can also be grinded using this latest innovative product from Quizinary. It is equipped with ceramic cylinders that is non-corrosive, ...\nDescription: Say goodbye to routine cooking and say hello to fine cooking! Quizinary’s First-Class Electric Spice and Coffee Grinder Stainless Steel Herb Grinder is an extraordinary if not revolutionary product. It operates with 4 * AA Batteries and will ground or mill your spices efficiently. Check out the photos and be amazed!\n\n[30]\nTitle: Cuisinart SG-10 Electric Spice-and-Nut Grinder, Stainless/Black, Mini\nStore: Cuisinart\nFeatures: Electric spice-and-nut grinder with durable stainless-steel blades Heavy-duty motor; push-top lid for simple on/off control Bowl holds 90 grams; extra storage space in lid; nonslip rubber feet Dishwasher-safe lid and bowl; instruction manual with recipes included Product Built to North American Electrical Standards\nDescription: There's nothing quite like the smell and taste of freshly ground spices. And with the Cuisinart Spice and Nut Grinder it's easier than ever to efficiently rind any spice or create original, tantalizing spice blends. The blade is exclusively designed to grid spices and nuts and the simple press-down lid starts the grinding process with one touch, sealing in all ...\n\n[31]\nTitle: meocr Kids Desk and Chair Set w/Bookshelf,Child Student School Desk Height Adjustable Children Sturdy Table Wood Grain Surface Tiltable Tabletop/Sliding Drawer Storage Pink\nStore: mecor\nFeatures: KIDS DESK-Tiltable desktop (0-50°) provides better angle for drawing or painting,promotes good posture for children ,non-reflection surface protects kid’s eyesight ADJUSTABLE CHILDREN'S DESK-Both desk and chair are height adjustable to keep up with your fast growing kids,can easily satisfy children at any age (3-15 Years).Desk height is adjust with a rotary knob/For the chair, you only need to manually lift ...\n\n[32]\nTitle: Lunch Bag Kids - Reusable Insulated Lunch Box for Boys & Girls with Adjustable Dividers & Strap, Safe Reflective Stripes, Name Tag Holder, Cooler Lunch Bag for School & Picnic Dinosaur Bento Bags\nStore: SysMual\nFeatures: Lovely Pattern: SysMual lunch boxes is printed with various vivid and interesting patterns, like space dinosaur, spaceship, planet and rocket design elements are designed to please both boys & girls. It is the best gift choice for a back-to-school season, birthday or daily use. Unique Design：Built-in Removable Divider could separate cold or warm food to keep them fresh and better ...\n\n[33]\nTitle: Wusthof 12-Inch Magnetic Knife holder\nStore: Wüsthof\nFeatures: Compact size attaches to wall or cabinet Strong magnets will hold larger knives Allows you to view your knife selection Mounts with only 2 screws\nDescription: This 12-in. long magnetic knife bar from Wusthof features a powerful magnet to hold your knives. Place this holder near your cooking center to keep your knives in view and in easy reach. Hanging hardware is included.\n\n[34]\nTitle: PC Gaming Chair Ergonomic Office Chair Cheap Desk Chair High Back Racing Computer Chair with Lumbar Support Adjustable Arms Headrest Task Executive Swivel Rolling Chair for Adults Girls,White\nStore: BestOffice\nFeatures: COMFORT FROM EVERY ANGLE - Our brand-new ergonomic racing chair is thickly cushioned for maximum comfort, whether you’re spending long hours at the office, in front of the computer, or PC gaming. Covered with breathable premium PU leather, the chair is equipped with freely adjustable lumbar support and a headrest pillow to protect your spine and neck, while the adjustable ...\n\n[35]\nTitle: MISSLO Hanging Jewelry Organizer 80 Clear Pockets & 7 Hook Loops Storage for Storing Jewelries, Earrings, Necklaces, Makeups, Hair Accessories organizers in Closet, Travel, RV\nStore: MISSLO\nFeatures: Dual-sided jewelry hanging organizer with 80 transparent Pockets and 7 Hook Loops, which fits makeups，hairbows，bracelets，earrings for save lots of room than jewelry box / stand, easily plan your clothes to your accessories; 7 Hook Loops on the top for long necklaces without tangle, durable seams in the waist to creat a interlayer for avoid your items slidded out, you can ...\n\n[36]\nTitle: Jofran Inc. Stately Home Traditional 60\" Breakfront Solid Rubberwood Console Table with Built-in Storage Drawers\nStore: Jofran Inc.\nFeatures: Navy Breakfront Detail Distressed wood accent marks and holes should be expected Middle Drawer Dimensions: 23\"W X 10\"D X 3H Side Drawer Dimensions: 11\"W X 10\"D X 3\"H\nDescription: Add a touch of elegance to your hall, Entry way, living room, or any room short on space. At only 15\" Deep, these Consoles are an excellent display and storage solution to narrow or tight areas. Available in white, Navy, and antique mahogany finishes.\n\n[37]\nTitle: New Star Foodservice 24135 1-Piece Heavy Duty Chrome Plated Zinc Alloy Lobster Cracker Nutcracker Lobster/Crab/Nut/Seafood Cracker 6-1/4\"\nStore: New Star Foodservice\nFeatures: Constructed of commercial-grade Chrome Plated Zinc Alloy for long lasting durability Ergonomic design with smooth handles improve ease of operation and adds an attractive look Built with a durable hinge, jagged teeth and a lobster-crushing grip Great for lobster, shell fish, oysters, crab shells and all of your favorite nuts Measures approximately 6.25\" and quantity options include single piece or ...\nDescription: New Star Foodservice believes in providing quality. That is the reason we focus on developing essential kitchen products that stand up to the high volume and heavy use environments of restaurants, while also providing the functionality and durability that cooks of all backgrounds utilize to be successful. Our quality also goes beyond our products thanks to our wonderful and resourceful ...\n\n[38]\nTitle: Miles Kimball Stainless Steel Shakers by Miles Kimball\nStore: Miles Kimball\nFeatures: Made with quality 18/10 stainless steel 3 3/4\" high x 2 3/4\" diameter Tops twist off for easy refilling Include slide-on plastic covers for when not in use Dishwasher safe\nDescription: Did your mother or grandmother have stainless steel shakers like this? These big stainless salt and pepper shakers are quality 18/10 stainless steel, with slide on plastic covers for when they're not in use. The handles feel right, and the tops twist off for refilling. Dishwasher safe stainless ste\n\n[39]\nTitle: Lukeight Stuffed Animal Storage Bean Bag Chair, Bean Bag Cover for Organizing Kid’s Room - Fits a Lot of Stuffed Animals, Large/Chevron Army Green\nStore: Lukeight\nFeatures: Bean bag cover can hide kid's stuffed animals and all soft items, creating a fun bean bag chair 100% cotton canvas, soft, durable and cozy. Children love sitting on this storage bag to watch TV, read book or sleep every day Large size can hold about small stuffed animals 95, medium stuffed animals 45, large stuffed animals 20 or 100 ...\nDescription: Package 1 x bean bag cover only ( beans and stuffed animals are not included ) Material 100% cotton canvas Size Large size can fit 50+ plush animals or 100L beans X-Large size can fit 90+ plush animals or 200L beans Easy Care Machine washable Dry naturally Do not bleach Do not iron Guarantee If you are not satisfied with ...\n\n[40]\nTitle: Omega Vertical Slow Masticating Juicer, White (Discontinued by Manufacturer)\nStore: Omega\nFeatures: Low speed vertical masticating juicer Includes heavy duty juicing screen Auto cleaning system UL household and commercial approval Provides continuous juicing with automatic pulp ejection VOLTAGE: 110V\nDescription: The VRT350W is designed to be compact, contemporary and productive. Most juicers process at a speed of 1,650 to 16,000 rotations per minute, destroying many healthy enzymes and causing juice to degrade shortly after being extracted. This low speed juicing system processes at 80 rotations per minute, preventing oxidation and allowing juice to be stored for up to 72 hours ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

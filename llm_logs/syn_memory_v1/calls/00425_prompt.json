@@ -1,0 +1,643 @@
+{
+ "call_id": "00425",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T04:02:34+0000",
+ "local": {
+  "batch_id": "b0425",
+  "item_ids": [
+   "I02605",
+   "I02642",
+   "I02724",
+   "I02888",
+   "I03106",
+   "I03307",
+   "I03316",
+   "I03391",
+   "I03400",
+   "I03529",
+   "I03836",
+   "I03858",
+   "I03989",
+   "I03995",
+   "I04068",
+   "I04167",
+   "I04185",
+   "I04465",
+   "I04504",
+   "I04569",
+   "I04580",
+   "I04676",
+   "I04702",
+   "I04725",
+   "I04803",
+   "I04849",
+   "I04999",
+   "I05112",
+   "I05209",
+   "I05528",
+   "I05686",
+   "I05845",
+   "I05859",
+   "I05957",
+   "I06106",
+   "I06526",
+   "I06560",
+   "I06581",
+   "I06717",
+   "I06891"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: Guidecraft 12-inch Motion Stool Green - Kids Wiggle Chair and Active Core Engagement Wobble Stool for Desks and Tables with 360 Degree Movement | Classroom and Home Learning Seating\nStore: Guidecraft\nFeatures: Indoor seating alternative that promotes movement Provides great outlet for extra energy Durable, yet lightweight and easy to move Sizes available: 30.5 cm or 12” (3-4 years old), 38 cm or 15” (5-8 years), 45 cm or 18” (9 years to adult) and 50 cm or 20” (adult) tall Available in black, dark blue, green, natural, light blue and red\n\n[2]\nTitle: Heimorn Japanese Floor Mattress Futon Mattress, Thicken Sleeping Mattress Foldable & Portable Roll up Camping Mattress with Dust-Proof Cover, Bohemia Full\nStore: Heimorn\nFeatures: Comfortable and Supportive - This mattress is fluffy but also supportive because of the 5-layer structure(microfiber fabric, polyester filling, memory foam, polyester filling and microfiber fabric). Soft and breathable microfiber fabric makes it more comfortable. Perfect Quilting - Our square and triangle quilting help make the filling evenly. The mattress will fit your body better and provide a golden sleep. ...\nDescription: If you want an alternative to a traditional bed, a Japanese floor mattress is a good option to consider. It is especially convenient for someone living in a studio or other small space because it’s easy to carry and store. It looks very similar to a futon mattress but has a more pillow-like feel to it. It has to be ...\n\n[3]\nTitle: Baxton Studio RT295C-OCC Sacramento Mid-Century Modern Scandinavian Style Console Table, Dark Walnut\nStore: Baxton Studio\nFeatures: Mid-century modern console table Materials: solid rubber wood and MDF veneer Finish: Dark walnut Rounded angles for curvy silhouette Slatted shelf as the storage space for magazines and books\nDescription: Bold curves, angled legs and dark stained walnut finishing make the Sacramento Console Table an eye-catching addition to any home. The slatted open shelf is a striking design feature as well as a roomy compartment for magazines or plants. The solid rubberwood and walnut veneer make for a tactile, luxury finish, while clear lacquer brings out the minimalist beauty of ...\n\n[4]\nTitle: ReNext Stainless Steel Chopped Green Onion Knife,Kitchen Tool Slice Cutlery Vegetable Cutter Sharp Scallion Cutter Shred Knife\nStore: ReNext\nFeatures: Vegetable cutter stainless steel blade slice cutlery sharp easy quick kitchen tool scallion slicer shredder Made from Stainless Steel Material, You Better to Clean It and Dry It So That Good for Maintain. Easy to use it, you can cut different shape which you like. Cover Design, Double Head Protection, Dust-Proof, Non-Slip Hand. Equipped with anti-skid base & safety holder, ...\nDescription: Product Information: Name:Stainless steel chopped green onion knife Material: steinless steel Size: 16*2.8*1.5cm Color: White (showed as the pictutes) Package Included: 1 x onion cutter\n\n[5]\nTitle: Le Creuset Square Dish Bonus, Cherry\nStore: Le Creuset\nFeatures: Oven, Freezer, Microwave and dishwasher safe. Resists chipping, cracking and staining Will not absorb odors or flavors Resists moisture absorption\nDescription: Le Creuset Square 9 inch dish with free 5 inch small square dish is perfect for a variety of recipes.\n\n[6]\nTitle: PREMIUM SIP Milk Carton Water Bottles 6 Pack - 17OZ/500ml Each - Clear Plastic, Unique, Stylish Design - Decorate Transparent Square Water Containers - Coffee - Gifts for Family/Friends (Color Set)\nStore: PREMIUM SIP\nFeatures: [ Lightweight & Durable ] Milk carton water bottles are made of a lightweight and durable material, making them easy to carry and able to withstand daily use. Whether you're heading to the gym, the office, or out on a hike, these bottles are a convenient and reliable choice for staying hydrated on the go. The material is also resistant ...\n\n[7]\nTitle: Disney Frozen 2, \"Sven Revival\" Cloud Pillow, 11\", Multi Color, 1 Count\nStore: Northwest\nFeatures: Polyester Features your favorite reindeer Sven 3D travel cloud pillow; extremely soft, Super stretchy, and ultra-comfortable Made of 94% Polyester & 6% Spandex Measures 11\" round\nDescription: Rest your head on this Disney's Frozen 2 \"Sven Revival\" Cloud Pillow by The Northwest Company. This pillow is so comfy, that when you lay down, you will fall fast asleep dreaming as if you’re floating on a cloud.\n\n[8]\nTitle: LIANYU 3 Large Rainbow Serving Spoons, 3 Rainbow Slotted Serving Spoons, 3 Rainbow Serving Forks, 3 Rainbow Serving Tongs, 9.8 Inch Stainless Steel Buffet Serving Spoons Forks Set, Dishwasher Safe\nStore: LIANYU\nFeatures: 12 Pieces serving utensils, our hostess set include 3 rainbow serving spoons, 3 rainbow slotted serving spoons, 3 rainbow serving forks, 3 rainbow serving tongs, this serving set would do well in serving foods, cooking food, distributing solid food, picking up food and straining food remnants from the natural juices Solid structure, this large serving spoons forks and tongs are ...\n\n[9]\nTitle: AzureGreen IBASH Curved Wooden ash catcher\nStore: AzureGreen\nFeatures: Occult & Magical Jewelry All Jewelry\nDescription: An elegant, yet function orientated design in wood with one end slightly angled as a holder for burning stick incense. 10-12Ó\n\n[10]\nTitle: Nazdasc 2 Pack Inner Liners for Bean Bag Chair Easy Cleaning Cover Seat Lazy Sofa Bean Bag Replacement Cover with Zipper-No Filler (27.5\"x31.5\"(70x80cm))\nStore: Nazdasc\nFeatures: 【Material】 Made of hand-selected fabrics with double-stitched, soft, flexible, and durable. 【Zipper design】Zippers are designed to help you fill and seal easily. 【Size】There are three sizes for you to choose from.They are separately suitable for 27.5\"x31.5\"(70x80cm )/ 31.5\"x35.5\" (80x90cm )/ 39.3\"x47.2\"(100x120cm) bean bag cover. 【Usage】It can help you clean your beanbags without having to refill them and keep your fillings ...\nDescription: Description: Our inner liners for bean bag can help you clean your beanbags without having to refill them and keep your fillings in place, they could be your great choice! Feature: Size: There are three sizes for you to choose from.They are separately suitable for 27.5\"x31.5\"(70x80cm )/ 31.5\"x35.5\" (80x90cm )/ 39.3\"x47.2\"(100x120cm) bean bag cover. Convenience: No need to transfer beans ...\n\n[11]\nTitle: Grey Cloth With Adjustable Back Klik Klak Sofa Futon Bed Sleeper Convertible Quality Lodge s269\nStore: LIFE Home\nFeatures: Sofa Dimensions 69\" x 33\" x 35\" Sleeper Dimensions (W x D x H): 69\" x 37\" x 13.5\" Black Microfiber With Adjustable Back Klik Klak Sofa Futon Bed Sleeper. 2 Position Function - Sturdy Wooden Legs. Ideal for Smaller Spaces Game rooms and Apartments Brand New\nDescription: Brand new klick klak futon. Unbeatable price. Fast shipping. Curbside Delivery.\n\n[12]\nTitle: Vienrose Small Photo Album 4x6, Mini Picture Book with Pockets, Clear Pages Holds 52 Photos, Leather Cover Postcards Photobook Black 1 Pack\nStore: Vienrose\nFeatures: PORTABLE ALBUMS FOR 4 X 6 PHOTOS: Each small photo books with individual pages and can display up to 52 pictures 4x6 inch. Designed with side insert pocket not only for well displaying photos of precious memories but also prevent cards from easily falling out. Best share happy moments in life such as wedding, baby shower, graduation, trip, birthday, anniversary ...\n\n[13]\nTitle: Nakpunar 25 oz Nordic Heavy Base Glass Liquor Bottle with T-Top Synthetic Cork with Bonus Regular Bottle Cork - Made in USA\nStore: Nakpunar\nFeatures: Nakpunar Brand Heavy Base Nordic Glass Liquor Bottle in 25 oz (750 ml) Comes with 2 closure: Synthetic T-Bar Cork and Natural Cork 3\" wide and 9\" high For full case order (12 bottles) please search: B0752T6SH2 - Same bottle regular Bottom : B084JTG3QD Perfect bottles for your liquors, beverages. Different closure will help you to keep wide variety liquid ...\nDescription: Nakpunar Brand Heavy Base Glass Liquor Bottle in 25 oz (750 ml)\n\n[14]\nTitle: VENCANN 2 Pcs Thicker Bathroom Soft Toilet Seat Cover Pad-Warmer StretchableFibers Easy Installation Cushioned Lid Covers, Washable and Comfortable Toilet Seat Cover Pads (blue)\nStore: VENCANN\nFeatures: A Perfect Toilet Lid Cover: this toilet lid cover provides coverage to your toilet lid from scratches and damage, while preserving your hands from a cold toilet seat Easy to Clean: simply throw your toilet lid cover into your washing machine and gently tumble dry on low; it will come out looking as good as new Beautiful Design: complement your ...\nDescription: Cleaning: For your health, we recommend that you clean the toilet seat regularly and replace it with a new one, as the toilet tends to accumulate bacteria and dirt. Put them in a mesh laundry bag and put them in the washing machine to dry. Don't worry about the fibers falling off, it is very easy to handle and care ...\n\n[15]\nTitle: ClosetMaid 97535 Adjustable Wall & Door 8-Tier Basket Organizer, 18\", , White\nStore: ClosetMaid\nFeatures: Multiple level tiers and adjustability allow for maximum storage capacity Mount over the door or on the wall Measures 77.5H x 18\" width x 6.6D Easy to assemble with all hardware included Material: epoxy coated steel Please note the depth of the basket is 4.5” D; The depth of the entire product including door hook is 6.6” D\nDescription: This stylish, space-saving adjustable 8-tier wall and door basket organizer from closet maid is the perfect Add-On to supplement storage. Perfect for organizing items in all areas of the home to quickly access commonly used items.\n\n[16]\nTitle: PalPlay Foldable Kids Picnic Table - Seats Four Kids, Red/Green/Blue\nStore: PalPlay\nFeatures: CHILDRENS ACTIVITY TABLE: Your children will love taking a little snack, coloring, making arts and crafts, and playing games with their friends on their Pal Play Foldable Picnic Table. FUNCTIONAL TABLE: Comfortably seats up to 4 children, includes 2 attached benches, and easily collapses for quick storage and transportation. The beautiful vibrant colors will appeal to any kid! CONVENIENT: Kids ...\nDescription: Product Description The whole family will enjoy the convenience and functionality of the PalPlay Foldable Picnic Table! This sturdy kids picnic table comfortably seats up to 4 children, includes 2 attached benches, and easily collapses for quick storage and transportation. The Palplay Foldable Picnic Table is an ideal kids’ activity table. Your children will love taking a little snack, coloring, ...\n\n[17]\nTitle: Replacement for Dyson DC41 DC65 DC66 UP13 UP20 Animal, Multi Floor and Ball Vacuums, Replaces Part # 920769-01&920640-01 (2 Post-Motor Filter & 2 Pre-Motor)\nStore: Funmit\nFeatures: ❤【PERFECT FIT】- Compatible with Dyson vacuum cleaner DC41 Animal, DC41 Animal Complete, DC41 Animal Complete Exclusive, DC41 Animal Exclusive, DC41 Animal Plus, DC41 Animal Total Clean, DC41 Exclusive, DC41 Multi Floor, DC41 Multi Floor Exclusive, DC65 Animal, DC65 Animal Complete, DC65 Animal Complete Exclusive, DC65 Animal Exclusive, DC65 Animal Plus, DC65 Multi Floor, DC65 Multi Floor Exclusive, DC65 Total Clean, ...\n\n[18]\nTitle: Kesote 100Pcs Wedding Party Table Name Number Place Cards, 3D Butterfly for Wine Glass Decoration Wall Decals, Pink and White\nStore: Kesote\nFeatures: PACKAGE - 100pcs laser cut matte paper butterfly, 50pcs in pink, 50pcs in white. SIZE - Approx. 4.3 × 2.8 inch each. DELICATE DESIGN - One wing hollowed, the other is blank for you to write, exquisite and adorable, go well with any colors. TABLE CARD - Used as name place cards, perfect decor for wine glasses ,cakes, name holder, ...\n\n[19]\nTitle: 16oz Amber Glass Beer Bottles for Home Brewing - 12 Pack with Flip Caps\nStore: Barcaloo\nFeatures: HEAVY DUTY GLASS - Our 16 oz beer bottles are made with durable, thick amber glass. Perfect for homebrewing, Kombucha, whiskey bottling, soda, cider, kefir, vinegar, oil, vanilla extract, and more. PACKAGED SAFELY to prevent breakage during shipping. KEEPS CONTENTS FRESH - Our Flip Caps are made with sturdy steel and thick rubber gaskets to provide an airtight, leak proof ...\n\n[20]\nTitle: LOSCATO Cold Brew Coffee Maker 1 Gallon Mason Jars Ice Coffee Dispenser 4L Capacity, Glass Pitcher with Removable Mesh Filter\nStore: LOSCATO\nFeatures: 【Homemade Ice Cold Brewed Coffee】Easily Make an Ice Coffee by own, get a gallon Smooth, Delicious Cold Brew Coffee in a short time, saves you money by eliminating the need for daily coffee shop visits. 【Hands of Immersion Cold Brew】Put the filter into the glass , put ground coffee and cold water.The suggested coffee-water ratio is around 1:8 , but ...\n\n[21]\nTitle: Can Rack Organizer, 2 Pack Stackable Can Storage Dispenser Kitchen Cabinet 3 Tier helf Holds up to 72 Cans for Kitchen Cabinet or Pantry - Dark Brown\nStore: Liheya\nDescription: BIG\n\n[22]\nTitle: MorningRising 8 PCS Black 360 Degree Rotating Scarf Hanger Adjustable Twirl Tie Rack Tie Belt,Multipurpose Organizer,Hook Ties Scarf for Closet Storage (4.4\")\nStore: Morningrising\nFeatures: Material:Sturdy PP plastic Size:4.4\"x 4.4\" x 4.3\" Holds securely up to 20 ties, space-saving and tidying up your closet 360 degree makes you easy to select your tie,scarf.Just need to turn it around and make your selection from your wrinkle free, neatly stored ties Great for organizing:ties,scarfs and much more\nDescription: 8 PCS Black 360 Degree Rotating Scarf Hanger Adjustable Twirl Tie Rack Tie Belt Multipurpose Organizer Hook Ties Scarf for Closet Storage (4.4\") Color:Black; Material:Sturdy PP Plastic; Packing List:8×Racks; Size:4.4\"x 4.4\" x 4.3\" Specification: 360 degree makes you easy to select your tie,scarf.Just need to turn it around and make your selection from your wrinkle free, neatly stored ties.Great for ...\n\n[23]\nTitle: Michael Anthony Furniture Phoenix Full Size Sofa Futon, Butternut Wood Frame with Suede Innerspring Mattress, Chocolate\nStore: Michael Anthony Furniture\nFeatures: Versatile, functional, smartly styled and over-the-top comfortable this futon set includes: 8-inch suede microfiber tufted mattress, sturdy hardwood frame Special Features: Side Loaded Technology allows you to easily convert from sofa to full size bed. Tray style arms creates a handy beverage rest Frame: Sturdy solid hardwood construction with light honey oak (butternut) finish. Mattress Material: 100-percent polyester microfiber Construction: ...\nDescription: Our Rosemount Futon is a terrific addition to any living room, guest room or kids room. Versatile, functional and smartly styled this full size sofa bed will quickly become the most sought after location in your home. Tray style arms create a handy beverage rest and easily fold down when not needed. Equipped with \"side loaded technology\" this piece easily ...\n\n[24]\nTitle: 3/4'' Extra Support Anti Fatigue Comfort Mat for Standing Desks, Waterproof Kitchen Floor Mat, Non-Slip Standing Kitchen Mat for Offices, Home, Garages (Taupe Wood Grain, 20''x30'')\nStore: BROAD I HOME\nFeatures: 【MAXIMIZE YOUR COMFORT】Our premium 3/4'' thick anti fatigue standing mat gives support and comfort while you standing all day in kitchens, offices, garages, and laundry rooms. RELIEVE FOOT, KNEE, JOINT, and BACK PAINS by providing professional manufacturing techniques with supportive and high-density materials. If you spend a lot of time on your feet, an anti fatigue mat might be just ...\n\n[25]\nTitle: Tuxton Home Oval Fluted Creme Brule, Dark Chocolate, Set of 6; Restaurant Grade Nonporous Virtrified China; Thermal Shock Tested\nStore: Tuxton Home\nFeatures: Restaurant grade vitrified china - thermal shock tested, low permeability Tuxton Home products have been used and tested in restaurants Microwave, dishwasher, freezer, oven safe Passes ca prop 65 and all U.S FDA requirements for lead and cadmium exposure. Microwave, dishwasher, freezer, oven safe. Designed for heavy/ double duty use; Can go from freezer to oven to table\nDescription: COLORcode dinnerware and bakeware products are durable restaurant grade items actually used and tested in real restaurants . Vitrified china with lead free glaze is dishwasher, oven, microwave and freezer safe. Thermal shock tested, can go directly from freezer to oven. Durable so you will have them for many years and great looking so you will be proud to display ...\n\n[26]\nTitle: Link Shades Flat Roman Shades-Blackout, Thermal- (36\" W x 72\" L, Beige)-Linen & Polyester-Cordless\nStore: Furniture Fresh\nFeatures: Description: Contemporary Tailored Flat Face when in the down position ; Layered Folds in the Up Position. Looks as good as a Custom Made Shade; Cordless for child safety; Adjustable clutch to control the winding spring’s tension Fabric: Linen and Polyester Face Fabric ; Blackout Lining for privacy and sun light control Package Contents: One Cordless Shade including the mounting ...\n\n[27]\nTitle: Grant Howard Mason Classics Sugar Shaker 14 oz, Glass Sugar Dispenser\nStore: Grant Howard\nFeatures: Screw-on lid seals tight to prevent spillage Stores sugar for neat, easy and ready use Great for restaurants, food establishments and home kitchens Durable glass with vintage design adds Farmhouse appeal to décor Each has a capacity of 14 ounces and measures 3 inches in diameter by 5.25 inches tall\nDescription: With individual sugar and sweetener packets capable of making a mess at your dining establishment or home, the Grant Howard Glas Sugar Dispenser is the perfect tabletop accompaniment. Its silver screw-on lid with self-closing side spout allows for a measured pouring of sugar without the mess. The \"Old Fashioned\" vintage labeling adds rustic appeal to the decor and keeps your ...\n\n[28]\nTitle: HOMCOM Industrial Steel Tube Bar Table with Wood Top, Steel Frame, 2-Tier Storage Shelf, Adjustable Footpad, Pub Table for Kitchen Dining Room, Walnut\nStore: HOMCOM\nFeatures: Perfect Indoor Addition: Our stylish bar dining table with industrial steel tube for decoration, which combines simplicity and practicality to fit in no matter what style your dining room, kitchen, pub, or café. Spacious Design: Combining this bar table with a side storage shelf, wide tabletop, and 2-tier shelves offer space for storing or displaying daily supplies or collectibles. Anti-Toppling ...\n\n[29]\nTitle: TOPULORS Cheese Slicer Stainless Steel, Cheese Knife Heavy Duty Plane Cheese Cutter, Shaver, Server For Semi-Soft, Semi-Hard Cheese\nStore: TOPULORS\nFeatures: Cheese Slicer Material: Made of professional food-grade stainless steel, healthy, sturdy, and durable. Sharp Blade：Sharp blade cheese cutter, ensures thin, even slices. A perfect tool for slicing all of your favorite hard or soft cheeses. Comfortable Handle: Exquisite workmanship cheese knives plane, matte comfortable handle，perfect accessory for the cheese lover in your life! Easy to Use: Fits perfectly in your ...\n\n[30]\nTitle: Good Cook Glass Shaker, 5.5 oz, Clear\nStore: GoodCook\nFeatures: KITCHEN SHAKER: Perfect for a variety of spices and powders, such as powdered sugar, cinnamon, salt, pepper, and more DISHWASHER SAFE GLASS DESIGN: Eco-friendly glass design is dishwasher safe for easy cleanup and allows you to see inside of the holder EASY TO REMOVE TOP: Twist the removable lid on and off for easy filling BUILT-IN HANDLE: Makes the shaker ...\nDescription: Always have the perfect seasoning on hand for cooking or eating with the GoodCook Kitchen Shaker. This shaker is perfect for a variety of spices and powders, such as powdered sugar, cinnamon, salt, pepper, and more. The eco-friendly glass design is dishwasher safe for easy cleanup and allows you to see inside of the holder. When its time for a ...\n\n[31]\nTitle: KitchenCraft Chicken Shaped Egg Basket with Chrome Plated Finish, 34 x 26 x 24 cm\nStore: Kitchen Craft\nFeatures: What You'll Get - KitchenCraft Large Metal Wire Egg Basket, perfect for storing and displaying your eggs in style. Rustic Charm - The basket's vintage design and country-style finish add a touch of rustic charm to your kitchen. Convenient and Practical - This egg basket can hold up to 16 eggs and features a sturdy wire frame for long-lasting use. ...\nDescription: They say you shouldn't put all your eggs in one basket. But don’t listen to them. With KitchenCraft's chicken shaped egg basket, packing all your eggs into one place is a good thing! This traditional (but quirky) egg holder is the egg storage solution you never knew you needed. Pop your eggs inside – freshly collected from the farm or ...\n\n[32]\nTitle: SACHUKOT 3D Decorative Window Privacy Film No Glue Revomable Static Cling Frosted Film Reusable Anti UV Window Sticker for Home Office Irregular Pattern 23.62\" x78.7\"\nStore: SACHUKOT\nFeatures: ✔UNIQUE DIY DECORATION: This special irregular pattern window film can easy to cut into any size to meet your special demands. It is designed to upgrade your home decoration which can be used in Bathroom, Office, Kitchen, Balcony, Living Room, Bedroom and so on. ✔RAINBOW EFFECT: The 3D window film doesn't have any color. However, it would produce a rainbow ...\n\n[33]\nTitle: George Foreman GR36CB Jumbo Size Plus Grill with Cookbook\nStore: George Foreman\nFeatures: Large nonstick cooking surfaces for family-size meals Grills burgers, steaks, chicken, sausage, fish, shrimp, and vegetables Top and bottom grills cook foods in minutes 227-page \"lean mean fat-reducing grilling-machine\" cookbook included Patented grill design for healthy cooking\nDescription: Product description Offering large nonstick cooking, this jumbo-size George Foreman GR36CB version of the celebrated George Foreman Lean Mean Fat-Reducing Grilling Machine grills seven or eight burgers or chicken breasts at once. The electric appliance's appeal lies within the George Foreman GR36CB simplicity and countertop convenience--not to mention its fat-fighting ability. The double-sided grill cooks burgers, steaks, chicken, sausage, fish, ...\n\n[34]\nTitle: BonJour Coffee Stainless Steel French Press with Glass Carafe, 12.7-Ounce, Monet, Black Handle\nStore: BonJour\nFeatures: CRAFTED CARAFE: The French press is crafted from heat-resistant borosilicate glass with a polished stainless steel frame, high-dome lid, and plunger A BETTER BREW: French press coffee maker brews 12.7 ounces, equal to three 4-ounce espresso-sized cups GREAT COFFEE MAKER: French press features an easy-pour spout, comfortable handle, and an ingenious filtering lid to help reduce grounds and sediment in ...\nDescription: Product Description Savor authentic espresso-based and gourmet coffee drinks created with the classically styled BonJour(r) Coffee 3 Cup Monet French Press. Perfect for serving coffee for one to three, this French press is crafted from heat-resistant borosilicate glass and boasts a polished stainless steel frame and gleaming stainless steel high-dome lid. The stylish press brews 12.7 ounces - three 4-ounce ...\n\n[35]\nTitle: CATIXO 10 Tablets Cat Intestinal Cleanse\nStore: Kitchen Meister\nFeatures: (set of 4) 9 inch rolling pins (cylinder 3½ long) -2 red-2 blue Great for working with clay Perfect for clay or cookie dough Perfect for mom or dad's \"little kitchen helper\"\nDescription: Kitchen Meister silicone rolling pins, 9 x 3-1/2 inch (set of 4) rolling dough has never been so easy or sanitary super durable - they'll last a lifetime FDA approved food-grade non-stick silicone flexible, non-porous silicone will never fade, chip or split smooth surface- stain and odor resistant easy to clean by hand or dishwashers top rack Kitchen Meister silicone ...\n\n[36]\nTitle: RSVP Classic Kitchen Basics Red Marble Mortar & Pestle\nStore: RSVP International\nDescription: Red Marble 4.4 x 3.9 x 3.7 inches, 1.6 pounds Shipping weight 2 pounds A simple and elegant mortar and pestle that will fit any kitchen. Be the envy of your friends as they see this unique kitchen piece Hand wash onlyAre you one of those people who value their kitchen as an integral centerpiece to their home? A place ...\n\n[37]\nTitle: YITAHOME End Table Sofa Side Table Small Console Table with Storage Small Entryway Side Table Kitchen Table for Living Room Kitchen, Rustic Brown (FTLFST-0029)\nStore: YITAHOME\nFeatures: STURDY & DURABLE CONSTRUCTION- Made of sturdy matte-black iron frame and stable tabletop, this mini console table can hold up to 55lb. Adjustable feet ensure it adapts to uneven floors. MINIMALIST & VINTAGE FURNITURE- The classic black frame and rustic brown tabletop complement a modern, minimalist, or vintage style; classic will be never outdated 2-TIER MESH SHELVES- Hold more items ...\n\n[38]\nTitle: Funny Guy Mugs Always Be Yourself Unless You Can Be A Unicorn Travel Tumbler With Removable Insulated Silicone Sleeve, White, 16-Ounce\nStore: Funny Guy Mugs\nFeatures: COMES WITH INSULATED SLEEVE!!: This High Quality Silicone Sleeve Is Removable, Reusable, Eco-Friendly, Dishwasher Safe & Printed On Both Sides!! The Sleeve Provides A Better Grip, Protects The Image On The Tumbler & Can Be Used On Other Drinkware!! KEEPS DRINKS HOT OR COLD: Tumbler Features Double Walled BPA Free Plastic Plus The Insulated Sleeve Keeps Your Favorite Hot Or ...\n\n[39]\nTitle: Amazon Brand – Pinzon 400-Thread-Count Hemstitch Egyptian Cotton Sheet Set - California King, Light Grey\nStore: Pinzon\nFeatures: 100% Cotton Imported California King set includes flat sheet, fitted sheet, and 2 king-size pillowcases Closely woven with single-ply yarns, the fabric is lightweight and soft Lustrous, understated sheen; 6-inch hem with detailing on flat sheet and pillowcases Recommend washing before first use; Machine wash in cold and tumble dry on low Fitted sheet measures 72 x 84 inches and ...\nDescription: An Amazon Brand.\n\n[40]\nTitle: Mundial 5100 Series 6-Inch, Black Boning Knife, 14 x 3 x 1, BP5114-6\nStore: Mundial\nFeatures: 6-inch boning knife; curved, rigid blade for boning poultry and other meats Fully-forged; full tangs; high-carbon stainless-steel blades Long-lasting razor-sharp edges; perfectly-balanced, ergonomic, 3-riveted, polyacetal handles Quality and performance independently tested Made in Brazil; hand wash only; lifetime guarantee\nDescription: Product Description Mundial 5100 Series 6-Inch Boning Knife, Black This 6-inch boning knife is ideal for removing meat from the bones of poultry and many other foods. The blade's narrow, curved profile easily accesses hard-to-reach areas so you can excise meat more efficiently. For many chefs, nothing beats the ergonomic comfort or classic styling of fully forged cutlery in \"basic ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

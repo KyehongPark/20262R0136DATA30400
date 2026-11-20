@@ -1,0 +1,643 @@
+{
+ "call_id": "00756",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T04:39:42+0000",
+ "local": {
+  "batch_id": "b0756",
+  "item_ids": [
+   "I47994",
+   "I48730",
+   "I48737",
+   "I00177",
+   "I00260",
+   "I00984",
+   "I01971",
+   "I02692",
+   "I02737",
+   "I02867",
+   "I02941",
+   "I03002",
+   "I03247",
+   "I03297",
+   "I03647",
+   "I04243",
+   "I04304",
+   "I04571",
+   "I05801",
+   "I05958",
+   "I06453",
+   "I06685",
+   "I06750",
+   "I06853",
+   "I07493",
+   "I07561",
+   "I07573",
+   "I08191",
+   "I08465",
+   "I08849",
+   "I09354",
+   "I10132",
+   "I10261",
+   "I10738",
+   "I10822",
+   "I11415",
+   "I11419",
+   "I11668",
+   "I11893",
+   "I11924"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: Waring Commercial WSB55ST Stainless Steel Immersion Blender Shaft, 14-Inch,Black/Silver\nStore: Waring\nFeatures: Immersion blender shaft is completely interchangeable so that you can easily change the size of any of the other Big Stix blenders Made of stainless steel material Designed specifically for use with WSB25X, WSB50, WSB55, WSB60, WSB65, WSB70 and WSBPPW Big Stix immersion blender It is completely sealed and dishwasher safe Shaft measures 14-inch length\nDescription: Immersion blender shaft is completely interchangeable so that you can easily change the size of any of the other Big Stix blenders. Made of stainless steel material. Designed specifically for use with WSB25X, WSB50, WSB55, WSB60, WSB65, WSB70 and WSBPPW Big Stix immersion blender. It is completely sealed and dishwasher safe. Shaft measures 14-inch length.\n\n[2]\nTitle: KORVOS Magnetic Spice Rack,Magnetic Shelf Spice Rack for Refrigerator Foldable, Kitchen Storage Rack Multi-Function Storage Rack with 1 Paper Towel Holders under cabinet(3-Tier Black)\nStore: KORVOS\nFeatures: 【Quality selection】: Made of high-quality metal and super strong magnets, four-layer spray paint coverage, corrosion resistance, two models to choose from, medium load bearing 6kg, large load bearing 10kg, strong stability, not easy to rust, and long service life , Safety and health. 【Reusable】: retractable, no need for additional manual installation, foldable when not in use, small space occupation, rounded ...\n\n[3]\nTitle: BlissHome Nigella Lawson's Living Kitchen Small Salt Pig, Black\nStore: Nigella Lawson\nFeatures: Useful small salt pig Great for using at the table or at the stove Large salt pig and piglets pair also available\nDescription: A smaller version of the popular and original salt pig. Perfect for keeping those pinches of salt to hand without taking up too much work top space.\n\n[4]\nTitle: Luxury Ceramic Ginger Jar Display Lattice Hollow Vase Temple Jar Porcelain Storage Jars Ornaments for Desktop Office Gift Decoration, 27.5cm/10.83inch Height\nStore: rockible\nFeatures: 【Premium Material】Ginger made of ceramics, light and firm, exquisite smooth. light and firm, beautifully crafted artwork for home , living room decorations. 【Hollowed Out Design】This charming jar vase is hand hollowed out, exquisite craftsmanship. Makes the perfect gift for mom, bridal shower gift, wife birthday gift, and gift for any other special occasion. 【Ceramic Vase Decor】- This home accent piece ...\n\n[5]\nTitle: Diploma Frame with Tassel Holder (Tassel Shadowbox) & Certificate, Document, Degree Frame (2pcs); Diploma Frames 8.5x11 with Mat (Double Matted) Black over Gold with Real Glass\nStore: RAL Solutions\nFeatures: PROFESSIONAL STYLE: To complement the elegance of your diploma, certificate or degree, this lovely dark mahogany wood frame set features a black over gold matte with gold beaded trim, perfect for accenting your document with classy finesse. DOUBLE VALUE: This awesome duo offers you not one, but two document frames, one with a tassel holder! Use one as your high ...\n\n[6]\nTitle: 21st Birthday Candles Cake Numeral Candles Happy Birthday Cake Candles Topper Decoration for Birthday Wedding Anniversary Celebration Favor (Gold)\nStore: Syhood\nFeatures: Reliable material: the numeral birthday candles are made of wax material, non-toxic, odorless and durable, designed with beautiful color and pointed stick, not easy to fade, can be inserted into the cake to provide bright light, no worry about breaking the delicate cake surface Measurement: each numeral birthday candle size is approx. 5 cm/ 1.97 inches in length, approx. 11.5 ...\n\n[7]\nTitle: # 1A Extra Large Round Metal Tip\nStore: Unknown\nFeatures: Metal Tip\nDescription: Outline, lettering, dots, balls, beads, stringwork, lattice, lacework. Bold borders, figure piping\n\n[8]\nTitle: 100 Pack Gingerbread Popcorn Boxes for Christmas Party, Holiday Treats (3 x 6 x 3 In)\nStore: Juvale\nFeatures: Christmas Party Decorations: Complete your party decor with these holiday popcorn boxes; hand them out to guests as they arrive, or place on the dining tables for a festive look Multi-purpose: Not just for popcorn, use these Christmas boxes for treats, snacks, and to hold a wide variety of chips, french fries, and candy Reliable Quality: These holiday treat containers ...\nDescription: Add this set of 100 popcorn boxes to your gingerbread party decorations for an upcoming Christmas gathering. Each snack box features an adorable gingerbread design and measures 3.3 x 5.5 x 3.3 inches to ensure you have more than enough room to fill with snacks. Fill these boxes with your favorite treats like candy and chips to enjoy your snacks ...\n\n[9]\nTitle: JTQXX Cute 3D Chicken Hole Shoe Charms DIY Matching Shoe Decoration, 4PCS/Set Manual Shoe Accessories Trend Cute Buckle Fashion DIY Decor\nStore: JTQXX\nFeatures: Cute Shape: The shape of a cute pet chick can perfectly decorate your shoes. In this warm spring day, I give you infinite good mood and good luck. You can reap everyone's rate and eyes.Package Include: 2x Hen, 1x Chick, 1x Chicken Coop with Eggs. Interesting DIY decoration: you can adjust their body shape by interspersing in different holes, you ...\n\n[10]\nTitle: iPEGTOP Dish Drying Rack for Kitchen Counter Cabinet, 304 Stainless Steel Rustproof Dish Drainer with Wood Handle, Adjustable Drainboard Swivel Spout, Utensil Cutlery and Glass Cup Holder\nStore: iPEGTOP\nFeatures: 【MULTIFUNCTIONAL DISH DRYING RACK】 Take Everything You Need: iPEGTOP dish drying rack includes 1 dish rack, 1 utensil cutlery holder, 1 cup holder and 1 drip tray. All these parts could be adjustable and removable. it will keep your kitchen countertop free from drips and spills and make washing dishes less of a chore. 【DETACHABLE UTENSIL HOLDER and GLASS CUP ...\n\n[11]\nTitle: NatraProw Stackable Bento Box with Bag,\nStore: NatraProw\nFeatures: 【Bento Box Sett DIY ideas.\n\n[12]\nTitle: Leemone Replacement Wand Quick Release Wand Compatible for Dyson V15 V11 V10 V8 V7, Cordless Stick with Handheld Trigger Extension Rod Tube(Foldable -Blue)\nStore: Leemone\nFeatures: Compatible Model: Vacuum Replacement Wands for Dyson are compatible with Dyson V7 V8 V10 V11 V15 Outsize/Detect/Cyclone/Absolute/ Fluffy/ Motorhead/ Trigger/ Animal series cordless vacuum cleaner.【NOT】compatible with dyson v6/DC59/DC56/D44/D35. Please confirm your model carefully before ordering. Bendable Design: It can be used as an ordinary wand, or it can be bent to 180 degrees.The bendable design helps you bend down less ...\nDescription: Compatible with Dyson v7 v8 v10 v11 V15 vacuum cleaners. The foldable design helps you clean more efficiently under beds and sofas, and you can easily reach any corner of the floor to keep your house clean without bending down! Package Include: 1 x Vacuum Replacement wand Color: BlueProduct size: 26.8’’ Note: This is not a Dyson OEM product. The ...\n\n[13]\nTitle: Gifts for Women Ararg Tabletop Fire Pit, Tabletop Fireplace with Wooden Pad, Indoor Outdoor Mini Fire Bowl, Gifts for Him, Smores Maker, Isopropyl Alcohol and Ethanol White\nStore: ARARG\nFeatures: Clean Fuel: The Ararg table fire pit uses 91% isopropyl alcohol or more than 97% ethanol as fuel. It does not produce gas pollution. The table fire pit uses simple ethanol fuel, which is easy to find and affordable. Please remember not to ever pour/refill fuel onto open fire or when burner/fireplace is not cool to touch. Convenient: The movable ...\n\n[14]\nTitle: OYV silicone Whisk,Balloon whisks for cooking non scratch,silicone Stainless Steel & Silicone wisk,rubber whisk for nonstick cookware,8.5\"+10\"+11\",silicon whisk set of 3,Black\nStore: OYV\nFeatures: PROFESSIONAL SILICONE WHISK FOR COOKING NON SCRATCH:OYV silicone whisk head is made of 1.75 mm durable stainless steel wires coated in 0.4 mm professional non scratch silicone.Our professional Silicone material is softer and more flexible,with a more smooth surface that won't scratch or damage the surface of your pots, pans, or bakeware. STRONG AND SAFE:Silicone Whisk & wisk inner wire ...\n\n[15]\nTitle: Bivisen CD Case Wallet, 80 Capacity DVD VCD Media Blu-ray Case Wallet Holder Storage Organizer (Blue)\nStore: Bivisen\nFeatures: 【High Quality Material】Blue CD/DVD/VCD Case Wallet is made of durable, moisture & tear resistant Plastic +PP film + non-woven fabric material for long time use, protecting your CD/DVD well. 【Easy to Carry】With Hand strap, supplying a hand strap on the side of the case allows for quick transportation and easy grab. You can carry this CD case conveniently during exhibition ...\n\n[16]\nTitle: Vintage Copper Turkish TeaPot Tea Kettle Pot for Stovetop Stove Top Decorative Fancy Arabic Moroccan Party Serving Kitchen Antique Handmade Women Floral Colored Unique Style\nStore: Vissmarta\nFeatures: ✅ BEST TO BREW-UP AND POUR TASTY TEA with WOODEN HANDLE : Turkish teapot kettle and tea pots for stovetop is the best choice to brew up tea freshly and easily. Pouring tea is easy with large wooden handle Decorative copper teapot tea kettle pot for stovetop stove top handmade for women gift tea party or STURDINESS and CAPACITY: 2.1 ...\n\n[17]\nTitle: New Star Foodservice 22810 Aluminum Table Crumber, 6-Inch, Silver\nStore: New Star Foodservice\nFeatures: Aluminum table cumber with silver finish Measures approximately 6-Inch in length Discretely clips like a pen into apron or shirt pocket Perfect tool for clearing table crumbs between courses Durable, lightweight and easy to clean\nDescription: From the counter tops, to the tabletops, to the floors, a tidy dining area can lose its appeal with the appearance of even one of these infamous nuisances. Don't allow crumbs to gather. We have a cost effective product that combats those evasive driblets with style and ease. The Table Cumber was designed to clip into a shirt or apron ...\n\n[18]\nTitle: Pridebit Latest Fish Bone Tweezers Premium Quality Stainless Steel Fish Bone Remover Fish Deboner for Boning Salmon\nStore: Pridebit\nFeatures: NEVER WORRY ABOUT FISH BONES AGAIN. These high-quality easy-to-use fish bone tweezers will safely remove all bones and leftover scales from your fish. You’ll enjoy bone-free fish in a flash! PRECISE. The gently curved jaws align when squeezed, giving you precise control over slippery bones. NEW DESIGN COMFORTABLE GRIP. Pridebit Fish Bone Tweezers are made from smooth metal that’s comfortable ...\n\n[19]\nTitle: Sleeplace 14 inch Smart Wood Platform Bed,Natural ,Queen (SP14SF03Q)\nStore: Sleeplace\nFeatures: Unique design - the frame encloses the mattress to prevent slipping. 14.25 inch tall bed frame - more under-bed storage and box spring free. Strong pinewood slats help increase mattress life. This beautiful and sturdy bed-frame that is made of wood brings it's natural color to life will match any mattress. Assembly is seamless and easy – all the required ...\nDescription: 100% solid wood frame and wood slats provides strong support for mattress. No wobbling or squeaking, realizing soothing night sleep. Chic style suits for any home d¨cor.\n\n[20]\nTitle: Hohean Natural Fishing Net Decor with Light 79 x 59 Inch Decorative Creamy White Fishing Net Beach Theme Decor for Party Bedroom Home Wall Hanging Fish Net Decorations\nStore: Hohean\nFeatures: Package includes: you will get 1 piece of natural fishing net decor and 1 piece of 4m light with 40 LEDs; They will bring you a better decorative effect, which is suitable for you to decorate your home and other places you like Multi versatility: decorative creamy white fishing net with light can be hung to your wall straight to ...\nDescription: Natural fishing net decor with light 79 x 59 inch decorative creamy white fishing net beach theme decor for party bedroom home wall hanging fish net decorationsMulti versatility:Decorative creamy white fishing net with light can be hung to your wall straight to add beach element to your home, and the fairy lights add a warm and sweet atmosphere to your ...\n\n[21]\nTitle: Closet Culture by Knape & Vogt 1.375 in. D x 24.875 in. W x 1.375 in. H Steel Champagne Nickel Closet System Pole Kit\nStore: Knape & Vogt\nFeatures: CUSTOM DESIGN 1 in diameter steel closet pole designed for use with Closet Culture modular closet system DIY INSTALLATION Poles are easy to install and snap quickly into place on Closet Culture Closet Pole Hooks (sold separately) VERSATILE Connect multiple poles together for longer lengths INCLUDED (1) durable steel closet pole with a champagne nickel powder coat finish connector pieces ...\nDescription: The 23 in Closet Culture Closet Pole Kit's unique design allows multiple closet poles to be connected providing versatility to fit any size Knape & Vogt Closet Culture modular closet system in 2 ft increments Since 1898 Knape & Vogt has been specializing in the design manufacture and distribution of hardware shelving and storage solutions that enhance the beauty and ...\n\n[22]\nTitle: 7 Geometrical and Floral Ornaments Ukrainian Easter Egg Decorating Wraps\nStore: BestPysanky\nFeatures: Decorate 7 Easter Eggs in Seconds Plastic Easter Egg Sleeves Premium Quality Made in Ukraine\n\n[23]\nTitle: Wedgwood Gilded Weave\nStore: Wedgwood\nFeatures: Dishwasher Safe Vera Wang Wedgwood fine bone china that invokes themes of nature and spring Gilded Weave Collection Coordinating serveware sold separately\nDescription: Inspired by the Greek and neoclassical accents that renowned New York designer Vera Wang uses on her bridal gowns, the Gilded Weave Collection features beautiful fine bone china characterized by rich and ornate design details.\n\n[24]\nTitle: YOLENY Shoe Bench,3-Tier Industrial Shoe Rack,Entryway Shoe Storage Organizer,Shoe Shelf with Metal Frame, for Living Room,Hallway\nStore: YOLENY\nFeatures: MODERN STYLE DESIGN: simple industrial design style, suitable for a variety of styles of home decoration. The style is classic and durable. This style shoe stool brings a delicate touch to your home. COMFORTABLE SEAT: Smooth and comfortable top panel allows you to easily sit on it and take off your shoes. The strong steel structure can support a weight ...\nDescription: Stylish industrial style footstool Environmentally friendly wood that meets US carb certification Impeccable workmanship, durable frame, adjustable bottom legs The perfect size helps you save more space Subtle fusion of urban metal and rustic wooden tones Will bring warmth and character to any living room of any family Specifications: - Color: Rustic Brown - Material: Particleboard, Metal - Product Size: ...\n\n[25]\nTitle: Made In Cookware - 11\" Dinner Plates - Set of 4 - White - Porcelain England\nStore: Made In\nFeatures: Entrée Ready - These Plates are perfect for showcasing the main event of the meal without crowding the table Durable Construction - Made In Dinner Plates can be easily stacked without scratching each other. Plus, they are covered by a one year edge chip warranty. For Everyday Use - Not only are these Plates microwave, dishwasher, and freezer-safe, they can ...\n\n[26]\nTitle: Deluxe Large Cookbook Holder - Acrylic Shield With Cherry Wood Base - Made in the USA\nStore: Clear Solutions\nFeatures: Stop fumbling with heavy cookbooks in your kitchen and give them a place to rest with this beautifully crafted, large-sized cookbook holder. The cherry wood base is sturdy enough to handle any size book, and adjusts to a comfortable reading angle. The clear acrylic shield stands in front of your cookbook to protect it from cooking splatter. A stylish black ...\n\n[27]\nTitle: Twisted Bee Thick x 200ft, Organic Hemp Wick with Natural Beeswax Coating\nStore: Twisted Bee\nFeatures: 100% ORGANIC HEMP WICK - BEESWAX COATED. Undyed premium organic hemp beeswaxed twine. NATURAL ALTERNATIVE TO BUTANE LIGHTERS. Smooth and natural burn. SLOW BURNING, NO DRIPPING. Holds a lower temperature flame. 100% SATISFACTION GUARANTEE and outstanding customer service for no-risk purchasing. 200ft of Thick (~2.0mm), Premium Organic Beeswax Coated Rolled Hemp Twine. Ideal for larger candles such as container, pillar, ...\n\n[28]\nTitle: Grasslands Road Her Majesty 20-Ounce, Gorgeous 30 Crystal Embellished Black Wine Glass\nStore: Grasslands Road\nFeatures: For the wine diva Black color glass detailed with crystal and glitter embellishments Message reads \"Gorgeous 30\" Glass is 10.5 inches tall and 3.2 inches in diameter See all of our matching Grasslands Road Her Majesty gift items\nDescription: Grasslands Road whimsical and fun 30th birthday wine glasses are perfect birthday party accessories for celebrating the very special occasion. Keepsake glass features black stemware designed with pink flowers, whimsy swirls, polka dots, and crystal embellished birthday message that reads \"Gorgeous 60\". The large wine goblet holds 20oz. Four identical glasses are individually gift boxed in brown kraft paper box ...\n\n[29]\nTitle: Mr & Mrs Engagement Wedding Cookie Stamp Fondant Embosser 6cm (2.36 inches) Made in the UK for Baking, Cooking, Fondant, Icing, Cupcake, Cookie, Cake, Biscuits, Decoration\nStore: rhinogon\nFeatures: 🧁 This stamp creates beautiful designs in your cakes, fondants, cookies, and biscuits. We are committed to no single-use plastics in all our products or packaging. 🧁 Handmade cookie, cake icing embosser stamp made in the UK. All are dispatched using Amazon fulfilment services. 🧁 This stamp is made from high-quality, Food certified plastic (PLA made from corn) which is ...\n\n[30]\nTitle: ocharzy Plastic Soap Case Box Home Outdoor Hiking Camping Travel (Hot Pink, 4.7'' x 3.3'' x 1.8'')\nStore: ocharzy\nFeatures: Plastic Soap Case,100% brand new, from Ocharzy. Material: Plastic. Portable and convenient to use,very practical. Can be locked, the soap will not slip out. Perfect for travel, hiking and other outdoor activities.\n\n[31]\nTitle: Mimi Pack 24 Pack Tins 2 oz Shallow Round Tins with Solid Slip Lids Empty Tin Containers Cosmetics Tins Party Favors Tins and Food Storage Containers (Rose Gold)\nStore: mimipack\nFeatures: ★ HIGH QUALITY - Mimi Pack Premium Shallow Round Tins with Solid Slip Lids 2 oz Tin Cans are made from premium steel tin plates. These high quality small tins are made to be strong and durable have no sharp edges and are reusable making them eco friendly. Our metal tin plates make these tins sturdier than aluminum tins. ★ ...\nDescription: MULTIPURPOSE - These high quality metal tins with lids are great for a variety of uses and projects. Use them as storage for handmade lotions, beard balms, mini candle tins, creams, salve tins, balms, lip scrubs, sample packs, nail art, lipgloss, lip balm containers or any other cosmetics. Food grade makes them handy for altoid tins, favors tins, herbs and ...\n\n[32]\nTitle: PZOZ (4 Pack) Cord Organizer for Appliances, Kitchen Appliance Cable Bundlers Wrapper Winder Kitchen Storage Gadgets Organization Coffee Bar Accessories (Black)\nStore: pzoz\nFeatures: 【Keep Your Kitchen Organize】The clever design makes it easy to organize the cord of various small appliances. The product is made of high-strength and tough plastic + strong adhesive. The strong material can securely lock the thick power cord. 【Slender Design】Slim design does not take up space, makes it easy to wrap and organize longer power cords. And allows you ...\n\n[33]\nTitle: Bey-Berk Gold Plated Fortune Cookie, Metal Fortune Cookie Paperwieght, Proposal Gift, Bridesmaid Gift, Include Your Special Message, Gift for The Hostess, Girlfriend Proposal Idea\nStore: Bey-Berk\nFeatures: Unique Gift: Wow your boyfriend, girlfreind, bridesmaids, boss or the hostess! It's sure to give the wow factor to any recepient young or old. Excellent Quality: Constructed in high grade metal and utilizing only the best gold plating, our fortune cookie paperweight is forever the topic of conversation. Dimensions: Our fortune cookie is the perfect size and weight to make ...\nDescription: Gold Plated \"Fortune Cookie\" Box. Size 1.75\"H x 3.00\"W x 2.75\"D. Hinged gold plated fortune cookie is great for hidden messages.\n\n[34]\nTitle: Patriotic American Texas State Flag Oversize Portable Folding Lawn Arm Chair with Cup Holder\nStore: Northpole\nFeatures: Heavy Duty Polyester 600D Fabric Construction High Strength Durable 17.5mm Steel Frame Convenient cupholder and mesh pocket for drinks, magazines or newspapers! Supports up to 300lbs, Colorful Red White and Blue Carrying Case included! Size 36 inches wide by 24\" deep by 36\" high\nDescription: Are you ready for your next patriotic event? This chair is a fun way to express your patriotism. Strong and sturdy, with a carrying case for your convenience.\n\n[35]\nTitle: Global King Fashion Mask - 4 Pieces Reusable and Washable with Filter - Black\nStore: Global King\nFeatures: cotton Ear Loop closure Face Mask, it is good to protect your breath, your nose and your mouth You can wash them and re-use them as many time as they last 4 pieces come in one package that will last you longer These masks are 100% cotton which is soft and durable Each mask has an air filter too\nDescription: Durable and washable mask that last longer, easy to carry in your pocket, purse or car, you can wash them whenever you want.\n\n[36]\nTitle: I'll Feed All You Fckers Cutting Board, Bamboo Engraved Funny BBQ Birthday Wedding Holiday Gifts for Men Husbands Dads Grilling Gifts\nStore: Howogee\nFeatures: Funny BBQ cutting board: A funny cutting board to service the delicious ingredients when holding an outdoor BBQ activity in summer. The funny saying will make your grilling master friends laugh. Suitable cutting size: This wood cutting board measures 13¾'' length, 9'' width and 0.6'' thickness. Thick and heavy enough for steak cutting. Besides, there is a round circle for ...\nDescription: funny cutting board\n\n[37]\nTitle: DormCo VIN Armored Trunks - Rose Quartz\nStore: DormCo\nFeatures: Durable storage trunk with sleek appearance - 31\" x 18.70\" x 15.75\" Extra durable inset wheels reduce floor space and allow for easy transport Inset handles on each end to easily pull this sleek trunk Inset locking clasps are lockable with your own padlocks Lightweight by design - weighs under 20 pounds with a durable plywood construction!\n\n[38]\nTitle: Donco Kids Dual Tree House Rustic Sand Drawers\nStore: DONCO KIDS\nFeatures: Space saving design 100% Solid Pine Wood Exceeds or Meets ASTM/CPSC Standards Rustic Sand Finish Tools and hardware included 36.25in x 23.5in x 17in\nDescription: These dual storage drawers fit under most DoncoKids beds providing additional storage space. The unit is finished in a wonderous rustic sand. The solid wood construction make these drawers very durable.\n\n[39]\nTitle: Little Seeds Monarch Hill Poppy 3 Drawer Dresser, Peach\nStore: Little Seeds\nFeatures: Assembled dimensions: 31.5”H x 35.5625”W x 19.0625”D Customize the look of the kids’ dresser with the 2 sets of knobs that are included Pair the kids’ dresser with the Little Seeds Changing Table Topper (not included) to convert to a 3 drawer changing dresser and remove when your child outgrows it to convert back to a kids’ dresser The top ...\nDescription: No one said that teaching your child to tidy up their room would be easy, but with the Little Seeds Monarch Hill Poppy White 3 Drawer Dresser with peach and taupe drawers, clean up time can at least be a bit more fun. Made of laminated particleboard, the classic white chassis of this adorable kids’ dresser is accented by the ...\n\n[40]\nTitle: Wick It Up with US 1\" Inch Flat Cotton Wick Six Feet 100% Natural Cotton Kerosene Oil Lamps and Oil Lanterns Replacement Wicks\nStore: Dan's Daughters' Containers\nFeatures: Flat Cotton Wick Made In The USA!!! Flat Cotton Wick Oil Lamp Flat Cotton Wick Kerosene Oil Lamp Flat Cotton Wick Emergency Lighting Flat Cotton Wicks\nDescription: 1\" Flat Cotton Wick Six Foot Long. Kerosene Lanterns and Oil Lamps. These wicks are made in the USA!!!"
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

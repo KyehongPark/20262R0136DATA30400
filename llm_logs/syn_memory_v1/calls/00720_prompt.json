@@ -1,0 +1,643 @@
+{
+ "call_id": "00720",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T04:36:02+0000",
+ "local": {
+  "batch_id": "b0720",
+  "item_ids": [
+   "I49537",
+   "I49776",
+   "I49789",
+   "I49958",
+   "I00154",
+   "I00186",
+   "I00365",
+   "I00581",
+   "I00904",
+   "I00943",
+   "I01037",
+   "I01220",
+   "I01350",
+   "I01648",
+   "I01950",
+   "I01998",
+   "I02074",
+   "I02382",
+   "I02833",
+   "I03039",
+   "I03084",
+   "I03856",
+   "I03978",
+   "I04085",
+   "I04125",
+   "I04385",
+   "I04433",
+   "I05315",
+   "I05511",
+   "I05697",
+   "I05770",
+   "I05948",
+   "I06398",
+   "I06478",
+   "I07056",
+   "I07177",
+   "I07214",
+   "I07458",
+   "I07512",
+   "I07518"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: Butane Torch Kitchen, Cooking Torch Jane Choi Culinary Torch Refillable Kitchen Torch Lighter Food Butane Torch with Safety Lock and Adjustable Flame for Creme Brulee, Desserts, BBQ and Baking\nStore: Jane Choi\nFeatures: ★【 Professional & Durable 】Butane Torch for cooking adopt professional aluminum alloy shell covered, with high-temperature resistant muzzle, fast cooling , safe and durable, lightweight and easy to carry. (Butane Gas not Included) ★【 Versatile & Great Gift 】The kitchen torch lighter ideal for make caramel desserts, puddings, toast, BBQ, grilled steaks etc, also suitable for camping, outdoor dining, etc. ...\nDescription: Product Name ★ Butane Torch Lighter / Culinary Torch / Cooking Torch Application : ★ For barbecue★ For baking food★ For dessert★ For caramel pudding★ For toast★ For roast steak★ For outdoor dinner★ For camping Precautions 1:playing by children is prohibited for pressurized and inflammable gad inside2:keep away from the faces of others and your selves and inflammable articles when ...\n\n[2]\nTitle: imobaby Black Cat Rolling Shower Curtain Hooks,Clear Crystal Glass Art Decorative Stainless Bath Bathroom Set 12 Pcs\nStore: imobaby\nFeatures: Hooks are made of stainless steel and crystal glass, durable and rust resistant. Easy to install on the metal grommets of shower curtains, Slid easily and smoothly. Decorative crystal glass diameter is 1.45\", hooks diameter is 1.1'', Fits for standard 1'' shower rod. One set includes 12 shower curtain hooks, shower curtain sold separately. If you have received any defective ...\n\n[3]\nTitle: ZAK! Slim Can Cooler (White)\nStore: Generic\nFeatures: keep cool, keep warm,\nDescription: Any beverage stays the perfect temperature with this stainless steel can cooler. It fits slim cans and can be used as a tumbler with the collar removed. whatever you're drinking, this can cooler has a vacuum insulation to beat the heat and eliminate messy condensation. Drinks stay colder for longer, even when you keep them in your hand! Made of ...\n\n[4]\nTitle: BABEIYXM 2022 New Bathroom Swing Arm Towel Bar, 3-Arm Swivel Towel Rack with Hook Bathroom Towel Rack Kitchen Towel Rack, SUS304 Stainless Steel Brushed Towel Rack (Lengthened and Thickened Upgrade)\nStore: BABEIYXM\nFeatures: 【Bath towel rack with kind design】: the length of this hand towel holder is 35cm, which is longer than similar products sold by other stores, with 3 rotating arms and 2 hooks on the towel bar, perfect for storing some towels and some bath products at the same time. 【Uncomparable quality】: the kitchen towel rack is made of high quality ...\n\n[5]\nTitle: PARIJAT HANDICRAFT Brass Jigger Peg Measure Heavy Capacity-60 Ml (2 OZ) and 30 ML (1 OZ) Double Sided Peg Measure.\nStore: PARIJAT HANDICRAFT\nFeatures: Chromium coated Peg Measure New listing for Already Popular product. Brass Shot Jigger Glass Color:Silver, Material: Brass, Height: 3.5\" Inch, Width:-2\" & 1.5\" Volume: 60 ML & 30 Ml, Weight: 50 Gram These items have antique elegant design that gives addition to you Home décor or can be use for the decoration of Restaurants, Bars.\nDescription: Good Quality Peg Measure. Brass with Chromium Coating. Looks Posh in a Bar. Double sided jigger - 60ml and 30ml cups Unique style and good quality cups, Easy and comfortable grip Store water and some other beverages as well, Can be used as shot glass Impress your guests with classic and elegant style\n\n[6]\nTitle: Culina Steak Knife Collection 8 pcs in Wooden Box - v2016,Dark Brown\nStore: Culina\nFeatures: 8 pieces high grade stainless steel construction for heat resistance, heavy feel, nice fit in the hand. Seamless ergonomic design, comfortable grip Precision forging sharp, serrated blade edge and tip. Culina stamp on handle/blade to match silverware collection. Mirror polish finish Steakhouse approved for daily, utilitarian performance. Easily cut, slice, chop, dice any meat: prime rib to fowl, fish, vegetables ...\nDescription: Classic steak knife collection: 8 pieces of excellence Culina Steak Knife Collection comes in its own noble wooden box with 8 professional-grade, stainless steel-forged knives. The cutlery is elegantly displayed and stored in orderly fashion as each steak knife stays in its slot. The box boasts a cherry wood finish emblazoned with Culina name in dark ink: a classic touch ...\n\n[7]\nTitle: Waterfall Incense Burner, Backflow Incense Holder with 50 Backflow Incense Cones & 1 Mat & 1 Tweezer, Blue Incense Holder for Home Decor Aromatherapy Ornament Yoga Relaxation\nStore: Jeteveven\nFeatures: ▲【Special Function】Ceramic Backflow Incense Holder is used with a variety of scented cones to exude a rich aroma, which is long and helps to purify the air, relieve stress, calm emotions, meditation and relaxation, relieve anxiety and fatigue and improve sleep quality. ▲【Widely Use】The unique shape can be widely used in the living room, bedroom, study, tea room, office, hotel, ...\nDescription: Widely Use The unique shape can be widely used in the living room, bedroom, study, tea room, office, hotel, yoga room, meditation room, temple, etc. Create a comfortable atmosphere, even if there is no fragrance can also be used as a decoration.\n\n[8]\nTitle: Bayou Classic 800-408 - 8-Gal Premium Brew Kettle, 6-Pc Set\nStore: Bayou Classic\nFeatures: Complete brew kit All Stainless construction Tri-ply bottom False bottom, spigot and spigot screen.\nDescription: Bayou Classic, Premium 8-gallon Brew Kettle, 6-pc set, is designed for the serious All-Grain Home Brewer. This premium stainless kettle features a tri-ply bottom and includes a domed lid, stainless Spigot with Ball Valve, side-mount 3-inch Brew Thermometer ranging 60-220 degrees, stainless False Bottom that sets 3.25 Inch above the bottom of the pot, and a tube shaped Filter Screen. ...\n\n[9]\nTitle: AOJIA 4 Tier Slim Storage Cart, Bathroom Storage Cart Organizer Bathroom Cart with Wheels for Bathroom, Bedroom, Kitchen Laundry Narrow Places\nStore: Aojia\nFeatures: 【Multifunctional Slim Storage Cart】--The Rolling storage utility cart is 8.66 in, designed for space saving and easy transport. The black storage trolley is stylish, simple and beautiful, suitable for your bathroom, kitchen, bedroom, laundry room, office or in-between your washer and dryer. 【Easy to Assemble】--The bathroom storage cart is very easy to install without any extra tools. Dimension:15.75\" L x ...\n\n[10]\nTitle: Amyove Modern Lift Top Coffee Table with Hidden Storage Compartment and Side Drawer, Metal Frame Lift Table for Living Room, Reception Room (A, Vintage)\nStore: Amyove\nFeatures: Lift Top Design -This lift top coffee table is a piece of cool and practical living room furniture that is designed with a lift top, which can be easily adjusted to a suitable and comfortable height to use a laptop, write or dine while sitting on the couch. Sturdy & Durable Structure -This living room coffee table is made of ...\nDescription: Our table surface uses non-slip and durable materials. Whether it is water stains, coffee or oil stains, you can use a cleaning cloth to wipe clean.\n\n[11]\nTitle: 24Pack 8oz Plastic Jar Storage Container with White Lids Airtight Clear Wide-mouth Slime Storage Jars for Cosmetic Cream Light Clay\nStore: Dabacc\nFeatures: 【Premium PET Material】These clear slime storage containers are made of high quality PET material, BPA free, non-toxic and safe, and they don’t contain any harmful chemicals, it’s durable that can be cycled for a long time. 【Leak-proof Performance】 The clear clear plastic jar with lid creates an airtight seal to prevent leakage and keep your container clean, which gives protection ...\nDescription: We recommend this kind of container a lot especially when you are on the go, put your favorite snacks or small goodies in it, throw into your purse, very sturdy and visible. Or you can store and organize things by labeling them at home. A fantastic cheap way to store and organize your things for easy access. Enjoy the great ...\n\n[12]\nTitle: HOROW LED Mirror with Light, 40x24 Inch Bathroom Vanity Mirror with Dimmable Light, Rounded Rectangle Wall Mounted Mirror, Anti-Fog, Black Framed Large Bathroom Mirror, Horizontal/Vertical\nStore: HOROW\nFeatures: [Dimming Light & Fogless]: The brightness of this restroom mirror for wall can be adjusted from 15% to 100% by a touch button. Long touch to change light intensity and short press the button to change the temperature of the light according to your needs. The built-in anti-fog function is separately controlled by a touch button, which helps to keep ...\n\n[13]\nTitle: EdgeMod Trattoria 18\" Stool in Dark Green (Set of 4)\nStore: EdgeMod\nFeatures: Powder Coated Iron Non-Marking Feet Caps No Assembly Required Residential use only Be advised that screen settings may affect how you see colors and textures on your device\n\n[14]\nTitle: Vacu Vin Wine Aerator - Dark Gray - Enhance Your Wine's Flavor with the Innovative Vacu Vin Aerator\nStore: Vacu Vin\nFeatures: ENHANCED FLAVOR - Immerse yourself in the delightful notes and aromas of your wine. The Wine Aerator brings out the true character and complexity of every sip, taking your tasting experience to new heights USER-FRIENDLY DESIGN - Effortlessly attach the aerator to the neck of your wine bottle and let it work its magic. Its compact size allows for easy ...\nDescription: The Vacu Vin Wine Aerator - Grey The Vacu Vin Wine Aerator is a perfect gadget for all wine enthusiasts! Its innovative design slows the flow of wine as it passes from the bottle to the glass, allowing it to take up more oxygen from the environment. This results in an enriched flavour. The top of the Aerator is transparent, ...\n\n[15]\nTitle: 2 Packs Laundry Detergent Cup Holder, Laundry Fabric Softener Cup Holder Drip Tray Catcher, Adjustable Holder Fits Most Economic Sized Bottles, with blue cushion (Upgraded Drip Tray)，No More Mess or Leaks.\nStore: Yuanwovv\nFeatures: 【Perfectly Compatible】Fits for Most Economic Sized liquid detergent and fabric softener container spouts . with blue cushion (Upgraded Drip Tray)，No More Mess or Leaks ! 【Easy to Use】Simply remove from packaging, snap into place, and attach to economic size detergent container spout, Made to sit directly under the detergent spout to capture all the liquid. 【High-quality Materials】Clip have Anti-slippery Protective ...\n\n[16]\nTitle: ProCattle 13 Piece Cocktail Shaker Set with Bamboo Stand, Stainless Steel Mixology Bartender Kit and Recipes, Bar Tools Set, Gifts for Men Dad Grandpa, Home Party, Bar Party, Travel - 25 OZ (750ml)\nStore: ProCattle\nFeatures: 13 Piece Bartender Set: 24 oz cocktail shaker, Bamboo stand, double jigger 0.5/1 oz, 2x Mixing spoon, Hawthorne strainer, 3x Liquor Pourers, Ice tongs, Bottle Opener, 2x Metal Straws, Recipes guidance. Whether you' re an amateur bartender or a professional bartender, you can make delicious cocktails and mixed drinks. Rustproof Stainless Steel: The shaker bottle is made of stainless steel. ...\n\n[17]\nTitle: Disney Nightmare Before Christmas Meant To Be 2-Pack Reversible Pillowcase\nStore: Disney\nFeatures: Includes (2) Reversible Pillowcases Standard Pillowcase measures 20\" x 30\" Super soft microfiber makes sleeping comfy and fun Standard pillow case features unique front and reverse designs Easy care, machine washable polyester\n\n[18]\nTitle: Primode Motorized Tie Rack Stores Up to 50 Ties– Closet Organizer, Holds & Displays Up to 50 Ties Or Belts, Rotation Operates with Batteries. Great Gift Idea for Fathers Day\nStore: Primode\nFeatures: This tie rack for men by Primode automatically rotates with the touch of a button. Powered by 4C batteries (not included) It also features built-in LED lights to increase his visibility when choosing a tie or belt Measurements: This will fit a rod with diameter up to 1.3 inch. The tie rack measures 12.5” L x 6.5” W x 4.5” ...\nDescription: The #1 Motorized Tie Rack for Men Of All Ages This electronically rotating tie rack by Primode is the #1 choice among men everywhere because it is super neat and incredibly convenient! It is designed with a multi-directional carousel that organizes, stores and displays Up to 50 men's ties and/or belts . When it's time to choose a tie or ...\n\n[19]\nTitle: Westland Giftware Ceramic Cookie Jar, Spaghetti Dinner, Multicolor\nStore: Westland Giftware\nFeatures: Cookie jar measures 11.5\" tall Officially licensed Disney Lady and the Tramp product & design High quality ceramic design; functional and decorative Hand wash; not microwave safe A great collector's gift\nDescription: Westland Giftware Cookie Jars are made of ceramic and feature creative licensed designs with beautifully painted details. Westland Giftware is a leading manufacturer of quality collectible gift and home decor items.\n\n[20]\nTitle: Right Angle Drill, 1/2 In, 355/750 RPM\nStore: Milwaukee\nFeatures: Power Tools and Accessories Country of manufacture: China Manufacturer: Milwaukee Powerful 7-amp motor Use with up to 4-5/8-inch selfeed bits Trigger speed control Head and handle swivel 360 degrees for easy drilling in tough spots Limited warranty, 30-day no-risk trial\nDescription: Product Description Right Angle Drill, Chuck Size (In.) 1/2, - No Load RPM with R/A Low, - No Load RPM with R/A High, Drill Speed (RPM) 0-355/0-750, Amps @ 120V 7.0 A, Reversing Yes, Quadruple Gear Reduction, Bearings Ball and Roller, Spindle Size (In.) 1/2-20, Tool Length (In.) 16-1/4, Tool Weight (Lb.) 10.3, Cord Type 3 Conductor, Quik-Lok, 8 ft., ...\n\n[21]\nTitle: Garwor David Statue Head Sculptures 6\" Michelangelo David Bust Figurine Classic Greek Roman Bust Home Decor Office Decor\nStore: Garwor\nFeatures: Size: Height is 6”(15cm).Please double check the size and ensure the product meets your expectation before ordering. Casted of 100% high-quality resin, well-made and durable, featured realistic details and a smooth finish. It is sure to be highlighting piece to home décor. Great to use as home décor, office shelves displaying. Perfect gift for people that love Greek Mythology and ...\n\n[22]\nTitle: Glass Bottles 3.4OZ with Cork Stoppers and PE lids 6PCS\nStore: YTWANG\nFeatures: 6PCS *3.4oz,opening 2.24 inch,bottom base 2.16 inch and height is 2.95 inch Weight of glass bottle 0.21lb ,provide durability and stability,transparent visible,each jars with Cork Stoppers and PE lids Sealed super tight,:A great way to store pudding,DIY project,milk,yogurt,ramekin,homemade jams,jelly, mousse and other small dessert and spices glass bottle high temperature resistance: -5℃-150℃ Put the oven / microwave oven to bake ...\nDescription: for DIY Jams,Jelly,Mousse, DIY Arts Craftsw, Apothecary\n\n[23]\nTitle: VIVILINEN Airtight Glass Storage Jar Containers Food Storage Canisters with Brushed Stainless Steel Lid for Serving Tea Leaves Nuts Seasoning Coffee Beans 2pcs Set (40oz x 2)\nStore: VIVILINEN\nFeatures: ❤High Boron Glass: Use high borosiilcate heat-resistant glass, non-toxic and odourless, high hardness, smooth and no-grinding, higher permeability and heat resistance than ordinary glass. You can put this airtight food canister in the pantry, kitchen or fridge. ❤Brushed Stainless Steel Lid: Food-grade stainless steel, smooth and shiny, safe and healthy, exquisite brushed texture looks noble and decent, not easy to ...\n\n[24]\nTitle: 7\" Elephant for Spa Yoga Meditation (G16630)\nStore: We pay your sales tax\nFeatures: It not only functions as tabletop décor but also an oil diffuser. You can use it with essential oils Really pretty and high quality with nice details. The elephants are made of Polyresin and the top glass plate are glass. To protect the item from any breakage, it was well packed in Styrofoam box and with double protection. The elephants ...\n\n[25]\nTitle: Danisco MM 100 or 101, 50 DCU (For Making Brie, Camembert, Gouda, Havarti, Edam, Feta and Chevre Cheeses)\nStore: Pavlysh\nDescription: On average 10-2 gallon batches of cheese can be made from the culture pouch. The number of usages will vary by the recipe and how the home cheese maker measures the culture. This is a gas producing culture to assist in the acidification of cheese. This product is not required to be refrigerated in shipment, only upon arrival. If you ...\n\n[26]\nTitle: Varomorus Manual Soft Fruits Vegetables Berries Grape Crusher Grinder 7 Gallons (Steel)\nStore: Varomorus\nFeatures: Made of high-quality materials, for the best performance and durability. A large hopper with a capacity of 24 Liters / 6.3 gallons will increase the processing speed. Designed to crush grapes, strawberries, and other berries, soft fruits, and veggies into a pulp. The reliable manual operation makes you worry-free about the power supply and provides benefits of mobility.\nDescription: The Varomorus crusher is designed to crush grapes, strawberries, and other berries, soft fruits into a pulp. Rolls diameter : 100 mm / 4 inch Maximum productivity : 400-600 kg/h ( 900-1300 lbs/h) Hopper volume: 24 Liters / 6.3 gal Overall dimensions: 450x600x340 mm / 17.7x23.6x13.3 inches Weight: 10kg / 22lb Hopper material: Steel Heavy Duty Plastic Rotate Gear\n\n[27]\nTitle: Ancient Cookware, Mexican Clay Lidded Cazuela Pot, Medium, Terracotta, 3.5 Quarts\nStore: Ancient Cookware\nFeatures: Made of natural clay and certified lead free and completely safe for food use. Can be used on gas, electric or glass stovetops, as well as the oven, microwave, or grill Handcrafted by our artisans in Hidalgo Mexico Retain heat for a long period Product information sheet included outlining the Care and Use\n\n[28]\nTitle: Shoal Creek Full/Queen Headboard\nStore: Sauder\nFeatures: Attached to full or queen size bed frame This Product is of high Quality Made in USA This Product adds extra shine to your home.\nDescription: Headboard\n\n[29]\nTitle: KT THERMO Oven Thermometer NSF Accurately with Dual Scale, Large Hook and Panel Base for Hang or Stand Easily,Safe Leave in Oven for Long time Kitchen Cooking\nStore: KT THERMO\nFeatures: Easy to Read: Extra large dial and reading numbers make the oven thermometer for electric oven baking easy to read.It can accurately monitor from 150℉ to 600℉/50--300℃ for professional home kitchen oven cooking. Designed Oven Thermometer for Gas Oven for You:This oven thermometer with Large hang or stand on the 8 -10 mm diameter shelf or rack,oven and grill safe ...\n\n[30]\nTitle: Eligara Japanese Jigger - Cocktail Measuring Double Jiggers for Bartending, Copper Jigger with Measurements Inside - Stainless Steel Bar Tools For Bartenders, Jigger 2 oz 1 oz (Gold)\nStore: Eligara\nFeatures: 【Japanese Jigger】Japanese jigger dual purpose design (1oz and 2oz). Whether you are a beginner or a professional bartender, it is important to have a measuring tool that is suitable for you! This Jigger adopts the design that conforms to ergonomic engineering. Rolled lip and professional welded structure make double jigger generous and beautiful, helps reduce the waste of wine. 【Durable】This ...\n\n[31]\nTitle: KHUMYAYAD Brass Sundial Compass Nautical Marine Fully Functional Compass 3\" with Box\nStore: KHUMYAYAD\nFeatures: KHUMYAYAD presents the brand new 3\" solid brass fully functional sundial compass, made of solid brass ,shiny brass finish , correct show the north and the time along with the pure leather case embosed. dark red & brown color . compass size 7.5cm/2.5cm.leather case size 10cm/5cm. A free brass key chain & instruction manual along with the item.\nDescription: KHUMYAYAD presents the brand new 3\" solid brass fully functional sundial compass, made of solid brass ,shiny brass finish , correct show the north and the time . along with the pure leather case embosed. compass size 7.5cm/2.5cm.leather case size 10cm/5cm. A free brass key ring & instruction manual along with the compass.\n\n[32]\nTitle: JR Products 95225 Four-Stem Pop-Up Stopper - Parchment (5)\nStore: JR Products\nFeatures: 5 PACK 1-1/4 Inch; Pop-Up Style 4 Flat Plastic Stem Color: Parchment\nDescription: JR Products 95225 Sink Drain Stopper; 1-1/4 Inch; Pop-Up Style; 4 Flat Plastic Stem; Parchment\n\n[33]\nTitle: HQRP Universal Remote Control Compatible with Sharp 9JM201121790173 9JM203355091093 9JQ30510131 AFQ100RX Air Conditioner\nStore: HQRP\nFeatures: HQRP® Universal Remote Controller; 2 AAA Batteries Included! Large LCD display which provides easy setting and operation; Built-in clock and timing ON/OFF function; Digital automatic code searching function; Our remote control has a function of fast brand search!!! Fahrenheit or Celsius temperature display option; 100 Days Warranty!\nDescription: #A39_25June12_RCA+2xCRQ Compatible with: SHARP 9JM201121790173 9JM203355091093 9JQ30510131 AFQ100RX. Please pay attention that this remote control is not compatible with portable and window air conditioners. Compatible with: SHARP 9JM201121790173 9JM203355091093 9JQ30510131 AFQ100RX. Please pay attention that this remote control is not compatible with portable and window air conditioners.WARNING for California residents pursuant to CA Proposition 65: Disclaimer:This is not an original ...\n\n[34]\nTitle: WZFashion Octopus Shower Curtain White Octopus Tentacles Black Vintage Sea Ocean Squid Kraken Nautical Costal Marine Fabric Bathroom Curtain Set with Hooks\nStore: WZFashion\nFeatures: Polyester\n\n[35]\nTitle: Food Scale Digital Kitchen Scale Digital Food Kitchen Scale Food Scales Digital weight grams and oz Cooking Scale Tare Function 5kg 0.05oz 1g Multifunction Stainless Steel 4 units Silvery\nStore: instecho\nFeatures: Lifetime Warranty:We believe in our food scale. We value our reputation as an expert on kitchen scales. That's why we back all our digital food scales with lifetime warranty and provide our digital kitchen scalewith friendly, easy-to-reach support.The digital food kitchen scale is 100% lifetime quality assurance. Super Easy: Food scale uses a smooth stainless steel platform, which is Easy ...\n\n[36]\nTitle: Please Be Patient Reflective Magnet for the Student Driver\nStore: Designer Signs\nFeatures: These are the highest quality REFLECTIVE Magnets Available Two inch letters on a Reflective Magnetic that is 2.75\" x 14.5\" No other Magnetic sign can Compare! ~*~ REFLECTIVE \"PLEASE BE PATIENT\" SIGN ~*~ These are designed to be used with other Reflective Student Driver Magnets\nDescription: \"PLEASE BE PATIENT\" REFLECTIVE magnet for the Student Driver. Ask other drivers for their patience as you are learning or teaching to drive.\n\n[37]\nTitle: Boho Basket Wall Decor , Set of 14 - Hanging Woven Wall Baskets African Design, Boho Wall Art, Round Wicker Bowl, Wicker Wall Tray Rattan wall decor, Bohemian Wall Decor Rustic home Basket Wall Décor\nStore: Induslyfe\nFeatures: Eco-Friendly: Our flat round Boho Wall Decor baskets are handwoven with natural Seagrass wicker, bamboo, rattan, cane husk, by skilful Viatnamese artisans Boho home decor: 14 high quality African wall baskets and 14 wall hooks, come packed in a well-designed gift box. You can put them all on a large wall, a living room or bedroom or spread across many ...\n\n[38]\nTitle: Ben&Jonah Easy On (No Hooks Needed) PEVA Non-Toxic Shower Curtain Liner (70\" x 72\") with Built in Hooks - Super Clear\nStore: Ben&Jonah\nFeatures: Peva Turn your bathroom into your kingdom this shower curtain! Measures 70\" x 72\" Made of PEVA. Extra Heavy 10 Gauge. Water Proof Haga de su baño un reino con estas cortinas majestuosas! Bueno Barato y Bonito.\nDescription: Make installing or removing your shower curtain nuisance free with our EZ-ON PEVA Shower Curtain (standard size 70'' wide x 72'' long). Using patented technology, our EZ-ON curtains come with built-in flat top rings that simply snap on to your existing shower curtain rod--pesky hooks no longer necessary. Additionally, this curtains heavy (6 gauge) PEVA material wipes clean like vinyl ...\n\n[39]\nTitle: Ink Whiskey Warp Shot Glasses (4PK)\nStore: Ink Whiskey\nFeatures: Four-pack double shot glasses Glasses mimic plumber's pipes from Super Mario game Fill these warp shot glasses and transport to a new level\nDescription: The perfect portal to another...less stressful dimension. Also, by happy accident, these lovely little plumber's pipes were engineered as double shots. You're welcome?\n\n[40]\nTitle: Sunlit Inspirational Motivational Happiness Quotes for Courage Be Awesome Poster Print Rustic Cabin Shower Curtain Teak Closet Curtain Home Bathroom Decor Fabric Quote Tapestry - Dark Pink\nStore: Sunlit\nFeatures: 100% Polyester Better Material - Made of water-repellent fabrics, non-PVC. Added thickness for better draping in shower. (The product does not include shower curtain hooks) Premium Quality - Rust-proof metal grommets and reinforced top-header to ensure durability. Sharp Printing - HD graphic designs printed with advanced color-fast technology. Easy Care - Machine washable, quick-drying material. Easy to Use - Provides ...\nDescription: Quickly create a fresh new look for your bathroom with this Sunlit printed shower curtain! Made of water-repellent quick-drying polyester fabric , this high-quality curtain hangs gracefully from top to bottom, while its stylish pattern invokes inspiration and coordinates effortlessly with surrounding decor. Transform any bath into a chic and relaxing oasis with Sunlit shower curtains! Durable - 12 rust-proof ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}

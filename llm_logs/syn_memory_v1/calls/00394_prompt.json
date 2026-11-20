@@ -1,0 +1,643 @@
+{
+ "call_id": "00394",
+ "task": "syn_memory_v1",
+ "time": "2026-11-20T03:58:05+0000",
+ "local": {
+  "batch_id": "b0394",
+  "item_ids": [
+   "I38203",
+   "I38445",
+   "I38454",
+   "I38554",
+   "I38828",
+   "I38916",
+   "I38921",
+   "I39137",
+   "I39152",
+   "I39205",
+   "I39206",
+   "I39230",
+   "I39405",
+   "I39485",
+   "I39804",
+   "I39844",
+   "I40023",
+   "I40043",
+   "I40084",
+   "I40219",
+   "I40220",
+   "I40462",
+   "I40719",
+   "I41063",
+   "I41077",
+   "I41196",
+   "I41244",
+   "I41249",
+   "I41489",
+   "I41710",
+   "I42023",
+   "I42041",
+   "I42260",
+   "I42274",
+   "I42602",
+   "I42688",
+   "I42693",
+   "I42747",
+   "I42821",
+   "I43138"
+  ],
+  "prompt_version": 2,
+  "attempt": 1
+ },
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short texts in the voice of online shoppers. Use only the product information you are given."
+   },
+   {
+    "role": "user",
+    "content": "Below are 40 products from an online store, numbered [1] to [40].\n\nFor every product [k] fill in:\n- \"p<k>_reviews\": 3 short customer reviews, one sentence each, at most 20 words. Use different voices. Name the product the way a buyer would (for example \"this phone case\", \"these socks\"), say how it is used, and mention one or two concrete details from the information (brand, size, color, material, quantity, compatible device).\n- \"p<k>_terms\": 5 short phrases a shopper might use to search for or describe the product (everyday names, synonyms, typical uses).\n\nUse only what the information states or clearly implies. Do not mention prices, ratings, shipping or customer service. No emojis.\n\nWrite the fields of all 40 products, from p1 to p40, with the same care for the last product as for the first.\n\nProducts:\n\n[1]\nTitle: LifeSong Milestones 5th Anniversary Picture Frame 5 Years of Marriage - Five Year Wedding Keepsake Gift for Parents Husband Wife him her Holds 5x7 Photo - Personalized (7.5x9.5)\nStore: LifeSong Milestones\nFeatures: ✔These ★TIMELESS★ Laser Engraved Eye Catching keepsake photo frames will be cherished and loved forever. Made from top-quality natural solid wood. Celebrate your fifth wedding anniversary with this special decorative wooden frame. Great gift idea for birthdays, five year anniversaries, Christmas, and Valentine’s Day ✔Text features personalized first names, date and location. ✔Free personalization: Please provide your details in the ...\nDescription: Celebrate your special anniversary day with your lover by enjoying LifeSong Milestones Solid Wood Wedding Anniversary Picture Frame. Get this gift as a keepsake to remember your special day. LifeSong Milestones has created the perfect Fifth Anniversary photo frame gift. Wooden picture frames were designed, handcrafted, and engraved in the USA by 2018 LifeSong Milestones.\n\n[2]\nTitle: CHYIR Korean-style Non-stick Smokeless Rectangular Grill Pan Baking Tray Barbecue Hot Plate for Indoor Outdoor BBQ\nStore: CHYIR\nFeatures: Korean-style barbecue grill pan nonstick, smokeless,the tilt design makes it easy to drain excess oil,provide healthy cooking methodsit,and when you cook with this stove top grill without needing to spend so much time to get a better tasting food. The bottom has a hole oil design to ensure the oil droplets will not drip on the stove,you need put a ...\n\n[3]\nTitle: HINGWAH 12 OZ Glass Milk Bottles, Set of 12 Vintage Glass Drinking Bottles with Metal Lids, Breakfast Shake Container, Juice Bottles for Party ( Labels and Sponge Brush Included)\nStore: HINGWAH\nFeatures: Superior Quality: Made of high-quality food-grade glass, can resist strong heat or low temperature, BPA free, drinking and storage safe! The heavy-duty material makes it strong and durable, can be reused again and again. Airtight Lids: Each bottle equipped with an airtight screw-on metal lid, free of toxins, chemicals and lead, can be snapped on securely and quickly, great for ...\n\n[4]\nTitle: HANGERWORLD Pack of 15 White Plastic Frame Shop Display Hangers 10.2inch for Baby, Toddler and Children's Clothes Hanger\nStore: HANGERWORLD\nFeatures: Pack of 15 high quality white plastic children's frame hangers for shop displays. Versatile hanging for all baby and toddler clothes. Excellent for displaying garments such as tops, dresses, skirts, trousers, swimwear and babygrows etc. Lower trouser bar making it ideal for displaying 2 piece sets. Smooth finish with lower and upper skirt/trouser loop hooks. Trusted Hangerworld British Brand. Size: ...\nDescription: A fantastically versatile body shape frame hanger for baby and toddler clothes. Hang all types of infant clothes, shaped for babygrows, rompers, coats and tops, with 2 bottom bars for pants, loop hooks at the shoulder and waist for strappy clothes and hanger loops for hanging skirts and strapless clothing. These white childrens hangers are made of robust plastic, a ...\n\n[5]\nTitle: EAMATE Thermal Coffee Carafe, 68 Oz (2 Liter) Stainless Steel Vacuum Insulated Thermos, Double Walled Beverage Pitcher, 24hrs Heat & Cold Retention (Silver)\nStore: EAMATE\nFeatures: Coffee carafe for keeping hot: Use vacuum insulation technology, with good insulation effect. Tested by lab, temperature can be maintained above 60℃ after 24 hours, without losing original flavor. High quality materials: Double walled thermos pot made of durable stainless steel interior and exterior, elegant design with sturdy construction for long-lasting. Ergonomic metal handle and a press-button metal top lid ...\n\n[6]\nTitle: Sequin Table Clothes 50x102 Inch Rose Gold Sequin Tablecloth Sequin Overlay Sparkle Table Decor for Wedding Events Meeting Home Dinner\nStore: Fanqisi\nFeatures: Sequin\n\n[7]\nTitle: Hydracentials Stainless Steel Water Bottle with Straw Lid Triple Vacuum Insulated Steel Metal Thermos Bottles (25oz, Powder Pink)\nStore: Hydracentials\nFeatures: Includes 25 oz water bottle, straws, straw cleaner, 2nd style cap, cover and additional water bottle carrier with strap\nDescription: Hydracentials Stainless Steel Water Bottle with Straw Lid Triple Vacuum Insulated Steel Metal Thermos Bottles | Reusable Leak Proof BPA-Free Flask for Gym, Travel, Sports Matte pink\n\n[8]\nTitle: NORPRO Harvest Helper Vegetable Brush, 1 Each\nStore: Norpro\nDescription: NORPRO Harvest Helper Vegetable Brush, 1 Each\n\n[9]\nTitle: Chef Gear – Anti-Fatigue Gelness Kitchen Mat - Marni Design - Cushioned Comfort Chef Mat - Faux Leather - Cooking & Standing Relief -Skid-Resistant - Measures 20\"x32\" - Beige\nStore: Chef Gear\nFeatures: 𝗖𝗛𝗘𝗙 𝗚𝗘𝗔𝗥 𝗖𝗢𝗟𝗟𝗘𝗖𝗧𝗜𝗢𝗡 – Chef Gear Faux-Leather Comfort Embossed Kitchen Mat Collection with BounceComfort technology reduces muscle discomfort, back and knee pain while you cook or clean, making it easier to stand for longer 𝗣𝗥𝗘𝗠𝗜𝗨𝗠 𝗞𝗜𝗧𝗖𝗛𝗘𝗡 𝗠𝗔𝗧𝗦 – Novelty designs on faux-leather in rich, saturated colors complement any home décor and will instantly elevate your kitchen’s style. Durable anti-fatigue fabric ...\nDescription: Give your home a fresh and functional update with the Creative Home Ideas Chef Gear Anti-Fatigue Wellness Mats. Available in many colors and sizes, including 17.5 x 32, with additional lengths of 48 and 60 inches, as well as a 2-Piece Set measuring 17.5 x 48 / 17.5 x 28. Anti-fatigue memory-foam cushioning construction that promotes better posture, circulation and ...\n\n[10]\nTitle: YumKubis Under Sink Organizers and Storage, 2 Tier Sliding Bathroom Cabinet Organizer, Pull Out Under Sink Storage, Black Bathroom Counter Organizer with Drawers & 4 Hooks for Kitchen, Bathroom\nStore: YumKubis\nFeatures: 🔔2 TIER SLIDING DRAWER PATENT DESIGN🔔: Yumkubis patented under sink organizer with exclusive 2 tier slide drawers, which is convenient to storage and double the vertical space. Especially great idea for placing it under the sink or countertop of kitchen and bathroom, keeping your space more tidily and orderly. It is very easy to pull out with a comfortable handle ...\n\n[11]\nTitle: SCI Scandicrafts Stainless Steel Double Sided Melon Baller\nStore: SCI Scandicrafts\nFeatures: Two sides with different measurements Use for scooping watermelon, cantaloupes, and more Double riveted handle Hand wash\nDescription: Easily roll balls of fruit with this unique kitchen tool from SCI Scandicrafts. The melon baller is made from stainless steel and has a double riveted wooden handle for added stability. Featuring two sides, you can choose to make smaller or larger scoops. Use this double sided melon baller to scoop watermelon, cantaloupes, and more.1\" diameter and 1-1/8\" diameter.\n\n[12]\nTitle: Angled Baster and Cleaning Brush Set - Meat Injector - Commercial 1 Oz. Tube\nStore: Chef-Right\nFeatures: Angled tip draws in liquid more efficiently and releases with more control Eliminates messy squirts and misses when basting the bird in the oven. Bulb is flat on two sides to prevent rolling on the countertop. Marked in measurements to 1 oz/28 mL\nDescription: This bulb baster has an angled tip that draws in liquids more efficiently and releases drippings and juices with more control. Eliminates those messy squirts and misses and it keeps your hands a safe distance from hot racks when basting the bird in the oven. The bulb is flat on two sides to prevent rolling on the countertop. Marked in ...\n\n[13]\nTitle: ZEYOU Stainless Steel Cabbage Slicer Vegetables Graters,Wide Mouth Fruit Peelers Knife Carrot Cutter Potato Big Zesters Cutter Kitchen Gadgets\nStore: ZEYOU\nDescription: Features: Useful, Durable, Multi-functionFunction: Salad Machine, Vegetable Peeler , Cabbage GratersMaterial: Plastic + Stainless SteelProduct type: Peelers ZestersSuitable for: Fruits, VegetablesAccessories Size: 11cm x 7.5cm x 4cm (Approx.)Color: GreenPackage included:1 x PeelerFeatures:Smooth surface for the peeler,easy to clean. Adopt ABS plastic for the handle,healthy and safty. Vegetable and fruit can be cut to spiral slice and shred.Handle with hang hole, ...\n\n[14]\nTitle: NIUMOWANG HE Man Skeletor Wave 1 Man Cave Vintage Look 8x12 Inches Metal Tin Sign Retro\nStore: NIUMOWANG\nFeatures: Size: 7.87 X 11.8 Inch(20Cm*30Cm). Material: Tin Plate / Metal, Lightweight, High Quality, Eco-Friendly. Easy To Hang: This Lightweight Metal Tin Sign Comes With Pre-Drilled Holes. Easy To Install On Walls, Doors Or Fences. Wide Application: A Wonderful Piece To Add To Your Bar,Coffee House, Home, Houses, Cabins, Lodges, Rustic Settings, Barns, Farms, Homes, Primitive Decor, Beach Decor, Den, Office, ...\nDescription: PRODUCT FEATURE High quality Lightweight Retro and practical design Environmentally friendly WIDE APPLICATION Works for bars, cafes or homes as well as indoor and outdoor venues. 100% GUARANTEE We provide quality service, if you have any questions, please feel free to contact us. We also support returns and exchanges. NOTICE 1. This is Tin /Metal material poster. Some paintings look ...\n\n[15]\nTitle: Kurt Adler 2-1/2-Inch 2-3/4-Inch Glass Wine Cup Ornament, Set of 3,Christmas\nStore: Kurt S. Adler\nFeatures: Set of 3 ornaments Ornaments measure between 2-1/2 inches and 2-3/4 inches Wonderfully detailed glass design\nDescription: Raise a glass and spread some Christmas cheer with this set of 3 wine glass ornaments by Kurt Adler. With three different glass styles and types of wine designs, this set ranges from 2-1/2 inches to 2-3/4 inches in size, and is perfect for wine-lovers and for giving your home and holiday decor a vineyard-feel.\n\n[16]\nTitle: Rattleware Espresso Tamper - Aluminum Tamper for Espresso Machine, 58-Millimeter\nStore: Rattleware\nFeatures: 𝐑𝐀𝐓𝐓𝐋𝐄𝐖𝐀𝐑𝐄 𝐒𝐄𝐓𝐒: Our rattleware sets are the industry standard for quality espresso hand tampers and commercial coffee products. Pick the size and shape that's right for you. 𝐇𝐈𝐆𝐇-𝐐𝐔𝐀𝐋𝐈𝐓𝐘 𝐄𝐒𝐏𝐑𝐄𝐒𝐒𝐎 𝐂𝐎𝐅𝐅𝐄𝐄 𝐓𝐀𝐌𝐏𝐄𝐑: A solid, high-quality espresso coffee tamper that feels great in your hand and packs the grounds consistently. Compatible with a wide range of machines. Be sure to measure the ...\n\n[17]\nTitle: Spring Coil 8-Inch High Profile Mattress Foundation / Strong Wood Structure/Easy Simple Assembly Box Spring, King, Black\nStore: Spring Coil\nFeatures: Fabric EASY TO SETUP: Economic easy to assemble foundation that provides perfect support for all mattress types while you enjoy your family time setting it up. STRONG AND STURDY: The dense lumber gives you a squeak free box spring mattress so have fun on your mattress MATTRESS TYPE: Highly durable foundation that is noise-free with support to all mattress types ...\nDescription: Description : Greeting from the Spring Coil family! We are here to help you select what’s best for your sleep. Our 5” & 8\" Easy Wood Box Spring/Foundation with Simple Assembly is just what supports your favorite mattress. Don’t have a foundation? Do not worry...Our box spring bed are specifically designed to handle all kinds of mattresses even the heavier ...\n\n[18]\nTitle: PUREBURG 4-Pack Replacement Vacuum Dust Bin Filters Compatible with Black and Decker VF110 fits Dust Buster Hand Vac Model - CHV1410L CHV9610 CHV1210 CHV1410 CHV1410B CHV1510 CHV1410L32\nStore: PUREBURG\nFeatures: ✅This Vacuum Dust Bin Filters set is 4-pack + 1-year supply! ✅Fits Black & Decker Hand Vac Model - CHV1410L, CHV1510, CHV9610, CHV1210, CHV1410, CHV1410B, BDH2000L,CHV1410L32, HHVI315JO32, HHVI315JO42, HHVI320JR02, HHVI325JR22 ✅This bust bin can effectively retain large and airborne particles including dust, pet dander, common pollutants, etc ✅Please replace your filter regularly to keep your machine fresh and clean. ✅Make ...\nDescription: PUREBURG Replacement 2-Pack Vacuum Dust Bin Filters For Black And Decker VF110 fits Black &Decker Hand Vac Model - Compatibility: --please use CTRL+F to find your model below: Black And Decker CHV1410L Black And Decker CHV1510 Black And Decker CHV9610 Black And Decker CHV1210 Black And Decker CHV1410 Black And Decker CHV1410B Black And Decker BDH2000L Black And Decker CHV1410L32 ...\n\n[19]\nTitle: TeamFar Square Cake Pan with Lid(1 Pan & 1 Lid), 8 Inch Square Baking Pan Stainless Steel Cake Brownie Pan with Lid For Meal Prep Storage Transporting Food, Healthy & Durable, Dishwasher Safe\nStore: TeamFar\nFeatures: HEALTHY MATERIAL: No as aluminum or nonstick baking pan, TeamFar square baking pan is made of high quality stainless steel, No leach any toxic chemical material into food, No worry about coating flaking off, Healthier and safer for daily baking SQUARE BAKING PAN: Outer measured: 8¼ × 8¼ × 2 inch, 8 inch square cake pan great for home baking, ...\n\n[20]\nTitle: Bakeware 9 inch Springform Pan Springform Cake Cheesecake Tart Quiche Pan 9 inch\nStore: One button\nFeatures: 9-inch non stick coated springform pan Dark finish to absorb rather than reflect heat Durable steel construction with nonstick coating for effortless release Spring latch securely holds form together offering a tight leak-proof seal 100% SATISFACTION GUARANTEED - We stand behind our product. We think you'll love our pans, and if you don't we'll give you a full refund, or ...\nDescription: Size Choice: 4-inch 7-inch 9 inch This professional weight formed metal bakeware is a wonderful addition to any kitchen. Non-stick coated, it allows for easy-release and effortless clean up. The smooth locking mechanism and tight seal make this pan simple to use. Reliable and long lasting. Please note the following： 1. Egg mixture can not be too thin. 2. Whisk ...\n\n[21]\nTitle: Electric Hand Mixer, 5-Speed, 200W Ultra Power Kitchen Hand Mixers with 6 Stainless Steel Attachments (2 Wired Beaters,2 Whisks and 2 Dough Hooks) and Storage Case\nStore: Adofi\nFeatures: Adofi hand mixer has 5 speed switch control to cycle through the speeds for it will meet all of your mixing needs.,6 stainless steel extra wide dishwasher-safe beaters Adofi hand mixer has safety feature to prevent accidental ejection of beaters during operation, Adofi hand mixer has simple eject button to quickly release beaters, Bowl rest feature for extra stability Adofi ...\n\n[22]\nTitle: Anti Wrinkle Straw, 2pcs Plastic Prevent Wrinkle Straw Compatible with Stanley Adventure Quencher 30 oz Travel Tumblers，Anti Lip Drinking Straw Curved Straw,Reusable No Wrinkle Straws with Brush\nStore: SAVITA\nFeatures: Package Contents: You will receive 2 pieces of reusable plastic no wrinkle straws and a straw cleaning brush, this straw is compatible with Stanley Adventure Quencher 30oz. It may not fit other size mugs, please confirm before purchasing! Suitable Size: Our bent straws reusable is 26.5cm/10.4inch long, 8mm/0.31 inch in inner diameter, 10mm/0.39inch in outer diameter, please check the size ...\nDescription: Specification: Color: transparent color Material: hard plastic Product Size: 26.5cm/10.4inch in length Package details: 2 x replacement straws 1 x brush cleaner Note: Due to manual measurement, the size and weight may have a certain error. Due to the difference between monitors, there may be a slight color difference.\n\n[23]\nTitle: Vigorwise Learning Clock for Kids Telling Time Teaching Clock Kids Wall Clock for Bedroom 10 Inch Learning Clock Decor for Home School Classroom.\nStore: Vigorwise\nFeatures: 🌈Designed for Teachers and Parents. Our 10 inch educational clock has all the information you need to teach time. The timepiece is easy to reference “o’clock”, “quarter past”, “half past”, and “quarter to”. And accurate to minute by blue number. 🌈Colorful Engaging Design. 12 equal parts fan-shaped with different color, likes rainbow. The different color separate mark 1 to 12, ...\n\n[24]\nTitle: Proctor Silex 22216 Toaster with Wide Slots & Toast Boost, 2-Slice, White (Renewed)\nStore: Amazon Renewed\nFeatures: 2 wide slots to fit bagels and artisan breads Cool-touch exterior won't burn hands if sides are touched accidentally Slide-out crumb tray for easy cleanup Toast boost lifts bread higher, making it easy to grab when done Cancel button Auto shutoff\nDescription: This pre-owned or refurbished product has been professionally inspected and tested to work and look like new. How a product becomes part of Amazon Renewed, your destination for pre-owned, refurbished products: A customer buys a new product and returns it or trades it in for a newer or different model. That product is inspected and tested to work and look ...\n\n[25]\nTitle: Replacement Part For Fuller Brush FBSPFM Vacuum Cleaner Foam Filter # compare to part SPFM-21\nStore: TVP\nFeatures: compare to part number SPFM-21 Fits In Models # Fuller Brush FBSPFM Made from quality material to keep you vacuum safe and in working condition all the time. 100% satisfaction guarantee with your purchase. We offer a 30-day money back guarantee. Buyer is responsible for return shipping.\nDescription: Fits In Models # Fuller Brush FBSPFM\n\n[26]\nTitle: Faith Love Hope Angels Set of 3 Pewter Magnets w/ Gift Box\nStore: Basic Spirit\nDescription: Set of 3 inspirational 'Faith Love Hope Angels' magnet set, created using traditional methods of pewtersmithing with high quality metal. Packaged in a 4 x 5 1/2\" gift box with card. Made in the seaside village of Pugwash, Nova Scotia.\n\n[27]\nTitle: VBENLEM 110V Electric Orange Juicer Commercial Squeezer Machine Lemon Automatic Auto Feed Perfect for Drink Bar and Home Supermarkets 22-30 Per Minute Plastic Tank+PC Cover\nStore: VBENLEM\nFeatures: Automatic Feeding: auto Feed 22 to 30 oranges per minute make quick work out of your juicing process with the juice machine, capable of squeezing 20 to 30 oranges squeezes oranges ranging from dia. 40-90mm lemons or limes per minute. You’ll no longer have to squeeze each orange individually by hand. This impressive machine will easily peel and squeeze multiple ...\n\n[28]\nTitle: Delta Children Upholstered Chair W/ Sound, Elmo Sesame Street\nStore: Delta Children\nFeatures: Recommended for ages 3-6 Holds up to 100 lbs. Features a hardwood frame and padded seat Assembled dimensions: 23”W x 16”D x 17.91”H Wipe clean with mild soap and water Meets or exceeds all national safety standards and CPSC regulations\nDescription: Product Description Elmo loves to laugh-and so will your little one when they’re sitting in this Sesame Street Upholstered Chair w/ Sound from Delta Children! Featuring a button on the arm that activates Elmo’s laugh, this sturdy chair with a hardwood frame is finished with a plush seat and silly Elmo face, making it a fun and cozy place to ...\n\n[29]\nTitle: Shark NV500 Series Belt for the Rotator Lift-Away Vacuum Model NV500, NV501, NV502, NV503, NV505, NV500W (2)\nStore: Generic\nFeatures: Package of (1) replacement belt for Shark Rotator Lift-Away NV500 Series Models. The belts from \"Belts, Vacs, Parts & More\" do not need to be replaced every 6-12 months. Buy only from \"Belts, Vacs, Parts & More\" to recieve instructions for replacing your belt. 30-day warranty only if you buy from \"Belts, Vacs, Parts & More\" New\nDescription: Replacement Vacuum Belt for the Shark Rotator Lift-Away Motorized Floor Brush For the NV500 Series Rotator Vacuum Models numbers starting with NV5xx xx Like the NV500, NV501, NV502, NV502 26, NV503, NV505, NV500W, etc.\n\n[30]\nTitle: Kitchen Glasses with Color Handles Lids Straws Set of 4 Drinking Glasses\nStore: Generic\nFeatures: Item Weight : 2.0 Pounds Care Instructions: Machine Wash\nDescription: AESTHETICALLY PLEASING: The SUSTAINABLE premium lead and BPA free borosilicate square clear glasses are ideal and fun way for serving various kinds of cocktails, juices, coffees, and more! With 4 fun charming colors, there’s a glass for each person in your family or friend group! Perfect way to keep tabs on your drink throughout the gathering or dinner! You can ...\n\n[31]\nTitle: Messermeister Pro Series 8” Flexible Fillet Knife - German X50 Stainless Steel & NSF-Approved PolyFibre Handle - 15-Degree Edge, Rust Resistant & Easy to Maintain - Made in Portugal\nStore: Messermeister\nFeatures: FILLET KNIFE - Pro-Series knives perform food prep tasks effortlessly under the extreme demands of a commercial kitchen. They are one-piece stamped, producing a stronger blade & feature an oversized, non-slip grip handle. BLADE WITH A PURPOSE - With a stamped, narrow blade, the flexible fillet knife can conform to the shape of any item you’re skinning, filleting, or boning. ...\n\n[32]\nTitle: Oven Thermometer Oven Grill Fry Chef Smoker Thermometer Instant Read Stainless Steel Thermometer Kitchen Cooking Thermometer with Hook and Panel Base Hang For Kitchen Home Cooking Baking BBQ (2 Pack)\nStore: nescope\nFeatures: ➤【EASY TO READ】:Digital oven thermometer for electric oven has clear blue and red zones indicating big numbers on the dial, which is easy for you to check the oven temperature without opening. Convenient and quick for different range of temperature readings.Oven thermometer has a colorful large dial that shows accurate readings to ensure cooking at the correct temperature and in ...\n\n[33]\nTitle: ACME Furniture AC-98002 Serving cart, 16\"D x 29\"W x 31\"H, Golden Plated & Clear Glass - Tempered\nStore: Acme Furniture\nFeatures: 5mm clear tempered Glass 5mm mirror bottom shelf Item Weight: 27.0 lb Material: Metal Country of Origin: Taiwan\nDescription: ACME Furniture 98002 helmut serving cart, golden plated & clear Glass. 5mm clear tempered glass. 5mm mirror bottom shelf. 4 casters. The country of Origin of the product is Taiwan.\n\n[34]\nTitle: Thermos Sipp Stainless Steel 16 Ounce Food Jar, Matte Turquoise (NS3408TQ4)\nStore: THERMOS\nFeatures: VACUUM SEAL TECHNOLOGY - With maximum temperature retention, foods stay hot for up to 9 hours and cold for up to 18 hours. Exterior stays cool to the touch with hot contents, and sweat-proof with cold. TRAVEL EASY - Keep hot food hot and cold food cold, no microwave or fridge necessary, so take it to go. For work, school, ...\nDescription: Introducing Sipp by Thermos. The Thermos Sipp line of products combines sleek style with unique functional features. The patented double wall vacuum insulated food jar is made of durable stainless steel and will keep contents hot for 9 hours and cold for 18 hours. The lid is made of Eastman Tritan that resists stains and provides durability. The compact design ...\n\n[35]\nTitle: Aliotech Powder Sugar Shaker With Lid Stainless Steel Fine Mesh Shaker Cinnamon Icing Sugar Powder Cocoa Flour Chocolate Coffee Sifter Sprinkler Dredgers for Coffee Cappuccino Latte\nStore: Aliotech\nFeatures: Powder Sugar Shaker With Lid Stainless Steel Fine Mesh Shaker Cinnamon Icing Sugar Powder Cocoa Flour Chocolate Coffee Sifter Sprinkler Dredgers for Coffee Cappuccino Latte Multi-function: great little sifter for chocolate/cinnamon sprinkler on the top of hot chocolate, cappuccinos, desserts. Thin & fine mesh, powder evenly and lightly. Enhance flavor to your coffee, ice cream, crepes and pancakes. Durable stainless ...\nDescription: Aliotech Powder Sugar Shaker With Lid Stainless Steel Fine Mesh Shaker Cinnamon Icing Sugar Powder Cocoa Flour Chocolate Coffee Sifter Sprinkler Dredgers for Coffee Cappuccino Latte. Material: Stainless steel Size: height 3.4 inch, 2.28 inch in diameter. Ideal For shaking icing sugar onto cakes, chocolate onto coffee, flour when baking, etc. If you like to do DIY dessert or drink. ...\n\n[36]\nTitle: Romantex Blue/Gray Semi Sheer Medallion Grommet Window Curtains 84 Inch Luxury Window Treatments for Living Room/Bedroom Vintage Damask Print Decorative Fancy Drapes,52\" Wx84 L,2 Pcs\nStore: Romantex\nFeatures: 【Ready Made】2 panels in 1 package,blue and grey medallion pattern curtains,52\"Wx84\"L each panel. 【Quality Material】Poly linen blended fabric with rough touch,not a soft fabric.The fabric has strong wrinkle resistance and lower shrinkage,much more durable. 【Light Filtering】These curtains give a light, romantic and airy look to a room by allowing soft sunlight to flow through while providing some privacy.Not See Through ...\n\n[37]\nTitle: Lang Daybreak Mug, 14-Ounce\nStore: Lang\nFeatures: Ceramic; 14-ounce capacity Beautiful, full-color artwork Small iconic, full-color stamp on mug interior Comes in a decorative gift box Microwave and dishwasher safe\nDescription: Ceramic mug is wrapped with full-color artwork and features a small design icon on the interior. Dishwasher and microwave safe. Lovely, reusable keepsake box makes it a perfect gift.\n\n[38]\nTitle: SIRSIMON 250 Piece Disposable Rose Gold Lace Plastic Dinnerware- 50 Rose Gold Lace Plastic Plates - 25 Rose Gold Plastic Silverware - 25 RoseGold Cups and Straws - 50 Napkins, Wedding or Party of 25\nStore: SIRSIMON\nFeatures: PLUSH & HIGH-QUALITY - Amaze your guests with this beautiful dinnerware set. It has a truly elegant appeal, both glamorous and picture-worthy. Perfect for a memorable dining experience. VIBRANT ROSE GOLD LACE COMPLETE SET - This set includes everything you need to throw a memorable gathering for 25 special guests. Included inside the artful packaging is a unique and outstanding ...\nDescription: Sirsimon 250 Piece Rose Gold Lace Plastic Dinnerware SetA truly special dining experience is all about the details. With this plush Sirsimon rosegold Lace dinnerware set you can feel proud knowing that those details have not been skipped over!Why not go above and beyond to create a truly magnificent atmosphere for your guests? :)With premium quality plastic rosegold Lace dinnerware ...\n\n[39]\nTitle: Hssion Oven Mitts and Pot Holders Sets ,500℉ Heat Resistant Soft Lining with Oven Gloves ,Heat Resistant Kitchen Mitts for Baking Cooking Grilling BBQ（4-Piece Set）\nStore: SH\nFeatures: 【ULTRA STRONG HEAT RESISTANT】: Thicker pot holders for kitchen, heat resistant up to 500 F. All-round protect your hands and wrists from burns.kitchen mittens is made of cotton and polyester inner liner,makes you feel comfortable without a feeling of stiffness,You can easily remove 10-15 pounds of roast from the hot oven.It must be perfect birthday mothers day or christmas gift ...\nDescription: Product making: ★Well-knit seamless selvedge, strong and durable with high tensile strength★Out layer constructed with premium cotton, flexible and soft can hold the trays tightly during operation★Comfort lining manufacture with soft polyester fiber, Extra protection without effecting usage Product feature: ★This oven mitts come with heat resistant coating, best choice for all cooking purposes, outdoor oven or BBQ etc.★Accident contact ...\n\n[40]\nTitle: JoyJolt Cosmos Collection Crystal Shot Glass – Set of 4 Modern Shot Glasses – Tequila Shot Glasses with 2.5 Oz Capacity – Premium Crystal Shot Glasses – Heavy-Base Housewarming Shot Glasses\nStore: JoyJolt\nFeatures: ELEGANCE AND STYLE: Our premium crystal shot glasses are exquisite accessories that should not be missing from your home. The unique round bottom shape and heavy base are a beautiful touch that will impress your guests. SUPERIOR QUALITY: Unlike other tequila glasses, the Cosmos shot drinking glasses are made with 100% crystal. This durable and high-end material is lead-free and ..."
+   }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 12000,
+  "seed": 42,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "product_texts",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "p1_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p1_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p2_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p3_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p4_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p5_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p6_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p7_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p8_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p9_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p10_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p11_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p12_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p13_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p14_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p15_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p16_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p17_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p18_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p19_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p20_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p21_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p22_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p23_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p24_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p25_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p26_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p27_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p28_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p29_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p30_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p31_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p32_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p33_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p34_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p35_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p36_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p37_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p38_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p39_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_reviews": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p40_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "p1_reviews",
+      "p1_terms",
+      "p2_reviews",
+      "p2_terms",
+      "p3_reviews",
+      "p3_terms",
+      "p4_reviews",
+      "p4_terms",
+      "p5_reviews",
+      "p5_terms",
+      "p6_reviews",
+      "p6_terms",
+      "p7_reviews",
+      "p7_terms",
+      "p8_reviews",
+      "p8_terms",
+      "p9_reviews",
+      "p9_terms",
+      "p10_reviews",
+      "p10_terms",
+      "p11_reviews",
+      "p11_terms",
+      "p12_reviews",
+      "p12_terms",
+      "p13_reviews",
+      "p13_terms",
+      "p14_reviews",
+      "p14_terms",
+      "p15_reviews",
+      "p15_terms",
+      "p16_reviews",
+      "p16_terms",
+      "p17_reviews",
+      "p17_terms",
+      "p18_reviews",
+      "p18_terms",
+      "p19_reviews",
+      "p19_terms",
+      "p20_reviews",
+      "p20_terms",
+      "p21_reviews",
+      "p21_terms",
+      "p22_reviews",
+      "p22_terms",
+      "p23_reviews",
+      "p23_terms",
+      "p24_reviews",
+      "p24_terms",
+      "p25_reviews",
+      "p25_terms",
+      "p26_reviews",
+      "p26_terms",
+      "p27_reviews",
+      "p27_terms",
+      "p28_reviews",
+      "p28_terms",
+      "p29_reviews",
+      "p29_terms",
+      "p30_reviews",
+      "p30_terms",
+      "p31_reviews",
+      "p31_terms",
+      "p32_reviews",
+      "p32_terms",
+      "p33_reviews",
+      "p33_terms",
+      "p34_reviews",
+      "p34_terms",
+      "p35_reviews",
+      "p35_terms",
+      "p36_reviews",
+      "p36_terms",
+      "p37_reviews",
+      "p37_terms",
+      "p38_reviews",
+      "p38_terms",
+      "p39_reviews",
+      "p39_terms",
+      "p40_reviews",
+      "p40_terms"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ }
+}
