@@ -33,6 +33,19 @@ Requires: outputs/hybrid/raw_{val,test}.npz (Stage 4) and
           outputs/crossencoder/<ce_run>/ce_{val,test}.npz with --rerank_n columns
           (python scripts/stage6_crossencoder.py --mode predict --rerank_n 50).
 
+Synthetic memory (strategy S1, optional, --syn_task). Products without
+training reviews get no memory evidence at all. Stage 10 asked GPT-4o mini for
+short shopper-style texts written from each product's metadata (never from
+reviews); they form a second index (src/synmem.py) that holds exactly the
+products without stored reviews of the regime:
+  simulation : products that are not training items + the "unseen" half of
+               the validation items;
+  test       : products that are not training items.
+Both regimes query it with all 5 reviews: the texts come from metadata, so a
+query can never meet its own reviews there, and validation and test see the
+same regime. The features are the memory features under a "syn_" prefix; the
+feature set base+ce+mem+syn then becomes the final system of this stage.
+
 The settings go to configs/<tag>_best.json (configs/memory_best.json by default).
 
 Usage (from the repository root):
@@ -40,6 +53,8 @@ Usage (from the repository root):
     python scripts/stage8_memory.py
     python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
         --ce_run r1 --tag memory3
+    python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
+        --ce_run k1 --tag memory_s1 --syn_task syn_memory_v1
 """
 from __future__ import annotations
 
@@ -85,6 +100,7 @@ from src.data import (  # noqa: E402
 from src.dense import get_device  # noqa: E402
 from src.evalu import format_metrics, per_instance_records, write_jsonl  # noqa: E402
 from src.fuse import rank_candidates  # noqa: E402
+from src.llm_client import LLM_LOG_DIR  # noqa: E402
 from src.memory import MEM_FEATURES, build_memory, memory_features, memory_query  # noqa: E402
 from src.rerank import (  # noqa: E402
     build_features,
@@ -96,6 +112,7 @@ from src.rerank import (  # noqa: E402
     stack_features,
 )
 from src.submit import validate_submission, write_submission  # noqa: E402
+from src.synmem import SYN_FEATURES, build_syn_index, load_syn_tokens, to_syn_names  # noqa: E402
 from src.text import TokenTransform, tokenize  # noqa: E402
 
 N_REVIEWS = config.N_REVIEWS
@@ -128,6 +145,9 @@ def parse_args():
     p.add_argument("--out_dir", default=None, help="defaults to ./outputs or $OUTPUT_DIR")
     p.add_argument("--seed", type=int, default=config.SEED)
     p.add_argument("--smoke", action="store_true", help="200 val / 300 test queries, 1 draw")
+    p.add_argument("--syn_task", default="",
+                   help="task folder under llm_logs/ with the GPT-4o mini product texts "
+                        "(e.g. syn_memory_v1); empty = no synthetic memory")
     return p.parse_args()
 
 
@@ -243,6 +263,72 @@ def test_memory(args, train_tokens, test_tokens, gold_all, n_items: int, transfo
         stats_total = accumulate(stats_total, stats, 1.0 / draws)
     feats_avg = {name: value.astype(np.float32) for name, value in feats_total.items()}
     return feats_avg, stats_total
+
+
+def synthetic_memory(args, id2idx, n_items: int, is_train_item, seen, val_gold, val_tokens,
+                     test_tokens, transform, bm25_cfg, raw_val, raw_test, grid):
+    """Synthetic-memory features of the validation and test candidates.
+
+    Index contents per regime (see the module docstring): simulation =
+    products that are not training items + unseen validation items; test =
+    products that are not training items. Queries use all 5 reviews.
+    """
+    task_dir = LLM_LOG_DIR / args.syn_task
+    tokens, load_stats = load_syn_tokens(task_dir, id2idx)
+    if not tokens:
+        raise FileNotFoundError("No usable synthetic texts under {}. Run "
+                                "scripts/stage10_generate_syn.py first.".format(task_dir))
+    unseen_items = set(int(i) for i in val_gold[~seen])
+    sim_rows = sorted(r for r in tokens if not is_train_item[r] or r in unseen_items)
+    test_rows = sorted(r for r in tokens if not is_train_item[r])
+    n_nontrain = int((~is_train_item).sum())
+    unseen_cover = float(np.mean([int(i) in tokens for i in val_gold[~seen]]))
+    log("")
+    log("Synthetic memory ({}): {:,} products with texts from {:,} logged calls".format(
+        args.syn_task, load_stats["products_with_tokens"], load_stats["calls"]))
+    log("  products without training reviews covered: {:,} of {:,} ({:.1%}); unseen validation "
+        "items covered: {:.1%}".format(len(test_rows), n_nontrain, len(test_rows) / n_nontrain,
+                                       unseen_cover))
+    log("  index size: simulation {:,} products, test {:,} products".format(
+        len(sim_rows), len(test_rows)))
+
+    # Simulation index; BM25 (k1, b) picked on the unseen queries whose gold item has texts.
+    index, vocab, doc_of_item = build_syn_index(sim_rows, tokens, n_items, transform)
+    q_val = memory_query(val_tokens, vocab, transform, bm25_cfg["query_mode"], bm25_cfg["k3"])
+    tune_rows = np.flatnonzero(~seen & (doc_of_item[val_gold] >= 0))
+    if len(tune_rows) == 0:
+        raise ValueError("no unseen validation item has synthetic texts; check targets.json")
+    log("  Synthetic-text retrieval for {:,} unseen queries (5 reviews vs the texts of {:,} "
+        "products):".format(len(tune_rows), len(sim_rows)))
+    params, table = tune_memory(index, q_val[tune_rows], doc_of_item[val_gold[tune_rows]], grid)
+    log("  -> synthetic memory BM25: k1={:g} b={:g}".format(params[0], params[1]))
+    index.set_params(FIELD, params[0], params[1])
+    feats_val, stats_val = memory_features(q_val, index.Wt, doc_of_item, raw_val["cand"])
+    cover_val = float(feats_val["mem_in"][raw_val["valid"].astype(bool)].mean())
+    del index, q_val
+
+    index, vocab, doc_of_item = build_syn_index(test_rows, tokens, n_items, transform)
+    index.set_params(FIELD, params[0], params[1])
+    q_test = memory_query(test_tokens, vocab, transform, bm25_cfg["query_mode"], bm25_cfg["k3"])
+    feats_test, stats_test = memory_features(q_test, index.Wt, doc_of_item, raw_test["cand"])
+    cover_test = float(feats_test["mem_in"][raw_test["valid"].astype(bool)].mean())
+    log("  candidate slots with synthetic texts: validation {:.1%}, test {:.1%}".format(
+        cover_val, cover_test))
+    log("  standardized best synthetic match: simulation unseen {} | seen {} | test {}".format(
+        describe(stats_val["top_z"][~seen]), describe(stats_val["top_z"][seen]),
+        describe(stats_test["top_z"])))
+    report = {"task": args.syn_task, "load": load_stats,
+              "covered_non_training": len(test_rows), "non_training": n_nontrain,
+              "unseen_validation_covered": unseen_cover,
+              "index_simulation": len(sim_rows), "index_test": len(test_rows),
+              "bm25": {"k1": params[0], "b": params[1], "grid": table},
+              "candidate_slots_covered": {"val": cover_val, "test": cover_test}}
+    return to_syn_names(feats_val), to_syn_names(feats_test), report
+
+
+def top10_hits(scores, raw, gold) -> np.ndarray:
+    rows, _, _ = rank_candidates(scores, raw["valid"], raw["cand"], topk=config.TOP_K)
+    return (rows == np.asarray(gold)[:, None]).any(axis=1)
 
 
 def grouped_metrics(oofs, raw, gold, groups, n_items: int, topk: int) -> Dict[str, dict]:
@@ -365,11 +451,23 @@ def main() -> None:
     feats_val = dict(feats_val)
     feats_val.update(mem_val)
 
+    syn_on = bool(args.syn_task)
+    syn_test, syn_report = None, {}
+    if syn_on:
+        val_tokens = [train_tokens[int(p)] for p in val_pos]  # all 5 reviews
+        syn_val, syn_test, syn_report = synthetic_memory(
+            args, id2idx, n_items, is_train_item, seen, val_gold, val_tokens, test_tokens,
+            transform, bm25_cfg, raw_val, raw_test, grid)
+        feats_val.update(syn_val)
+
     # ------------------------------------------------------------------ #
     # 2. Listwise reranker with / without the memory features
     # ------------------------------------------------------------------ #
     base_names = retrieval_feature_names(raw_val) + CE_FEATURES
     feature_sets = {"base+ce": base_names, "base+ce+mem": base_names + MEM_FEATURES}
+    if syn_on:
+        feature_sets["base+ce+mem+syn"] = base_names + MEM_FEATURES + SYN_FEATURES
+    final_set = "base+ce+mem+syn" if syn_on else "base+ce+mem"
     log("")
     log("Listwise reranker ({}-fold CV x {} repeats, out-of-fold R@10 by query type):".format(
         args.folds, args.cv_repeats))
@@ -406,6 +504,29 @@ def main() -> None:
     gain = best["base+ce+mem"]["metrics"]["all"]["recall@10"] \
         - best["base+ce"]["metrics"]["all"]["recall@10"]
     log("  -> memory features in the simulation: R@10 {:+.4f} (all queries)".format(gain))
+    syn_gain, syn_paired = None, {}
+    if syn_on:
+        before = best["base+ce+mem"]["metrics"]
+        after = best[final_set]["metrics"]
+        syn_gain = after["all"]["recall@10"] - before["all"]["recall@10"]
+        log("  -> synthetic memory on top: R@10 {:+.4f} (all) | seen {:+.4f} | unseen {:+.4f}".format(
+            syn_gain, after["seen"]["recall@10"] - before["seen"]["recall@10"],
+            after["unseen"]["recall@10"] - before["unseen"]["recall@10"]))
+        # Paired view on the scores averaged over the repeats (what Stage 9 reads).
+        hits_a = top10_hits(best["base+ce+mem"]["oof"], raw_val, val_gold)
+        hits_b = top10_hits(best[final_set]["oof"], raw_val, val_gold)
+        gained, lost = int((~hits_a & hits_b).sum()), int((hits_a & ~hits_b).sum())
+        se = float(np.sqrt(gained + lost) / n_val)
+        syn_paired = {"r10_before": float(hits_a.mean()), "r10_after": float(hits_b.mean()),
+                      "gained": gained, "lost": lost, "paired_se": se}
+        for name, mask in (("seen", seen), ("unseen", ~seen)):
+            syn_paired[name] = {"gained": int((~hits_a & hits_b & mask).sum()),
+                                "lost": int((hits_a & ~hits_b & mask).sum())}
+        log("     averaged scores: R@10 {:.4f} -> {:.4f} | +{} / -{} queries (seen +{}/-{}, "
+            "unseen +{}/-{}) | paired se {:.4f}".format(
+                hits_a.mean(), hits_b.mean(), gained, lost, syn_paired["seen"]["gained"],
+                syn_paired["seen"]["lost"], syn_paired["unseen"]["gained"],
+                syn_paired["unseen"]["lost"], se))
 
     # ------------------------------------------------------------------ #
     # 3. Test: memory = all 20,000 training instances
@@ -434,8 +555,10 @@ def main() -> None:
     for name, mem in (("mem_matched", mem_matched), ("mem_full", mem_full)):
         feats_variant = dict(feats_test)
         feats_variant.update(mem)
-        variants[name] = ensemble_scores(feats_val, feats_variant, feature_sets["base+ce+mem"],
-                                         raw_val, target, best["base+ce+mem"]["hidden"], args,
+        if syn_on:
+            feats_variant.update(syn_test)  # same 5-review regime in both variants
+        variants[name] = ensemble_scores(feats_val, feats_variant, feature_sets[final_set],
+                                         raw_val, target, best[final_set]["hidden"], args,
                                          device)
 
     # ---- label-free checks on the test set -------------------------------- #
@@ -477,7 +600,7 @@ def main() -> None:
     # ------------------------------------------------------------------ #
     # 4. Outputs
     # ------------------------------------------------------------------ #
-    oof = best["base+ce+mem"]["oof"]
+    oof = best[final_set]["oof"]
     # Out-of-fold score grid of the simulation (scores averaged over the CV
     # repeats): lets a later test-time step (scripts/stage9_final.py
     # --postprocess ...) be checked on labeled queries.
@@ -514,9 +637,12 @@ def main() -> None:
         "best": {name: {"name": entry["name"], "hidden": entry["hidden"]}
                  for name, entry in best.items()},
         "simulation_gain_r10": gain,
+        "final_feature_set": final_set,
+        "synthetic_memory": dict(syn_report, simulation_gain_r10=syn_gain, paired=syn_paired)
+        if syn_on else None,
         "confident_agreement": agreement,
         "test_report": test_report,
-        "features": feature_sets["base+ce+mem"],
+        "features": feature_sets[final_set],
         "minutes": round((time.time() - t_start) / 60.0, 2),
     })
     with (out_dir / "metrics.json").open("w", encoding="utf-8") as f:
@@ -525,11 +651,15 @@ def main() -> None:
         config.CONFIG_DIR.mkdir(parents=True, exist_ok=True)
         with (config.CONFIG_DIR / "{}_best.json".format(args.tag)).open(
                 "w", encoding="utf-8") as f:
-            json.dump({"memory_bm25": {"k1": params[0], "b": params[1]},
-                       "reranker": summary["best"]["base+ce+mem"], "draws": args.draws,
-                       "query_reviews": Q_REVIEWS, "memory_reviews": M_REVIEWS,
-                       "rerank_n": args.rerank_n, "features": feature_sets["base+ce+mem"]},
-                      f, indent=2)
+            best_cfg = {"memory_bm25": {"k1": params[0], "b": params[1]},
+                        "reranker": summary["best"][final_set], "draws": args.draws,
+                        "query_reviews": Q_REVIEWS, "memory_reviews": M_REVIEWS,
+                        "rerank_n": args.rerank_n, "features": feature_sets[final_set]}
+            if syn_on:
+                best_cfg["synthetic_memory"] = {"task": args.syn_task,
+                                                "bm25": {"k1": syn_report["bm25"]["k1"],
+                                                         "b": syn_report["bm25"]["b"]}}
+            json.dump(best_cfg, f, indent=2)
 
     log("")
     log("=" * 78)
