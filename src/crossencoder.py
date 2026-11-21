@@ -138,3 +138,55 @@ def score_candidates(model, tokenizer, q_tokens: List[List[int]], i_tokens: List
     if was_training:
         model.train()
     return scores.reshape(n, width)
+
+
+@torch.inference_mode()
+def score_pairs(model, tokenizer, q_tokens: List[List[int]], i_tokens: List[List[int]],
+                pair_query: np.ndarray, pair_item: np.ndarray, device: torch.device,
+                batch_size: int = 256, fp16: bool = True,
+                desc: Optional[str] = None) -> np.ndarray:
+    """Cross-encoder logits for an explicit list of (query, catalog row) pairs.
+
+    q_tokens   : token ids per query (n).
+    i_tokens   : token ids per catalog item (N).
+    pair_query : (P,) query index of every pair; pair_item: (P,) catalog row.
+    Returns (P,) float32 logits in the given order. Used when only some pairs
+    of a candidate grid are new; score_candidates scores a full grid.
+    """
+    pair_query = np.asarray(pair_query, dtype=np.int64)
+    pair_item = np.asarray(pair_item, dtype=np.int64)
+    n_pairs = len(pair_query)
+    assert pair_item.shape == pair_query.shape, (pair_item.shape, pair_query.shape)
+    scores = np.empty(n_pairs, dtype=np.float32)
+    if n_pairs == 0:
+        return scores
+    was_training = model.training
+    model.eval()
+    q_len = np.asarray([len(q) for q in q_tokens], dtype=np.int64)
+    i_len = np.asarray([len(t) for t in i_tokens], dtype=np.int64)
+    order = np.argsort(-(q_len[pair_query] + i_len[pair_item]), kind="stable")
+    use_amp = bool(fp16) and device.type == "cuda"
+    n_batches = (n_pairs + batch_size - 1) // batch_size
+    log_every = max(1, n_batches // 10)
+    t0 = time.time()
+    for b in range(n_batches):
+        idx = order[b * batch_size:(b + 1) * batch_size]
+        batch = build_pair_batch([q_tokens[int(pair_query[j])] for j in idx],
+                                 [i_tokens[int(pair_item[j])] for j in idx],
+                                 tokenizer, device)
+        with amp_context(use_amp):
+            logits = pair_logits(model, *batch)  # (B,)
+        if b == 0:
+            assert logits.shape == (len(idx),), logits.shape
+        scores[idx] = logits.cpu().numpy()
+        if desc and ((b + 1) % log_every == 0 or b + 1 == n_batches):
+            done = min((b + 1) * batch_size, n_pairs)
+            rate = done / max(time.time() - t0, 1e-6)
+            print("    [{}] {:,}/{:,} new pairs  {:.0f} pairs/s  ETA {:.1f} min".format(
+                desc, done, n_pairs, rate, (n_pairs - done) / max(rate, 1e-6) / 60.0),
+                flush=True)
+    if not np.isfinite(scores).all():
+        raise FloatingPointError("Non-finite cross-encoder scores.")
+    if was_training:
+        model.train()
+    return scores

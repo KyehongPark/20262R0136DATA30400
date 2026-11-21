@@ -14,10 +14,15 @@ for different models).
      features, 5-fold CV x 3 repeats, out-of-fold) for base, new and base+new.
      It holds no memory feature, so the Stage 8 simulation does not affect it.
 
-Decision rule, fixed before the run: go on to the test scoring only if
-base+new raises the best base+ce reranker R@10 (mean over the repeats) by at
-least 0.005 over base AND, on the scores averaged over the repeats, gains more
-validation queries than it loses.
+Decision rules, fixed before the run:
+  ADD      go on to the test scoring with base+new if it raises the best
+           base+ce reranker R@10 (mean over the repeats) by at least 0.005
+           over base AND, on the scores averaged over the repeats, gains more
+           validation queries than it loses.
+  REPLACE  only checked when ADD fails: use new instead of base if new alone
+           passes the same two conditions AND its cross-encoder order alone
+           has a higher R@10 than base (a better reranker number without a
+           better cross-encoder is treated as selection noise).
 
 Usage (from the repository root):
     python scripts/ce_view_eval.py --base_runs k1 --new_runs k1_tail                  # K2
@@ -211,11 +216,22 @@ def main() -> None:
         best["new"]["r10_mean"], best["base+new"]["config"], best["base+new"]["r10_mean"]))
     log("base+new vs base: R@10 {:+.4f} (rule: >= +{:.3f}) | averaged scores +{} / -{} queries "
         "(paired se {:.4f})".format(gain, MIN_GAIN, g, l, se))
-    log("DECISION: {}".format(
-        "PASS - score the test queries with the new runs" if passed
-        else "STOP - the new runs do not help enough; skip the test scoring"))
+    gain_r = best["new"]["r10_mean"] - best["base"]["r10_mean"]
+    g_r, l_r, se_r = paired(averaged_hits["base"], averaged_hits["new"])
+    ce_new, ce_base = report["ce_only"]["new"]["r10"], report["ce_only"]["base"]["r10"]
+    replace = (not passed) and gain_r >= MIN_GAIN and g_r > l_r and ce_new > ce_base
+    log("new alone vs base: R@10 {:+.4f} | averaged scores +{} / -{} (paired se {:.4f}) | "
+        "CE-only R@10 {:.4f} vs {:.4f}".format(gain_r, g_r, l_r, se_r, ce_new, ce_base))
+    if passed:
+        decision = "ADD - score the test queries with the new runs and use base+new"
+    elif replace:
+        decision = "REPLACE - score the test queries with the new runs and use them instead of base"
+    else:
+        decision = "STOP - the new runs do not help enough; skip the test scoring"
+    log("DECISION: {}".format(decision))
     report.update({"best": best, "gain": gain, "paired_gained": g, "paired_lost": l,
-                   "paired_se": se, "pass": passed,
+                   "paired_se": se, "pass": passed, "replace": replace,
+                   "replace_gain": gain_r, "decision": decision.split(" ")[0],
                    "minutes": round((time.time() - t_start) / 60.0, 2)})
     out = CE_ROOT / "eval_{}__plus__{}.json".format("+".join(base_runs), "+".join(new_runs))
     with out.open("w", encoding="utf-8") as f:

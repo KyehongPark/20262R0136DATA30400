@@ -55,6 +55,14 @@ description get the same text as before):
         --run_name k1_desc --model_run k1 --item_view desc --splits val \
         --hybrid_tag hybrid3 --dense_run2 contriever
 
+Scoring a new candidate set (R2) without re-scoring pairs that the same model
+and view already scored on the old candidates: --reuse_run copies those
+scores from another run folder and only the new (query, item) pairs go to the
+model. The source run must have used the same model and the same views:
+    python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 \
+        --run_name k1r2 --model_run k1 --reuse_run k1 \
+        --hybrid_tag hybrid3r2 --dense_run main_r2 --dense_run2 contriever_r2
+
 A second, independently trained cross-encoder (K3) for the ensemble: another
 seed (other negatives, data order and head initialization) and, with
 --tail_prob, training queries that keep the last words of their reviews
@@ -100,6 +108,7 @@ from src.crossencoder import (  # noqa: E402
     load_cross_encoder,
     pair_logits,
     score_candidates,
+    score_pairs,
 )
 from src.data import (  # noqa: E402
     ITEM_FIELDS,
@@ -201,6 +210,9 @@ def parse_args():
     p.add_argument("--item_view", default="default", choices=sorted(ITEM_VIEWS),
                    help="--mode predict only: field order of the metadata text "
                         "(desc = description before features)")
+    p.add_argument("--reuse_run", default="",
+                   help="--mode predict only: copy the scores of pairs already scored by the "
+                        "same model and views in this run folder; score only new pairs")
     p.add_argument("--splits", default="val,test",
                    help="--mode predict only: which splits to score, e.g. 'val' for a quick check")
     return p.parse_args()
@@ -520,6 +532,43 @@ def load_ce_scores(path: Path, rows: np.ndarray):
     return np.ascontiguousarray(cached_scores[:, :width])
 
 
+def reuse_source(args, run_dir: Path) -> Path:
+    """Folder of --reuse_run after checking it used the same model and views."""
+    src = run_dir.parent / args.reuse_run
+    src_args_path = src / "args.json"
+    if not src_args_path.exists():
+        raise FileNotFoundError("{} not found; cannot check the source run.".format(src_args_path))
+    with src_args_path.open("r", encoding="utf-8") as f:
+        src_args = json.load(f)
+    src_model = src_args.get("model_run") or src_args["run_name"]
+    own_model = args.model_run or args.run_name
+    src_views = (src_args.get("review_view", "head"), src_args.get("item_view", "default"))
+    own_views = (args.review_view, args.item_view)
+    if src_model != own_model or src_views != own_views:
+        raise ValueError("--reuse_run {}: model {} / views {} differ from this run's model {} / "
+                         "views {}".format(args.reuse_run, src_model, src_views, own_model,
+                                           own_views))
+    return src
+
+
+def reuse_scores(rows: np.ndarray, src_rows: np.ndarray, src_scores: np.ndarray,
+                 chunk: int = 2048) -> np.ndarray:
+    """Scores of (query, item) pairs found in the source grid; NaN for new pairs.
+
+    Query i of both grids is the same query (same split, same order).
+    """
+    n, width = rows.shape
+    assert src_rows.shape[0] == n, (src_rows.shape, rows.shape)
+    out = np.full((n, width), np.nan, dtype=np.float32)
+    for start in range(0, n, chunk):
+        end = min(start + chunk, n)
+        match = rows[start:end, :, None] == src_rows[start:end, None, :]  # (c, W, W_src)
+        has = match.any(axis=2)
+        picked = np.take_along_axis(src_scores[start:end], match.argmax(axis=2), axis=1)
+        out[start:end] = np.where(has, picked, np.nan)
+    return out
+
+
 # --------------------------------------------------------------------------- #
 # Mode: predict
 # --------------------------------------------------------------------------- #
@@ -558,6 +607,27 @@ def run_predict(args, ctx, device, run_dir: Path, loaded=None) -> None:
             item_tok = encode_side(tokenizer, texts, i_max_len)
         q_tok = encode_side(tokenizer, query_texts(instances, q_max_len, args.review_view),
                             q_max_len)
+        if args.reuse_run and done == 0:
+            src_path = reuse_source(args, run_dir) / "ce_{}.npz".format(name)
+            if not src_path.exists():
+                raise FileNotFoundError(src_path)
+            src = np.load(src_path)
+            scores = reuse_scores(rows, src["rows"], src["scores"])
+            pair_q, pair_c = np.nonzero(np.isnan(scores))
+            log("[{}] reusing {:.1%} of the {:,} pairs from {}; scoring {:,} new pairs".format(
+                name, 1.0 - len(pair_q) / scores.size, scores.size, args.reuse_run, len(pair_q)))
+            scores[pair_q, pair_c] = score_pairs(model, tokenizer, q_tok, item_tok, pair_q,
+                                                 rows[pair_q, pair_c], device,
+                                                 batch_size=args.eval_batch, fp16=use_amp,
+                                                 desc=name)
+            assert np.isfinite(scores).all()
+            np.savez_compressed(path, rows=rows, scores=scores)
+            if gold is not None:
+                m = ce_only_metrics(scores, rows, gold)
+                log("[{}] top-{}: CE-only R@1={:.4f} R@10={:.4f} | fusion R@10={:.4f} | "
+                    "ceiling={:.4f}".format(name, rows.shape[1], m["ce_r@1"], m["ce_r@10"],
+                                            m["fusion_r@10"], m["ceiling"]))
+            continue
         # Only the columns that were not scored before are sent to the model.
         todo = np.ascontiguousarray(rows[:, done:])
         log("[{}] scoring {:,} queries x {} candidates (columns {}..{}, {} reused)".format(
@@ -792,6 +862,8 @@ def main() -> None:
         raise ValueError("group_size must be at least 2.")
     if args.model_run and args.mode != "predict":
         raise ValueError("--model_run only makes sense with --mode predict.")
+    if args.reuse_run and args.mode != "predict":
+        raise ValueError("--reuse_run only applies to --mode predict.")
     other_view = args.review_view != "head" or args.item_view != "default"
     if args.mode != "predict" and (other_view or args.splits != "val,test"):
         raise ValueError("--review_view, --item_view and --splits only apply to --mode predict.")

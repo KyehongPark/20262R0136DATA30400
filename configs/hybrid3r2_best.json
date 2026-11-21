@@ -1,0 +1,34 @@
+{
+  "fusion": {
+    "method": "zscore",
+    "bm25_weight": 0.3,
+    "param": "",
+    "dense2_weight": 0.5
+  },
+  "reranker": {
+    "name": "mlp32",
+    "hidden": 32
+  },
+  "features": [
+    "bm25_norm",
+    "dense_norm",
+    "dense_cos",
+    "bm25_ratio",
+    "bm25_logrank",
+    "dense_logrank",
+    "rrf60",
+    "in_bm25_topk",
+    "in_dense_topk",
+    "bm25_title",
+    "bm25_store",
+    "bm25_body",
+    "dense2_norm",
+    "dense2_cos",
+    "dense2_logrank",
+    "dense2_rr60",
+    "in_dense2_topk"
+  ],
+  "k": 100,
+  "dense_run": "main_r2",
+  "dense_run2": "contriever_r2"
+}

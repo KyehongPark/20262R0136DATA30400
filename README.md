@@ -9,10 +9,12 @@ and return the 10 most likely `item_id`s. Metric: Recall@10.
    with stemming, bigrams and tuned field weights.
 2. **Two bi-encoders**, `bert-base-uncased` and `facebook/contriever-msmarco`,
    each fine-tuned on the training pairs with a symmetric InfoNCE loss
-   (in-batch negatives plus BM25 hard negatives).
+   (in-batch negatives plus BM25 hard negatives). Each query is encoded in two
+   views (the first words of every review, and the last words in reverse
+   review order) and the two embeddings are averaged.
 3. **Candidates**: union of the BM25 top-100 and the top-100 of both
    bi-encoders (up to 300 items), fused by a weighted sum of z-scored scores
-   (weights 0.3 BM25, 0.1 BERT bi-encoder, 0.6 contriever bi-encoder).
+   (weights 0.3 BM25, 0.2 BERT bi-encoder, 0.5 contriever bi-encoder).
 4. **Cross-encoder**: `bert-base-uncased` fine-tuned with a listwise softmax
    cross-entropy over one positive and 15 hard negatives drawn from the three
    retrievers; it scores the fused top-50 candidates. It reads each query in
@@ -34,7 +36,7 @@ and return the 10 most likely `item_id`s. Metric: Recall@10.
    (`scripts/stage9_final.py --postprocess inverted_softmax`). The corrected
    scores give the final top-10.
 
-Kaggle public leaderboard Recall@10 of the final submission: **0.80561**.
+Kaggle public leaderboard Recall@10 of the final submission: **0.80753**.
 
 ## Rules followed
 
@@ -88,10 +90,10 @@ bash run_all.sh
 This runs every step from the raw data files and writes
 `outputs/final/<STUDENT_ID>_final.csv` (validated with the checks of
 `dummy_baseline.ipynb`). It takes roughly 5 to 6 hours on the GPU above:
-about 1 hour of training for each of the two bi-encoders, cross-encoder
-training about 95 minutes, and two cross-encoder scorings of the top-50
-candidates (one per review view) of about 70 to 80 minutes each (not timed
-separately).
+about 1 hour of training for each of the two bi-encoders, a few minutes for
+the second query view of both bi-encoders, cross-encoder training about 95
+minutes, and two cross-encoder scorings of the top-50 candidates (one per
+review view) of about 70 to 80 minutes each (not timed separately).
 
 ```bash
 RUN_ABLATIONS=1 bash run_all.sh    # additionally runs the baselines / ablations of the table below
@@ -147,7 +149,9 @@ reranker on the validation queries.
 | + synthetic memory (GPT-4o mini, metadata only) | 0.7248 (simulation, out-of-fold) | - |
 | + synthetic memory + one-to-one correction | - | 0.80279 |
 | + second review view for the cross-encoder (two views averaged) | 0.7358 (simulation, out-of-fold) | - |
-| **+ second review view + one-to-one correction (final)** | - | **0.80561** |
+| + second review view + one-to-one correction | - | 0.80561 |
+| + two query views for the bi-encoders (new candidates) | 0.7402 (simulation, out-of-fold) | - |
+| **+ two query views + one-to-one correction (final)** | - | **0.80753** |
 
 The validation items have no training reviews, so the memory features are
 validated with a simulation that is deliberately weaker than the test setting
@@ -235,6 +239,38 @@ on validation rises from 0.9545 to 0.9720 and the fused Recall@10 from 0.6790
 the BERT bi-encoder no weight at all costs little (0.7055), so most of the gain
 comes from the stronger second bi-encoder.
 
+**Two query views for the bi-encoders (R2, final candidates).**
+
+```bash
+python scripts/r2_query_views_probe.py     # validation check (step 1)
+python scripts/r2_build_embeddings.py      # runs main_r2 and contriever_r2
+python scripts/stage4_hybrid.py --dense_run main_r2 --dense_run2 contriever_r2 --tag hybrid3r2
+python scripts/compare_val_grids.py --a memory_s1k2 --b memory_s1k2r2   # after Stage 8
+```
+
+The bi-encoder query text keeps the first words of every review within
+int(256 x 0.74) = 189 words in total, so it reads only 46.4% of the review
+words of a validation query (77.0% of the queries are over the budget). As for
+the cross-encoder (Stage 6, two review views), each query is also encoded with
+the reviews in reverse order and the last words of every review (67.4% of the
+words read together), and the query embedding is the L2-normalized mean of
+the two views. No model is retrained; the item embeddings are unchanged.
+
+Step 1 (`scripts/r2_query_views_probe.py`, validation only, current fusion
+weights): BERT bi-encoder alone Recall@10 0.5555 -> 0.5720, contriever alone
+0.6485 -> 0.6580, candidate recall 0.9720 -> 0.9760, fused Recall@50 0.8995 ->
+0.9055, Stage 4 reranker on retrieval features 0.7093 -> 0.7158 (53 queries
+gained, 42 lost). This passed a rule fixed in advance (at least +0.005, more
+queries gained than lost, no loss of candidate recall). Step 2 rebuilt the
+candidates (`hybrid3r2`): the re-tuned fusion is 0.3 BM25 / 0.2 BERT / 0.5
+contriever with Recall@10 0.7190 (0.7095 before) and Recall@50 0.9060. Of the
+cross-encoder pairs of the new top-50, 88.5% (test) and 87.1% (validation)
+were already scored on the old candidates and are reused (`--reuse_run`); only
+the new pairs are scored. In
+Stage 8 the reranker with retrieval and cross-encoder features goes from
+0.7292 to 0.7358 and the final reranker from 0.7358 to 0.7402 (37 queries
+gained, 31 lost); Kaggle 0.80561 -> 0.80753.
+
 ### Stage 5 - category signal (ablation)
 
 ```bash
@@ -252,15 +288,25 @@ on the leaderboard and is not part of the final system.
 
 ```bash
 python scripts/stage6_crossencoder.py --smoke
-# final system
+# final system: train on the three-retriever candidates, score the final
+# candidates (hybrid3r2) in two review views
 python scripts/stage6_crossencoder.py --mode train --run_name k1 --hybrid_tag hybrid3 \
     --dense_run2 contriever --group_size 16 --q_max_len 320 --micro_batch 2 --accum 8
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k1r2 \
+    --model_run k1 --hybrid_tag hybrid3r2 --dense_run main_r2 --dense_run2 contriever_r2
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k1r2_tail \
+    --model_run k1 --review_view tail --hybrid_tag hybrid3r2 --dense_run main_r2 \
+    --dense_run2 contriever_r2
+python scripts/ce_average_runs.py --runs k1r2,k1r2_tail --out_run k1r2_tta
+# the same on the one-view candidates (hybrid3, ablation rows); --reuse_run copies
+# the scores of pairs shared with hybrid3r2
 python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k1 \
-    --hybrid_tag hybrid3 --dense_run2 contriever
+    --hybrid_tag hybrid3 --dense_run2 contriever --reuse_run k1r2
 python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k1_tail \
-    --model_run k1 --review_view tail --hybrid_tag hybrid3 --dense_run2 contriever
+    --model_run k1 --review_view tail --hybrid_tag hybrid3 --dense_run2 contriever \
+    --reuse_run k1r2_tail
 python scripts/ce_average_runs.py --runs k1,k1_tail --out_run k1_tta
-# analysis of the two views
+# analysis of the two views (on hybrid3)
 python scripts/ce_input_stats.py                                  # how much text is read
 python scripts/ce_view_eval.py --base_runs k1 --new_runs k1_tail  # validation check
 # second cross-encoder (checked on validation, not used; see below)
@@ -331,6 +377,20 @@ reranker at 0.7312 against 0.7292 (+0.0020; 25 gained, 20 lost), below the
 rule, so its test queries were not scored. A second view of the same input
 text added new evidence; a second model reading the same text did not.
 
+Two more variants were checked on validation with the same rule and are not
+used (commands in `scripts/stage6_crossencoder.py`):
+
+- Metadata view (`--item_view desc`). The metadata text is cut at 160 tokens
+  for 76.4% of the products (196 tokens lost on average, the end of the
+  description). Reading title, store, description, features instead and
+  averaging over the 2 x 2 review and metadata views raised the cross-encoder
+  order Recall@1 (0.3685 -> 0.3815) but not Recall@10 (0.7060 -> 0.7050); the
+  reranker gained +0.0008.
+- Cross-encoder initialized from `facebook/contriever-msmarco` (same recipe as
+  `k1`). It learned worse (training list accuracy 0.403 against 0.485 after
+  two epochs; top-50 order Recall@10 0.6405 / 0.6175 for the two views against
+  0.6805 / 0.6615), and adding it lowered the reranker (-0.0028).
+
 ### Stage 7 - diagnostics (analysis only)
 
 ```bash
@@ -346,8 +406,11 @@ changes no prediction and writes no submission.
 
 ```bash
 python scripts/stage8_memory.py --smoke
+python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
+    --dense_run2 contriever_r2 --ce_run k1r2_tta --tag memory_s1k2r2 \
+    --syn_task syn_memory_v1                                # final system
 python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
-    --ce_run k1_tta --tag memory_s1k2 --syn_task syn_memory_v1   # final system
+    --ce_run k1_tta --tag memory_s1k2 --syn_task syn_memory_v1   # one query view (ablation)
 python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
     --ce_run k1 --tag memory_s1 --syn_task syn_memory_v1   # one review view (ablation)
 python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
@@ -370,8 +433,9 @@ reviews and is queried with the other 3, the other half stores nothing, and the
 averaged over several random draws). For the test set the memory holds all
 20,000 training instances; two feature variants are written, `matched` (same 3
 vs 2 review regime, averaged draws) and `full` (5 vs 5 reviews, used for the
-final submission). Settings are stored in `configs/memory_s1k2_best.json`
-(`configs/memory_s1_best.json` with one review view,
+final submission). Settings are stored in `configs/memory_s1k2r2_best.json`
+(`configs/memory_s1k2_best.json` with one query view for the bi-encoders,
+`configs/memory_s1_best.json` with one review view for the cross-encoder,
 `configs/memory_k1_best.json` without the synthetic memory,
 `configs/memory_best.json` for the two-retriever system).
 
@@ -397,7 +461,7 @@ produced with that selection.
 
 ```bash
 python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
-    --memory_tag memory_s1k2 --hybrid_tag hybrid3
+    --memory_tag memory_s1k2r2 --hybrid_tag hybrid3r2
 python scripts/tune_postprocess.py     # analysis behind the choice (two-retriever system)
 ```
 
@@ -508,13 +572,18 @@ outputs/biencoder/main/model/              fine-tuned BERT bi-encoder
 outputs/biencoder/main/embeddings/         its item / query embeddings (float16)
 outputs/biencoder/contriever/model/        fine-tuned contriever bi-encoder
 outputs/biencoder/contriever/embeddings/   its item / query embeddings (float16)
+outputs/biencoder/main_r2/embeddings/      two-view query embeddings, BERT bi-encoder
+outputs/biencoder/contriever_r2/embeddings/  two-view query embeddings, contriever
 outputs/crossencoder/k1/model/             fine-tuned cross-encoder
-outputs/hybrid3/raw_val.npz                candidates and retrieval features (validation)
-outputs/hybrid3/raw_test.npz               candidates and retrieval features (test)
-outputs/crossencoder/k1/ce_val.npz         cross-encoder scores of the top-50 (validation)
-outputs/crossencoder/k1/ce_test.npz        cross-encoder scores of the top-50 (test)
-outputs/crossencoder/k1_tail/ce_val.npz    the same with the second review view (validation)
-outputs/crossencoder/k1_tail/ce_test.npz   the same with the second review view (test)
+outputs/hybrid3r2/raw_val.npz              final candidates and retrieval features (validation)
+outputs/hybrid3r2/raw_test.npz             final candidates and retrieval features (test)
+outputs/crossencoder/k1r2/ce_val.npz       cross-encoder scores of their top-50 (validation)
+outputs/crossencoder/k1r2/ce_test.npz      cross-encoder scores of their top-50 (test)
+outputs/crossencoder/k1r2_tail/ce_val.npz  the same with the second review view (validation)
+outputs/crossencoder/k1r2_tail/ce_test.npz the same with the second review view (test)
+outputs/hybrid3/raw_{val,test}.npz         one-view candidates (ablation rows)
+outputs/crossencoder/k1/ce_{val,test}.npz, outputs/crossencoder/k1_tail/ce_{val,test}.npz
+                                           their cross-encoder scores (ablation rows)
 ```
 
 Unpack it in the repository root and run `bash run_from_artifacts.sh`.
@@ -542,8 +611,11 @@ src/synmem.py           synthetic memory index and features
 src/postprocess.py      test-time post-processing: inverted softmax, capped Sinkhorn
 src/submit.py           submission writer and validator (dummy-baseline asserts)
 scripts/                one entry point per stage, plus tune_postprocess.py,
-                        compare_submissions.py and the cross-encoder view tools
-                        (ce_input_stats.py, ce_view_eval.py, ce_average_runs.py)
+                        compare_submissions.py, the cross-encoder view tools
+                        (ce_input_stats.py, ce_view_eval.py, ce_average_runs.py),
+                        the query-view tools of the bi-encoders
+                        (r2_query_views_probe.py, r2_build_embeddings.py) and
+                        compare_val_grids.py
 configs/                selected hyper-parameters (committed)
 llm_logs/               every GPT-4o mini prompt and output, call ledger, audit report
 outputs/                generated files (not committed)
