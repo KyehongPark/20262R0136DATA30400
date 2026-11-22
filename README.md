@@ -152,6 +152,7 @@ reranker on the validation queries.
 | + second review view + one-to-one correction | - | 0.80561 |
 | + two query views for the bi-encoders (new candidates) | 0.7402 (simulation, out-of-fold) | - |
 | **+ two query views + one-to-one correction (final)** | - | **0.80753** |
+| Retrieval-only reranker, third (middle) query view for the bi-encoders (not adopted) | 0.7177, from 0.7158 with two views | - |
 
 The validation items have no training reviews, so the memory features are
 validated with a simulation that is deliberately weaker than the test setting
@@ -159,6 +160,10 @@ validated with a simulation that is deliberately weaker than the test setting
 In that simulation the synthetic memory is neutral (0.7257 -> 0.7248, paired
 standard error 0.0035), while the leaderboard gain is +0.55 points; see
 Stage 10.
+
+Two later ideas were stopped by rules fixed before their runs and are not part
+of the final system: a third query view for the bi-encoders (Stage 4) and
+graph features over the candidates of a query (Stage 11).
 
 ## Stages
 
@@ -271,6 +276,25 @@ Stage 8 the reranker with retrieval and cross-encoder features goes from
 0.7292 to 0.7358 and the final reranker from 0.7358 to 0.7402 (37 queries
 gained, 31 lost); Kaggle 0.80561 -> 0.80753.
 
+**Third query view (M3, not adopted).**
+
+```bash
+python scripts/middle_view_coverage.py     # unread words a middle window would add
+python scripts/m3_middle_view_probe.py     # validation check, same rule as R2 step 1
+```
+
+A third window of the same per-review size, centred in the middle of every
+review, adds 11.2% of the review words at the bi-encoder budget (67.4% ->
+78.6% read) and 9.4% at the cross-encoder budget (74.9% -> 84.4%). A third
+view was only tried where it adds at least 10% (rule fixed before the count),
+i.e. for the two bi-encoders. Averaging the three views raises the candidate
+recall from 0.9760 to 0.9785 and Recall@50 of both bi-encoders (BERT 0.8195 ->
+0.8235, contriever 0.8785 -> 0.8825), but not their Recall@10 (0.5720 ->
+0.5680, 0.6580 -> 0.6575). The retrieval-only reranker goes from 0.7158 to
+0.7177 (+0.0018; 40 queries gained, 28 lost), below the +0.005 of the rule, so
+the test queries were not encoded. The three-view query embedding is close to
+the two-view one (mean cosine 0.989 for BERT, 0.987 for contriever).
+
 ### Stage 5 - category signal (ablation)
 
 ```bash
@@ -365,7 +389,10 @@ the two views share their top-1 for only 56.9% of the queries. In the listwise
 reranker with retrieval and cross-encoder features (no memory feature) the
 best Recall@10 goes from 0.7232 to 0.7292 (34 gained, 19 lost). The test
 queries were scored only because this passed a rule fixed in advance (at least
-+0.005 and more queries gained than lost).
++0.005 and more queries gained than lost). A third, middle window would add
+only 9.4% of the review words at this budget
+(`scripts/middle_view_coverage.py`), below the 10% rule fixed before the
+count, so no third view was scored.
 
 A second, independently trained cross-encoder did not help on top of the two
 views and is not used: seed 43 instead of 42 and, in training, the last words
@@ -560,6 +587,42 @@ simulation is a weak guide; a likely reason (not tested) is that its seen
 queries have only 2 stored reviews to set against the synthetic texts of
 competing products, while at test time the stored reviews are 5 against 5.
 
+### Stage 11 - graph features over the candidates (analysis only, not adopted)
+
+```bash
+python scripts/g0_graph_error_anatomy.py   # CPU, validation only, about a minute
+```
+
+The graph models of the course (GCN, and its one-step simplification) average
+a node with its neighbours, which helps when neighbours share the label. Here
+every product is its own class, and the products that are close in embedding
+space are the variants that compete for the same query. A graph over the
+candidates of a query could still help if the near misses (gold item at final
+rank 11-50) are siblings of the current top 10 more often than the other
+candidates at those ranks. One propagation step over the cross-encoder top-50
+(A_hat X and X - A_hat X of the fusion and cross-encoder scores, with the
+listwise reranker as the learned weight) would then add product-line evidence;
+a second variant would pass the training-review memory of a top-10 item on to
+its siblings.
+
+Before any graph feature was built, both conditions were measured on the final
+validation ranking with rules fixed in advance. A sibling is an item whose
+contriever embedding has cosine >= tau* = 0.8095 with a top-10 item (tau* = the
+90th percentile over the control candidates, so 10% of them pass by
+construction).
+
+- Near misses: 339 queries. 16.5% of their gold items are siblings of a top-10
+  item, against 10.0% of the other candidates at ranks 11-50 (lift 1.65; the
+  rule asked for 20%). With "same store" instead of cosine: 17.7% against
+  11.1%.
+- Memory siblings, unseen-simulated near misses: 11.5% against 7.3% (lift 1.58,
+  21 queries; the rule asked for lift 2 and 25 queries).
+- In the graph the features would have used (cross-encoder top-50, edges at
+  tau*), 73.1% of the nodes have no neighbour, and a near-miss gold item has
+  as many neighbours as its competitors (mean degree 1.12 against 1.16).
+
+Both rules failed, so no graph feature was built and nothing was submitted.
+
 ## Large artifacts
 
 Model checkpoints and intermediate files of the submitted run are not stored in
@@ -614,8 +677,10 @@ scripts/                one entry point per stage, plus tune_postprocess.py,
                         compare_submissions.py, the cross-encoder view tools
                         (ce_input_stats.py, ce_view_eval.py, ce_average_runs.py),
                         the query-view tools of the bi-encoders
-                        (r2_query_views_probe.py, r2_build_embeddings.py) and
-                        compare_val_grids.py
+                        (r2_query_views_probe.py, r2_build_embeddings.py),
+                        compare_val_grids.py, and the checks of the two ideas
+                        that were not adopted (middle_view_coverage.py,
+                        m3_middle_view_probe.py, g0_graph_error_anatomy.py)
 configs/                selected hyper-parameters (committed)
 llm_logs/               every GPT-4o mini prompt and output, call ledger, audit report
 outputs/                generated files (not committed)
