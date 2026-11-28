@@ -30,7 +30,9 @@ done
 
 python scripts/stage10_audit_llm.py
 python scripts/ce_average_runs.py --runs k1r2,k1r2_tail --out_run k1r2_tta
+# Stage 8 with the review-date features (M5) and Stage 9: the submitted file
 python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
-    --dense_run2 contriever_r2 --ce_run k1r2_tta --tag memory_s1k2r2 --syn_task syn_memory_v1
+    --dense_run2 contriever_r2 --ce_run k1r2_tta --tag memory_s1k2r2_m5 \
+    --syn_task syn_memory_v1 --time_feats
 python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
-    --memory_tag memory_s1k2r2 --hybrid_tag hybrid3r2
+    --memory_tag memory_s1k2r2_m5 --hybrid_tag hybrid3r2

@@ -24,24 +24,32 @@ and return the 10 most likely `item_id`s. Metric: Recall@10.
 5. **Training-review memory**: BM25 between the query reviews and the stored
    training reviews of each candidate item (nearest-neighbour use of the
    labeled training set).
-6. **Synthetic memory** for the 30,000 products without training reviews:
+6. **Review dates of the memory**: for every candidate with stored training
+   reviews, how close the dates of the query reviews are to the dates of its
+   stored reviews (two features). Reviews of one product are written during
+   its selling life, so the dates separate the right product from look-alike
+   products whose reviews read almost the same.
+7. **Synthetic memory** for the 30,000 products without training reviews:
    short shopper-style sentences and search phrases written by GPT-4o mini
    from the product metadata only (never from reviews), matched against the
    query reviews with a second BM25 index.
-7. **Listwise feature reranker**: a small MLP over the features of steps 1-6,
-   trained with a listwise softmax cross-entropy, scores every candidate.
-8. **One-to-one correction** (test-time post-processing): the reranker scores
+8. **Listwise feature reranker**: a linear scorer over the features of steps
+   1-7 (selected over a small MLP on out-of-fold validation; both reach
+   Recall@10 0.7903), trained with a listwise softmax cross-entropy, scores
+   every candidate.
+9. **One-to-one correction** (test-time post-processing): the reranker scores
    of all test queries are corrected jointly with an inverted softmax, so that
    an item claimed by many queries costs something for each of them
    (`scripts/stage9_final.py --postprocess inverted_softmax`). The corrected
    scores give the final top-10.
 
-Kaggle public leaderboard Recall@10 of the final submission: **0.80753**.
+Kaggle public leaderboard Recall@10 of the final submission: **0.85063**.
 
 ## Rules followed
 
 - Only the provided files are used (`catalog.json`, `train_gold.json`,
-  `test_queries.json`, `category_taxonomy.txt`). No external data.
+  `test_queries.json`, `category_taxonomy.txt`). No external data. The review
+  dates of step 6 are the `timestamp` field of the provided review entries.
 - Pretrained models: `bert-base-uncased` and `facebook/contriever-msmarco`
   (both loaded with `transformers`). The instructor named the second one as an
   allowed checkpoint. Its model card describes it as the fine-tuned version of
@@ -111,7 +119,8 @@ re-run trains slightly different models and may change a small share of the
 rankings; the Recall@10 stays within a few tenths of a point. The intermediate
 files of the submitted run are provided under "Large artifacts".
 `python scripts/compare_submissions.py A.csv B.csv` reports how close two
-submission files are.
+submission files are. sha256 of the submitted file (Kaggle 0.85063):
+`3e50d0fbfe86cc86cf7ab02783450acfd2319c2809a576ca385b6b77e1616f44`.
 
 ## Results
 
@@ -151,7 +160,9 @@ reranker on the validation queries.
 | + second review view for the cross-encoder (two views averaged) | 0.7358 (simulation, out-of-fold) | - |
 | + second review view + one-to-one correction | - | 0.80561 |
 | + two query views for the bi-encoders (new candidates) | 0.7402 (simulation, out-of-fold) | - |
-| **+ two query views + one-to-one correction (final)** | - | **0.80753** |
+| + two query views + one-to-one correction | - | 0.80753 |
+| + review-date features of the memory | 0.7903 (simulation, out-of-fold) | - |
+| **+ review dates + one-to-one correction (final)** | - | **0.85063** |
 | Retrieval-only reranker, third (middle) query view for the bi-encoders (not adopted) | 0.7177, from 0.7158 with two views | - |
 
 The validation items have no training reviews, so the memory features are
@@ -159,11 +170,13 @@ validated with a simulation that is deliberately weaker than the test setting
 (3 query reviews against 2 stored reviews instead of 5 against 5); see Stage 8.
 In that simulation the synthetic memory is neutral (0.7257 -> 0.7248, paired
 standard error 0.0035), while the leaderboard gain is +0.55 points; see
-Stage 10.
+Stage 10. The review-date features gain 5.0 points in the simulation (123
+queries gained, 22 lost) and 4.3 points on the leaderboard; see Stage 8.
 
-Two later ideas were stopped by rules fixed before their runs and are not part
-of the final system: a third query view for the bi-encoders (Stage 4) and
-graph features over the candidates of a query (Stage 11).
+Three later ideas were stopped by rules fixed before their runs and are not
+part of the final system: a third query view for the bi-encoders (Stage 4),
+graph features over the candidates of a query (Stage 11), and adding the best
+text match of the memory to the top-10 when it is confident (Stage 12).
 
 ## Stages
 
@@ -434,8 +447,12 @@ changes no prediction and writes no submission.
 ```bash
 python scripts/stage8_memory.py --smoke
 python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
+    --dense_run2 contriever_r2 --ce_run k1r2_tta --tag memory_s1k2r2_m5 \
+    --syn_task syn_memory_v1 --time_feats                   # final system
+python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
     --dense_run2 contriever_r2 --ce_run k1r2_tta --tag memory_s1k2r2 \
-    --syn_task syn_memory_v1                                # final system
+    --syn_task syn_memory_v1                                # without review dates (ablation)
+python scripts/compare_val_grids.py --a memory_s1k2r2 --b memory_s1k2r2_m5
 python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
     --ce_run k1_tta --tag memory_s1k2 --syn_task syn_memory_v1   # one query view (ablation)
 python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
@@ -460,8 +477,9 @@ reviews and is queried with the other 3, the other half stores nothing, and the
 averaged over several random draws). For the test set the memory holds all
 20,000 training instances; two feature variants are written, `matched` (same 3
 vs 2 review regime, averaged draws) and `full` (5 vs 5 reviews, used for the
-final submission). Settings are stored in `configs/memory_s1k2r2_best.json`
-(`configs/memory_s1k2_best.json` with one query view for the bi-encoders,
+final submission). Settings are stored in `configs/memory_s1k2r2_m5_best.json`
+(`configs/memory_s1k2r2_best.json` without the review dates,
+`configs/memory_s1k2_best.json` with one query view for the bi-encoders,
 `configs/memory_s1_best.json` with one review view for the cross-encoder,
 `configs/memory_k1_best.json` without the synthetic memory,
 `configs/memory_best.json` for the two-retriever system).
@@ -484,11 +502,44 @@ understate the memory features. The split is left as it is, because the
 reranker type is selected on these averages and the test predictions were
 produced with that selection.
 
+**Review dates (final system, `--time_feats`).** Every review entry carries a
+`timestamp` (and a `rating`, `helpful_vote`, `verified_purchase`); no earlier
+stage read these fields. By text alone, the stored reviews of the right
+product are only slightly closer to the query than the stored reviews of
+look-alike products (Stage 12). Reviews of one product are written during its
+selling life, so the dates should separate the two. A probe on the training
+labels confirmed this before any change to Stage 8 (`scripts/d2_review_meta_probe.py`,
+Stage 12): inside the BM25 top-20 of the stored review sets, the dates rank the
+right set above a look-alike more often than the text does (within-query AUC
+0.84 against 0.77) and together they raise its Recall@1 from 0.157 to 0.226;
+ratings add almost nothing (AUC 0.54) and are not used.
+
+Two features are added for every candidate with stored reviews
+(`src/memory.py`, `TIME_FEATURES`): the closeness of the median query date and
+the median stored date, and the closeness of the closest pair of dates, with
+closeness = 1 - log(1 + days) / log(1 + 3650) clipped to [0, 1] (1 = same day,
+0 = ten years or more); candidates without stored reviews get 0. They are
+always computed with 3 query reviews against 2 stored reviews, averaged over
+the random draws: in the simulation with the review subsets of the text
+memory, and on the test set with the draws of the `matched` variant, also for
+the final `full` variant (whose text memory stays 5 against 5). The reranker
+is fit on the simulation, so the date features keep the distribution it was
+trained on (mean over candidates with stored reviews: 0.2085 in the simulation,
+0.2055 on the test set for the median closeness).
+
+Result, with rules fixed before the run (at least +0.005 and more queries
+gained than lost, within the run and against the previous score grid): the
+final reranker goes from 0.7402 to 0.7903 (seen queries 0.7523 -> 0.8490,
+unseen 0.7280 -> 0.7317; 123 queries gained, 22 lost, paired standard error
+0.0060), and the Kaggle Recall@10 from 0.80753 to 0.85063 with the same
+one-to-one correction (one submission). The gain sits on the queries whose
+product has stored reviews, as expected, since the features are 0 otherwise.
+
 ### Stage 9 - final submission
 
 ```bash
 python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
-    --memory_tag memory_s1k2r2 --hybrid_tag hybrid3r2
+    --memory_tag memory_s1k2r2_m5 --hybrid_tag hybrid3r2
 python scripts/tune_postprocess.py     # analysis behind the choice (two-retriever system)
 ```
 
@@ -623,6 +674,48 @@ construction).
 
 Both rules failed, so no graph feature was built and nothing was submitted.
 
+### Stage 12 - checks of the training-review memory (analysis; run with `RUN_ABLATIONS=1`)
+
+```bash
+# exact 5-vs-5 null of the text memory against the submission without review dates
+python scripts/m4_memory_route.py --no_write \
+    --final_csv outputs/final_s1k2r2/<STUDENT_ID>_final.csv
+# do review dates and ratings separate a product from its look-alikes? (training labels)
+python scripts/d2_review_meta_probe.py
+```
+
+**Memory route with an exact null (M4, not adopted).** Every item appears once
+in `train_gold.json`, so the five reviews of a training instance searched
+against the stored review sets of the other 19,999 training items never meet
+their own item: an exact sample of the best text match of the memory when the
+answer is not stored, in the same 5-against-5 regime as the test queries
+(BM25 over each item's five reviews, unigrams, no stemming). Comparing the test
+queries with this null gives, without any label, the share of test queries
+whose answer is a training item (Storey's estimate: at least 18.0%; a lower
+bound, because weak matches look null) and, per test query, the chance that its
+best text match is a chance match (binned local false discovery rate). A rule
+fixed in advance would have put the best match into the submitted top-10 where
+this chance is at most 0.2 and the item is missing. Every one of the 40 such
+queries already had that item at rank 1, and 2,063 of the 2,222 queries with a
+chance of 0.2-0.5 already had it in the top-10, so the expected gain was 0 and
+nothing was written or submitted. The text match on its own separates poorly
+(125 test queries beyond the null's 0.1% tail, where about 16 are expected),
+which motivated the date probe below.
+
+**Review dates and ratings (D2, led to the review-date features).** Every
+training instance is split once (seed 42) into 3 query reviews and 2 stored
+reviews, the regime of the Stage 8 simulation, and the query reviews are
+searched against the stored reviews of all 20,000 training items. BM25 alone
+puts the right stored set first for 15.7% of the queries (top-5 32.0%, top-20
+48.9%). Inside the top-20, a logistic model fit on the even queries and
+evaluated on the odd ones re-ranks with dates and ratings: Recall@1 0.157 ->
+0.224 with the dates (top-5 0.319 -> 0.425), 0.159 with the rating alone,
+0.226 with both (rule fixed in advance: at least +0.03). The median date
+difference between the query and the right stored set is 165 days, against
+928 days for the other sets of the top-20. On the test set, the best text match
+of the memory lies within 30 days of the query for 6.7% of the queries,
+against 3.4% under the null.
+
 ## Large artifacts
 
 Model checkpoints and intermediate files of the submitted run are not stored in
@@ -649,7 +742,9 @@ outputs/crossencoder/k1/ce_{val,test}.npz, outputs/crossencoder/k1_tail/ce_{val,
                                            their cross-encoder scores (ablation rows)
 ```
 
-Unpack it in the repository root and run `bash run_from_artifacts.sh`.
+Unpack it in the repository root and run `bash run_from_artifacts.sh`. The
+review-date features need no extra file: the dates come from
+`train_gold.json` and `test_queries.json`.
 
 ## Repository layout
 
@@ -667,7 +762,8 @@ src/fuse.py             union candidates of two or three retrievers, score fusio
 src/rerank.py           retrieval features and the listwise MLP reranker
 src/category.py         taxonomy levels, softmax category classifier, agreement features
 src/crossencoder.py     BERT cross-encoder: pair encoding, listwise loss, scoring
-src/memory.py           BM25 over stored training review sets, memory match features
+src/memory.py           BM25 over stored training review sets, memory match features,
+                        review-date features
 src/llm_client.py       GPT-4o mini client: call ledger (1,000-call limit), prompt / output logs
 src/llm_syn.py          metadata-only prompts, answer parsing, reading the logs
 src/synmem.py           synthetic memory index and features
@@ -678,9 +774,11 @@ scripts/                one entry point per stage, plus tune_postprocess.py,
                         (ce_input_stats.py, ce_view_eval.py, ce_average_runs.py),
                         the query-view tools of the bi-encoders
                         (r2_query_views_probe.py, r2_build_embeddings.py),
-                        compare_val_grids.py, and the checks of the two ideas
-                        that were not adopted (middle_view_coverage.py,
-                        m3_middle_view_probe.py, g0_graph_error_anatomy.py)
+                        compare_val_grids.py, the checks of the memory
+                        (m4_memory_route.py, d2_review_meta_probe.py), and the
+                        checks of the ideas that were not adopted
+                        (middle_view_coverage.py, m3_middle_view_probe.py,
+                        g0_graph_error_anatomy.py)
 configs/                selected hyper-parameters (committed)
 llm_logs/               every GPT-4o mini prompt and output, call ledger, audit report
 outputs/                generated files (not committed)

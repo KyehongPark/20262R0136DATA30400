@@ -122,19 +122,36 @@ if [ "$RUN_ABLATIONS" = "1" ]; then
     python scripts/ce_view_eval.py --base_runs k1 --new_runs k1_tail
     # R2 check on validation (one vs two query views for the bi-encoders)
     python scripts/r2_query_views_probe.py
+    # the final system without the review-date features (Kaggle 0.80753); runs
+    # before the final Stage 8 below, which then rewrites the Stage 8 submissions
+    python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
+        --dense_run2 contriever_r2 --ce_run k1r2_tta --tag memory_s1k2r2 --syn_task syn_memory_v1
+    python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
+        --memory_tag memory_s1k2r2 --hybrid_tag hybrid3r2 --out_name final_s1k2r2
+    # M4: exact 5-vs-5 null of the text memory against the submission above
+    # (diagnostic only, writes no submission), then D2: do review dates and
+    # ratings separate a product from its look-alikes? (training labels only)
+    python scripts/m4_memory_route.py --no_write \
+        --final_csv "$OUTPUT_DIR/final_s1k2r2/2022320112_final.csv"
+    python scripts/d2_review_meta_probe.py
 fi
 
 # Stage 8: training reviews as a k-NN memory, plus the synthetic memory of the
-# products without training reviews; memory features for the reranker.
+# products without training reviews; memory features for the reranker. M5
+# (--time_feats): agreement of the review dates of the query and of each
+# candidate's stored reviews, two more features (src/memory.py, TIME_FEATURES).
 python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
-    --dense_run2 contriever_r2 --ce_run k1r2_tta --tag memory_s1k2r2 --syn_task syn_memory_v1
+    --dense_run2 contriever_r2 --ce_run k1r2_tta --tag memory_s1k2r2_m5 \
+    --syn_task syn_memory_v1 --time_feats
 
 # Stage 9: final submission file with the one-to-one correction (inverted softmax,
 # parameters in configs/postprocess_best.json).
 python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
-    --memory_tag memory_s1k2r2 --hybrid_tag hybrid3r2
+    --memory_tag memory_s1k2r2_m5 --hybrid_tag hybrid3r2
 
 if [ "$RUN_ABLATIONS" = "1" ]; then
-    # final system against the one-view candidates, query by query (validation)
+    # query-by-query validation comparisons: two vs one query view (R2), and
+    # with vs without the review-date features (M5)
     python scripts/compare_val_grids.py --a memory_s1k2 --b memory_s1k2r2
+    python scripts/compare_val_grids.py --a memory_s1k2r2 --b memory_s1k2r2_m5
 fi

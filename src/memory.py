@@ -5,9 +5,16 @@ compared with the stored review sets by BM25 (reviews against reviews), and
 each candidate item that has a stored review set receives match features.
 Items without stored reviews get neutral values plus two features that tell
 how strong the best stored match of the query is.
+
+Review dates (M5). Reviews of one product are written during its selling life,
+so the dates of the query reviews and of the right stored set agree more than
+the dates of look-alike products. ``time_features`` gives every candidate with
+stored reviews two closeness values in [0, 1] (1 = same day, 0 = ten years or
+more apart); candidates without stored reviews, or without dates, get 0.
 """
 from __future__ import annotations
 
+import warnings
 from typing import Dict, List, Sequence, Tuple
 
 import numpy as np
@@ -23,6 +30,12 @@ MEM_FEATURES = [
     "mem_other_top",     # for items without stored reviews: score of the best stored match
     "mem_other_margin",  # for items without stored reviews: (best - second best)
 ]
+
+TIME_FEATURES = [
+    "mem_tc_med",  # closeness of the median query date and the median stored date
+    "mem_tc_min",  # closeness of the closest (query review, stored review) pair of dates
+]
+TIME_FAR_DAYS = 3650.0  # closeness reaches 0 at ten years
 
 
 def _identity(tokens: Sequence[str]) -> List[str]:
@@ -94,3 +107,68 @@ def memory_features(q_sparse: sp.csr_matrix, wt: sp.csr_matrix, doc_of_item: np.
         top_z[start:end] = z1[:, 0]
         margin[start:end] = gap[:, 0]
     return out, {"top_z": top_z, "margin": margin}
+
+
+# --------------------------------------------------------------------------- #
+# Review dates (M5)
+# --------------------------------------------------------------------------- #
+def _to_days(value) -> float:
+    """Days since 1970 from an epoch number (seconds, ms or us) or a date string."""
+    try:
+        v = float(value)
+    except (TypeError, ValueError):
+        try:
+            return float(np.datetime64(str(value), "D").astype(np.int64))
+        except (TypeError, ValueError):
+            return float("nan")
+    if not np.isfinite(v) or v <= 0:
+        return float("nan")
+    if v > 1e14:
+        v /= 1e6
+    elif v > 1e11:
+        v /= 1e3
+    return v / 86400.0
+
+
+def review_days(instance) -> np.ndarray:
+    """(n_reviews,) review dates of one instance in review order, NaN when missing."""
+    return np.asarray([_to_days(r.get("timestamp")) if isinstance(r, dict) else float("nan")
+                       for r in instance["reviews"]], dtype=np.float64)
+
+
+def time_closeness(days: np.ndarray) -> np.ndarray:
+    """1 for the same day, falling on a log scale to 0 at TIME_FAR_DAYS; 0 if unknown."""
+    with np.errstate(invalid="ignore"):
+        c = 1.0 - np.log1p(np.maximum(days, 0.0)) / np.log1p(TIME_FAR_DAYS)
+    c = np.clip(c, 0.0, 1.0)
+    return np.where(np.isfinite(c), c, 0.0)
+
+
+def time_features(q_days: np.ndarray, doc_days: np.ndarray, doc_of_item: np.ndarray,
+                  cand: np.ndarray, chunk: int = 2000) -> Dict[str, np.ndarray]:
+    """Date agreement between each query and each candidate's stored reviews.
+
+    q_days      : (n, a) dates of the query reviews in use.
+    doc_days    : (n_docs, b) dates of the stored reviews of every stored set.
+    doc_of_item : (N,) stored-set row of each catalog item, -1 if none.
+    cand        : (n, W) catalog rows of the candidates.
+    Returns {name: (n, W) float32} for TIME_FEATURES.
+    """
+    n, width = cand.shape
+    assert q_days.shape[0] == n, (q_days.shape, cand.shape)
+    assert doc_days.ndim == 2 and doc_days.shape[0] >= int(doc_of_item.max()) + 1
+    out = {name: np.zeros((n, width), dtype=np.float32) for name in TIME_FEATURES}
+    for start in range(0, n, chunk):
+        end = min(start + chunk, n)
+        docs = doc_of_item[cand[start:end].astype(np.int64)]  # (c, W)
+        in_mem = docs >= 0
+        stored = doc_days[np.where(in_mem, docs, 0)]  # (c, W, b)
+        q = q_days[start:end]  # (c, a)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", category=RuntimeWarning)
+            diff = np.abs(q[:, None, :, None] - stored[:, :, None, :])  # (c, W, a, b)
+            dt_min = np.nanmin(diff.reshape(end - start, width, -1), axis=2)
+            dt_med = np.abs(np.nanmedian(q, axis=1)[:, None] - np.nanmedian(stored, axis=2))
+        out["mem_tc_med"][start:end] = np.where(in_mem, time_closeness(dt_med), 0.0)
+        out["mem_tc_min"][start:end] = np.where(in_mem, time_closeness(dt_min), 0.0)
+    return out

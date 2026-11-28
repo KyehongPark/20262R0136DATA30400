@@ -46,11 +46,26 @@ query can never meet its own reviews there, and validation and test see the
 same regime. The features are the memory features under a "syn_" prefix; the
 feature set base+ce+mem+syn then becomes the final system of this stage.
 
+Review dates (M5, optional, --time_feats). Reviews of one product are written
+during its selling life, so the dates of the query reviews and of a candidate's
+stored reviews agree more for the right product than for look-alikes (D2 probe:
+within the BM25 top-20 of the stored sets, date agreement separates the right
+set better than the text score). Two features per candidate with stored
+reviews: closeness of the median dates and of the closest pair of dates
+(src/memory.py, TIME_FEATURES). They are always computed with 3 query reviews
+against 2 stored reviews, averaged over the random draws - in the simulation and
+on the test set (the draws of the "matched" variant) - so the reranker sees the
+same feature distribution in training and at test time. They are added on top
+of the final feature set (base+ce+mem+syn+time).
+
 The settings go to configs/<tag>_best.json (configs/memory_best.json by default).
 
 Usage (from the repository root):
     python scripts/stage8_memory.py --smoke
     python scripts/stage8_memory.py
+    python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
+        --dense_run2 contriever_r2 --ce_run k1r2_tta --tag memory_s1k2r2_m5 \
+        --syn_task syn_memory_v1 --time_feats
     python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
         --ce_run r1 --tag memory3
     python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
@@ -101,7 +116,15 @@ from src.dense import get_device  # noqa: E402
 from src.evalu import format_metrics, per_instance_records, write_jsonl  # noqa: E402
 from src.fuse import rank_candidates  # noqa: E402
 from src.llm_client import LLM_LOG_DIR  # noqa: E402
-from src.memory import MEM_FEATURES, build_memory, memory_features, memory_query  # noqa: E402
+from src.memory import (  # noqa: E402
+    MEM_FEATURES,
+    TIME_FEATURES,
+    build_memory,
+    memory_features,
+    memory_query,
+    review_days,
+    time_features,
+)
 from src.rerank import (  # noqa: E402
     build_features,
     cross_val_predict,
@@ -120,6 +143,7 @@ Q_REVIEWS, M_REVIEWS = 3, 2  # reviews used by a query / stored in the memory
 MEM_GRID = [(k1, b) for k1 in (1.2, 2.4, 3.6) for b in (0.5, 0.75, 0.9)]
 RERANKER_CONFIGS = [("linear", 0), ("mlp16", 16)]
 FIELD = {"reviews": 1.0}
+M5_MIN_GAIN = 0.005  # pre-registered gate of the review-date features (claude/m5_preregistration.md)
 
 
 def log(message: str = "") -> None:
@@ -148,6 +172,9 @@ def parse_args():
     p.add_argument("--syn_task", default="",
                    help="task folder under llm_logs/ with the GPT-4o mini product texts "
                         "(e.g. syn_memory_v1); empty = no synthetic memory")
+    p.add_argument("--time_feats", action="store_true",
+                   help="M5: add the review-date features of src/memory.py (TIME_FEATURES) "
+                        "on top of the final feature set")
     return p.parse_args()
 
 
@@ -203,8 +230,11 @@ def accumulate(total, part, weight: float):
 
 
 def simulate_memory(args, train_tokens, fit_pos, val_pos, seen, gold_all, val_gold,
-                    n_items: int, transform, bm25_cfg, cand, grid):
-    """Memory features of the validation queries, averaged over random draws."""
+                    n_items: int, transform, bm25_cfg, cand, grid, days=None):
+    """Memory features of the validation queries, averaged over random draws.
+
+    days: optional (n_train, 5) review dates (M5); the date features then use the
+    same query / stored review subsets as the text memory of each draw."""
     assert Q_REVIEWS + M_REVIEWS == N_REVIEWS
     feats_total, stats_total, params, table = None, None, None, []
     seen_idx = np.flatnonzero(seen)
@@ -215,10 +245,15 @@ def simulate_memory(args, train_tokens, fit_pos, val_pos, seen, gold_all, val_go
         fit_idx = subsets(rng, len(fit_pos), N_REVIEWS, M_REVIEWS)  # (18000, 2)
         doc_tokens = [pick(train_tokens[int(p)], fit_idx[a]) for a, p in enumerate(fit_pos)]
         doc_items = [int(gold_all[p]) for p in fit_pos]
+        doc_days = None
+        if days is not None:
+            doc_days = [days[int(p)][fit_idx[a]] for a, p in enumerate(fit_pos)]
         for v in seen_idx:  # "seen" validation items store their other 2 reviews
             p = int(val_pos[v])
             doc_tokens.append(pick(train_tokens[p], perm[v, Q_REVIEWS:]))
             doc_items.append(int(gold_all[p]))
+            if doc_days is not None:
+                doc_days.append(days[p][perm[v, Q_REVIEWS:]])
         index, vocab = build_memory(doc_tokens, transform)
         doc_of_item = np.full(n_items, -1, dtype=np.int64)
         doc_of_item[np.asarray(doc_items, dtype=np.int64)] = np.arange(len(doc_items))
@@ -232,6 +267,9 @@ def simulate_memory(args, train_tokens, fit_pos, val_pos, seen, gold_all, val_go
             log("  -> memory BM25: k1={:g} b={:g}".format(params[0], params[1]))
         index.set_params(FIELD, params[0], params[1])
         feats, stats = memory_features(q, index.Wt, doc_of_item, cand)
+        if doc_days is not None:
+            q_days = np.stack([days[int(p)][perm[v, :Q_REVIEWS]] for v, p in enumerate(val_pos)])
+            feats.update(time_features(q_days, np.stack(doc_days), doc_of_item, cand))
         feats_total = accumulate(feats_total, feats, 1.0 / args.draws)
         stats_total = accumulate(stats_total, stats, 1.0 / args.draws)
     feats_avg = {name: value.astype(np.float32) for name, value in feats_total.items()}
@@ -263,6 +301,28 @@ def test_memory(args, train_tokens, test_tokens, gold_all, n_items: int, transfo
         stats_total = accumulate(stats_total, stats, 1.0 / draws)
     feats_avg = {name: value.astype(np.float32) for name, value in feats_total.items()}
     return feats_avg, stats_total
+
+
+def test_time_features(args, train_days: np.ndarray, test_days: np.ndarray, gold_all,
+                       n_items: int, cand) -> Dict[str, np.ndarray]:
+    """Review-date features of the test candidates in the simulation regime.
+
+    3 query reviews against 2 stored reviews, with the same random draws as the
+    'matched' memory of test_memory (same seeds, same order of the two subset
+    calls), averaged over the draws. Both test variants use these features."""
+    n_train, n_test = len(train_days), len(test_days)
+    doc_of_item = np.full(n_items, -1, dtype=np.int64)
+    doc_of_item[np.asarray(gold_all, dtype=np.int64)] = np.arange(n_train)
+    total = None
+    for d in range(args.draws):
+        rng = np.random.RandomState(args.seed + 7919 * (d + 1))
+        doc_idx = subsets(rng, n_train, N_REVIEWS, M_REVIEWS)
+        q_idx = subsets(rng, n_test, N_REVIEWS, Q_REVIEWS)
+        feats = time_features(np.take_along_axis(test_days, q_idx, axis=1),
+                              np.take_along_axis(train_days, doc_idx, axis=1),
+                              doc_of_item, cand)
+        total = accumulate(total, feats, 1.0 / args.draws)
+    return {name: value.astype(np.float32) for name, value in total.items()}
 
 
 def synthetic_memory(args, id2idx, n_items: int, is_train_item, seen, val_gold, val_tokens,
@@ -434,6 +494,15 @@ def main() -> None:
     assert all(len(reviews) == N_REVIEWS for reviews in test_tokens)
     log("Tokenized {:,} train and {:,} test review sets ({:.1f}s)".format(
         len(train_tokens), len(test_tokens), time.time() - t0))
+    train_days, test_days = None, None
+    if args.time_feats:
+        train_days = np.stack([review_days(inst) for inst in train])  # (n_train, 5), review order
+        test_days = np.stack([review_days(inst) for inst in test])
+        assert train_days.shape == (len(train), N_REVIEWS), train_days.shape
+        assert test_days.shape == (len(test), N_REVIEWS), test_days.shape
+        log("Review dates (M5): timestamp found for {:.4f} of the train and {:.4f} of the test "
+            "reviews".format(float(np.isfinite(train_days).mean()),
+                             float(np.isfinite(test_days).mean())))
 
     # ------------------------------------------------------------------ #
     # 1. Simulation on validation: half of the items are "seen"
@@ -447,7 +516,7 @@ def main() -> None:
     grid = MEM_GRID[:1] if args.smoke else MEM_GRID
     mem_val, stats_val, params, mem_table = simulate_memory(
         args, train_tokens, fit_pos, val_pos, seen, gold_all, val_gold, n_items, transform,
-        bm25_cfg, raw_val["cand"], grid)
+        bm25_cfg, raw_val["cand"], grid, days=train_days)
     feats_val = dict(feats_val)
     feats_val.update(mem_val)
 
@@ -467,7 +536,12 @@ def main() -> None:
     feature_sets = {"base+ce": base_names, "base+ce+mem": base_names + MEM_FEATURES}
     if syn_on:
         feature_sets["base+ce+mem+syn"] = base_names + MEM_FEATURES + SYN_FEATURES
-    final_set = "base+ce+mem+syn" if syn_on else "base+ce+mem"
+    prev_set = "base+ce+mem+syn" if syn_on else "base+ce+mem"
+    time_set = None
+    if args.time_feats:
+        time_set = prev_set + "+time"
+        feature_sets[time_set] = feature_sets[prev_set] + TIME_FEATURES
+    final_set = time_set or prev_set
     log("")
     log("Listwise reranker ({}-fold CV x {} repeats, out-of-fold R@10 by query type):".format(
         args.folds, args.cv_repeats))
@@ -507,14 +581,14 @@ def main() -> None:
     syn_gain, syn_paired = None, {}
     if syn_on:
         before = best["base+ce+mem"]["metrics"]
-        after = best[final_set]["metrics"]
+        after = best["base+ce+mem+syn"]["metrics"]
         syn_gain = after["all"]["recall@10"] - before["all"]["recall@10"]
         log("  -> synthetic memory on top: R@10 {:+.4f} (all) | seen {:+.4f} | unseen {:+.4f}".format(
             syn_gain, after["seen"]["recall@10"] - before["seen"]["recall@10"],
             after["unseen"]["recall@10"] - before["unseen"]["recall@10"]))
         # Paired view on the scores averaged over the repeats (what Stage 9 reads).
         hits_a = top10_hits(best["base+ce+mem"]["oof"], raw_val, val_gold)
-        hits_b = top10_hits(best[final_set]["oof"], raw_val, val_gold)
+        hits_b = top10_hits(best["base+ce+mem+syn"]["oof"], raw_val, val_gold)
         gained, lost = int((~hits_a & hits_b).sum()), int((hits_a & ~hits_b).sum())
         se = float(np.sqrt(gained + lost) / n_val)
         syn_paired = {"r10_before": float(hits_a.mean()), "r10_after": float(hits_b.mean()),
@@ -527,6 +601,40 @@ def main() -> None:
                 hits_a.mean(), hits_b.mean(), gained, lost, syn_paired["seen"]["gained"],
                 syn_paired["seen"]["lost"], syn_paired["unseen"]["gained"],
                 syn_paired["unseen"]["lost"], se))
+
+    time_report = None
+    if time_set is not None:
+        before = best[prev_set]
+        after = best[time_set]
+        t_gain = after["metrics"]["all"]["recall@10"] - before["metrics"]["all"]["recall@10"]
+        hits_a = top10_hits(before["oof"], raw_val, val_gold)
+        hits_b = top10_hits(after["oof"], raw_val, val_gold)
+        gained, lost = int((~hits_a & hits_b).sum()), int((hits_a & ~hits_b).sum())
+        se = float(np.sqrt(gained + lost) / n_val)
+        t_pass = bool(t_gain >= M5_MIN_GAIN and gained > lost)
+        time_report = {
+            "before_set": prev_set, "after_set": time_set,
+            "before": {"name": before["name"], "r10_mean": before["metrics"]["all"]["recall@10"]},
+            "after": {"name": after["name"], "r10_mean": after["metrics"]["all"]["recall@10"]},
+            "gain_r10_mean": t_gain, "r10_averaged_before": float(hits_a.mean()),
+            "r10_averaged_after": float(hits_b.mean()), "gained": gained, "lost": lost,
+            "paired_se": se, "pass_same_run": t_pass,
+            "seen": {"gained": int((~hits_a & hits_b & seen).sum()),
+                     "lost": int((hits_a & ~hits_b & seen).sum())},
+            "unseen": {"gained": int((~hits_a & hits_b & ~seen).sum()),
+                       "lost": int((hits_a & ~hits_b & ~seen).sum())},
+        }
+        log("  -> review dates on top of {}: R@10 {:+.4f} (all) | seen {:+.4f} | unseen {:+.4f}".format(
+            prev_set, t_gain,
+            after["metrics"]["seen"]["recall@10"] - before["metrics"]["seen"]["recall@10"],
+            after["metrics"]["unseen"]["recall@10"] - before["metrics"]["unseen"]["recall@10"]))
+        log("     averaged scores: R@10 {:.4f} -> {:.4f} | +{} / -{} queries (seen +{}/-{}, "
+            "unseen +{}/-{}) | paired se {:.4f}".format(
+                hits_a.mean(), hits_b.mean(), gained, lost, time_report["seen"]["gained"],
+                time_report["seen"]["lost"], time_report["unseen"]["gained"],
+                time_report["unseen"]["lost"], se))
+        log("     M5 gate, same run: mean R@10 gain >= {:.3f} and gains > losses -> {}".format(
+            M5_MIN_GAIN, "PASS" if t_pass else "STOP"))
 
     # ------------------------------------------------------------------ #
     # 3. Test: memory = all 20,000 training instances
@@ -549,6 +657,20 @@ def main() -> None:
     log("  test, matched               : {}".format(describe(stats_matched["top_z"])))
     log("  test, full                  : {}".format(describe(stats_full["top_z"])))
 
+    time_test = None
+    if args.time_feats:
+        t0 = time.time()
+        time_test = test_time_features(args, train_days, test_days, gold_all, n_items,
+                                       raw_test["cand"])
+        log("Test review-date features ({} vs {} reviews, {} draws, both variants): {:.1f}s".format(
+            Q_REVIEWS, M_REVIEWS, args.draws, time.time() - t0))
+        for name in TIME_FEATURES:
+            in_val = feats_val["mem_in"] > 0.5
+            in_test = mem_full["mem_in"] > 0.5
+            log("  {:<11} mean over candidates with stored reviews: simulation {:.4f} | "
+                "test {:.4f}".format(name, float(feats_val[name][in_val].mean()),
+                                     float(time_test[name][in_test].mean())))
+
     none_scores = ensemble_scores(feats_val, feats_test, feature_sets["base+ce"], raw_val, target,
                                   best["base+ce"]["hidden"], args, device)
     variants = {}
@@ -557,6 +679,8 @@ def main() -> None:
         feats_variant.update(mem)
         if syn_on:
             feats_variant.update(syn_test)  # same 5-review regime in both variants
+        if time_test is not None:
+            feats_variant.update(time_test)  # always the simulation regime (3 vs 2)
         variants[name] = ensemble_scores(feats_val, feats_variant, feature_sets[final_set],
                                          raw_val, target, best[final_set]["hidden"], args,
                                          device)
@@ -640,6 +764,7 @@ def main() -> None:
         "final_feature_set": final_set,
         "synthetic_memory": dict(syn_report, simulation_gain_r10=syn_gain, paired=syn_paired)
         if syn_on else None,
+        "review_dates": time_report,
         "confident_agreement": agreement,
         "test_report": test_report,
         "features": feature_sets[final_set],
