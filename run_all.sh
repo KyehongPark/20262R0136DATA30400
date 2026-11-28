@@ -54,18 +54,24 @@ fi
 # Stage 6: BERT cross-encoder trained with a listwise loss on the candidates
 # of the three-retriever system (1 positive + 15 hard negatives per query,
 # 320 review tokens); it scores the top-50 candidates of the fusion.
-python scripts/stage6_crossencoder.py --mode train --run_name k1 --hybrid_tag hybrid3 \
-    --dense_run2 contriever --group_size 16 --q_max_len 320 --micro_batch 2 --accum 8
+# B1: bert-base-uncased is first adapted to the task text with masked-LM
+# training (every review of train_gold.json and test_queries.json and the
+# catalog text; no label is used), and the cross-encoder k5 starts from that
+# checkpoint instead of bert-base-uncased (about 70 min on one L4).
+python scripts/b1_dapt_mlm.py --data_dir "$DATA_DIR" --out_dir "$OUTPUT_DIR/dapt/bert_dapt"
+python scripts/stage6_crossencoder.py --mode train --run_name k5 \
+    --model_name "$OUTPUT_DIR/dapt/bert_dapt" --hybrid_tag hybrid3 --dense_run2 contriever \
+    --group_size 16 --q_max_len 320 --micro_batch 2 --accum 8
 # It scores the top-50 of the final candidates (hybrid3r2) twice. K2: the same
 # cross-encoder also reads the second view of each review set (reverse order,
 # the last words of every review instead of the first); the two scores are
 # averaged (raw logits, same model).
-python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k1r2 \
-    --model_run k1 --hybrid_tag hybrid3r2 --dense_run main_r2 --dense_run2 contriever_r2
-python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k1r2_tail \
-    --model_run k1 --review_view tail --hybrid_tag hybrid3r2 --dense_run main_r2 \
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k5r2 \
+    --model_run k5 --hybrid_tag hybrid3r2 --dense_run main_r2 --dense_run2 contriever_r2
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k5r2_tail \
+    --model_run k5 --review_view tail --hybrid_tag hybrid3r2 --dense_run main_r2 \
     --dense_run2 contriever_r2
-python scripts/ce_average_runs.py --runs k1r2,k1r2_tail --out_run k1r2_tta
+python scripts/ce_average_runs.py --runs k5r2,k5r2_tail --out_run k5r2_tta
 
 # Stage 10: synthetic memory texts written by GPT-4o mini from product metadata.
 # NO API CALL HAPPENS HERE. The texts were generated once (801 of the 1,000
@@ -80,10 +86,24 @@ fi
 python scripts/stage10_audit_llm.py
 
 # Ablations and analysis only (none of these changes the final submission):
-# the first cross-encoder (7 negatives, two retrievers) and its results, the
-# same model on the three-retriever candidates, memory features of those two
-# systems, the test-set diagnostics and the analysis of the post-processing step.
+# the cross-encoder from bert-base-uncased (K1) and the systems built on it,
+# the first cross-encoder (7 negatives, two retrievers) and its results, memory
+# features of the earlier systems, the test-set diagnostics and the analysis of
+# the post-processing step.
 if [ "$RUN_ABLATIONS" = "1" ]; then
+    # K1: the same cross-encoder recipe from bert-base-uncased (earlier final
+    # systems), scored in the two review views on the final candidates
+    python scripts/stage6_crossencoder.py --mode train --run_name k1 --hybrid_tag hybrid3 \
+        --dense_run2 contriever --group_size 16 --q_max_len 320 --micro_batch 2 --accum 8
+    python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k1r2 \
+        --model_run k1 --hybrid_tag hybrid3r2 --dense_run main_r2 --dense_run2 contriever_r2
+    python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k1r2_tail \
+        --model_run k1 --review_view tail --hybrid_tag hybrid3r2 --dense_run main_r2 \
+        --dense_run2 contriever_r2
+    python scripts/ce_average_runs.py --runs k1r2,k1r2_tail --out_run k1r2_tta
+    # B1 check on validation: k5 (domain-adapted start) against k1
+    python scripts/ce_view_eval.py --base_runs k1r2,k1r2_tail --new_runs k5r2,k5r2_tail \
+        --how scaled --hybrid_tag hybrid3r2 --dense_run main_r2 --dense_run2 contriever_r2
     python scripts/stage6_crossencoder.py --mode train
     python scripts/stage6_crossencoder.py --mode predict --rerank_n 50
     python scripts/stage6_crossencoder.py --mode fuse --rerank_n 50 --out_suffix _n50
@@ -122,8 +142,7 @@ if [ "$RUN_ABLATIONS" = "1" ]; then
     python scripts/ce_view_eval.py --base_runs k1 --new_runs k1_tail
     # R2 check on validation (one vs two query views for the bi-encoders)
     python scripts/r2_query_views_probe.py
-    # the final system without the review-date features (Kaggle 0.80753); runs
-    # before the final Stage 8 below, which then rewrites the Stage 8 submissions
+    # two query views, without the review-date features (Kaggle 0.80753)
     python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
         --dense_run2 contriever_r2 --ce_run k1r2_tta --tag memory_s1k2r2 --syn_task syn_memory_v1
     python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
@@ -134,24 +153,33 @@ if [ "$RUN_ABLATIONS" = "1" ]; then
     python scripts/m4_memory_route.py --no_write \
         --final_csv "$OUTPUT_DIR/final_s1k2r2/2022320112_final.csv"
     python scripts/d2_review_meta_probe.py
+    # M5 review-date features with the K1 cross-encoder (Kaggle 0.85063); runs
+    # before the final Stage 8 below, which then rewrites the Stage 8 submissions
+    python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
+        --dense_run2 contriever_r2 --ce_run k1r2_tta --tag memory_s1k2r2_m5 \
+        --syn_task syn_memory_v1 --time_feats
+    python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
+        --memory_tag memory_s1k2r2_m5 --hybrid_tag hybrid3r2 --out_name final_m5
 fi
 
 # Stage 8: training reviews as a k-NN memory, plus the synthetic memory of the
 # products without training reviews; memory features for the reranker. M5
 # (--time_feats): agreement of the review dates of the query and of each
 # candidate's stored reviews, two more features (src/memory.py, TIME_FEATURES).
+# The cross-encoder scores are those of k5 (B1).
 python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
-    --dense_run2 contriever_r2 --ce_run k1r2_tta --tag memory_s1k2r2_m5 \
+    --dense_run2 contriever_r2 --ce_run k5r2_tta --tag memory_s1k5r2_m5 \
     --syn_task syn_memory_v1 --time_feats
 
 # Stage 9: final submission file with the one-to-one correction (inverted softmax,
 # parameters in configs/postprocess_best.json).
 python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
-    --memory_tag memory_s1k2r2_m5 --hybrid_tag hybrid3r2
+    --memory_tag memory_s1k5r2_m5 --hybrid_tag hybrid3r2
 
 if [ "$RUN_ABLATIONS" = "1" ]; then
-    # query-by-query validation comparisons: two vs one query view (R2), and
-    # with vs without the review-date features (M5)
+    # query-by-query validation comparisons: two vs one query view (R2), with vs
+    # without the review-date features (M5), and k5 vs k1 (B1)
     python scripts/compare_val_grids.py --a memory_s1k2 --b memory_s1k2r2
     python scripts/compare_val_grids.py --a memory_s1k2r2 --b memory_s1k2r2_m5
+    python scripts/compare_val_grids.py --a memory_s1k2r2_m5 --b memory_s1k5r2_m5
 fi
