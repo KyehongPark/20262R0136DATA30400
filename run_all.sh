@@ -160,6 +160,11 @@ if [ "$RUN_ABLATIONS" = "1" ]; then
         --syn_task syn_memory_v1 --time_feats
     python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
         --memory_tag memory_s1k2r2_m5 --hybrid_tag hybrid3r2 --out_name final_m5
+    # M6: stored review sets ranked by text and dates together (not adopted; the
+    # rule fixed before the run asked for +0.005, the run gave +0.0038)
+    python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
+        --dense_run2 contriever_r2 --ce_run k5r2_tta --tag memory_s1k5r2_m6 \
+        --syn_task syn_memory_v1 --time_feats --date_rank
 fi
 
 # Stage 8: training reviews as a k-NN memory, plus the synthetic memory of the
@@ -178,8 +183,10 @@ python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax
 
 if [ "$RUN_ABLATIONS" = "1" ]; then
     # query-by-query validation comparisons: two vs one query view (R2), with vs
-    # without the review-date features (M5), and k5 vs k1 (B1)
+    # without the review-date features (M5), k5 vs k1 (B1), and the date-aware
+    # ranking of the stored review sets (M6, not adopted)
     python scripts/compare_val_grids.py --a memory_s1k2 --b memory_s1k2r2
     python scripts/compare_val_grids.py --a memory_s1k2r2 --b memory_s1k2r2_m5
     python scripts/compare_val_grids.py --a memory_s1k2r2_m5 --b memory_s1k5r2_m5
+    python scripts/compare_val_grids.py --a memory_s1k5r2_m5 --b memory_s1k5r2_m6
 fi

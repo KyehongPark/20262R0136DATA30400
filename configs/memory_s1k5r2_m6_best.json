@@ -1,0 +1,62 @@
+{
+  "memory_bm25": {
+    "k1": 2.4,
+    "b": 0.9
+  },
+  "reranker": {
+    "name": "linear",
+    "hidden": 0
+  },
+  "draws": 4,
+  "query_reviews": 3,
+  "memory_reviews": 2,
+  "rerank_n": 50,
+  "features": [
+    "bm25_norm",
+    "dense_norm",
+    "dense_cos",
+    "bm25_ratio",
+    "bm25_logrank",
+    "dense_logrank",
+    "rrf60",
+    "in_bm25_topk",
+    "in_dense_topk",
+    "bm25_title",
+    "bm25_store",
+    "bm25_body",
+    "dense2_norm",
+    "dense2_cos",
+    "dense2_logrank",
+    "dense2_rr60",
+    "in_dense2_topk",
+    "ce_z",
+    "ce_prob",
+    "ce_logrank",
+    "ce_scored",
+    "mem_in",
+    "mem_z",
+    "mem_logrank",
+    "mem_top_margin",
+    "mem_other_top",
+    "mem_other_margin",
+    "syn_in",
+    "syn_z",
+    "syn_logrank",
+    "syn_top_margin",
+    "syn_other_top",
+    "syn_other_margin",
+    "mem_tc_med",
+    "mem_tc_min",
+    "mem_c_logrank",
+    "mem_c_top_margin",
+    "mem_c_other_top",
+    "mem_c_other_margin"
+  ],
+  "synthetic_memory": {
+    "task": "syn_memory_v1",
+    "bm25": {
+      "k1": 2.4,
+      "b": 0.9
+    }
+  }
+}

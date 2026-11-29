@@ -174,6 +174,7 @@ reranker on the validation queries.
 | + all memory features with the domain-adapted cross-encoder | 0.8020 (simulation, out-of-fold) | - |
 | **+ domain-adapted cross-encoder + one-to-one correction (final)** | - | **0.85829** |
 | Retrieval-only reranker, third (middle) query view for the bi-encoders (not adopted) | 0.7177, from 0.7158 with two views | - |
+| Stored review sets ranked by text and dates together (not adopted) | 0.8058, from 0.8020 (simulation, out-of-fold) | - |
 
 The validation items have no training reviews, so the memory features are
 validated with a simulation that is deliberately weaker than the test setting
@@ -186,10 +187,11 @@ cross-encoder from the domain-adapted BERT adds 1.2 points in the simulation
 (45 queries gained, 20 lost; most of the gain on queries whose product has no
 training reviews) and 0.8 points on the leaderboard; see Stage 6.
 
-Three later ideas were stopped by rules fixed before their runs and are not
+Four later ideas were stopped by rules fixed before their runs and are not
 part of the final system: a third query view for the bi-encoders (Stage 4),
-graph features over the candidates of a query (Stage 11), and adding the best
-text match of the memory to the top-10 when it is confident (Stage 12).
+graph features over the candidates of a query (Stage 11), adding the best
+text match of the memory to the top-10 when it is confident (Stage 12), and
+ranking the stored review sets by text and dates together (Stage 8).
 
 ## Stages
 
@@ -519,6 +521,10 @@ python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
     --syn_task syn_memory_v1                                # without review dates (ablation)
 python scripts/compare_val_grids.py --a memory_s1k2r2 --b memory_s1k2r2_m5
 python scripts/compare_val_grids.py --a memory_s1k2r2_m5 --b memory_s1k5r2_m5
+python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
+    --dense_run2 contriever_r2 --ce_run k5r2_tta --tag memory_s1k5r2_m6 \
+    --syn_task syn_memory_v1 --time_feats --date_rank       # M6 (not adopted)
+python scripts/compare_val_grids.py --a memory_s1k5r2_m5 --b memory_s1k5r2_m6
 python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
     --ce_run k1_tta --tag memory_s1k2 --syn_task syn_memory_v1   # one query view (ablation)
 python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
@@ -544,7 +550,8 @@ averaged over several random draws). For the test set the memory holds all
 20,000 training instances; two feature variants are written, `matched` (same 3
 vs 2 review regime, averaged draws) and `full` (5 vs 5 reviews, used for the
 final submission). Settings are stored in `configs/memory_s1k5r2_m5_best.json`
-(`configs/memory_s1k2r2_m5_best.json` with the k1 cross-encoder,
+(`configs/memory_s1k5r2_m6_best.json` with the date-aware ranking, not adopted,
+`configs/memory_s1k2r2_m5_best.json` with the k1 cross-encoder,
 `configs/memory_s1k2r2_best.json` without the review dates,
 `configs/memory_s1k2_best.json` with one query view for the bi-encoders,
 `configs/memory_s1_best.json` with one review view for the cross-encoder,
@@ -601,6 +608,25 @@ unseen 0.7280 -> 0.7317; 123 queries gained, 22 lost, paired standard error
 0.0060), and the Kaggle Recall@10 from 0.80753 to 0.85063 with the same
 one-to-one correction (one submission). The gain sits on the queries whose
 product has stored reviews, as expected, since the features are 0 otherwise.
+
+**Date-aware ranking of the stored review sets (M6, `--date_rank`, not
+adopted).** The rank and margin features of the memory compare the stored
+sets by text alone. M6 re-ranks the 100 best text matches of a query by
+z_text + b_med x closeness_median + b_min x closeness_min and adds four
+features: the log rank of the candidate's stored set in that order, its margin
+when it comes first, and, for candidates without stored reviews, the best
+combined score and its margin (`src/memory.py`, `DATE_RANK_FEATURES`). The two
+weights are fit on the training labels only, before any validation number is
+seen: each of the 18,000 non-validation items is queried with its 3 reviews
+that are not stored in the first draw, and a conditional logit over the text
+top-100 gives b_med 6.19 and b_min 7.33 (z units per unit of closeness). On
+those queries the right stored set comes first 22.5% of the time instead of
+14.4% (top-10 51.6% instead of 39.3%; in-sample, three parameters). In the
+reranker the gain is smaller: 0.8020 -> 0.8058 (seen +0.07 points, unseen
++0.70; 23 queries gained, 18 lost, paired standard error 0.0032), below the
++0.005 fixed before the run, so nothing was submitted. The reranker already
+combines the text score and both date features of each candidate, so what M6
+adds is mainly the comparison with the other stored sets.
 
 ### Stage 9 - final submission
 
