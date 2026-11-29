@@ -71,7 +71,16 @@ python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k5
 python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k5r2_tail \
     --model_run k5 --review_view tail --hybrid_tag hybrid3r2 --dense_run main_r2 \
     --dense_run2 contriever_r2
-python scripts/ce_average_runs.py --runs k5r2,k5r2_tail --out_run k5r2_tta
+# K6: the cross-encoder also scores ranks 51-100 of the same candidates. The
+# top-50 scores above are copied (--reuse_run), so every pair is scored once,
+# in the same batches as in the submitted run.
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 100 --run_name k5r2n100 \
+    --model_run k5 --reuse_run k5r2 --hybrid_tag hybrid3r2 --dense_run main_r2 \
+    --dense_run2 contriever_r2
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 100 --run_name k5r2n100_tail \
+    --model_run k5 --review_view tail --reuse_run k5r2_tail --hybrid_tag hybrid3r2 \
+    --dense_run main_r2 --dense_run2 contriever_r2
+python scripts/ce_average_runs.py --runs k5r2n100,k5r2n100_tail --out_run k5r2n100_tta
 
 # Stage 10: synthetic memory texts written by GPT-4o mini from product metadata.
 # NO API CALL HAPPENS HERE. The texts were generated once (801 of the 1,000
@@ -160,8 +169,16 @@ if [ "$RUN_ABLATIONS" = "1" ]; then
         --syn_task syn_memory_v1 --time_feats
     python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
         --memory_tag memory_s1k2r2_m5 --hybrid_tag hybrid3r2 --out_name final_m5
-    # M6: stored review sets ranked by text and dates together (not adopted; the
-    # rule fixed before the run asked for +0.005, the run gave +0.0038)
+    # B1 system: the same cross-encoder on the top-50 only (Kaggle 0.85829)
+    python scripts/ce_average_runs.py --runs k5r2,k5r2_tail --out_run k5r2_tta
+    python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
+        --dense_run2 contriever_r2 --ce_run k5r2_tta --tag memory_s1k5r2_m5 \
+        --syn_task syn_memory_v1 --time_feats
+    python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
+        --memory_tag memory_s1k5r2_m5 --hybrid_tag hybrid3r2 --out_name final_b1
+    # M6: stored review sets ranked by text and dates together, on the B1 system
+    # (not adopted; the rule fixed before the run asked for +0.005, the run gave
+    # +0.0038)
     python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
         --dense_run2 contriever_r2 --ce_run k5r2_tta --tag memory_s1k5r2_m6 \
         --syn_task syn_memory_v1 --time_feats --date_rank
@@ -171,22 +188,24 @@ fi
 # products without training reviews; memory features for the reranker. M5
 # (--time_feats): agreement of the review dates of the query and of each
 # candidate's stored reviews, two more features (src/memory.py, TIME_FEATURES).
-# The cross-encoder scores are those of k5 (B1).
-python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
-    --dense_run2 contriever_r2 --ce_run k5r2_tta --tag memory_s1k5r2_m5 \
+# The cross-encoder scores are those of k5 (B1) on the fusion top-100 (K6).
+python scripts/stage8_memory.py --rerank_n 100 --hybrid_tag hybrid3r2 --dense_run main_r2 \
+    --dense_run2 contriever_r2 --ce_run k5r2n100_tta --tag memory_s1k5r2n100_m5 \
     --syn_task syn_memory_v1 --time_feats
 
 # Stage 9: final submission file with the one-to-one correction (inverted softmax,
 # parameters in configs/postprocess_best.json).
 python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
-    --memory_tag memory_s1k5r2_m5 --hybrid_tag hybrid3r2
+    --memory_tag memory_s1k5r2n100_m5 --hybrid_tag hybrid3r2
 
 if [ "$RUN_ABLATIONS" = "1" ]; then
     # query-by-query validation comparisons: two vs one query view (R2), with vs
-    # without the review-date features (M5), k5 vs k1 (B1), and the date-aware
-    # ranking of the stored review sets (M6, not adopted)
+    # without the review-date features (M5), k5 vs k1 (B1), the date-aware
+    # ranking of the stored review sets (M6, not adopted), and cross-encoder
+    # depth 100 vs 50 (K6)
     python scripts/compare_val_grids.py --a memory_s1k2 --b memory_s1k2r2
     python scripts/compare_val_grids.py --a memory_s1k2r2 --b memory_s1k2r2_m5
     python scripts/compare_val_grids.py --a memory_s1k2r2_m5 --b memory_s1k5r2_m5
     python scripts/compare_val_grids.py --a memory_s1k5r2_m5 --b memory_s1k5r2_m6
+    python scripts/compare_val_grids.py --a memory_s1k5r2_m5 --b memory_s1k5r2n100_m5
 fi

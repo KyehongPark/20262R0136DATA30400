@@ -20,7 +20,7 @@ and return the 10 most likely `item_id`s. Metric: Recall@10.
    provided text (every review of the training and test instances and the
    catalog; no label), then fine-tuned with a listwise softmax cross-entropy
    over one positive and 15 hard negatives drawn from the three retrievers; it
-   scores the fused top-50 candidates. It reads each query in two views (the
+   scores the fused top-100 candidates. It reads each query in two views (the
    first words of every review, and the last words in reverse review order)
    and the two scores are averaged, so it sees about 75% of the review text
    instead of 55%.
@@ -36,17 +36,17 @@ and return the 10 most likely `item_id`s. Metric: Recall@10.
    short shopper-style sentences and search phrases written by GPT-4o mini
    from the product metadata only (never from reviews), matched against the
    query reviews with a second BM25 index.
-8. **Listwise feature reranker**: a linear scorer over the features of steps
-   1-7 (selected over a small MLP on out-of-fold validation; both reach
-   Recall@10 0.7903), trained with a listwise softmax cross-entropy, scores
-   every candidate.
+8. **Listwise feature reranker**: a small MLP (16 hidden units) over the
+   features of steps 1-7 (selected over a linear scorer on out-of-fold
+   validation, Recall@10 0.8072 against 0.8068), trained with a listwise
+   softmax cross-entropy, scores every candidate.
 9. **One-to-one correction** (test-time post-processing): the reranker scores
    of all test queries are corrected jointly with an inverted softmax, so that
    an item claimed by many queries costs something for each of them
    (`scripts/stage9_final.py --postprocess inverted_softmax`). The corrected
    scores give the final top-10.
 
-Kaggle public leaderboard Recall@10 of the final submission: **0.85829**.
+Kaggle public leaderboard Recall@10 of the final submission: **0.86343**.
 
 ## Rules followed
 
@@ -103,12 +103,12 @@ bash run_all.sh
 
 This runs every step from the raw data files and writes
 `outputs/final/<STUDENT_ID>_final.csv` (validated with the checks of
-`dummy_baseline.ipynb`). It takes roughly 6 to 7 hours on the GPU above:
+`dummy_baseline.ipynb`). It takes roughly 8 to 9 hours on the GPU above:
 about 1 hour of training for each of the two bi-encoders, a few minutes for
 the second query view of both bi-encoders, about 70 minutes of masked-LM
-adaptation of BERT, cross-encoder training about 1.5 to 2 hours, and two
-cross-encoder scorings of the top-50 candidates (one per review view) of
-about 1 hour each (not timed separately).
+adaptation of BERT, cross-encoder training about 1.5 to 2 hours, and four
+cross-encoder scorings of about 1 hour each: the top-50 candidates, then
+ranks 51-100, each in two review views (not timed separately).
 
 ```bash
 RUN_ABLATIONS=1 bash run_all.sh    # additionally runs the baselines / ablations of the table below
@@ -126,8 +126,8 @@ a full re-run trains slightly different models and may change a small share of
 the rankings; the Recall@10 stays within a few tenths of a point. The
 intermediate files of the submitted run are provided under "Large artifacts".
 `python scripts/compare_submissions.py A.csv B.csv` reports how close two
-submission files are. sha256 of the submitted file (Kaggle 0.85829):
-`f932ef13e08c1c0c044427e54748e6879ff216ad2f818f4b063eb21712fb098b`.
+submission files are. sha256 of the submitted file (Kaggle 0.86343):
+`68b3ed5c4792ad75044988465c7343c3e7e4929b817e016413c51438be85af5b`.
 
 ## Results
 
@@ -172,7 +172,9 @@ reranker on the validation queries.
 | + review dates + one-to-one correction | - | 0.85063 |
 | Cross-encoder from the domain-adapted BERT, retrieval + cross-encoder features only | 0.7557, from 0.7358 with the first BERT (out-of-fold) | - |
 | + all memory features with the domain-adapted cross-encoder | 0.8020 (simulation, out-of-fold) | - |
-| **+ domain-adapted cross-encoder + one-to-one correction (final)** | - | **0.85829** |
+| + domain-adapted cross-encoder + one-to-one correction | - | 0.85829 |
+| Cross-encoder scores for the fusion top-100 instead of the top-50, all memory features | 0.8072 (simulation, out-of-fold) | - |
+| **+ cross-encoder depth 100 + one-to-one correction (final)** | - | **0.86343** |
 | Retrieval-only reranker, third (middle) query view for the bi-encoders (not adopted) | 0.7177, from 0.7158 with two views | - |
 | Stored review sets ranked by text and dates together (not adopted) | 0.8058, from 0.8020 (simulation, out-of-fold) | - |
 
@@ -185,7 +187,10 @@ Stage 10. The review-date features gain 5.0 points in the simulation (123
 queries gained, 22 lost) and 4.3 points on the leaderboard; see Stage 8. The
 cross-encoder from the domain-adapted BERT adds 1.2 points in the simulation
 (45 queries gained, 20 lost; most of the gain on queries whose product has no
-training reviews) and 0.8 points on the leaderboard; see Stage 6.
+training reviews) and 0.8 points on the leaderboard; see Stage 6. Scoring
+the fusion top-100 with the cross-encoder instead of the top-50 adds 0.5
+points in the simulation (averaged over the three repeats 0.8035 -> 0.8135;
+49 queries gained, 29 lost) and 0.5 points on the leaderboard; see Stage 6.
 
 Four later ideas were stopped by rules fixed before their runs and are not
 part of the final system: a third query view for the bi-encoders (Stage 4),
@@ -353,7 +358,16 @@ python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k5
 python scripts/stage6_crossencoder.py --mode predict --rerank_n 50 --run_name k5r2_tail \
     --model_run k5 --review_view tail --hybrid_tag hybrid3r2 --dense_run main_r2 \
     --dense_run2 contriever_r2
-python scripts/ce_average_runs.py --runs k5r2,k5r2_tail --out_run k5r2_tta
+# K6 (final system): ranks 51-100 of the same candidates; the top-50 scores are
+# copied from the runs above (--reuse_run), only the new pairs are scored
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 100 --run_name k5r2n100 \
+    --model_run k5 --reuse_run k5r2 --hybrid_tag hybrid3r2 --dense_run main_r2 \
+    --dense_run2 contriever_r2
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 100 --run_name k5r2n100_tail \
+    --model_run k5 --review_view tail --reuse_run k5r2_tail --hybrid_tag hybrid3r2 \
+    --dense_run main_r2 --dense_run2 contriever_r2
+python scripts/ce_average_runs.py --runs k5r2n100,k5r2n100_tail --out_run k5r2n100_tta
+python scripts/ce_average_runs.py --runs k5r2,k5r2_tail --out_run k5r2_tta   # top-50 (B1)
 python scripts/ce_view_eval.py --base_runs k1r2,k1r2_tail --new_runs k5r2,k5r2_tail \
     --how scaled --hybrid_tag hybrid3r2 --dense_run main_r2 --dense_run2 contriever_r2
 # the same recipe from bert-base-uncased (k1; the cross-encoder of the earlier
@@ -495,6 +509,26 @@ this is a documented deviation from the written rule. With all memory features
 lost; queries without training reviews 0.7340 -> 0.7540, with training reviews
 0.8480 -> 0.8530), and the Kaggle Recall@10 from 0.85063 to 0.85829.
 
+**Cross-encoder depth 100 (K6, final system).** The cross-encoder scored only
+the fusion top-50 of the up to 300 candidates (it holds the right product for
+90.6% of the validation queries), while the fusion top-100 holds it for 95.9%:
+for 5.3% of the queries the right product sat at ranks 51-100, where the
+reranker had no cross-encoder score. Depth had last been tested when the
+cross-encoder alone was weaker than the fusion (top-30 -> top-50: +0.09 points
+on Kaggle); k5 alone is now stronger than the fusion on the top-50 (Recall@10
+0.7315 against 0.7190). k5 scores ranks 51-100 in both review views; the
+top-50 scores are copied from `k5r2` / `k5r2_tail` (`--reuse_run`), so every
+pair is scored once, about 1 hour per view. The cross-encoder order alone
+barely moves with the extra candidates (Recall@10 0.7030 -> 0.7010 for the
+first view, 0.6890 -> 0.6840 for the second), but the reranker uses the new
+scores: with retrieval and cross-encoder features only 0.7557 -> 0.7575, with
+all features 0.8020 -> 0.8072 (rule fixed in advance: at least 0.8070 and more
+queries gained than lost; averaged over the repeats 0.8035 -> 0.8135, 49
+queries gained, 29 lost; queries without training reviews 0.7540 -> 0.7680,
+their Recall@50 0.9160 -> 0.9370). The selected reranker becomes the MLP
+(0.8072 against 0.8068 for the linear scorer). Kaggle Recall@10 0.85829 ->
+0.86343 (one submission).
+
 ### Stage 7 - diagnostics (analysis only)
 
 ```bash
@@ -510,9 +544,12 @@ changes no prediction and writes no submission.
 
 ```bash
 python scripts/stage8_memory.py --smoke
+python scripts/stage8_memory.py --rerank_n 100 --hybrid_tag hybrid3r2 --dense_run main_r2 \
+    --dense_run2 contriever_r2 --ce_run k5r2n100_tta --tag memory_s1k5r2n100_m5 \
+    --syn_task syn_memory_v1 --time_feats                   # final system
 python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
     --dense_run2 contriever_r2 --ce_run k5r2_tta --tag memory_s1k5r2_m5 \
-    --syn_task syn_memory_v1 --time_feats                   # final system
+    --syn_task syn_memory_v1 --time_feats                   # cross-encoder top-50 (B1)
 python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
     --dense_run2 contriever_r2 --ce_run k1r2_tta --tag memory_s1k2r2_m5 \
     --syn_task syn_memory_v1 --time_feats                   # k1 cross-encoder (ablation)
@@ -525,6 +562,7 @@ python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
     --dense_run2 contriever_r2 --ce_run k5r2_tta --tag memory_s1k5r2_m6 \
     --syn_task syn_memory_v1 --time_feats --date_rank       # M6 (not adopted)
 python scripts/compare_val_grids.py --a memory_s1k5r2_m5 --b memory_s1k5r2_m6
+python scripts/compare_val_grids.py --a memory_s1k5r2_m5 --b memory_s1k5r2n100_m5
 python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
     --ce_run k1_tta --tag memory_s1k2 --syn_task syn_memory_v1   # one query view (ablation)
 python scripts/stage8_memory.py --hybrid_tag hybrid3 --dense_run2 contriever \
@@ -549,8 +587,9 @@ reviews and is queried with the other 3, the other half stores nothing, and the
 averaged over several random draws). For the test set the memory holds all
 20,000 training instances; two feature variants are written, `matched` (same 3
 vs 2 review regime, averaged draws) and `full` (5 vs 5 reviews, used for the
-final submission). Settings are stored in `configs/memory_s1k5r2_m5_best.json`
-(`configs/memory_s1k5r2_m6_best.json` with the date-aware ranking, not adopted,
+final submission). Settings are stored in `configs/memory_s1k5r2n100_m5_best.json`
+(`configs/memory_s1k5r2_m5_best.json` with the cross-encoder top-50,
+`configs/memory_s1k5r2_m6_best.json` with the date-aware ranking, not adopted,
 `configs/memory_s1k2r2_m5_best.json` with the k1 cross-encoder,
 `configs/memory_s1k2r2_best.json` without the review dates,
 `configs/memory_s1k2_best.json` with one query view for the bi-encoders,
@@ -622,7 +661,7 @@ that are not stored in the first draw, and a conditional logit over the text
 top-100 gives b_med 6.19 and b_min 7.33 (z units per unit of closeness). On
 those queries the right stored set comes first 22.5% of the time instead of
 14.4% (top-10 51.6% instead of 39.3%; in-sample, three parameters). In the
-reranker the gain is smaller: 0.8020 -> 0.8058 (seen +0.07 points, unseen
+reranker (system with the cross-encoder top-50) the gain is smaller: 0.8020 -> 0.8058 (seen +0.07 points, unseen
 +0.70; 23 queries gained, 18 lost, paired standard error 0.0032), below the
 +0.005 fixed before the run, so nothing was submitted. The reranker already
 combines the text score and both date features of each candidate, so what M6
@@ -632,7 +671,7 @@ adds is mainly the comparison with the other stored sets.
 
 ```bash
 python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
-    --memory_tag memory_s1k5r2_m5 --hybrid_tag hybrid3r2
+    --memory_tag memory_s1k5r2n100_m5 --hybrid_tag hybrid3r2
 python scripts/tune_postprocess.py     # analysis behind the choice (two-retriever system)
 ```
 
@@ -827,10 +866,15 @@ outputs/dapt/bert_dapt/                    BERT after the masked-LM adaptation (
 outputs/crossencoder/k5/model/             fine-tuned cross-encoder of the final system
 outputs/hybrid3r2/raw_val.npz              final candidates and retrieval features (validation)
 outputs/hybrid3r2/raw_test.npz             final candidates and retrieval features (test)
-outputs/crossencoder/k5r2/ce_val.npz       cross-encoder scores of their top-50 (validation)
-outputs/crossencoder/k5r2/ce_test.npz      cross-encoder scores of their top-50 (test)
-outputs/crossencoder/k5r2_tail/ce_val.npz  the same with the second review view (validation)
-outputs/crossencoder/k5r2_tail/ce_test.npz the same with the second review view (test)
+outputs/crossencoder/k5r2n100/ce_val.npz   cross-encoder scores of their top-100 (validation)
+outputs/crossencoder/k5r2n100/ce_test.npz  cross-encoder scores of their top-100 (test)
+outputs/crossencoder/k5r2n100_tail/ce_val.npz, outputs/crossencoder/k5r2n100_tail/ce_test.npz
+                                           the same with the second review view
+outputs/crossencoder/k5r2/ce_{val,test}.npz, outputs/crossencoder/k5r2_tail/ce_{val,test}.npz
+                                           their top-50 scores, copied into the runs above
+                                           (and the rows of the top-50 system)
+outputs/crossencoder/{k5r2,k5r2_tail,k5r2n100,k5r2n100_tail}/args.json
+                                           settings of these runs (checked by --reuse_run)
 outputs/crossencoder/k1/model/             cross-encoder from bert-base-uncased (ablation rows)
 outputs/crossencoder/k1r2/ce_{val,test}.npz, outputs/crossencoder/k1r2_tail/ce_{val,test}.npz
                                            its scores on the final candidates (ablation rows)
