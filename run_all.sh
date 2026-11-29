@@ -182,6 +182,26 @@ if [ "$RUN_ABLATIONS" = "1" ]; then
     python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
         --dense_run2 contriever_r2 --ce_run k5r2_tta --tag memory_s1k5r2_m6 \
         --syn_task syn_memory_v1 --time_feats --date_rank
+    # B2: the BERT bi-encoder started from the masked-LM-adapted BERT, its two
+    # query views, new candidates (hybrid3r2d), k5 on their top-100 (pairs
+    # shared with k5r2n100 copied) and Stage 8 (not adopted: averaged scores
+    # unchanged, 38 queries gained and 38 lost)
+    python scripts/stage3_biencoder.py --run_name main_dapt --save_model \
+        --model_name "$OUTPUT_DIR/dapt/bert_dapt"
+    python scripts/r2_build_embeddings.py --runs main_dapt
+    python scripts/stage4_hybrid.py --dense_run main_dapt_r2 --dense_run2 contriever_r2 \
+        --tag hybrid3r2d
+    python scripts/stage6_crossencoder.py --mode predict --rerank_n 100 --run_name k5r2dn100 \
+        --model_run k5 --reuse_run k5r2n100 --hybrid_tag hybrid3r2d \
+        --dense_run main_dapt_r2 --dense_run2 contriever_r2
+    python scripts/stage6_crossencoder.py --mode predict --rerank_n 100 \
+        --run_name k5r2dn100_tail --model_run k5 --review_view tail \
+        --reuse_run k5r2n100_tail --hybrid_tag hybrid3r2d --dense_run main_dapt_r2 \
+        --dense_run2 contriever_r2
+    python scripts/ce_average_runs.py --runs k5r2dn100,k5r2dn100_tail --out_run k5r2dn100_tta
+    python scripts/stage8_memory.py --rerank_n 100 --hybrid_tag hybrid3r2d \
+        --dense_run main_dapt_r2 --dense_run2 contriever_r2 --ce_run k5r2dn100_tta \
+        --tag memory_s1k5r2dn100_m5 --syn_task syn_memory_v1 --time_feats
 fi
 
 # Stage 8: training reviews as a k-NN memory, plus the synthetic memory of the
@@ -201,11 +221,12 @@ python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax
 if [ "$RUN_ABLATIONS" = "1" ]; then
     # query-by-query validation comparisons: two vs one query view (R2), with vs
     # without the review-date features (M5), k5 vs k1 (B1), the date-aware
-    # ranking of the stored review sets (M6, not adopted), and cross-encoder
-    # depth 100 vs 50 (K6)
+    # ranking of the stored review sets (M6, not adopted), cross-encoder depth
+    # 100 vs 50 (K6), and the adapted BERT bi-encoder (B2, not adopted)
     python scripts/compare_val_grids.py --a memory_s1k2 --b memory_s1k2r2
     python scripts/compare_val_grids.py --a memory_s1k2r2 --b memory_s1k2r2_m5
     python scripts/compare_val_grids.py --a memory_s1k2r2_m5 --b memory_s1k5r2_m5
     python scripts/compare_val_grids.py --a memory_s1k5r2_m5 --b memory_s1k5r2_m6
     python scripts/compare_val_grids.py --a memory_s1k5r2_m5 --b memory_s1k5r2n100_m5
+    python scripts/compare_val_grids.py --a memory_s1k5r2n100_m5 --b memory_s1k5r2dn100_m5
 fi

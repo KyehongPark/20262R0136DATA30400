@@ -177,6 +177,7 @@ reranker on the validation queries.
 | **+ cross-encoder depth 100 + one-to-one correction (final)** | - | **0.86343** |
 | Retrieval-only reranker, third (middle) query view for the bi-encoders (not adopted) | 0.7177, from 0.7158 with two views | - |
 | Stored review sets ranked by text and dates together (not adopted) | 0.8058, from 0.8020 (simulation, out-of-fold) | - |
+| BERT bi-encoder from the masked-LM-adapted BERT, new candidates (not adopted) | 0.8140, from 0.8072 (simulation, out-of-fold); averaged over the repeats 0.8135, unchanged | - |
 
 The validation items have no training reviews, so the memory features are
 validated with a simulation that is deliberately weaker than the test setting
@@ -192,11 +193,12 @@ the fusion top-100 with the cross-encoder instead of the top-50 adds 0.5
 points in the simulation (averaged over the three repeats 0.8035 -> 0.8135;
 49 queries gained, 29 lost) and 0.5 points on the leaderboard; see Stage 6.
 
-Four later ideas were stopped by rules fixed before their runs and are not
+Five later ideas were stopped by rules fixed before their runs and are not
 part of the final system: a third query view for the bi-encoders (Stage 4),
 graph features over the candidates of a query (Stage 11), adding the best
-text match of the memory to the top-10 when it is confident (Stage 12), and
-ranking the stored review sets by text and dates together (Stage 8).
+text match of the memory to the top-10 when it is confident (Stage 12),
+ranking the stored review sets by text and dates together (Stage 8), and
+starting the BERT bi-encoder from the masked-LM-adapted BERT (Stage 3).
 
 ## Stages
 
@@ -240,6 +242,10 @@ python scripts/stage3_biencoder.py --run_name smoke --smoke   # 4 real-size step
 python scripts/stage3_biencoder.py --run_name main --save_model
 python scripts/stage3_biencoder.py --run_name contriever --save_model \
     --model_name facebook/contriever-msmarco --no_side_token_type
+# B2 (not adopted): the BERT bi-encoder started from the masked-LM-adapted BERT
+# of Stage 6; the commands of the whole check are in run_all.sh (ablations)
+python scripts/stage3_biencoder.py --run_name main_dapt --save_model \
+    --model_name outputs/dapt/bert_dapt
 ```
 
 A single BERT encodes both the review set and the product metadata (mean
@@ -253,6 +259,23 @@ The second run fine-tunes `facebook/contriever-msmarco` with the same loss and
 settings. Contriever was trained with one segment for both sides, so the
 segment marking is switched off for it. It reaches a validation Recall@10 of
 0.6485 (best epoch 4) against 0.5555 for the BERT bi-encoder.
+
+**BERT bi-encoder from the adapted BERT (B2, not adopted).** The same recipe
+started from the masked-LM-adapted checkpoint of the cross-encoder (Stage 6,
+B1) instead of `bert-base-uncased` gives a much better retriever: validation
+Recall@10 0.6065 against 0.5555 (best epoch 10 of 13; 0.6165 against 0.5720
+with two query views), so the rule fixed for this first step (at least 0.5655)
+was met. In place of the BERT bi-encoder it raises the fused Recall@10 from
+0.7190 to 0.7325 (new weights 0.3 BM25, 0.4 adapted BERT bi-encoder, 0.3
+contriever) and candidate recall from 0.9760 to 0.9775. With the cross-encoder
+on the new top-100 and all memory features the gain is gone: the final
+reranker reaches a mean Recall@10 of 0.8140 against 0.8072 (rule: at least
+0.8122), but its scores averaged over the three repeats stay at 0.8135, with
+38 validation queries gained and 38 lost (queries with training reviews 24
+gained, 18 lost; without 14 gained, 20 lost). The rule asked for both, so the
+step was stopped and not submitted. Compared reranker type by reranker type, the new candidates gain
+0.7 points for the linear scorer and nothing for the MLP; the 2,000 validation
+queries cannot separate an effect of this size from the choice of reranker.
 
 ### Stage 4 - hybrid fusion and listwise reranker
 
@@ -590,6 +613,8 @@ vs 2 review regime, averaged draws) and `full` (5 vs 5 reviews, used for the
 final submission). Settings are stored in `configs/memory_s1k5r2n100_m5_best.json`
 (`configs/memory_s1k5r2_m5_best.json` with the cross-encoder top-50,
 `configs/memory_s1k5r2_m6_best.json` with the date-aware ranking, not adopted,
+`configs/memory_s1k5r2dn100_m5_best.json` with the adapted BERT bi-encoder,
+not adopted,
 `configs/memory_s1k2r2_m5_best.json` with the k1 cross-encoder,
 `configs/memory_s1k2r2_best.json` without the review dates,
 `configs/memory_s1k2_best.json` with one query view for the bi-encoders,
