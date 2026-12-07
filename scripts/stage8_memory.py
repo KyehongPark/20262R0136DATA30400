@@ -197,6 +197,9 @@ def parse_args():
     p.add_argument("--date_rank", action="store_true",
                    help="M6 (needs --time_feats): add the date-aware memory ranking features "
                         "(DATE_RANK_FEATURES) on top of the final feature set")
+    p.add_argument("--dump_feats", action="store_true",
+                   help="E1: also save the final-set reranker inputs (validation and the "
+                        "mem_full test variant) to <tag>/rerank_inputs_mem_full.npz")
     return p.parse_args()
 
 
@@ -806,6 +809,21 @@ def main() -> None:
         variants[name] = ensemble_scores(feats_val, feats_variant, feature_sets[final_set],
                                          raw_val, target, best[final_set]["hidden"], args,
                                          device)
+        if args.dump_feats and name == "mem_full":
+            # Inputs of the final reranker, so other rankers can be fit offline
+            # on exactly the same features (scripts/e1_ensemble.py).
+            names_final = feature_sets[final_set]
+            dump_path = out_dir / "rerank_inputs_mem_full.npz"
+            np.savez(dump_path,
+                     x_val=stack_features(feats_val, names_final),
+                     x_test=stack_features(feats_variant, names_final),
+                     names=np.asarray(names_final),
+                     val_cand=raw_val["cand"], val_valid=raw_val["valid"],
+                     target=np.asarray(target), gold=val_gold, seen=seen,
+                     test_cand=raw_test["cand"], test_valid=raw_test["valid"],
+                     test_query_ids=np.asarray(test_query_ids),
+                     k6_hidden=np.asarray(best[final_set]["hidden"]))
+            log("Reranker inputs saved -> {}".format(dump_path))
 
     # ---- label-free checks on the test set -------------------------------- #
     none_rows, none_sorted, _ = rank_candidates(none_scores, raw_test["valid"], raw_test["cand"],
