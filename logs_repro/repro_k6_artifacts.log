@@ -1,0 +1,105 @@
+Ledger: 801 calls (limit 1,000)
+Calls per task: {'syn_memory_v1': 801}
+Answers with status ok: 801; syn_memory_v1 prompts per prompt version: {1: 2, 2: 799}
+syn_memory_v1 prompts rebuilt from the catalog and identical: 801 of 801
+Audit: PASS -> /home/ec2-user/SageMaker/repro_k6/llm_logs/audit_report.json
+[val] 2000 x 100 averaged over k5r2n100, k5r2n100_tail (raw) -> outputs/crossencoder/k5r2n100_tta
+[test] 19858 x 100 averaged over k5r2n100, k5r2n100_tail (raw) -> outputs/crossencoder/k5r2n100_tta
+Tokenized 20,000 train and 19,858 test review sets (8.2s)
+Review dates (M5): timestamp found for 1.0000 of the train and 1.0000 of the test reviews
+
+Simulation: 2,000 validation queries, 1,000 'seen' (2 of their reviews are stored), 4 draws
+  Review-to-review retrieval for the 'seen' queries (3 query reviews vs 2 stored reviews, 19,000 stored sets):
+    memory BM25 k1=1.2  b=0.5   correct stored set: R@1=0.1410 R@10=0.3300 R@100=0.5930
+    memory BM25 k1=1.2  b=0.75  correct stored set: R@1=0.1550 R@10=0.3800 R@100=0.6500
+    memory BM25 k1=1.2  b=0.9   correct stored set: R@1=0.1560 R@10=0.3860 R@100=0.6680
+    memory BM25 k1=2.4  b=0.5   correct stored set: R@1=0.1380 R@10=0.3570 R@100=0.6260
+    memory BM25 k1=2.4  b=0.75  correct stored set: R@1=0.1510 R@10=0.3900 R@100=0.6730
+    memory BM25 k1=2.4  b=0.9   correct stored set: R@1=0.1400 R@10=0.3990 R@100=0.6880
+    memory BM25 k1=3.6  b=0.5   correct stored set: R@1=0.1370 R@10=0.3640 R@100=0.6420
+    memory BM25 k1=3.6  b=0.75  correct stored set: R@1=0.1400 R@10=0.3930 R@100=0.6820
+    memory BM25 k1=3.6  b=0.9   correct stored set: R@1=0.1390 R@10=0.3980 R@100=0.6960
+  -> memory BM25: k1=2.4 b=0.9
+
+Synthetic memory (syn_memory_v1): 32,000 products with texts from 801 logged calls
+  products without training reviews covered: 30,000 of 30,000 (100.0%); unseen validation items covered: 100.0%
+  index size: simulation 31,000 products, test 30,000 products
+  Synthetic-text retrieval for 1,000 unseen queries (5 reviews vs the texts of 31,000 products):
+    memory BM25 k1=1.2  b=0.5   correct stored set: R@1=0.1930 R@10=0.4910 R@100=0.8770
+    memory BM25 k1=1.2  b=0.75  correct stored set: R@1=0.1940 R@10=0.4950 R@100=0.8740
+    memory BM25 k1=1.2  b=0.9   correct stored set: R@1=0.1890 R@10=0.4970 R@100=0.8750
+    memory BM25 k1=2.4  b=0.5   correct stored set: R@1=0.1980 R@10=0.4890 R@100=0.8840
+    memory BM25 k1=2.4  b=0.75  correct stored set: R@1=0.1960 R@10=0.4980 R@100=0.8880
+    memory BM25 k1=2.4  b=0.9   correct stored set: R@1=0.1960 R@10=0.5010 R@100=0.8900
+    memory BM25 k1=3.6  b=0.5   correct stored set: R@1=0.2000 R@10=0.4910 R@100=0.8880
+    memory BM25 k1=3.6  b=0.75  correct stored set: R@1=0.2000 R@10=0.4950 R@100=0.8880
+    memory BM25 k1=3.6  b=0.9   correct stored set: R@1=0.1990 R@10=0.4940 R@100=0.8870
+  -> synthetic memory BM25: k1=2.4 b=0.9
+  candidate slots with synthetic texts: validation 54.6%, test 61.6%
+  standardized best synthetic match: simulation unseen p10=8.89 median=12.01 p90=17.21 | seen p10=8.82 median=11.64 p90=15.95 | test p10=9.06 median=12.21 p90=16.91
+
+Listwise reranker (5-fold CV x 3 repeats, out-of-fold R@10 by query type):
+  base+ce / linear       all: R@1=0.4270  R@10=0.7542  R@50=0.9253  R@100=0.9602  MRR=0.5374
+                         seen R@1=0.4323 R@10=0.7563 | unseen R@1=0.4217 R@10=0.7520
+                         R@10 per repeat: 0.7540 0.7540 0.7545 | averaged scores: 0.7540
+  base+ce / mlp16        all: R@1=0.4282  R@10=0.7575  R@50=0.9225  R@100=0.9598  MRR=0.5383
+                         seen R@1=0.4300 R@10=0.7590 | unseen R@1=0.4263 R@10=0.7560
+                         R@10 per repeat: 0.7560 0.7585 0.7580 | averaged scores: 0.7605
+  base+ce+mem / linear   all: R@1=0.4268  R@10=0.7505  R@50=0.9222  R@100=0.9592  MRR=0.5379
+                         seen R@1=0.4520 R@10=0.7573 | unseen R@1=0.4017 R@10=0.7437
+                         R@10 per repeat: 0.7390 0.7555 0.7570 | averaged scores: 0.7535
+  base+ce+mem / mlp16    all: R@1=0.4300  R@10=0.7515  R@50=0.9243  R@100=0.9588  MRR=0.5406
+                         seen R@1=0.4537 R@10=0.7543 | unseen R@1=0.4063 R@10=0.7487
+                         R@10 per repeat: 0.7320 0.7580 0.7645 | averaged scores: 0.7575
+  base+ce+mem+syn / linear all: R@1=0.4263  R@10=0.7552  R@50=0.9247  R@100=0.9605  MRR=0.5385
+                         seen R@1=0.4440 R@10=0.7657 | unseen R@1=0.4087 R@10=0.7447
+                         R@10 per repeat: 0.7415 0.7620 0.7620 | averaged scores: 0.7545
+  base+ce+mem+syn / mlp16 all: R@1=0.4293  R@10=0.7573  R@50=0.9242  R@100=0.9583  MRR=0.5415
+                         seen R@1=0.4493 R@10=0.7677 | unseen R@1=0.4093 R@10=0.7470
+                         R@10 per repeat: 0.7410 0.7660 0.7650 | averaged scores: 0.7565
+  base+ce+mem+syn+time / linear all: R@1=0.4848  R@10=0.8068  R@50=0.9425  R@100=0.9695  MRR=0.5967
+                         seen R@1=0.5677 R@10=0.8600 | unseen R@1=0.4020 R@10=0.7537
+                         R@10 per repeat: 0.7890 0.8155 0.8160 | averaged scores: 0.8060
+  base+ce+mem+syn+time / mlp16 all: R@1=0.4910  R@10=0.8072  R@50=0.9447  R@100=0.9677  MRR=0.6001
+                         seen R@1=0.5777 R@10=0.8537 | unseen R@1=0.4043 R@10=0.7607
+                         R@10 per repeat: 0.7905 0.8125 0.8185 | averaged scores: 0.8135
+  -> memory features in the simulation: R@10 -0.0060 (all queries)
+  -> synthetic memory on top: R@10 +0.0058 (all) | seen +0.0133 | unseen -0.0017
+     averaged scores: R@10 0.7575 -> 0.7565 | +17 / -19 queries (seen +8/-4, unseen +9/-15) | paired se 0.0030
+  -> review dates on top of base+ce+mem+syn: R@10 +0.0498 (all) | seen +0.0860 | unseen +0.0137
+     averaged scores: R@10 0.7565 -> 0.8135 | +142 / -28 queries (seen +113/-19, unseen +29/-9) | paired se 0.0065
+     M5 gate, same run: mean R@10 gain >= 0.005 and gains > losses -> PASS
+
+Test memory features, full (5 vs 5 reviews): 60.0s
+Test memory features, matched (3 vs 2 reviews, 4 draws): 194.4s
+
+Standardized score of the best stored match (how different is each regime?):
+  simulation, seen queries    : p10=7.68 median=9.68 p90=12.94
+  simulation, unseen queries  : p10=7.45 median=9.46 p90=12.50
+  test, matched               : p10=7.71 median=9.89 p90=13.46
+  test, full                  : p10=7.42 median=10.32 p90=15.02
+Test review-date features (3 vs 2 reviews, 4 draws, both variants): 6.7s
+  mem_tc_med  mean over candidates with stored reviews: simulation 0.2085 | test 0.2055
+  mem_tc_min  mean over candidates with stored reviews: simulation 0.3063 | test 0.3039
+
+Most confident 10% of the test predictions without memory: 1,985 queries, 1,006 of them point to a train item.
+  For those, the stored reviews of the predicted item rank (5 vs 5 reviews, among 20,000 sets): top-1 0.6143, top-10 0.8936
+  share of test top-1 predictions that are train items: without memory 0.4469
+  mem_matched  top-1 is a train item 0.5431 | top-1 changed 0.3526 | top-10 set changed 0.9680
+  mem_full     top-1 is a train item 0.6242 | top-1 changed 0.3952 | top-10 set changed 0.9748
+Submission [mem_matched] validated (19,858 rows) -> outputs/submissions/hybrid3r2_mem_matched/2022320112_final.csv
+Submission [mem_full] validated (19,858 rows) -> outputs/submissions/hybrid3r2_mem_full/2022320112_final.csv
+
+==============================================================================
+Stage 8 summary (simulation on 2,000 validation queries, 8.2 min)
+==============================================================================
+base+ce      (mlp16 ) R@10: all=0.7575  seen=0.7590  unseen=0.7560
+base+ce+mem  (mlp16 ) R@10: all=0.7515  seen=0.7543  unseen=0.7487
+base+ce+mem+syn (mlp16 ) R@10: all=0.7573  seen=0.7677  unseen=0.7470
+base+ce+mem+syn+time (mlp16 ) R@10: all=0.8072  seen=0.8537  unseen=0.7607
+Outputs -> outputs/memory_s1k5r2n100_m5
+Final system: mem_full  post-processing: inverted_softmax  (19,858 queries x 300 candidate slots)
+Final submission validated (19,858 rows) -> outputs/final/2022320112_final.csv
+sha256: 68b3ed5c4792ad75044988465c7343c3e7e4929b817e016413c51438be85af5b
+Validation simulation (out-of-fold, 2,000 queries): R@10 0.8135 -> 0.8135 with post-processing 'inverted_softmax'  (seen 0.8660, unseen 0.7610)
+Rows identical to the Stage 8 submission outputs/submissions/hybrid3r2_mem_full/2022320112_final.csv: 17 / 19,858

@@ -950,3 +950,14 @@ configs/                selected hyper-parameters (committed)
 llm_logs/               every GPT-4o mini prompt and output, call ledger, audit report
 outputs/                generated files (not committed)
 ```
+## Reproduction check
+
+Checked on 2026-12-09 on a fresh AWS SageMaker instance (NVIDIA L4, 24 GB,
+Python 3.10, transformers 4.52.4), from a fresh clone of this repository:
+
+- `bash run_from_artifacts.sh` with `artifacts_k6.tar.gz` (sha256 `9a118f64a2038f9dc9c8fa18f59ee658b47270a02219d38ffcc0273115e55b48`)
+  rebuilt the submitted file bit for bit (sha256
+  `68b3ed5c4792ad75044988465c7343c3e7e4929b817e016413c51438be85af5b`) in 8.4 minutes.
+- `bash run_all.sh` from the four data files ran without modification in 9.3 hours.
+  Stage 8 validation Recall@10 0.8060 (submitted run 0.8072), Stage 9 0.8095 (0.8135);
+  86.12% of the test top-1 predictions agree with the submitted file.
