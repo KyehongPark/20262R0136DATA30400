@@ -1089,3 +1089,15 @@ Python 3.10, transformers 4.52.4), from a fresh clone of this repository:
 - `bash run_all.sh` from the four data files ran without modification in 9.3 hours.
   Stage 8 validation Recall@10 0.8060 (submitted run 0.8072), Stage 9 0.8095 (0.8135);
   86.12% of the test top-1 predictions agree with the submitted file.
+
+Final system (K7), checked on 2026-12-18 on the same instance type (NVIDIA L4,
+Python 3.10, transformers 4.52.4), from a fresh clone of this repository (commit 4923140):
+
+- `bash run_from_artifacts.sh` with `artifacts_k6.tar.gz` (sha256 `9a118f64a2038f9dc9c8fa18f59ee658b47270a02219d38ffcc0273115e55b48`)
+  and `artifacts_k7_addon.tar.gz` (sha256 `eea11a873aa52c3282559f7db91ffe3efc82d536338e522abe64db7a12c867bd`) rebuilt both submitted
+  files bit for bit in 18 minutes: `outputs/final/` (sha256 `f26ef4f7295d4b7039c5b66cfd905c5539bfa59f7dc17340f09614036d1cbb40`) and
+  `outputs/final_k6/` (sha256 `68b3ed5c4792ad75044988465c7343c3e7e4929b817e016413c51438be85af5b`).
+- A full `bash run_all.sh` of the final system takes about 27.5 hours and was not
+  repeated on a fresh clone. The part up to the first cross-encoder is the
+  9.3-hour run above; the logs of the training and scoring of the second
+  cross-encoder are in `artifacts_k7_addon.tar.gz` (`outputs/logs/`).
