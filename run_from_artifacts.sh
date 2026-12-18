@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rebuilds the submission files from the intermediate files of the external
-# link in README.md (no model training, about 20 minutes on CPU or GPU).
+# link in README.md (no model training, about 30 minutes on CPU or GPU).
 #
 # Unpack both archives in the repository root first (artifacts_k6.tar.gz and
 # artifacts_k7_addon.tar.gz), so that these files exist:
@@ -13,9 +13,10 @@
 # The GPT-4o mini logs under llm_logs/ are part of the repository; no API call
 # is made here.
 #
-# Writes outputs/final/<STUDENT_ID>_final.csv (final system, K7, Kaggle 0.87249)
-# and outputs/final_k6/<STUDENT_ID>_final.csv (previous final system, K6,
-# Kaggle 0.86343).
+# Writes outputs/final/<STUDENT_ID>_final.csv (final system, K7, Kaggle 0.87249),
+# outputs/final_e1k7/<STUDENT_ID>_final.csv (second Kaggle selection: K7 with a
+# reranker ensemble) and outputs/final_k6/<STUDENT_ID>_final.csv (previous final
+# system, K6, Kaggle 0.86343).
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
@@ -66,3 +67,16 @@ python scripts/stage8_memory.py --rerank_n 100 --hybrid_tag hybrid3r2 --dense_ru
     --syn_task syn_memory_v1 --time_feats
 python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
     --memory_tag memory_k7 --hybrid_tag hybrid3r2
+
+# Second submission selected on Kaggle (E1-K7): the same final features, scored
+# by an ensemble of rerankers (linear and mlp16, 10 repeats each, logits
+# averaged), then the same Stage 9 -> outputs/final_e1k7/. Stage 8 runs once
+# more only to store the reranker inputs (--dump_feats); its scores equal
+# memory_k7. About 10 minutes.
+python scripts/stage8_memory.py --rerank_n 100 --hybrid_tag hybrid3r2 --dense_run main_r2 \
+    --dense_run2 contriever_r2 --ce_run k5k7r2n100 --tag memory_k7dump \
+    --syn_task syn_memory_v1 --time_feats --dump_feats
+python scripts/e1_ensemble.py --dump_tag memory_k7dump --ref_tag memory_k7 --out_prefix e1k7 \
+    --no_lgb --min_gain 0.0
+python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
+    --memory_tag e1k7_e1 --hybrid_tag hybrid3r2 --out_name final_e1k7

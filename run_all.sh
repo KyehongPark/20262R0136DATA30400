@@ -5,12 +5,14 @@
 #   RUN_ABLATIONS=1 bash run_all.sh    # also the baselines / ablations of the README table
 #
 # The four provided data files are expected under ./data (or $DATA_DIR).
-# Result: outputs/final/<STUDENT_ID>_final.csv (final system, K7) and
-# outputs/final_k6/<STUDENT_ID>_final.csv (previous final system, K6).
+# Result: outputs/final/<STUDENT_ID>_final.csv (final system, K7),
+# outputs/final_e1k7/<STUDENT_ID>_final.csv (second Kaggle selection: K7 with a
+# reranker ensemble) and outputs/final_k6/<STUDENT_ID>_final.csv (previous final
+# system, K6).
 # The whole run takes about 27.5 hours on one NVIDIA L4 (24 GB), 18 of them for
 # the second cross-encoder (K7: about 5 h of training and 13 h of scoring).
-# run_from_artifacts.sh rebuilds both files from the stored intermediate files
-# in about 20 minutes.
+# run_from_artifacts.sh rebuilds the three files from the stored intermediate
+# files in about 30 minutes.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
@@ -259,6 +261,19 @@ python scripts/stage8_memory.py --rerank_n 100 --hybrid_tag hybrid3r2 --dense_ru
 # parameters in configs/postprocess_best.json).
 python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
     --memory_tag memory_k7 --hybrid_tag hybrid3r2
+
+# Second submission selected on Kaggle (E1-K7): the same final features, scored
+# by an ensemble of rerankers (linear and mlp16, 10 repeats each, logits
+# averaged), then the same Stage 9 -> outputs/final_e1k7/. Stage 8 runs once
+# more only to store the reranker inputs (--dump_feats); its scores equal
+# memory_k7. About 10 minutes.
+python scripts/stage8_memory.py --rerank_n 100 --hybrid_tag hybrid3r2 --dense_run main_r2 \
+    --dense_run2 contriever_r2 --ce_run k5k7r2n100 --tag memory_k7dump \
+    --syn_task syn_memory_v1 --time_feats --dump_feats
+python scripts/e1_ensemble.py --dump_tag memory_k7dump --ref_tag memory_k7 --out_prefix e1k7 \
+    --no_lgb --min_gain 0.0
+python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
+    --memory_tag e1k7_e1 --hybrid_tag hybrid3r2 --out_name final_e1k7
 
 if [ "$RUN_ABLATIONS" = "1" ]; then
     # query-by-query validation comparisons: two vs one query view (R2), with vs

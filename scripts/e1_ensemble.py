@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""E1 - ensembling the Stage 8 reranker (pre-registered in claude/e1_preregistration.md).
+"""E1 - ensembling the Stage 8 reranker (rules fixed before the run, see README Stage 8).
 
 Reads the final-set reranker inputs that Stage 8 saved with --dump_feats
 (outputs/<dump_tag>/rerank_inputs_mem_full.npz) and fits, on the same 2,000
@@ -9,6 +9,10 @@ validation queries and the same 5-fold protocol:
   E1  : linear + mlp16, 10 repeats each, raw logits averaged
   E2  : LightGBM LambdaRank, fixed hyper-parameters, 10 repeats
   E3  : linear + mlp16 + E2, equal weights
+
+With --no_lgb only ref and E1 are fitted (no LightGBM needed). --out_prefix
+names the output folders (<prefix>_<variant>/) and the report, so that runs on
+different Stage 8 inputs do not overwrite each other; --min_gain sets rule 1.
 
 The listwise rerankers give softmax logits, and Stage 9 (inverted softmax P1,
 T = 1) reads them as such. LambdaRank scores have another scale, so they are
@@ -23,6 +27,9 @@ CPU is enough; the listwise rerankers use the GPU when there is one.
 Usage (from the repository root):
     python scripts/e1_ensemble.py --smoke
     python scripts/e1_ensemble.py
+    # on the final system (K7): second Kaggle submission
+    python scripts/e1_ensemble.py --dump_tag memory_k7dump --ref_tag memory_k7 \
+        --out_prefix e1k7 --no_lgb --min_gain 0.0
 """
 from __future__ import annotations
 
@@ -67,6 +74,12 @@ def parse_args():
     p.add_argument("--folds", type=int, default=5)
     p.add_argument("--rr_epochs", type=int, default=300, help="same as Stage 8")
     p.add_argument("--seed", type=int, default=config.SEED)
+    p.add_argument("--out_prefix", default="e1",
+                   help="output folders <prefix>_<variant>/ and <prefix>_report.json")
+    p.add_argument("--no_lgb", action="store_true",
+                   help="skip LightGBM LambdaRank (E2, E3)")
+    p.add_argument("--min_gain", type=float, default=MIN_GAIN,
+                   help="rule 1: R@10 >= reference + min_gain")
     p.add_argument("--smoke", action="store_true",
                    help="200 val / 300 test queries, 2 repeats, 2 folds, short fits")
     return p.parse_args()
@@ -205,16 +218,17 @@ def main() -> None:
             cfg_name, " ".join("{:.4f}".format(v) for v in per_repeat), (time.time() - t0) / 60))
 
     # ---- LightGBM LambdaRank ------------------------------------------------ #
-    t0 = time.time()
     lgb_oofs, lgb_tests = [], []
-    for r in range(repeats):
-        seed = args.seed + 1000 * r
-        lgb_oofs.append(lgb_oof(x_val, val_valid, labels, folds, seed, lgb_params))
-        model = lgb_fit(x_val, val_valid, labels, seed, lgb_params)
-        lgb_tests.append(lgb_predict(model, x_test, test_valid))
-    per_repeat = [float((rank_of(o) <= 10).mean()) for o in lgb_oofs]
-    log("lgbm    R@10 per repeat: {} ({:.1f} min)".format(
-        " ".join("{:.4f}".format(v) for v in per_repeat), (time.time() - t0) / 60))
+    if not args.no_lgb:
+        t0 = time.time()
+        for r in range(repeats):
+            seed = args.seed + 1000 * r
+            lgb_oofs.append(lgb_oof(x_val, val_valid, labels, folds, seed, lgb_params))
+            model = lgb_fit(x_val, val_valid, labels, seed, lgb_params)
+            lgb_tests.append(lgb_predict(model, x_test, test_valid))
+        per_repeat = [float((rank_of(o) <= 10).mean()) for o in lgb_oofs]
+        log("lgbm    R@10 per repeat: {} ({:.1f} min)".format(
+            " ".join("{:.4f}".format(v) for v in per_repeat), (time.time() - t0) / 60))
 
     n_ref = min(3, repeats)
     k6_name = "mlp16" if k6_hidden == 16 else "linear"
@@ -222,16 +236,19 @@ def main() -> None:
     ref_test = np.mean(tests[k6_name][:n_ref], axis=0)
     lin_val, lin_test = np.mean(oofs["linear"], axis=0), np.mean(tests["linear"], axis=0)
     mlp_val, mlp_test = np.mean(oofs["mlp16"], axis=0), np.mean(tests["mlp16"], axis=0)
-    lgb_val, lgb_test = np.mean(lgb_oofs, axis=0), np.mean(lgb_tests, axis=0)
-    scale = per_query_std(ref_val, val_valid) / max(per_query_std(lgb_val, val_valid), 1e-12)
-    log("LambdaRank scale factor (match the K6 per-query std): {:.4f}".format(scale))
-    lgb_val, lgb_test = lgb_val * scale, lgb_test * scale
     variants = {
         "ref": (ref_val, ref_test),
         "E1": ((lin_val + mlp_val) / 2.0, (lin_test + mlp_test) / 2.0),
-        "E2": (lgb_val, lgb_test),
-        "E3": ((lin_val + mlp_val + lgb_val) / 3.0, (lin_test + mlp_test + lgb_test) / 3.0),
     }
+    scale = None
+    if not args.no_lgb:
+        lgb_val, lgb_test = np.mean(lgb_oofs, axis=0), np.mean(lgb_tests, axis=0)
+        scale = per_query_std(ref_val, val_valid) / max(per_query_std(lgb_val, val_valid), 1e-12)
+        log("LambdaRank scale factor (match the reference per-query std): {:.4f}".format(scale))
+        lgb_val, lgb_test = lgb_val * scale, lgb_test * scale
+        variants["E2"] = (lgb_val, lgb_test)
+        variants["E3"] = ((lin_val + mlp_val + lgb_val) / 3.0,
+                          (lin_test + mlp_test + lgb_test) / 3.0)
 
     # ---- reference A and the sanity check ---------------------------------- #
     with np.load(config.OUTPUT_DIR / args.ref_tag / "scores_val_mem.npz") as data:
@@ -252,14 +269,15 @@ def main() -> None:
 
     # ---- gate ---------------------------------------------------------------- #
     out_root = config.OUTPUT_DIR
-    report = {"reference": {"tag": args.ref_tag, **sum_a}, "variants": {},
-              "lgb_params": lgb_params, "lgb_scale": scale, "repeats": repeats,
-              "folds": folds, "smoke": bool(args.smoke)}
+    report = {"reference": {"tag": args.ref_tag, **sum_a}, "dump_tag": args.dump_tag,
+              "variants": {}, "lgb_params": None if args.no_lgb else lgb_params,
+              "lgb_scale": scale, "repeats": repeats, "folds": folds,
+              "min_gain": args.min_gain, "smoke": bool(args.smoke)}
     log("")
     log("{:<4} | {:>7} {:>7} {:>7} | {:>8} {:>8} | {:>11} {:>7} | rule1 rule2 rule3".format(
         "", "R@1", "R@10", "R@50", "seen", "unseen", "+gain/-lost", "se"))
     passed = []
-    threshold = sum_a["all"]["r10"] + MIN_GAIN
+    threshold = sum_a["all"]["r10"] + args.min_gain
     for name, (val_scores, test_scores) in variants.items():
         rank_b = rank_of(val_scores)
         s = summary(rank_b, seen)
@@ -278,7 +296,7 @@ def main() -> None:
                 s["unseen"]["r10"], "+{}/-{}".format(pr["gained"], pr["lost"]),
                 pr["paired_se"], "ok" if rule1 else "no", "ok" if rule2 else "no",
                 "ok" if rule3 else "no"))
-        tag = "e1_smoke_{}" if args.smoke else "e1_{}"
+        tag = args.out_prefix + ("_smoke_{}" if args.smoke else "_{}")
         save_variant(out_root / tag.format(name.lower()), d, val_scores, test_scores)
         if name != "ref" and rule1 and rule2 and rule3:
             passed.append(name)
@@ -289,13 +307,14 @@ def main() -> None:
         top = max(report["variants"][n]["all"]["r10"] for n in passed)
         close = [n for n in passed if report["variants"][n]["all"]["r10"] >= top - 0.001 + 1e-12]
         chosen = sorted(close, key=SIMPLICITY.index)[0]
-        log("E1 gate: PASS -> selected {} (outputs/e1_{}/)".format(chosen, chosen.lower()))
+        log("E1 gate: PASS -> selected {} (outputs/{}_{}/)".format(
+            chosen, args.out_prefix, chosen.lower()))
     else:
         chosen = None
-        log("E1 gate: STOP -> no variant passes; final_k6 stays")
+        log("E1 gate: STOP -> no variant passes; the reference system stays")
     report["selected"] = chosen
     report["minutes"] = round((time.time() - t_start) / 60.0, 2)
-    out = out_root / ("e1_smoke_report.json" if args.smoke else "e1_report.json")
+    out = out_root / (args.out_prefix + ("_smoke_report.json" if args.smoke else "_report.json"))
     with out.open("w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
     log("Report written to {} ({:.1f} min)".format(out, report["minutes"]))
