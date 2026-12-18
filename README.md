@@ -56,6 +56,14 @@ The previous final system, the same pipeline without the second cross-encoder
 (K6), scored 0.86343; both files are rebuilt by the scripts below
 (`outputs/final/` and `outputs/final_k6/`).
 
+Second submission selected on Kaggle (E1-K7, Kaggle 0.87309): the same features
+and steps, with the reranker of step 8 replaced by an ensemble (the linear and
+the MLP reranker, 10 fits each with different fold seeds, logits averaged).
+Validation Recall@10 0.8315 against 0.8265 for the final system (averaged
+out-of-fold scores, 15 queries gained, 5 lost); see Stage 8. Kaggle grades the
+better of the two selected submissions on the private part, so both are
+rebuilt by the scripts below (`outputs/final_e1k7/`).
+
 ## Rules followed
 
 - Only the provided files are used (`catalog.json`, `train_gold.json`,
@@ -121,9 +129,10 @@ bash run_all.sh
 
 This runs every step from the raw data files and writes
 `outputs/final/<STUDENT_ID>_final.csv` (the submitted file of the final
-system) and `outputs/final_k6/<STUDENT_ID>_final.csv` (the previous final
-system), both validated with the checks of `dummy_baseline.ipynb`. It takes
-about 27.5 hours on the GPU above. The pipeline up to the first cross-encoder
+system), `outputs/final_e1k7/<STUDENT_ID>_final.csv` (the second selected
+submission, about 10 extra minutes) and `outputs/final_k6/<STUDENT_ID>_final.csv`
+(the previous final system), all validated with the checks of
+`dummy_baseline.ipynb`. It takes about 27.5 hours on the GPU above. The pipeline up to the first cross-encoder
 takes about 9.3 hours (measured on a fresh clone, see "Reproduction check"):
 about 1 hour of training for each of the two bi-encoders, a few minutes for
 the second query view of both bi-encoders, about 70 minutes of masked-LM
@@ -138,7 +147,7 @@ RUN_ABLATIONS=1 bash run_all.sh    # additionally runs the baselines / ablations
 ```
 
 Faster path from the intermediate files of the external link (no training,
-about 20 minutes for both files):
+about 30 minutes for the three files):
 
 ```bash
 bash run_from_artifacts.sh
@@ -153,6 +162,8 @@ submission files are. sha256 of the submitted files:
 
 - final system, `outputs/final/` (Kaggle 0.87249):
   `f26ef4f7295d4b7039c5b66cfd905c5539bfa59f7dc17340f09614036d1cbb40`
+- second selected submission E1-K7, `outputs/final_e1k7/` (Kaggle 0.87309):
+  `f44663660bfe3c0d1c5f80bbaf9468c8fa1fb49ab84825eaa9e13e2fc795d9f0`
 - previous final system K6, `outputs/final_k6/` (Kaggle 0.86343):
   `68b3ed5c4792ad75044988465c7343c3e7e4929b817e016413c51438be85af5b`
 
@@ -205,6 +216,8 @@ reranker on the validation queries.
 | Second cross-encoder from DeBERTa-v3-base added, retrieval + cross-encoder features only | 0.7798, from 0.7593 with the domain-adapted cross-encoder alone in the same check (out-of-fold) | - |
 | + all memory features with both cross-encoders | 0.8223 (simulation, out-of-fold); averaged over the repeats 0.8265, from 0.8135 | - |
 | **+ second cross-encoder + one-to-one correction (final)** | - | **0.87249** |
+| Final features, ensemble of rerankers (linear + MLP, 10 fits each), all memory features | 0.8315, from 0.8265 (simulation, averaged out-of-fold) | - |
+| + reranker ensemble + one-to-one correction (second selected submission, E1-K7) | - | 0.87309 |
 | Retrieval-only reranker, third (middle) query view for the bi-encoders (not adopted) | 0.7177, from 0.7158 with two views | - |
 | Stored review sets ranked by text and dates together (not adopted) | 0.8058, from 0.8020 (simulation, out-of-fold) | - |
 | BERT bi-encoder from the masked-LM-adapted BERT, new candidates (not adopted) | 0.8140, from 0.8072 (simulation, out-of-fold); averaged over the repeats 0.8135, unchanged | - |
@@ -225,7 +238,10 @@ points in the simulation (averaged over the three repeats 0.8035 -> 0.8135;
 Adding a second cross-encoder from DeBERTa-v3-base adds 1.3 points in the
 simulation (averaged over the three repeats 0.8135 -> 0.8265; 52 queries
 gained, 26 lost; queries with and without training reviews both gain) and
-0.9 points on the leaderboard; see Stage 6.
+0.9 points on the leaderboard; see Stage 6. Averaging ten fits of each
+reranker type (the second selected submission) adds 0.5 points in the
+simulation (15 queries gained, 5 lost) and gives 0.87309 on the leaderboard;
+see Stage 8.
 
 Five later ideas were stopped by rules fixed before their runs and are not
 part of the final system: a third query view for the bi-encoders (Stage 4),
@@ -666,6 +682,11 @@ python scripts/stage8_memory.py --rerank_n 100 --hybrid_tag hybrid3r2 --dense_ru
     --dense_run2 contriever_r2 --ce_run k5r2n100_tta --tag memory_s1k5r2n100_m5 \
     --syn_task syn_memory_v1 --time_feats                   # previous final system (K6)
 python scripts/compare_val_grids.py --a memory_s1k5r2n100_m5 --b memory_k7
+# second selected submission (E1-K7): Stage 8 again with --dump_feats, the
+# reranker ensemble (scripts/e1_ensemble.py) and Stage 9, with its rule
+bash scripts/run_e1k7.sh
+# the same ensemble on K6 (not adopted): Stage 8 with --dump_feats into
+# memory_e1dump, then python scripts/e1_ensemble.py
 # --val_only: validation part only, no test scores (used for the K7 gate,
 # tag memory_k7_val); --dump_feats also stores the feature tensors for offline
 # reranker checks
@@ -792,6 +813,26 @@ reranker (system with the cross-encoder top-50) the gain is smaller: 0.8020 -> 0
 combines the text score and both date features of each candidate, so what M6
 adds is mainly the comparison with the other stored sets.
 
+**Reranker ensemble (E1 on K6; E1-K7, the second selected submission).** The
+listwise reranker is fitted on only 2,000 validation queries, so its
+out-of-fold Recall@10 moves with the fold seed (0.8090 / 0.8305 / 0.8275 for
+the three repeats of the final system). `scripts/e1_ensemble.py` reads the
+reranker inputs that Stage 8 stores with `--dump_feats`, refits the linear and
+the MLP reranker 10 times each with different fold seeds and averages their
+logits; a refit of the stored reranker must first reproduce it exactly. On K6
+this gained 0.25 points (averaged scores 0.8135 -> 0.8160, 22 queries gained,
+17 lost), below the rule fixed in advance (+0.5 points), and was not used;
+LightGBM LambdaRank (0.8055) and a mix of all three (0.8140) were lower. On the
+final system it was run once more as a candidate for the second Kaggle
+selection (`scripts/run_e1k7.sh`, without LightGBM), with a rule fixed before
+the run: at least the validation Recall@10 of the final system, more queries
+gained than lost, and neither the queries with nor those without training
+reviews down by more than 0.5 points. Result 0.8265 -> 0.8315 (15 gained, 5
+lost, paired standard error 0.0022; with training reviews 0.8690 -> 0.8760,
+without 0.7840 -> 0.7870); 0.8300 after the one-to-one correction. Kaggle
+Recall@10 0.87309 (one submission). Kaggle grades the better of the two selected
+submissions on the private part; the first selection stays the final system.
+
 ### Stage 9 - final submission
 
 ```bash
@@ -799,6 +840,8 @@ python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax
     --memory_tag memory_k7 --hybrid_tag hybrid3r2              # final system -> outputs/final/
 python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
     --memory_tag memory_s1k5r2n100_m5 --hybrid_tag hybrid3r2 --out_name final_k6   # K6
+python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
+    --memory_tag e1k7_e1 --hybrid_tag hybrid3r2 --out_name final_e1k7   # second selection
 python scripts/tune_postprocess.py     # analysis behind the choice (two-retriever system)
 ```
 
@@ -1073,7 +1116,8 @@ scripts/                one entry point per stage, plus tune_postprocess.py,
                         (middle_view_coverage.py, m3_middle_view_probe.py,
                         g0_graph_error_anatomy.py), and the second cross-encoder
                         (K7) runs: run_k7_phase1.sh, run_k7_phase2.sh, k7_gate.py,
-                        k7_phase2_precheck.py, check_plm_provenance.py
+                        k7_phase2_precheck.py, check_plm_provenance.py, and the
+                        reranker ensemble (e1_ensemble.py, run_e1k7.sh)
 configs/                selected hyper-parameters (committed)
 llm_logs/               every GPT-4o mini prompt and output, call ledger, audit report
 outputs/                generated files (not committed)
