@@ -1145,3 +1145,13 @@ Python 3.10, transformers 4.52.4), from a fresh clone of this repository (commit
   repeated on a fresh clone. The part up to the first cross-encoder is the
   9.3-hour run above; the logs of the training and scoring of the second
   cross-encoder are in `artifacts_k7_addon.tar.gz` (`outputs/logs/`).
+
+Second Kaggle selection (E1-K7) with the two other files, checked on 2026-12-18
+on the same instance type (NVIDIA L4, Python 3.10, transformers 4.52.4), from a fresh
+clone of this repository (commit e364675):
+
+- `bash run_from_artifacts.sh` with `artifacts_k6.tar.gz` (sha256 `9a118f64a2038f9dc9c8fa18f59ee658b47270a02219d38ffcc0273115e55b48`)
+  and `artifacts_k7_addon.tar.gz` (sha256 `eea11a873aa52c3282559f7db91ffe3efc82d536338e522abe64db7a12c867bd`) rebuilt the three
+  files bit for bit in 27 minutes: `outputs/final/` (sha256 `f26ef4f7295d4b7039c5b66cfd905c5539bfa59f7dc17340f09614036d1cbb40`),
+  `outputs/final_e1k7/` (sha256 `f44663660bfe3c0d1c5f80bbaf9468c8fa1fb49ab84825eaa9e13e2fc795d9f0`) and `outputs/final_k6/`
+  (sha256 `68b3ed5c4792ad75044988465c7343c3e7e4929b817e016413c51438be85af5b`).
