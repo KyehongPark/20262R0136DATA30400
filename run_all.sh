@@ -5,7 +5,12 @@
 #   RUN_ABLATIONS=1 bash run_all.sh    # also the baselines / ablations of the README table
 #
 # The four provided data files are expected under ./data (or $DATA_DIR).
-# Result: outputs/final/<STUDENT_ID>_final.csv
+# Result: outputs/final/<STUDENT_ID>_final.csv (final system, K7) and
+# outputs/final_k6/<STUDENT_ID>_final.csv (previous final system, K6).
+# The whole run takes about 27.5 hours on one NVIDIA L4 (24 GB), 18 of them for
+# the second cross-encoder (K7: about 5 h of training and 13 h of scoring).
+# run_from_artifacts.sh rebuilds both files from the stored intermediate files
+# in about 20 minutes.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
@@ -81,6 +86,26 @@ python scripts/stage6_crossencoder.py --mode predict --rerank_n 100 --run_name k
     --model_run k5 --review_view tail --reuse_run k5r2_tail --hybrid_tag hybrid3r2 \
     --dense_run main_r2 --dense_run2 contriever_r2
 python scripts/ce_average_runs.py --runs k5r2n100,k5r2n100_tail --out_run k5r2n100_tta
+
+# K7: a second cross-encoder, trained with the same listwise recipe from
+# microsoft/deberta-v3-base (no domain adaptation). DeBERTa-v3 overflows in
+# fp16, so it trains and scores under bf16 autocast; one list per micro-batch
+# with 16 accumulation steps keeps the 16 lists per update of k5 within 24 GB.
+python scripts/stage6_crossencoder.py --mode train --run_name k7 \
+    --model_name microsoft/deberta-v3-base --hybrid_tag hybrid3 --dense_run2 contriever \
+    --group_size 16 --q_max_len 320 --micro_batch 1 --accum 16 --bf16 --eval_batch 128
+# k7 scores the same fusion top-100 in both review views.
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 100 --run_name k7r2n100 \
+    --model_run k7 --bf16 --eval_batch 128 --hybrid_tag hybrid3r2 --dense_run main_r2 \
+    --dense_run2 contriever_r2
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 100 --run_name k7r2n100_tail \
+    --model_run k7 --review_view tail --bf16 --eval_batch 128 --hybrid_tag hybrid3r2 \
+    --dense_run main_r2 --dense_run2 contriever_r2
+# The cross-encoder feature of the final system is the mean of four logits
+# (two models x two views). The two models score on different scales, so each
+# run is first divided by the spread of its validation logits (--how scaled).
+python scripts/ce_average_runs.py --runs k5r2n100,k5r2n100_tail,k7r2n100,k7r2n100_tail \
+    --out_run k5k7r2n100 --how scaled
 
 # Stage 10: synthetic memory texts written by GPT-4o mini from product metadata.
 # NO API CALL HAPPENS HERE. The texts were generated once (801 of the 1,000
@@ -202,31 +227,50 @@ if [ "$RUN_ABLATIONS" = "1" ]; then
     python scripts/stage8_memory.py --rerank_n 100 --hybrid_tag hybrid3r2d \
         --dense_run main_dapt_r2 --dense_run2 contriever_r2 --ce_run k5r2dn100_tta \
         --tag memory_s1k5r2dn100_m5 --syn_task syn_memory_v1 --time_feats
+    # K7 check on validation (reranker on retrieval + cross-encoder features,
+    # no memory): k5 alone, k7 alone and both
+    python scripts/ce_view_eval.py --base_runs k5r2n100,k5r2n100_tail \
+        --new_runs k7r2n100,k7r2n100_tail --how scaled --rerank_n 100 \
+        --hybrid_tag hybrid3r2 --dense_run main_r2 --dense_run2 contriever_r2
 fi
 
 # Stage 8: training reviews as a k-NN memory, plus the synthetic memory of the
 # products without training reviews; memory features for the reranker. M5
 # (--time_feats): agreement of the review dates of the query and of each
 # candidate's stored reviews, two more features (src/memory.py, TIME_FEATURES).
-# The cross-encoder scores are those of k5 (B1) on the fusion top-100 (K6).
+#
+# First the previous final system (K6, Kaggle 0.86343, the second submission
+# selected on Kaggle): k5 alone on the fusion top-100 -> outputs/final_k6/.
+# Stage 9 follows right away, because every Stage 8 run rewrites the shared
+# files under outputs/submissions/ that Stage 9 compares against.
 python scripts/stage8_memory.py --rerank_n 100 --hybrid_tag hybrid3r2 --dense_run main_r2 \
     --dense_run2 contriever_r2 --ce_run k5r2n100_tta --tag memory_s1k5r2n100_m5 \
+    --syn_task syn_memory_v1 --time_feats
+python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
+    --memory_tag memory_s1k5r2n100_m5 --hybrid_tag hybrid3r2 --out_name final_k6
+
+# Final system (K7): the cross-encoder scores are the scaled mean of k5 (B1)
+# and k7 on the fusion top-100 (K6), two review views each.
+python scripts/stage8_memory.py --rerank_n 100 --hybrid_tag hybrid3r2 --dense_run main_r2 \
+    --dense_run2 contriever_r2 --ce_run k5k7r2n100 --tag memory_k7 \
     --syn_task syn_memory_v1 --time_feats
 
 # Stage 9: final submission file with the one-to-one correction (inverted softmax,
 # parameters in configs/postprocess_best.json).
 python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
-    --memory_tag memory_s1k5r2n100_m5 --hybrid_tag hybrid3r2
+    --memory_tag memory_k7 --hybrid_tag hybrid3r2
 
 if [ "$RUN_ABLATIONS" = "1" ]; then
     # query-by-query validation comparisons: two vs one query view (R2), with vs
     # without the review-date features (M5), k5 vs k1 (B1), the date-aware
     # ranking of the stored review sets (M6, not adopted), cross-encoder depth
-    # 100 vs 50 (K6), and the adapted BERT bi-encoder (B2, not adopted)
+    # 100 vs 50 (K6), the adapted BERT bi-encoder (B2, not adopted) and the
+    # second cross-encoder (K7)
     python scripts/compare_val_grids.py --a memory_s1k2 --b memory_s1k2r2
     python scripts/compare_val_grids.py --a memory_s1k2r2 --b memory_s1k2r2_m5
     python scripts/compare_val_grids.py --a memory_s1k2r2_m5 --b memory_s1k5r2_m5
     python scripts/compare_val_grids.py --a memory_s1k5r2_m5 --b memory_s1k5r2_m6
     python scripts/compare_val_grids.py --a memory_s1k5r2_m5 --b memory_s1k5r2n100_m5
     python scripts/compare_val_grids.py --a memory_s1k5r2n100_m5 --b memory_s1k5r2dn100_m5
+    python scripts/compare_val_grids.py --a memory_s1k5r2n100_m5 --b memory_k7
 fi
