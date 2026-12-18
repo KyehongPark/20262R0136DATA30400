@@ -197,6 +197,10 @@ def parse_args():
     p.add_argument("--date_rank", action="store_true",
                    help="M6 (needs --time_feats): add the date-aware memory ranking features "
                         "(DATE_RANK_FEATURES) on top of the final feature set")
+    p.add_argument("--val_only", action="store_true",
+                   help="validation simulation only (no test cross-encoder scores needed): "
+                        "writes <tag>/scores_val_mem.npz and metrics.json, then stops. Used "
+                        "for a gate before any test scoring (K7)")
     p.add_argument("--dump_feats", action="store_true",
                    help="E1: also save the final-set reranker inputs (validation and the "
                         "mem_full test variant) to <tag>/rerank_inputs_mem_full.npz")
@@ -529,6 +533,9 @@ def main() -> None:
     feats_val, feats_test = None, None
     packs = {}
     for name, raw in (("val", raw_val), ("test", raw_test)):
+        if args.val_only and name == "test":
+            packs[name] = None  # no test cross-encoder scores in a validation-only run
+            continue
         base = fused_scores(fusion_cfg, raw)
         top, _, _ = rank_candidates(base, raw["valid"], raw["cand"], topk=args.rerank_n)
         ce_scores = load_ce_scores(ce_dir / "ce_{}.npz".format(name), top)
@@ -544,7 +551,8 @@ def main() -> None:
         n_val_use, n_test_use = 200, 300
         val_pos, test = val_pos[:n_val_use], test[:n_test_use]
         raw_val, feats_val = first_rows(raw_val, n_val_use), first_rows(feats_val, n_val_use)
-        raw_test, feats_test = first_rows(raw_test, n_test_use), first_rows(feats_test, n_test_use)
+        raw_test = first_rows(raw_test, n_test_use)
+        feats_test = None if feats_test is None else first_rows(feats_test, n_test_use)
         args.draws, args.folds, args.cv_repeats, args.rr_epochs = 1, 2, 1, 30
     n_val, n_test = len(val_pos), len(test)
     val = [train[i] for i in val_pos]
@@ -745,6 +753,35 @@ def main() -> None:
                 drank_report["unseen"]["lost"], se))
         log("     M6 gate, same run: mean R@10 gain >= {:.3f} and gains > losses -> {}".format(
             M6_MIN_GAIN, "PASS" if d_pass else "STOP"))
+
+    if args.val_only:
+        # Validation-only gate run: the out-of-fold grid (what compare_val_grids.py reads)
+        # and the reranker table; nothing of the test set, no config file.
+        oof = best[final_set]["oof"]
+        np.savez_compressed(out_dir / "scores_val_mem.npz", cand=raw_val["cand"],
+                            valid=raw_val["valid"], scores=oof, gold=val_gold, seen=seen)
+        summary = {"val_only": True, "k": args.k, "rerank_n": args.rerank_n,
+                   "draws": args.draws, "n_val": n_val, "ce_run": args.ce_run,
+                   "reranker_cv": cv_results,
+                   "best": {name: {"name": entry["name"], "hidden": entry["hidden"]}
+                            for name, entry in best.items()},
+                   "final_feature_set": final_set, "review_dates": time_report,
+                   "features": feature_sets[final_set],
+                   "minutes": round((time.time() - t_start) / 60.0, 2)}
+        with (out_dir / "metrics.json").open("w", encoding="utf-8") as f:
+            json.dump(summary, f, indent=2)
+        log("")
+        log("=" * 78)
+        log("Stage 8 summary, VALIDATION ONLY ({:,} queries, {:.1f} min)".format(
+            n_val, (time.time() - t_start) / 60.0))
+        log("=" * 78)
+        for set_name in feature_sets:
+            m = best[set_name]["metrics"]
+            log("{:<12} ({:<6}) R@10: all={:.4f}  seen={:.4f}  unseen={:.4f}".format(
+                set_name, best[set_name]["name"], m["all"]["recall@10"], m["seen"]["recall@10"],
+                m["unseen"]["recall@10"]))
+        log("Outputs -> {} (scores_val_mem.npz, metrics.json)".format(out_dir))
+        return
 
     # ------------------------------------------------------------------ #
     # 3. Test: memory = all 20,000 training instances

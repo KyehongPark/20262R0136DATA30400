@@ -92,13 +92,15 @@ def listwise_loss(logits: torch.Tensor, group_size: int) -> Tuple[torch.Tensor, 
 @torch.inference_mode()
 def score_candidates(model, tokenizer, q_tokens: List[List[int]], i_tokens: List[List[int]],
                      cand_rows: np.ndarray, device: torch.device, batch_size: int = 256,
-                     fp16: bool = True, desc: Optional[str] = None) -> np.ndarray:
+                     fp16: bool = True, desc: Optional[str] = None,
+                     bf16: bool = False) -> np.ndarray:
     """Cross-encoder scores for every (query, candidate) pair.
 
     q_tokens  : token ids per query (n).
     i_tokens  : token ids per catalog item (N).
     cand_rows : (n, W) catalog rows to score for each query.
     Returns (n, W) float32 logits. Pairs are processed longest-first.
+    bf16=True autocasts in bfloat16 instead of float16 (DeBERTa-v3 overflows in fp16).
     """
     was_training = model.training
     model.eval()
@@ -121,7 +123,7 @@ def score_candidates(model, tokenizer, q_tokens: List[List[int]], i_tokens: List
             [q_tokens[int(a)] for a in q_idx],
             [i_tokens[int(cand_rows[int(a), int(c)])] for a, c in zip(q_idx, c_idx)],
             tokenizer, device)
-        with amp_context(use_amp):
+        with amp_context(use_amp, torch.bfloat16 if bf16 else None):
             logits = pair_logits(model, *batch)  # (B,)
         if b == 0:
             assert logits.shape == (len(idx),), logits.shape
@@ -144,7 +146,7 @@ def score_candidates(model, tokenizer, q_tokens: List[List[int]], i_tokens: List
 def score_pairs(model, tokenizer, q_tokens: List[List[int]], i_tokens: List[List[int]],
                 pair_query: np.ndarray, pair_item: np.ndarray, device: torch.device,
                 batch_size: int = 256, fp16: bool = True,
-                desc: Optional[str] = None) -> np.ndarray:
+                desc: Optional[str] = None, bf16: bool = False) -> np.ndarray:
     """Cross-encoder logits for an explicit list of (query, catalog row) pairs.
 
     q_tokens   : token ids per query (n).
@@ -174,7 +176,7 @@ def score_pairs(model, tokenizer, q_tokens: List[List[int]], i_tokens: List[List
         batch = build_pair_batch([q_tokens[int(pair_query[j])] for j in idx],
                                  [i_tokens[int(pair_item[j])] for j in idx],
                                  tokenizer, device)
-        with amp_context(use_amp):
+        with amp_context(use_amp, torch.bfloat16 if bf16 else None):
             logits = pair_logits(model, *batch)  # (B,)
         if b == 0:
             assert logits.shape == (len(idx),), logits.shape

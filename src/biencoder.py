@@ -51,10 +51,10 @@ class BiEncoder(nn.Module):
         return F.normalize(pooled, p=2, dim=-1)
 
 
-def amp_context(enabled: bool):
-    """fp16 autocast on CUDA, or a no-op context."""
+def amp_context(enabled: bool, dtype: Optional[torch.dtype] = None):
+    """Autocast on CUDA (fp16 unless another dtype is given, e.g. bf16), or a no-op context."""
     if enabled:
-        return torch.autocast(device_type="cuda", dtype=torch.float16)
+        return torch.autocast(device_type="cuda", dtype=dtype or torch.float16)
     return contextlib.nullcontext()
 
 

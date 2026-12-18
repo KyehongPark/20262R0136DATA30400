@@ -71,6 +71,15 @@ with. --tail_prob 0 (default) leaves training exactly as before:
     python scripts/stage6_crossencoder.py --mode train --run_name k3 --hybrid_tag hybrid3 \
         --dense_run2 contriever --group_size 16 --q_max_len 320 --micro_batch 2 --accum 8 \
         --seed 43 --tail_prob 0.5
+
+A cross-encoder from another pretrained checkpoint (K7, microsoft/deberta-v3-base).
+DeBERTa-v3 overflows in fp16, so --bf16 autocasts in bfloat16 (no loss scaling);
+the scoring runs of a bf16 model must pass --bf16 too. --min_monitor_r10 stops
+the training after the epoch-1 monitor when its CE-only R@10 is below the
+pre-registered value (claude/k7_preregistration.md), with exit code 3:
+    python scripts/stage6_crossencoder.py --mode train --run_name k7 \
+        --model_name microsoft/deberta-v3-base --hybrid_tag hybrid3 --dense_run2 contriever \
+        --group_size 16 --q_max_len 320 --micro_batch 2 --accum 8 --bf16 --min_monitor_r10 0.70
 """
 from __future__ import annotations
 
@@ -188,6 +197,14 @@ def parse_args():
     p.add_argument("--dropout", type=float, default=0.1)
     p.add_argument("--max_grad_norm", type=float, default=1.0)
     p.add_argument("--no_fp16", action="store_true")
+    p.add_argument("--bf16", action="store_true",
+                   help="autocast in bfloat16 instead of float16, without loss scaling "
+                        "(needed for DeBERTa-v3; scoring a bf16 model needs it too)")
+    p.add_argument("--min_monitor_r10", type=float, default=0.0,
+                   help="stop rule: after the monitor of --min_monitor_epoch, stop training "
+                        "(exit code 3) if the CE-only R@10 is below this value; 0 = off")
+    p.add_argument("--min_monitor_epoch", type=int, default=1,
+                   help="epoch whose monitor --min_monitor_r10 checks")
     p.add_argument("--grad_checkpointing", action="store_true",
                    help="lower memory, slower; normally not needed with small micro-batches")
     p.add_argument("--monitor_queries", type=int, default=500,
@@ -346,12 +363,19 @@ def save_model(model, tokenizer, run_dir: Path, meta: dict) -> None:
         json.dump(meta, f, indent=2)
 
 
+def write_train_log(run_dir: Path, history) -> None:
+    with (run_dir / "train_log.jsonl").open("w", encoding="utf-8") as f:
+        for record in history:
+            f.write(json.dumps(record) + "\n")
+
+
 # --------------------------------------------------------------------------- #
 # Mode: train
 # --------------------------------------------------------------------------- #
 def run_train(args, ctx, device, run_dir: Path):
     t_start = time.time()
     use_amp = (not args.no_fp16) and device.type == "cuda"
+    amp_dtype = torch.bfloat16 if args.bf16 else None
     for stale in ("ce_val.npz", "ce_test.npz"):  # scores of a previous model
         if (run_dir / stale).exists():
             (run_dir / stale).unlink()
@@ -402,7 +426,8 @@ def run_train(args, ctx, device, run_dir: Path):
         return max(0.0, float(total_steps - step) / float(max(1, total_steps - warmup_steps)))
 
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
-    scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
+    # bf16 has the fp32 exponent range, so it needs no loss scaling
+    scaler = torch.amp.GradScaler("cuda", enabled=use_amp and not args.bf16)
 
     n_monitor = min(args.monitor_queries, len(ctx.val))
     monitor_tok = encode_side(tokenizer, query_texts(ctx.val[:n_monitor], args.q_max_len),
@@ -410,7 +435,7 @@ def run_train(args, ctx, device, run_dir: Path):
     meta = {"base_model": args.model_name, "q_max_len": args.q_max_len,
             "i_max_len": args.i_max_len, "group_size": args.group_size,
             "seed": args.seed, "augment": not args.no_augment, "min_reviews": args.min_reviews,
-            "tail_prob": args.tail_prob}
+            "tail_prob": args.tail_prob, "bf16": bool(args.bf16)}
     history = []
     global_step = 0
     if device.type == "cuda":
@@ -447,7 +472,7 @@ def run_train(args, ctx, device, run_dir: Path):
                             pair_i.append(item_tok[row])
                     batch = build_pair_batch(pair_q, pair_i, tokenizer, device)
                     try:
-                        with amp_context(use_amp):
+                        with amp_context(use_amp, amp_dtype):
                             logits = pair_logits(model, *batch)  # (micro_batch * group_size,)
                         if global_step == 0 and a == 0:
                             assert logits.shape == (pairs_per_forward,), logits.shape
@@ -485,7 +510,7 @@ def run_train(args, ctx, device, run_dir: Path):
             save_model(model, tokenizer, run_dir, meta)
             scores = score_candidates(model, tokenizer, monitor_tok, item_tok,
                                       ctx.top_val[:n_monitor], device,
-                                      batch_size=args.eval_batch, fp16=use_amp)
+                                      batch_size=args.eval_batch, fp16=use_amp, bf16=args.bf16)
             monitor = ce_only_metrics(scores, ctx.top_val[:n_monitor], ctx.val_gold[:n_monitor])
             record = {"epoch": epoch, "train_loss": run_loss / max(run_n, 1),
                       "train_acc": run_acc / max(run_n, 1),
@@ -497,6 +522,21 @@ def run_train(args, ctx, device, run_dir: Path):
                     epoch, record["train_loss"], record["train_acc"], train_minutes, n_monitor,
                     args.rerank_n, monitor["ce_r@1"], monitor["ce_r@10"],
                     monitor["fusion_r@10"], monitor["ceiling"]))
+            if args.min_monitor_r10 > 0 and epoch == args.min_monitor_epoch \
+                    and epoch < args.epochs:
+                if args.smoke:
+                    log("Stop rule (monitor R@10 >= {:.3f} after epoch {}) not applied in a smoke "
+                        "run.".format(args.min_monitor_r10, epoch))
+                elif monitor["ce_r@10"] < args.min_monitor_r10:
+                    write_train_log(run_dir, history)
+                    log("STOP RULE: epoch {} monitor CE-only R@10 {:.4f} < {:.3f} -> training "
+                        "stopped, no further epoch and no scoring. Model of epoch {} kept in "
+                        "{}.".format(epoch, monitor["ce_r@10"], args.min_monitor_r10, epoch,
+                                     run_dir / "model"))
+                    raise SystemExit(3)
+                else:
+                    log("Stop rule passed: epoch {} monitor CE-only R@10 {:.4f} >= {:.3f}".format(
+                        epoch, monitor["ce_r@10"], args.min_monitor_r10))
     except KeyboardInterrupt:
         meta["interrupted_at_step"] = global_step
         save_model(model, tokenizer, run_dir, meta)
@@ -504,9 +544,7 @@ def run_train(args, ctx, device, run_dir: Path):
             run_dir / "model"))
         raise
 
-    with (run_dir / "train_log.jsonl").open("w", encoding="utf-8") as f:
-        for record in history:
-            f.write(json.dumps(record) + "\n")
+    write_train_log(run_dir, history)
     log("Training done in {:.1f} min. Model -> {}".format(
         (time.time() - t_start) / 60.0, run_dir / "model"))
     model.eval()
@@ -584,6 +622,9 @@ def run_predict(args, ctx, device, run_dir: Path, loaded=None) -> None:
     with meta_path.open("r", encoding="utf-8") as f:
         meta = json.load(f)
     q_max_len, i_max_len = int(meta["q_max_len"]), int(meta["i_max_len"])
+    if meta.get("bf16") and use_amp and not args.bf16:
+        raise ValueError("{} was trained with --bf16; score it with --bf16 too (fp16 can "
+                         "overflow for this model).".format(model_dir))
 
     model, tokenizer, item_tok = loaded if loaded is not None else (None, None, None)
     wanted = {s.strip() for s in args.splits.split(",") if s.strip()}
@@ -619,7 +660,7 @@ def run_predict(args, ctx, device, run_dir: Path, loaded=None) -> None:
             scores[pair_q, pair_c] = score_pairs(model, tokenizer, q_tok, item_tok, pair_q,
                                                  rows[pair_q, pair_c], device,
                                                  batch_size=args.eval_batch, fp16=use_amp,
-                                                 desc=name)
+                                                 desc=name, bf16=args.bf16)
             assert np.isfinite(scores).all()
             np.savez_compressed(path, rows=rows, scores=scores)
             if gold is not None:
@@ -633,7 +674,8 @@ def run_predict(args, ctx, device, run_dir: Path, loaded=None) -> None:
         log("[{}] scoring {:,} queries x {} candidates (columns {}..{}, {} reused)".format(
             name, len(instances), todo.shape[1], done + 1, rows.shape[1], done))
         new_scores = score_candidates(model, tokenizer, q_tok, item_tok, todo, device,
-                                      batch_size=args.eval_batch, fp16=use_amp, desc=name)
+                                      batch_size=args.eval_batch, fp16=use_amp, desc=name,
+                                      bf16=args.bf16)
         assert new_scores.shape == todo.shape, (new_scores.shape, todo.shape)
         scores = new_scores if done == 0 else np.concatenate([cached_scores, new_scores], axis=1)
         assert scores.shape == rows.shape, (scores.shape, rows.shape)
@@ -858,6 +900,12 @@ def main() -> None:
         log("WARNING: CUDA is not available; the cross-encoder is not practical on CPU.")
     if args.q_max_len + args.i_max_len + 3 > 512:
         raise ValueError("q_max_len + i_max_len + 3 must not exceed 512.")
+    if args.bf16 and args.no_fp16:
+        raise ValueError("--bf16 and --no_fp16 exclude each other.")
+    if args.bf16 and device.type == "cuda" and not torch.cuda.is_bf16_supported():
+        raise ValueError("--bf16: this GPU does not support bfloat16.")
+    if args.min_monitor_r10 > 0 and args.mode not in ("train", "all"):
+        raise ValueError("--min_monitor_r10 is a training stop rule.")
     if args.group_size < 2:
         raise ValueError("group_size must be at least 2.")
     if args.model_run and args.mode != "predict":
