@@ -15,7 +15,8 @@ and return the 10 most likely `item_id`s. Metric: Recall@10.
 3. **Candidates**: union of the BM25 top-100 and the top-100 of both
    bi-encoders (up to 300 items), fused by a weighted sum of z-scored scores
    (weights 0.3 BM25, 0.2 BERT bi-encoder, 0.5 contriever bi-encoder).
-4. **Cross-encoder**: `bert-base-uncased`, first adapted to the language of
+4. **Two cross-encoders** score the fused top-100 candidates. The first is
+   `bert-base-uncased`, first adapted to the language of
    reviews and product metadata by continued masked-LM training on the
    provided text (every review of the training and test instances and the
    catalog; no label), then fine-tuned with a listwise softmax cross-entropy
@@ -23,7 +24,11 @@ and return the 10 most likely `item_id`s. Metric: Recall@10.
    scores the fused top-100 candidates. It reads each query in two views (the
    first words of every review, and the last words in reverse review order)
    and the two scores are averaged, so it sees about 75% of the review text
-   instead of 55%.
+   instead of 55%. The second is `microsoft/deberta-v3-base`, fine-tuned with
+   the same listwise recipe (no domain adaptation, bf16) and read in the same
+   two views. Each of the four logits (two models x two views) is divided by
+   the spread of its run's validation logits, and the four are averaged into
+   one cross-encoder score.
 5. **Training-review memory**: BM25 between the query reviews and the stored
    training reviews of each candidate item (nearest-neighbour use of the
    labeled training set).
@@ -38,7 +43,7 @@ and return the 10 most likely `item_id`s. Metric: Recall@10.
    query reviews with a second BM25 index.
 8. **Listwise feature reranker**: a small MLP (16 hidden units) over the
    features of steps 1-7 (selected over a linear scorer on out-of-fold
-   validation, Recall@10 0.8072 against 0.8068), trained with a listwise
+   validation, Recall@10 0.8223 against 0.8222), trained with a listwise
    softmax cross-entropy, scores every candidate.
 9. **One-to-one correction** (test-time post-processing): the reranker scores
    of all test queries are corrected jointly with an inverted softmax, so that
@@ -46,7 +51,10 @@ and return the 10 most likely `item_id`s. Metric: Recall@10.
    (`scripts/stage9_final.py --postprocess inverted_softmax`). The corrected
    scores give the final top-10.
 
-Kaggle public leaderboard Recall@10 of the final submission: **0.86343**.
+Kaggle public leaderboard Recall@10 of the final submission: **0.87249**.
+The previous final system, the same pipeline without the second cross-encoder
+(K6), scored 0.86343; both files are rebuilt by the scripts below
+(`outputs/final/` and `outputs/final_k6/`).
 
 ## Rules followed
 
@@ -62,6 +70,16 @@ Kaggle public leaderboard Recall@10 of the final submission: **0.86343**.
   `facebook/contriever` following Izacard et al., "Towards Unsupervised Dense
   Information Retrieval with Contrastive Learning" (arXiv:2112.09118); in that
   paper the supervised fine-tuning data is MS MARCO.
+- `microsoft/deberta-v3-base` (second cross-encoder) is a pre-trained
+  backbone without any task head (`config.json`: `deberta-v2`, no
+  architectures entry). Its model card says it "was trained using the 160GB
+  data as DeBERTa V2"; the DeBERTaV3 paper (He et al., ICLR 2023,
+  arXiv:2111.09543, Section 4.1 and Appendix A.2) names that data as
+  Wikipedia, BookCorpus, CC-News, Stories and OpenWebText, used for replaced
+  token detection only. No downstream data and no Amazon data are involved.
+  `scripts/check_plm_provenance.py microsoft/deberta-v3-base` records the
+  checkpoint commit and the metadata of the card
+  (`outputs/logs/plm_provenance_microsoft__deberta-v3-base.json`).
 - LLM API (course limit: at most 1,000 calls, GPT-4o mini only, no review
   text, all prompts and outputs submitted). The synthetic memory used
   **801 calls** of `gpt-4o-mini`, made once with
@@ -102,20 +120,25 @@ bash run_all.sh
 ```
 
 This runs every step from the raw data files and writes
-`outputs/final/<STUDENT_ID>_final.csv` (validated with the checks of
-`dummy_baseline.ipynb`). It takes roughly 8 to 9 hours on the GPU above:
+`outputs/final/<STUDENT_ID>_final.csv` (the submitted file of the final
+system) and `outputs/final_k6/<STUDENT_ID>_final.csv` (the previous final
+system), both validated with the checks of `dummy_baseline.ipynb`. It takes
+about 27.5 hours on the GPU above. The pipeline up to the first cross-encoder
+takes about 9.3 hours (measured on a fresh clone, see "Reproduction check"):
 about 1 hour of training for each of the two bi-encoders, a few minutes for
 the second query view of both bi-encoders, about 70 minutes of masked-LM
 adaptation of BERT, cross-encoder training about 1.5 to 2 hours, and four
 cross-encoder scorings of about 1 hour each: the top-50 candidates, then
-ranks 51-100, each in two review views (not timed separately).
+ranks 51-100, each in two review views. The second cross-encoder adds about
+18 hours: 5.1 hours of training and about 6.6 hours of scoring per review view
+(validation and test, 100 candidates per query, about 93 pairs per second).
 
 ```bash
 RUN_ABLATIONS=1 bash run_all.sh    # additionally runs the baselines / ablations of the table below
 ```
 
 Faster path from the intermediate files of the external link (no training,
-about 10 minutes):
+about 20 minutes for both files):
 
 ```bash
 bash run_from_artifacts.sh
@@ -126,8 +149,12 @@ a full re-run trains slightly different models and may change a small share of
 the rankings; the Recall@10 stays within a few tenths of a point. The
 intermediate files of the submitted run are provided under "Large artifacts".
 `python scripts/compare_submissions.py A.csv B.csv` reports how close two
-submission files are. sha256 of the submitted file (Kaggle 0.86343):
-`68b3ed5c4792ad75044988465c7343c3e7e4929b817e016413c51438be85af5b`.
+submission files are. sha256 of the submitted files:
+
+- final system, `outputs/final/` (Kaggle 0.87249):
+  `f26ef4f7295d4b7039c5b66cfd905c5539bfa59f7dc17340f09614036d1cbb40`
+- previous final system K6, `outputs/final_k6/` (Kaggle 0.86343):
+  `68b3ed5c4792ad75044988465c7343c3e7e4929b817e016413c51438be85af5b`
 
 ## Results
 
@@ -174,7 +201,10 @@ reranker on the validation queries.
 | + all memory features with the domain-adapted cross-encoder | 0.8020 (simulation, out-of-fold) | - |
 | + domain-adapted cross-encoder + one-to-one correction | - | 0.85829 |
 | Cross-encoder scores for the fusion top-100 instead of the top-50, all memory features | 0.8072 (simulation, out-of-fold) | - |
-| **+ cross-encoder depth 100 + one-to-one correction (final)** | - | **0.86343** |
+| + cross-encoder depth 100 + one-to-one correction (K6, previous final) | - | 0.86343 |
+| Second cross-encoder from DeBERTa-v3-base added, retrieval + cross-encoder features only | 0.7798, from 0.7593 with the domain-adapted cross-encoder alone in the same check (out-of-fold) | - |
+| + all memory features with both cross-encoders | 0.8223 (simulation, out-of-fold); averaged over the repeats 0.8265, from 0.8135 | - |
+| **+ second cross-encoder + one-to-one correction (final)** | - | **0.87249** |
 | Retrieval-only reranker, third (middle) query view for the bi-encoders (not adopted) | 0.7177, from 0.7158 with two views | - |
 | Stored review sets ranked by text and dates together (not adopted) | 0.8058, from 0.8020 (simulation, out-of-fold) | - |
 | BERT bi-encoder from the masked-LM-adapted BERT, new candidates (not adopted) | 0.8140, from 0.8072 (simulation, out-of-fold); averaged over the repeats 0.8135, unchanged | - |
@@ -192,6 +222,10 @@ training reviews) and 0.8 points on the leaderboard; see Stage 6. Scoring
 the fusion top-100 with the cross-encoder instead of the top-50 adds 0.5
 points in the simulation (averaged over the three repeats 0.8035 -> 0.8135;
 49 queries gained, 29 lost) and 0.5 points on the leaderboard; see Stage 6.
+Adding a second cross-encoder from DeBERTa-v3-base adds 1.3 points in the
+simulation (averaged over the three repeats 0.8135 -> 0.8265; 52 queries
+gained, 26 lost; queries with and without training reviews both gain) and
+0.9 points on the leaderboard; see Stage 6.
 
 Five later ideas were stopped by rules fixed before their runs and are not
 part of the final system: a third query view for the bi-encoders (Stage 4),
@@ -393,6 +427,27 @@ python scripts/ce_average_runs.py --runs k5r2n100,k5r2n100_tail --out_run k5r2n1
 python scripts/ce_average_runs.py --runs k5r2,k5r2_tail --out_run k5r2_tta   # top-50 (B1)
 python scripts/ce_view_eval.py --base_runs k1r2,k1r2_tail --new_runs k5r2,k5r2_tail \
     --how scaled --hybrid_tag hybrid3r2 --dense_run main_r2 --dense_run2 contriever_r2
+# K7 (final system): second cross-encoder from microsoft/deberta-v3-base, same
+# listwise recipe, bf16, one list per micro-batch with 16 accumulation steps;
+# it scores the same fusion top-100 in both review views
+python scripts/check_plm_provenance.py microsoft/deberta-v3-base   # card / checkpoint record
+python scripts/stage6_crossencoder.py --mode train --run_name k7 \
+    --model_name microsoft/deberta-v3-base --hybrid_tag hybrid3 --dense_run2 contriever \
+    --group_size 16 --q_max_len 320 --micro_batch 1 --accum 16 --bf16 --eval_batch 128
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 100 --run_name k7r2n100 \
+    --model_run k7 --bf16 --eval_batch 128 --hybrid_tag hybrid3r2 --dense_run main_r2 \
+    --dense_run2 contriever_r2
+python scripts/stage6_crossencoder.py --mode predict --rerank_n 100 --run_name k7r2n100_tail \
+    --model_run k7 --review_view tail --bf16 --eval_batch 128 --hybrid_tag hybrid3r2 \
+    --dense_run main_r2 --dense_run2 contriever_r2
+python scripts/ce_view_eval.py --base_runs k5r2n100,k5r2n100_tail \
+    --new_runs k7r2n100,k7r2n100_tail --how scaled --rerank_n 100 \
+    --hybrid_tag hybrid3r2 --dense_run main_r2 --dense_run2 contriever_r2
+python scripts/ce_average_runs.py --runs k5r2n100,k5r2n100_tail,k7r2n100,k7r2n100_tail \
+    --out_run k5k7r2n100 --how scaled
+# how the K7 decision was run: validation only first, with the gates
+# (scripts/run_k7_phase1.sh, scripts/k7_gate.py), test queries only after both
+# gates passed (scripts/run_k7_phase2.sh, scripts/k7_phase2_precheck.py)
 # the same recipe from bert-base-uncased (k1; the cross-encoder of the earlier
 # final systems), scored the same way
 python scripts/stage6_crossencoder.py --mode train --run_name k1 --hybrid_tag hybrid3 \
@@ -552,6 +607,43 @@ their Recall@50 0.9160 -> 0.9370). The selected reranker becomes the MLP
 (0.8072 against 0.8068 for the linear scorer). Kaggle Recall@10 0.85829 ->
 0.86343 (one submission).
 
+**Second cross-encoder from DeBERTa-v3 (K7, final system).** A second model
+reading the same text had not helped so far (`k3` with another seed, the
+contriever start above, the adapted BERT bi-encoder of Stage 3): models from
+the same family make the same mistakes. K7 tests a reader that was pre-trained
+differently: `microsoft/deberta-v3-base` (replaced token detection, no domain
+adaptation), fine-tuned as cross-encoder `k7` with the `k5` recipe (15 hard
+negatives from the three retrievers, 320 + 160 tokens, 2 epochs, lr 2e-5,
+seed 42). DeBERTa-v3 overflows in fp16, so it trains and scores under bf16
+autocast (`--bf16`); two lists per forward pass ran out of memory on the
+24 GB L4, so it uses one list with 16 accumulation steps (the same 16 lists
+per update, peak memory 12.4 GB, 148 minutes per epoch). After two epochs its
+training list accuracy is 0.555 (k5: 0.522).
+
+Rules fixed before the run, in two phases (`scripts/run_k7_phase1.sh`,
+`scripts/k7_gate.py`; no test query was scored before both gates passed):
+
+1. Stop after epoch 1 if the monitor Recall@10 (cross-encoder order on 500
+   validation queries) is below 0.700: it was 0.7200 (k5: 0.7160).
+2. Add or replace, decided on validation (`scripts/ce_view_eval.py`, reranker
+   with retrieval and cross-encoder features, no memory): k5 alone 0.7593,
+   k7 alone 0.7792, both 0.7798 (76 queries gained, 25 lost) -> add.
+   The cross-encoder order alone (two views) reaches Recall@10 0.7560 against
+   0.7295 for k5; the first view of k7 alone (0.7385) is above the fusion of
+   the three retrievers (0.7190).
+3. With all memory features (Stage 8, validation only, `--val_only`): mean
+   Recall@10 over the repeats at least 0.8122 (the K6 value 0.8072 + 0.005)
+   and more queries gained than lost. Result 0.8223; averaged over the repeats
+   0.8135 -> 0.8265 (52 queries gained, 26 lost, paired standard error
+   0.0044), queries with training reviews 0.8590 -> 0.8690 and without
+   0.7680 -> 0.7840.
+
+Both views of the test queries were then scored (`scripts/run_k7_phase2.sh`,
+about 6 hours per view at about 93 pairs per second, against about 1 hour per
+view for k5 at depth 51-100). The full Stage 8 run reproduced the validation
+grid of the gate run exactly. Kaggle Recall@10 0.86343 -> 0.87249 (one
+submission).
+
 ### Stage 7 - diagnostics (analysis only)
 
 ```bash
@@ -568,8 +660,15 @@ changes no prediction and writes no submission.
 ```bash
 python scripts/stage8_memory.py --smoke
 python scripts/stage8_memory.py --rerank_n 100 --hybrid_tag hybrid3r2 --dense_run main_r2 \
+    --dense_run2 contriever_r2 --ce_run k5k7r2n100 --tag memory_k7 \
+    --syn_task syn_memory_v1 --time_feats                   # final system (K7)
+python scripts/stage8_memory.py --rerank_n 100 --hybrid_tag hybrid3r2 --dense_run main_r2 \
     --dense_run2 contriever_r2 --ce_run k5r2n100_tta --tag memory_s1k5r2n100_m5 \
-    --syn_task syn_memory_v1 --time_feats                   # final system
+    --syn_task syn_memory_v1 --time_feats                   # previous final system (K6)
+python scripts/compare_val_grids.py --a memory_s1k5r2n100_m5 --b memory_k7
+# --val_only: validation part only, no test scores (used for the K7 gate,
+# tag memory_k7_val); --dump_feats also stores the feature tensors for offline
+# reranker checks
 python scripts/stage8_memory.py --hybrid_tag hybrid3r2 --dense_run main_r2 \
     --dense_run2 contriever_r2 --ce_run k5r2_tta --tag memory_s1k5r2_m5 \
     --syn_task syn_memory_v1 --time_feats                   # cross-encoder top-50 (B1)
@@ -610,7 +709,8 @@ reviews and is queried with the other 3, the other half stores nothing, and the
 averaged over several random draws). For the test set the memory holds all
 20,000 training instances; two feature variants are written, `matched` (same 3
 vs 2 review regime, averaged draws) and `full` (5 vs 5 reviews, used for the
-final submission). Settings are stored in `configs/memory_s1k5r2n100_m5_best.json`
+final submission). Settings are stored in `configs/memory_k7_best.json`
+(`configs/memory_s1k5r2n100_m5_best.json` for the previous final system K6,
 (`configs/memory_s1k5r2_m5_best.json` with the cross-encoder top-50,
 `configs/memory_s1k5r2_m6_best.json` with the date-aware ranking, not adopted,
 `configs/memory_s1k5r2dn100_m5_best.json` with the adapted BERT bi-encoder,
@@ -696,7 +796,9 @@ adds is mainly the comparison with the other stored sets.
 
 ```bash
 python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
-    --memory_tag memory_s1k5r2n100_m5 --hybrid_tag hybrid3r2
+    --memory_tag memory_k7 --hybrid_tag hybrid3r2              # final system -> outputs/final/
+python scripts/stage9_final.py --variant mem_full --postprocess inverted_softmax \
+    --memory_tag memory_s1k5r2n100_m5 --hybrid_tag hybrid3r2 --out_name final_k6   # K6
 python scripts/tune_postprocess.py     # analysis behind the choice (two-retriever system)
 ```
 
@@ -737,7 +839,11 @@ training item and can also be the answer of a test query, so the validation
 query gets a legitimate rival that the real test set does not contain.
 
 The final system applies the same step with the same parameters to the scores
-of the three-retriever system.
+of the three-retriever system. On its validation queries the step is neutral
+(0.8265 -> 0.8255 averaged over the repeats; queries with training reviews
+0.8690 -> 0.8730, without 0.7840 -> 0.7780), as it was for K6 (0.8135 ->
+0.8135); the step rests on the test-set collisions above, which 2,000
+validation queries barely show.
 
 ### Stage 10 - synthetic memory with GPT-4o mini (product metadata only)
 
@@ -878,7 +984,26 @@ against 3.4% under the null.
 Model checkpoints and intermediate files of the submitted run are not stored in
 git. Download link: https://drive.google.com/drive/folders/1kbqQwfuSxREKzwx4RXNOqTdU2Fkk0uU4?usp=drive_link
 
-The archive contains (paths relative to the repository root):
+The folder holds two archives; unpack both in the repository root.
+`artifacts_k7_addon.tar.gz` adds the second cross-encoder of the final system:
+
+```
+outputs/crossencoder/k7/model/             fine-tuned DeBERTa-v3 cross-encoder (k7)
+outputs/crossencoder/k7/args.json, outputs/crossencoder/k7/train_log.jsonl
+                                           its settings and training log
+outputs/crossencoder/k7r2n100/ce_val.npz, outputs/crossencoder/k7r2n100/ce_test.npz
+                                           its scores of the fusion top-100 (first review view)
+outputs/crossencoder/k7r2n100_tail/ce_val.npz, outputs/crossencoder/k7r2n100_tail/ce_test.npz
+                                           the same with the second review view
+outputs/crossencoder/{k7r2n100,k7r2n100_tail}/args.json
+                                           settings of these runs
+outputs/k7_gate_g1.json, outputs/k7_gate_g2.json
+                                           results of the two validation gates
+outputs/logs/                              logs of the submitted K7 runs (training,
+                                           scoring, gates, Stage 8, Stage 9)
+```
+
+`artifacts_k6.tar.gz` contains everything up to the first cross-encoder:
 
 ```
 outputs/biencoder/main/model/              fine-tuned BERT bi-encoder
@@ -888,7 +1013,7 @@ outputs/biencoder/contriever/embeddings/   its item / query embeddings (float16)
 outputs/biencoder/main_r2/embeddings/      two-view query embeddings, BERT bi-encoder
 outputs/biencoder/contriever_r2/embeddings/  two-view query embeddings, contriever
 outputs/dapt/bert_dapt/                    BERT after the masked-LM adaptation (B1)
-outputs/crossencoder/k5/model/             fine-tuned cross-encoder of the final system
+outputs/crossencoder/k5/model/             fine-tuned cross-encoder from the adapted BERT (k5)
 outputs/hybrid3r2/raw_val.npz              final candidates and retrieval features (validation)
 outputs/hybrid3r2/raw_test.npz             final candidates and retrieval features (test)
 outputs/crossencoder/k5r2n100/ce_val.npz   cross-encoder scores of their top-100 (validation)
@@ -908,8 +1033,8 @@ outputs/crossencoder/k1/ce_{val,test}.npz, outputs/crossencoder/k1_tail/ce_{val,
                                            their cross-encoder scores (ablation rows)
 ```
 
-Unpack it in the repository root and run `bash run_from_artifacts.sh`. The
-review-date features need no extra file: the dates come from
+With both archives unpacked, `bash run_from_artifacts.sh` rebuilds both
+submission files. The review-date features need no extra file: the dates come from
 `train_gold.json` and `test_queries.json`.
 
 ## Repository layout
@@ -927,7 +1052,8 @@ src/biencoder.py        shared-BERT bi-encoder, InfoNCE loss, save / load
 src/fuse.py             union candidates of two or three retrievers, score fusion
 src/rerank.py           retrieval features and the listwise MLP reranker
 src/category.py         taxonomy levels, softmax category classifier, agreement features
-src/crossencoder.py     BERT cross-encoder: pair encoding, listwise loss, scoring
+src/crossencoder.py     cross-encoder (BERT or DeBERTa-v3, fp16 or bf16): pair encoding,
+                        listwise loss, scoring
 src/memory.py           BM25 over stored training review sets, memory match features,
                         review-date features
 src/llm_client.py       GPT-4o mini client: call ledger (1,000-call limit), prompt / output logs
@@ -945,14 +1071,16 @@ scripts/                one entry point per stage, plus tune_postprocess.py,
                         (m4_memory_route.py, d2_review_meta_probe.py), and the
                         checks of the ideas that were not adopted
                         (middle_view_coverage.py, m3_middle_view_probe.py,
-                        g0_graph_error_anatomy.py)
+                        g0_graph_error_anatomy.py), and the second cross-encoder
+                        (K7) runs: run_k7_phase1.sh, run_k7_phase2.sh, k7_gate.py,
+                        k7_phase2_precheck.py, check_plm_provenance.py
 configs/                selected hyper-parameters (committed)
 llm_logs/               every GPT-4o mini prompt and output, call ledger, audit report
 outputs/                generated files (not committed)
 ```
 ## Reproduction check
 
-Checked on 2026-12-09 on a fresh AWS SageMaker instance (NVIDIA L4, 24 GB,
+Previous final system (K6), checked on 2026-12-09 on a fresh AWS SageMaker instance (NVIDIA L4, 24 GB,
 Python 3.10, transformers 4.52.4), from a fresh clone of this repository:
 
 - `bash run_from_artifacts.sh` with `artifacts_k6.tar.gz` (sha256 `9a118f64a2038f9dc9c8fa18f59ee658b47270a02219d38ffcc0273115e55b48`)
