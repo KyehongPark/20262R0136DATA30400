@@ -1155,3 +1155,19 @@ clone of this repository (commit e364675):
   files bit for bit in 27 minutes: `outputs/final/` (sha256 `f26ef4f7295d4b7039c5b66cfd905c5539bfa59f7dc17340f09614036d1cbb40`),
   `outputs/final_e1k7/` (sha256 `f44663660bfe3c0d1c5f80bbaf9468c8fa1fb49ab84825eaa9e13e2fc795d9f0`) and `outputs/final_k6/`
   (sha256 `68b3ed5c4792ad75044988465c7343c3e7e4929b817e016413c51438be85af5b`).
+
+### Table 1 baselines submitted on 2026-12-19
+
+These two Kaggle submissions only fill rows 1 and 6 of Table 1 in the report. They are not final selections.
+
+- **Row 1, BM25 with the default configuration** (k1 = 1.2, b = 0.75, equal field weights, no stemming or bigrams). `scripts/stage1_bm25.py --mode run` falls back to this configuration when `configs/bm25_best.json` is absent. Run it in a temporary clone so that the tuned outputs stay untouched:
+
+  ```bash
+  git clone -q https://github.com/KyehongPark/20262R0136DATA30400.git tmp_bm25default && cd tmp_bm25default
+  rm -f configs/bm25_best.json
+  python scripts/stage1_bm25.py --mode run --data_dir <data dir> --out_dir <temporary output dir>
+  ```
+
+  Validation Recall@10 0.4045. The file `<temporary output dir>/submissions/bm25/2022320112_final.csv` scored 0.43428 on the public leaderboard.
+
+- **Row 6, Contriever bi-encoder** (head view, best epoch 4). This is the file that Stage 3 writes to `outputs/submissions/biencoder_contriever/2022320112_final.csv`, taken from the full `run_all.sh` re-run of the reproduction check. That re-run reached validation Recall@10 0.6480 (the original run reached 0.6485). Public leaderboard: 0.65736.
